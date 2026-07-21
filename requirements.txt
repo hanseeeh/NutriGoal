@@ -1,0 +1,25 @@
+# ============================================================
+# NutriGoal - dependencies
+# Ditambah BERTAHAP mengikuti tahap pengerjaan.
+# Install: pip install -r requirements.txt
+# ============================================================
+
+# ---- Tahap 1: Rule Engine (murni Python, hanya butuh test) ----
+pytest==8.3.4
+
+# ---- Tahap 2: Food Matcher (aktifkan saat tahap 2) ----
+# pandas==2.2.3
+# sentence-transformers==3.3.1
+# chromadb==0.5.23
+
+# ---- Tahap 3: NLU (aktifkan saat tahap 3) ----
+# python-dotenv==1.0.1
+# google-cloud-dialogflow==2.34.0
+
+# ---- Tahap 4: Grounded LLM - Gemini (aktifkan saat tahap 4) ----
+# google-genai==0.3.0
+
+# ---- Tahap 5: Backend API + frontend Next.js (aktifkan saat tahap 5) ----
+# fastapi==0.115.6
+# uvicorn[standard]==0.34.0
+# psycopg[binary]==3.2.3
