@@ -1,96 +1,60 @@
 # NutriGoal — AI Meal Planner & Diet Coach
 
-Prototipe chatbot berbahasa Indonesia yang berperan sebagai **meal planner + diet coach**
-dua arah (cutting & bulking).
+Chatbot berbahasa Indonesia sebagai **meal planner + diet coach** dua arah
+(cutting & bulking) dengan arsitektur hybrid **rule-based + LLM**.
 
-> **Prinsip inti: LLM tidak pernah menghitung angka.**
-> Semua angka lahir di rule engine & database. LLM hanya merangkai angka jadi kalimat.
+> **Prinsip inti: LLM tidak menghitung angka.** Semua angka gizi lahir di
+> rule engine & database; LLM hanya merangkainya jadi kalimat.
 
 ## Arsitektur (5 lapisan)
 
 ```
-Pesan teks (Bahasa Indonesia)
-  -> [1] NLU          : intent classification + entity extraction
-  -> [2] Food Matcher : kamus komposit -> semantic search ke TKPI
-  -> [3] Rule Engine  : hitung BMR/TDEE/target (SEMUA angka lahir di sini)
+Pesan (Bahasa Indonesia informal)
+  -> [1] NLU          : intent + entity
+  -> [2] Food Matcher : kamus komposit -> semantic search ke database
+  -> [3] Rule Engine  : BMR/TDEE/target/makro (semua angka)
   -> [4] Guardrail    : tolak defisit/surplus ekstrem
   -> [5] Grounded LLM : rangkai angka jadi kalimat (dilarang menghitung)
   -> Balasan
 ```
 
-### Percabangan rute
-
-| Jalur | Intent | Lewat lapisan |
-|-------|--------|---------------|
-| A | `lapor_makanan`, `tanya_kalori` | NLU -> Food Matcher -> Rule Engine -> Guardrail -> LLM |
-| B | `set_profile`, `set_goal`, `cek_progress` | NLU -> Rule Engine -> Guardrail -> LLM |
-| C | `butuh_motivasi`, `fallback` | NLU -> LLM (tanpa perhitungan) |
+Percabangan rute: 
+**A** (`lapor_makanan`, `tanya_kalori`) lewat semua lapisan ·
+**B** (`set_profile`, `set_goal`, `cek_progress`) tanpa food matcher ·
+**C** (`butuh_motivasi`, `fallback`) langsung LLM.
 
 ## Tech stack
 
 | Bagian | Teknologi |
 |--------|-----------|
-| Frontend | Next.js + TypeScript |
-| Backend | Python + FastAPI |
-| NLU | Dialogflow ES (sementara: pattern matching) |
-| Semantic search | Sentence Transformers + Chroma |
-| Perhitungan | Rule engine (Python murni, tanpa LLM) |
-| LLM | Gemini API (hanya merangkai kalimat) |
-| Database | PostgreSQL |
-
-Repo ini **monorepo**: backend dan frontend dalam satu repository.
-
-## Status pengerjaan
-
-- [x] **Tahap 0** — Fondasi proyek (struktur, venv, .gitignore, scaffold Next.js)
-- [ ] **Tahap 1** — Rule engine + guardrail + unit test
-- [ ] **Tahap 2** — Food matcher (kamus komposit + semantic search TKPI)
-- [ ] **Tahap 3** — NLU (pattern matching -> Dialogflow ES) + orkestrasi
-- [ ] **Tahap 4** — Grounded LLM layer (Gemini)
-- [ ] **Tahap 5** — API FastAPI + frontend Next.js
-- [ ] **Tahap 6** — Evaluasi akurasi
-
-## Struktur folder
-
-```
-NutriGoal/
-├── app/                    # BACKEND (Python)
-│   ├── rule_engine/        # Tahap 1 - perhitungan gizi & guardrail
-│   ├── food_matcher/       # Tahap 2 - kamus komposit + semantic search
-│   ├── nlu/                # Tahap 3 - intent & entity
-│   ├── llm/                # Tahap 4 - grounded response (Gemini)
-│   ├── api/                # Tahap 5 - endpoint FastAPI
-│   └── core/               # tipe data & konstanta bersama
-├── frontend/               # Tahap 5 - FRONTEND (Next.js + TypeScript)
-├── data/
-│   ├── raw/                # dataset mentah (TKPI dari Kaggle) - tidak masuk git
-│   └── processed/          # dataset siap pakai
-├── tests/                  # unit test per lapisan
-└── docs/                   # catatan & referensi
-```
+| NLU | pattern matching (rencana: Dialogflow ES / IndoBERT) |
+| Semantic search | Sentence Transformers + Chroma (cache persisten) |
+| Rule engine | Python murni |
+| LLM | LLaMA lokal (Ollama) atau Gemini — dipilih via `.env` |
+| Frontend (rencana) | Next.js + TypeScript |
 
 ## Setup
 
-### Backend
 ```bash
 python -m venv venv
-venv\Scripts\activate        # Windows
+venv\Scripts\activate            # Windows
 pip install -r requirements.txt
-pytest                        # jalankan test
+cp .env.example .env             # lalu isi
+pytest
 ```
 
-### Frontend (mulai Tahap 5)
+LLM lokal (default): install [Ollama](https://ollama.com), lalu `ollama pull llama3.1:8b`.
+Untuk pakai Gemini: set `LLM_PROVIDER=gemini` + `GEMINI_API_KEY` di `.env`.
+
+## Menjalankan
+
 ```bash
-cd frontend
-npm install
-npm run dev
+python scripts\build_food_db.py     # bangun database dari data/raw (sekali)
+python scripts\demo_coach.py        # demo chat end-to-end
 ```
-
-Saat sudah lengkap, sistem berjalan dengan **dua proses**:
-`uvicorn app.api.main:app --reload` (port 8000) dan `npm run dev` (port 3000).
 
 ## Referensi
 
-- Kirkpatrick et al. (2025) — LLM menyimpang >20% dari target kalori
-- Rahmanti et al. (2022, SlimMe) — acuan arsitektur Dialogflow + rumus kalori
-- TKPI Kemenkes via Kaggle: *Indonesian Food and Drink Nutrition Dataset* (1.346 entri)
+- Kirkpatrick dkk. (2025) — LLM menyimpang >20% dari target kalori
+- Rahmanti dkk. (2022, SlimMe) — acuan arsitektur
+- TKPI Kemenkes 2017 (Tabel Komposisi Pangan Indonesia)
