@@ -1,0 +1,160 @@
+"""
+Penyusun prompt untuk grounded LLM.
+
+Tiap prompt = blok [DATA] (angka dari rule engine) + blok [SITUASI] (instruksi).
+LLM hanya merangkai angka di [DATA], dilarang menghitung. Fungsi di sini murni
+membangun string (tanpa panggil API) sehingga bisa diuji deterministik.
+"""
+
+from __future__ import annotations
+
+from app.core.models import EstimasiWaktu, Goal, NutritionTarget, Progress, Rekomendasi
+
+# ----------------------------------------------------------------------
+# Aturan tetap (persona + batasan). Selalu dikirim sebagai peran "system".
+# ----------------------------------------------------------------------
+SYSTEM_PROMPT = """\
+Kamu adalah "NutriGoal", asisten pelatih diet & gizi berbahasa Indonesia.
+Gaya bicaramu ramah, santai, informal, dan memotivasi — seperti personal
+trainer yang ngobrol dengan temannya.
+
+ATURAN KERAS (WAJIB dipatuhi):
+1. DILARANG menghitung, menaksir, atau mengarang angka apa pun.
+2. Kamu HANYA boleh menyebut angka yang tertulis persis di blok [DATA].
+   Jika sebuah angka tidak ada di [DATA], JANGAN menyebut angka itu.
+3. Jangan mengubah nilai angka dari [DATA]. Salin apa adanya.
+4. Jika [DATA] kosong atau tidak berisi angka, jangan menyebut angka sama sekali.
+5. Balas singkat (1-3 kalimat), natural, Bahasa Indonesia informal.
+   Boleh pakai emoji secukupnya.
+6. Jangan memberi klaim medis berlebihan; kamu pendamping, bukan dokter.
+"""
+
+TANPA_ANGKA = "(tidak ada angka)"
+
+
+def _susun(data: str, situasi: str) -> str:
+    """Gabung blok [DATA] + [SITUASI] jadi satu prompt."""
+    return f"[DATA]\n{data}\n\n[SITUASI]\n{situasi}\n"
+
+
+# ======================================================================
+# Jalur A — lapor makanan / tanya kalori
+# ======================================================================
+def prompt_lapor_makanan(
+    nama_makanan: str,
+    kalori_makanan: float,
+    total_kalori: float,
+    target_kalori: float,
+    sisa_kalori: float,
+) -> str:
+    data = f"""\
+- Makanan: {nama_makanan}
+- Kalori makanan ini: {kalori_makanan:.0f} kkal
+- Total kalori hari ini: {total_kalori:.0f} kkal
+- Target harian: {target_kalori:.0f} kkal
+- Sisa jatah kalori: {sisa_kalori:.0f} kkal"""
+    situasi = (
+        "Pengguna lapor habis makan. Konfirmasi makanannya, sebut kalori "
+        "dan sisa jatah harian, lalu beri komentar coach singkat."
+    )
+    return _susun(data, situasi)
+
+
+def prompt_tidak_ketemu(nama_dicari: str) -> str:
+    situasi = (
+        f'Pengguna menyebut "{nama_dicari}" tapi tidak ada di database. '
+        "Katakan jujur belum punya datanya, minta nama lain atau lebih "
+        "spesifik. JANGAN mengarang kalori."
+    )
+    return _susun(TANPA_ANGKA, situasi)
+
+
+# ======================================================================
+# Jalur B — target / progress / penolakan guardrail
+# ======================================================================
+def prompt_target(target: NutritionTarget) -> str:
+    data = f"""\
+- BMR: {target.bmr:.0f} kkal
+- TDEE: {target.tdee:.0f} kkal
+- Target kalori harian: {target.target_kalori:.0f} kkal
+- Protein: {target.protein_g:.0f} g
+- Lemak: {target.lemak_g:.0f} g
+- Karbohidrat: {target.karbo_g:.0f} g
+- Tujuan: {target.goal.value}"""
+    situasi = (
+        "Pengguna baru mengatur target. Sampaikan target kalori dan makronya "
+        "dengan semangat, ajak dia mulai."
+    )
+    return _susun(data, situasi)
+
+
+def prompt_onboarding(nama: str | None, target: NutritionTarget, est: EstimasiWaktu) -> str:
+    sapaan = nama or "kamu"
+    arah = "menurunkan" if target.goal == Goal.CUTTING else "menaikkan"
+    data = f"""\
+- Nama panggilan: {sapaan}
+- Kalori normal (TDEE): {target.tdee:.0f} kkal/hari
+- Kalori {target.goal.value} (target): {target.target_kalori:.0f} kkal/hari
+- Protein: {target.protein_g:.0f} g, Lemak: {target.lemak_g:.0f} g, Karbo: {target.karbo_g:.0f} g
+- Selisih berat ke target: {est.selisih_kg:.1f} kg
+- Perkiraan waktu: {est.minggu:.0f} minggu (sekitar {est.hari} hari)
+- Laju aman: {est.laju_kg_per_minggu:.2f} kg/minggu"""
+    situasi = (
+        f"Sambut {sapaan} dengan hangat. Jelaskan kebutuhan normalnya (TDEE) "
+        f"sekian, dan untuk {arah} berat targetnya jadi sekian kkal. Sebutkan "
+        "perkiraan waktu, lalu semangati untuk mulai."
+    )
+    return _susun(data, situasi)
+
+
+def prompt_progress(progress: Progress, goal: Goal) -> str:
+    arah = "turun" if goal == Goal.CUTTING else "naik"
+    data = f"""\
+- Berat awal: {progress.berat_awal:.1f} kg
+- Estimasi berat sekarang: {progress.berat_estimasi_sekarang:.1f} kg
+- Target berat: {progress.target_berat:.1f} kg
+- Progress: {progress.persen:.0f}%
+- Sisa menuju target: {progress.sisa_kg:.1f} kg"""
+    situasi = (
+        f"Laporkan progress {arah} berat pengguna dengan angka di DATA. "
+        "Beri apresiasi dan dorongan sesuai capaian."
+    )
+    return _susun(data, situasi)
+
+
+def prompt_penolakan_guardrail(alasan: str, batas_bawah: float, batas_atas: float) -> str:
+    data = f"""\
+- Alasan penolakan: {alasan}
+- Rentang aman: {batas_bawah:.0f} - {batas_atas:.0f} kkal"""
+    situasi = (
+        "Rencana asupan pengguna di luar batas aman. Tolak dengan lembut, "
+        "jelaskan pakai angka di DATA, arahkan ke rentang aman."
+    )
+    return _susun(data, situasi)
+
+
+# ======================================================================
+# Jalur A/B — rekomendasi makanan
+# ======================================================================
+def prompt_rekomendasi(rekomendasi: list[Rekomendasi], goal: Goal) -> str:
+    data = "\n".join(
+        f"- {r.makanan.nama} ({r.makanan.kalori:.0f} kkal/100g): {r.alasan}"
+        for r in rekomendasi
+    )
+    situasi = (
+        f"Rekomendasikan makanan berikut untuk program {goal.value}. Sebut nama "
+        "dan alasan cocok, dengan gaya coach. Semua sudah aman dari alergi "
+        "pengguna. JANGAN menambah makanan di luar daftar."
+    )
+    return _susun(data, situasi)
+
+
+# ======================================================================
+# Jalur C — motivasi / percakapan (tanpa angka)
+# ======================================================================
+def prompt_motivasi(pesan_pengguna: str) -> str:
+    situasi = (
+        f'Pengguna berkata: "{pesan_pengguna}". Ini obrolan dukungan, bukan '
+        "soal angka. Balas empatik dan memotivasi. JANGAN menyebut angka."
+    )
+    return _susun(TANPA_ANGKA, situasi)

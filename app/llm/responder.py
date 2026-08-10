@@ -1,0 +1,72 @@
+"""Responder: prompt + panggilan LLM per situasi, dengan penjaga anti-halusinasi."""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+
+from app.core.models import EstimasiWaktu, Goal, NutritionTarget, Progress, Rekomendasi
+from app.llm import prompt as P
+from app.llm.client import generate
+
+
+@dataclass
+class BalasanLLM:
+    teks: str
+    angka_diberikan: list[int]   # angka yang disuplai lewat [DATA]
+    angka_mengarang: list[int]   # angka di balasan yg tak ada di data (idealnya kosong)
+
+    @property
+    def terverifikasi(self) -> bool:
+        return not self.angka_mengarang
+
+
+def _angka_dalam(teks: str) -> list[int]:
+    return [int(x) for x in re.findall(r"\d+", teks)]
+
+
+def _periksa_grounding(balasan: str, data_prompt: str) -> tuple[list[int], list[int]]:
+    """Angka <= 12 diabaikan (wajar: '3 kali', '2 porsi'); fokus angka besar."""
+    diberikan = set(_angka_dalam(data_prompt))
+    mengarang = [n for n in _angka_dalam(balasan) if n > 12 and n not in diberikan]
+    return sorted(diberikan), mengarang
+
+
+def _jalankan(prompt_teks: str) -> BalasanLLM:
+    teks = generate(P.SYSTEM_PROMPT, prompt_teks)
+    diberikan, mengarang = _periksa_grounding(teks, prompt_teks)
+    return BalasanLLM(teks=teks, angka_diberikan=diberikan, angka_mengarang=mengarang)
+
+
+def balas_target(target: NutritionTarget) -> BalasanLLM:
+    return _jalankan(P.prompt_target(target))
+
+
+def balas_lapor_makanan(nama_makanan, kalori_makanan, total_kalori,
+                        target_kalori, sisa_kalori) -> BalasanLLM:
+    return _jalankan(P.prompt_lapor_makanan(nama_makanan, kalori_makanan, total_kalori,
+                                            target_kalori, sisa_kalori))
+
+
+def balas_penolakan(alasan, batas_bawah, batas_atas) -> BalasanLLM:
+    return _jalankan(P.prompt_penolakan_guardrail(alasan, batas_bawah, batas_atas))
+
+
+def balas_tidak_ketemu(nama_dicari: str) -> BalasanLLM:
+    return _jalankan(P.prompt_tidak_ketemu(nama_dicari))
+
+
+def balas_motivasi(pesan_pengguna: str) -> BalasanLLM:
+    return _jalankan(P.prompt_motivasi(pesan_pengguna))
+
+
+def balas_onboarding(nama, target: NutritionTarget, est: EstimasiWaktu) -> BalasanLLM:
+    return _jalankan(P.prompt_onboarding(nama, target, est))
+
+
+def balas_rekomendasi(rekomendasi: list[Rekomendasi], goal: Goal) -> BalasanLLM:
+    return _jalankan(P.prompt_rekomendasi(rekomendasi, goal))
+
+
+def balas_progress(progress: Progress, goal: Goal) -> BalasanLLM:
+    return _jalankan(P.prompt_progress(progress, goal))
