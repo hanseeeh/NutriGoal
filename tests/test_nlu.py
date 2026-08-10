@@ -1,0 +1,153 @@
+"""
+Unit test NLU (Tahap 3): klasifikasi intent + ekstraksi entitas.
+
+Kalimat uji sengaja memakai bahasa Indonesia informal ("gua", "nasgor",
+"abis makan") sesuai target sistem.
+"""
+
+import pytest
+
+from app.core.models import Aktivitas, Gender, Goal, Intent
+from app.nlu.entity import ekstrak_entitas, ekstrak_makanan
+from app.nlu.intent import klasifikasi_intent
+from app.nlu.nlu import analisis
+
+
+# ==================================================================
+# Klasifikasi intent
+# ==================================================================
+
+@pytest.mark.parametrize(
+    "teks,intent",
+    [
+        ("gua abis makan nasgor", Intent.LAPOR_MAKANAN),
+        ("tadi sarapan roti sama telur", Intent.LAPOR_MAKANAN),
+        ("nasi goreng berapa kalori?", Intent.TANYA_KALORI),
+        ("berapa kalori sepiring nasi padang", Intent.TANYA_KALORI),
+        ("gua cowok umur 25 tinggi 175 berat 70 kg", Intent.SET_PROFILE),
+        ("aku wanita 30 tahun", Intent.SET_PROFILE),
+        ("gua mau cutting", Intent.SET_GOAL),
+        ("target berat gua 65 kg", Intent.SET_GOAL),
+        ("pengen bulking dong", Intent.SET_GOAL),
+        ("progres gua hari ini gimana?", Intent.CEK_PROGRESS),
+        ("sisa kalori gua berapa", Intent.CEK_PROGRESS),
+        ("enaknya makan apa ya buat diet", Intent.MINTA_MEALPLAN),
+        ("bang lagi males banget nih olahraga", Intent.BUTUH_MOTIVASI),
+        ("gua capek pengen nyerah", Intent.BUTUH_MOTIVASI),
+        ("halo bang apa kabar", Intent.FALLBACK),
+    ],
+)
+def test_klasifikasi_intent(teks, intent):
+    assert klasifikasi_intent(teks) == intent
+
+
+def test_lapor_dicek_sebelum_tanya():
+    # ada 'makan' -> lapor_makanan, walau ada kata 'kalori' juga
+    assert klasifikasi_intent("abis makan nasgor tadi") == Intent.LAPOR_MAKANAN
+
+
+def test_goal_menang_atas_profile():
+    # "target berat 65 kg" punya data kg (biometrik) TAPI penanda goal menang
+    assert klasifikasi_intent("target berat 65 kg") == Intent.SET_GOAL
+
+
+# ==================================================================
+# Ekstraksi entitas biometrik
+# ==================================================================
+
+def test_ekstrak_profil_lengkap():
+    ent = ekstrak_entitas("gua cowok umur 25 tinggi 175 cm berat 70 kg")
+    assert ent.gender == Gender.PRIA
+    assert ent.umur == 25
+    assert ent.tinggi == 175.0
+    assert ent.berat == 70.0
+
+
+def test_ekstrak_gender_variasi():
+    assert ekstrak_entitas("aku cewek").gender == Gender.WANITA
+    assert ekstrak_entitas("saya perempuan").gender == Gender.WANITA
+    assert ekstrak_entitas("gua laki-laki").gender == Gender.PRIA
+
+
+def test_ekstrak_aktivitas():
+    assert ekstrak_entitas("olahraga berat tiap hari").aktivitas == Aktivitas.BERAT
+    assert ekstrak_entitas("aktivitas ringan aja").aktivitas == Aktivitas.RINGAN
+    assert ekstrak_entitas("jarang olahraga").aktivitas == Aktivitas.RINGAN
+
+
+def test_berat_badan_bukan_aktivitas():
+    # "target berat 65 kg" / "berat badan" -> 'berat' di sini = bobot, BUKAN
+    # aktivitas berat. Regression guard untuk bug ambiguitas kata 'berat'.
+    ent = ekstrak_entitas("target berat gua 65 kg mau cutting", ada_konteks_goal=True)
+    assert ent.aktivitas is None
+    assert ekstrak_entitas("berat badan gua 70 kg").aktivitas is None
+
+
+def test_ekstrak_goal():
+    assert ekstrak_entitas("mau cutting").goal == Goal.CUTTING
+    assert ekstrak_entitas("pengen bulking").goal == Goal.BULKING
+
+
+def test_target_berat_dengan_konteks_goal():
+    # dengan konteks goal, angka kg -> target_berat
+    ent = ekstrak_entitas("target 65 kg", ada_konteks_goal=True)
+    assert ent.target_berat == 65.0
+    assert ent.berat is None
+
+
+def test_dua_angka_kg_berat_dan_target():
+    ent = ekstrak_entitas("berat gua 80 kg mau ke 70 kg")
+    assert ent.berat == 80.0
+    assert ent.target_berat == 70.0
+
+
+# ==================================================================
+# Ekstraksi porsi & makanan
+# ==================================================================
+
+def test_ekstrak_porsi_angka():
+    assert ekstrak_entitas("makan nasi 2 porsi").porsi == 2.0
+
+
+def test_ekstrak_porsi_kata():
+    assert ekstrak_entitas("makan nasi dua piring").porsi == 2.0
+
+
+def test_ekstrak_makanan_buang_pemicu():
+    assert ekstrak_makanan("gua abis makan nasi goreng") == "nasi goreng"
+
+
+def test_ekstrak_makanan_buang_porsi():
+    assert ekstrak_makanan("tadi makan ayam bakar 2 porsi") == "ayam bakar"
+
+
+def test_ekstrak_makanan_dari_pertanyaan():
+    assert ekstrak_makanan("nasi padang berapa kalori") == "nasi padang"
+
+
+# ==================================================================
+# Orkestrator penuh
+# ==================================================================
+
+def test_analisis_lapor_makanan_lengkap():
+    hasil = analisis("gua abis makan nasgor 2 porsi")
+    assert hasil.intent == Intent.LAPOR_MAKANAN
+    assert hasil.entities.makanan == "nasgor"
+    assert hasil.entities.porsi == 2.0
+
+
+def test_analisis_set_profile_lengkap():
+    hasil = analisis("gua pria umur 25 tinggi 175 cm berat 70 kg aktivitas sedang")
+    assert hasil.intent == Intent.SET_PROFILE
+    assert hasil.entities.gender == Gender.PRIA
+    assert hasil.entities.umur == 25
+    assert hasil.entities.tinggi == 175.0
+    assert hasil.entities.berat == 70.0
+    assert hasil.entities.aktivitas == Aktivitas.SEDANG
+
+
+def test_analisis_makanan_tidak_diekstrak_untuk_motivasi():
+    # intent motivasi tak boleh mengekstrak makanan
+    hasil = analisis("gua lagi males banget")
+    assert hasil.intent == Intent.BUTUH_MOTIVASI
+    assert hasil.entities.makanan is None

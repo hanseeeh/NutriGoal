@@ -1,0 +1,31 @@
+nama,kalori,protein_g,lemak_g,karbo_g,alergen
+nasi putih,130,2.7,0.3,28.0,
+nasi goreng,168,4.2,5.5,25.0,telur
+mie goreng,138,4.5,4.8,19.5,gluten;telur
+mie ayam,155,6.0,5.0,20.0,gluten
+bihun goreng,148,3.0,4.0,24.0,
+rendang daging,193,22.6,10.2,3.5,
+ayam goreng,246,25.0,15.0,2.0,
+ayam bakar,220,27.0,11.0,1.0,
+telur dadar,154,10.5,11.0,1.0,telur
+telur rebus,155,12.6,10.6,1.1,telur
+tempe goreng,225,18.0,13.0,9.0,kedelai
+tahu goreng,271,17.0,20.0,10.0,kedelai
+ikan lele goreng,240,20.0,17.0,1.0,ikan
+ikan bandeng,129,20.0,4.8,0.0,ikan
+udang goreng,190,24.0,9.0,1.5,udang
+sayur bayam,23,2.9,0.4,3.6,
+sayur kangkung,19,2.6,0.2,3.1,
+capcay,60,3.0,3.0,6.0,
+gado gado,137,6.0,9.0,9.0,kacang
+soto ayam,130,8.0,6.0,10.0,
+bakso sapi,215,15.0,14.0,7.0,gluten
+sate ayam,225,20.0,14.0,4.0,kacang
+pisang,89,1.1,0.3,22.8,
+apel,52,0.3,0.2,13.8,
+roti tawar,265,9.0,3.2,49.0,gluten
+susu sapi,61,3.2,3.3,4.8,susu
+kopi hitam,2,0.1,0.0,0.4,
+teh manis,30,0.0,0.0,7.5,
+kerupuk,540,4.5,30.0,60.0,
+sambal,90,2.0,5.0,9.0,
