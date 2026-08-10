@@ -1,0 +1,91 @@
+{"text": "gua abis makan nasgor 2 porsi", "intent": "lapor_makanan", "entities": {"makanan": "nasgor", "porsi": "2"}}
+{"text": "tadi sarapan roti sama telur", "intent": "lapor_makanan", "entities": {"makanan": "roti sama telur"}}
+{"text": "barusan makan sate ayam 10 tusuk", "intent": "lapor_makanan", "entities": {"makanan": "sate ayam", "porsi": "10"}}
+{"text": "udah makan siang nasi padang", "intent": "lapor_makanan", "entities": {"makanan": "nasi padang"}}
+{"text": "gw ngemil gorengan tadi sore", "intent": "lapor_makanan", "entities": {"makanan": "gorengan"}}
+{"text": "abis makan bakso semangkok", "intent": "lapor_makanan", "entities": {"makanan": "bakso", "porsi": "semangkok"}}
+{"text": "makan mie ayam satu porsi", "intent": "lapor_makanan", "entities": {"makanan": "mie ayam", "porsi": "satu"}}
+{"text": "gua td makan ayam geprek", "intent": "lapor_makanan", "entities": {"makanan": "ayam geprek"}}
+{"text": "habis makan gado gado", "intent": "lapor_makanan", "entities": {"makanan": "gado gado"}}
+{"text": "nyemil keripik tadi", "intent": "lapor_makanan", "entities": {"makanan": "keripik"}}
+{"text": "aku barusan makan soto ayam dua mangkok", "intent": "lapor_makanan", "entities": {"makanan": "soto ayam", "porsi": "dua"}}
+{"text": "td malem gua makan indomie", "intent": "lapor_makanan", "entities": {"makanan": "indomie"}}
+{"text": "sarapan bubur ayam tadi pagi", "intent": "lapor_makanan", "entities": {"makanan": "bubur ayam"}}
+{"text": "gua makan rendang sama nasi", "intent": "lapor_makanan", "entities": {"makanan": "rendang sama nasi"}}
+{"text": "abis nyemil pisang goreng 3 potong", "intent": "lapor_makanan", "entities": {"makanan": "pisang goreng", "porsi": "3"}}
+{"text": "udah makan nasi uduk pagi ini", "intent": "lapor_makanan", "entities": {"makanan": "nasi uduk"}}
+{"text": "gw makan tempe goreng tadi", "intent": "lapor_makanan", "entities": {"makanan": "tempe goreng"}}
+{"text": "nasi goreng berapa kalori?", "intent": "tanya_kalori", "entities": {"makanan": "nasi goreng"}}
+{"text": "berapa kalori sepiring nasi padang", "intent": "tanya_kalori", "entities": {"makanan": "nasi padang"}}
+{"text": "kalori bakso berapa ya", "intent": "tanya_kalori", "entities": {"makanan": "bakso"}}
+{"text": "sate ayam kalorinya berapa", "intent": "tanya_kalori", "entities": {"makanan": "sate ayam"}}
+{"text": "berapa kandungan gizi tempe goreng", "intent": "tanya_kalori", "entities": {"makanan": "tempe goreng"}}
+{"text": "kalorinya gado gado berapa sih", "intent": "tanya_kalori", "entities": {"makanan": "gado gado"}}
+{"text": "mie ayam itu berapa kalori", "intent": "tanya_kalori", "entities": {"makanan": "mie ayam"}}
+{"text": "berapa kalori nasgor", "intent": "tanya_kalori", "entities": {"makanan": "nasgor"}}
+{"text": "ayam geprek berapa kalori bang", "intent": "tanya_kalori", "entities": {"makanan": "ayam geprek"}}
+{"text": "kandungan protein telur berapa", "intent": "tanya_kalori", "entities": {"makanan": "telur"}}
+{"text": "berapa kalori satu porsi rendang", "intent": "tanya_kalori", "entities": {"makanan": "rendang", "porsi": "satu"}}
+{"text": "gua cowok umur 25 tinggi 175 berat 70 kg aktivitas sedang", "intent": "set_profile", "entities": {"gender": "cowok", "umur": "25", "tinggi": "175", "berat": "70", "aktivitas": "sedang"}}
+{"text": "aku wanita 30 tahun", "intent": "set_profile", "entities": {"gender": "wanita", "umur": "30"}}
+{"text": "saya pria tinggi 168 cm berat 60 kg", "intent": "set_profile", "entities": {"gender": "pria", "tinggi": "168", "berat": "60"}}
+{"text": "gua cewek umur 22 tinggi 160", "intent": "set_profile", "entities": {"gender": "cewek", "umur": "22", "tinggi": "160"}}
+{"text": "berat badan gua 80 kg tinggi 178", "intent": "set_profile", "entities": {"berat": "80", "tinggi": "178"}}
+{"text": "aku laki laki 28 tahun aktivitas berat", "intent": "set_profile", "entities": {"gender": "laki laki", "umur": "28", "aktivitas": "berat"}}
+{"text": "umur saya 35 berat 75 kg", "intent": "set_profile", "entities": {"umur": "35", "berat": "75"}}
+{"text": "gw cowo 27 taun tinggi 172 berat 68", "intent": "set_profile", "entities": {"gender": "cowo", "umur": "27", "tinggi": "172", "berat": "68"}}
+{"text": "aku perempuan aktivitas ringan", "intent": "set_profile", "entities": {"gender": "perempuan", "aktivitas": "ringan"}}
+{"text": "tinggi gua 180 cm berat 85 kg umur 24", "intent": "set_profile", "entities": {"tinggi": "180", "berat": "85", "umur": "24"}}
+{"text": "saya wanita 40 tahun jarang olahraga", "intent": "set_profile", "entities": {"gender": "wanita", "umur": "40", "aktivitas": "jarang"}}
+{"text": "gua mau cutting", "intent": "set_goal", "entities": {"goal": "cutting"}}
+{"text": "target berat gua 65 kg", "intent": "set_goal", "entities": {"target_berat": "65"}}
+{"text": "pengen bulking dong", "intent": "set_goal", "entities": {"goal": "bulking"}}
+{"text": "mau turun ke 60 kg", "intent": "set_goal", "entities": {"target_berat": "60", "goal": "turun"}}
+{"text": "aku pengen naik berat ke 70 kg", "intent": "set_goal", "entities": {"target_berat": "70", "goal": "naik"}}
+{"text": "tujuan gua diet turunin berat", "intent": "set_goal", "entities": {"goal": "diet"}}
+{"text": "mau nambah massa otot bulking", "intent": "set_goal", "entities": {"goal": "bulking"}}
+{"text": "gua mau kurus targetnya 55 kg", "intent": "set_goal", "entities": {"goal": "kurus", "target_berat": "55"}}
+{"text": "pengen gemuk mau naik berat", "intent": "set_goal", "entities": {"goal": "gemuk"}}
+{"text": "target gua jadi 62 kg", "intent": "set_goal", "entities": {"target_berat": "62"}}
+{"text": "mau defisit kalori buat cutting", "intent": "set_goal", "entities": {"goal": "cutting"}}
+{"text": "progres gua gimana hari ini", "intent": "cek_progress", "entities": {}}
+{"text": "sisa kalori gua berapa", "intent": "cek_progress", "entities": {}}
+{"text": "udah berapa kalori hari ini", "intent": "cek_progress", "entities": {}}
+{"text": "cek progres dong bang", "intent": "cek_progress", "entities": {}}
+{"text": "berapa lagi sisa jatah kalori gua", "intent": "cek_progress", "entities": {}}
+{"text": "rekap makan gua hari ini gimana", "intent": "cek_progress", "entities": {}}
+{"text": "sejauh ini progresku gimana", "intent": "cek_progress", "entities": {}}
+{"text": "udah sampe mana nih dietku", "intent": "cek_progress", "entities": {}}
+{"text": "hari ini gua udah makan berapa kalori", "intent": "cek_progress", "entities": {}}
+{"text": "gimana perkembangan berat badan gua", "intent": "cek_progress", "entities": {}}
+{"text": "enaknya makan apa buat diet", "intent": "minta_mealplan", "entities": {"goal": "diet"}}
+{"text": "rekomendasi menu dong", "intent": "minta_mealplan", "entities": {}}
+{"text": "saranin makan apa buat bulking", "intent": "minta_mealplan", "entities": {"goal": "bulking"}}
+{"text": "menu sehat apa ya buat cutting", "intent": "minta_mealplan", "entities": {"goal": "cutting"}}
+{"text": "sebaiknya gua makan apa", "intent": "minta_mealplan", "entities": {}}
+{"text": "usul menu makan siang dong", "intent": "minta_mealplan", "entities": {}}
+{"text": "bagusnya makan apa biar cepet turun", "intent": "minta_mealplan", "entities": {}}
+{"text": "mau makan apa yg tinggi protein", "intent": "minta_mealplan", "entities": {}}
+{"text": "kasih rekomendasi makanan diet dong", "intent": "minta_mealplan", "entities": {"goal": "diet"}}
+{"text": "menu apa yg cocok buat gua", "intent": "minta_mealplan", "entities": {}}
+{"text": "bang gua lagi males banget", "intent": "butuh_motivasi", "entities": {}}
+{"text": "gua capek pengen nyerah", "intent": "butuh_motivasi", "entities": {}}
+{"text": "susah banget diet ini", "intent": "butuh_motivasi", "entities": {}}
+{"text": "gua ngerasa gagal terus", "intent": "butuh_motivasi", "entities": {}}
+{"text": "males olahraga hari ini", "intent": "butuh_motivasi", "entities": {}}
+{"text": "udah gak semangat lagi nih", "intent": "butuh_motivasi", "entities": {}}
+{"text": "gua stress diet gak turun turun", "intent": "butuh_motivasi", "entities": {}}
+{"text": "pengen give up aja rasanya", "intent": "butuh_motivasi", "entities": {}}
+{"text": "cape banget bang mau berhenti", "intent": "butuh_motivasi", "entities": {}}
+{"text": "butuh motivasi nih lagi down", "intent": "butuh_motivasi", "entities": {}}
+{"text": "bosen makan sehat terus", "intent": "butuh_motivasi", "entities": {}}
+{"text": "halo bang", "intent": "fallback", "entities": {}}
+{"text": "kamu siapa sih", "intent": "fallback", "entities": {}}
+{"text": "makasih ya bang", "intent": "fallback", "entities": {}}
+{"text": "apa kabar", "intent": "fallback", "entities": {}}
+{"text": "kamu bisa apa aja", "intent": "fallback", "entities": {}}
+{"text": "oke sip", "intent": "fallback", "entities": {}}
+{"text": "lucu juga kamu", "intent": "fallback", "entities": {}}
+{"text": "hari ini cuaca panas ya", "intent": "fallback", "entities": {}}
+{"text": "gua mau cerita dong", "intent": "fallback", "entities": {}}
+{"text": "selamat pagi", "intent": "fallback", "entities": {}}
