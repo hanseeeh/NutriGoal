@@ -33,13 +33,26 @@ Percabangan rute:
 | LLM | LLaMA lokal (Ollama) atau Gemini — dipilih via `.env` |
 | Frontend (rencana) | Next.js + TypeScript |
 
+## Dependencies
+
+| Paket | Untuk |
+|-------|-------|
+| pandas | baca CSV data |
+| pypdf | ekstrak PDF TKPI |
+| sentence-transformers | embedding semantic search |
+| chromadb | vector store + cache |
+| python-dotenv | baca `.env` |
+| google-genai | LLM Gemini |
+| ollama | LLM LLaMA lokal |
+| pytest | unit test |
+
 ## Setup
 
 ```bash
 python -m venv venv
-venv\Scripts\activate            # Windows
-pip install -r requirements.txt
-cp .env.example .env             # lalu isi
+venv\Scripts\activate            
+pip install pandas==2.2.3 pypdf==6.14.2 sentence-transformers==3.3.1 chromadb==0.5.23 python-dotenv==1.0.1 google-genai==2.14.0 ollama==0.6.2 pytest==8.3.4
+cp .env.example .env             
 pytest
 ```
 

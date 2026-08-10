@@ -43,7 +43,7 @@ htmlcov/
 # ==== Data besar / hasil generate ====
 data/raw/*
 !data/raw/.gitkeep
-storage/chroma/
+storage/
 *.sqlite3
 *.db
 
