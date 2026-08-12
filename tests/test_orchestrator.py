@@ -33,10 +33,9 @@ def _profil_cutting() -> ProfilPengguna:
 
 
 # ---------------------------------------------------------------- Profil & target
-
 def test_set_profil_hitung_target(sesi):
     sesi.set_profil(_profil_cutting())
-    assert sesi.goal == Goal.CUTTING          # target < berat -> cutting
+    assert sesi.goal == Goal.CUTTING
     assert sesi.target is not None
     assert sesi.target.target_kalori == pytest.approx(2094.3, abs=0.5)
 
@@ -49,23 +48,21 @@ def test_goal_bulking_dari_target_naik(sesi):
 
 
 # ---------------------------------------------------------------- Sambutan Kondisi A
-
 def test_sambutan_tiga_pesan(sesi):
     sesi.set_profil(_profil_cutting())
     pesan = sesi.sambutan()
     assert len(pesan) == 3
-    assert "2094" in pesan[0]                 # target kalori disebut
+    assert "2094" in pesan[0]
     assert "laporkan makanan" in pesan[2].lower()
 
 
 def test_rekomendasi_hormati_alergi(sesi):
-    sesi.set_profil(_profil_cutting())         # alergi telur
+    sesi.set_profil(_profil_cutting()) 
     rek = sesi._pesan_rekomendasi().lower()
-    assert "telur" not in rek                   # menu beralergen telur tak muncul
+    assert "telur" not in rek
 
 
 # ---------------------------------------------------------------- Catat makanan
-
 def test_catat_makanan_akumulasi(sesi):
     sesi.set_profil(_profil_cutting())
     info = sesi.catat_makanan("ayam bakar", porsi=1)
@@ -82,13 +79,10 @@ def test_catat_makanan_tidak_ketemu(sesi):
 
 
 # ---------------------------------------------------------------- Progress harian
-
 def test_tutup_hari_progress(sesi):
     sesi.set_profil(_profil_cutting())          # tdee ~2594, target ~2094
-    # makan sedikit hari ini -> defisit besar
     sesi.catat_makanan("ayam bakar")            # 220 kkal
     pesan = sesi.tutup_hari()
-    # selisih hari = tdee - 220 ~ 2374 kkal defisit -> ada progress > 0
     assert "%" in pesan or "progress" in pesan.lower()
     assert sesi.akumulasi_selisih_kkal > 0      # defisit positif
     assert sesi.hari == 2                        # hari maju
@@ -96,7 +90,6 @@ def test_tutup_hari_progress(sesi):
 
 
 # ---------------------------------------------------------------- Routing pesan
-
 def test_pesan_motivasi_tanpa_llm(sesi):
     sesi.set_profil(_profil_cutting())
     balasan = sesi.pesan("bang gua lagi males banget")
@@ -107,3 +100,32 @@ def test_pesan_lapor_makanan(sesi):
     sesi.set_profil(_profil_cutting())
     balasan = sesi.pesan("gua abis makan ayam bakar")
     assert "220" in balasan                      # kalori muncul di balasan template
+
+
+# ---------------------------------------------------------------- Guardrail terintegrasi
+
+def test_guardrail_bulking_surplus_ekstrem(sesi):
+    # bulking, net jauh di atas TDEE+900 -> tegur saat lapor makan
+    p = ProfilPengguna(gender=Gender.PRIA, umur=25, tinggi=175, berat=60,
+                       target_berat=68, aktivitas=Aktivitas.SEDANG)
+    sesi.set_profil(p)
+    assert sesi.goal == Goal.BULKING
+    sesi.total_kalori_hari_ini = 3400.0          # sudah tinggi
+    balasan = sesi.pesan("gua abis makan ayam bakar")   # +220 -> net > TDEE+900
+    assert "melebihi" in balasan.lower() or "ekstrem" in balasan.lower()
+
+
+def test_guardrail_cutting_defisit_ekstrem_tutup_hari(sesi):
+    # cutting, makan sangat sedikit -> net < BMR -> peringatan di tutup hari
+    sesi.set_profil(_profil_cutting())
+    sesi.catat_makanan("ayam bakar")             # net 220 << BMR
+    pesan = sesi.tutup_hari()
+    assert "⚠️" in pesan or "bmr" in pesan.lower()
+
+
+def test_guardrail_aman_tanpa_peringatan(sesi):
+    # cutting, net di rentang aman (BMR..TDEE) -> tidak ada peringatan
+    sesi.set_profil(_profil_cutting())
+    sesi.total_kalori_hari_ini = 2000.0          # net 2000, di atas BMR ~1674
+    pesan = sesi.tutup_hari()
+    assert "⚠️" not in pesan
