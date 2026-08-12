@@ -74,6 +74,18 @@ def test_normalisasi_teks_kosong():
     assert normalisasi("") == ""
 
 
+def test_normalisasi_slang_umum_kamus_alay():
+    # slang umum dari Kamus Alay ikut dibakukan
+    assert normalisasi("ayam pedes") == "ayam pedas"
+    assert normalisasi("teh seger") == "teh segar"
+
+
+def test_normalisasi_kata_makanan_tidak_berubah():
+    # kata makanan tak boleh ketimpa slang umum
+    for w in ["ayam", "goreng", "nasi", "ikan", "tahu", "tempe", "sate", "bakso"]:
+        assert normalisasi(w) == w
+
+
 # ---------------------------------------------------------------- Loader
 
 def test_loader_baca_semua_makanan():
