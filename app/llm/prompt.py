@@ -7,12 +7,8 @@ membangun string (tanpa panggil API) sehingga bisa diuji deterministik.
 """
 
 from __future__ import annotations
-
 from app.core.models import EstimasiWaktu, Goal, NutritionTarget, Progress, Rekomendasi
 
-# ----------------------------------------------------------------------
-# Aturan tetap (persona + batasan). Selalu dikirim sebagai peran "system".
-# ----------------------------------------------------------------------
 SYSTEM_PROMPT = """\
 Kamu adalah "NutriGoal", asisten pelatih diet & gizi berbahasa Indonesia.
 Gaya bicaramu ramah, santai, informal, dan memotivasi — seperti personal
@@ -36,10 +32,6 @@ def _susun(data: str, situasi: str) -> str:
     """Gabung blok [DATA] + [SITUASI] jadi satu prompt."""
     return f"[DATA]\n{data}\n\n[SITUASI]\n{situasi}\n"
 
-
-# ======================================================================
-# Jalur A — lapor makanan / tanya kalori
-# ======================================================================
 def prompt_lapor_makanan(
     nama_makanan: str,
     kalori_makanan: float,
@@ -60,6 +52,48 @@ def prompt_lapor_makanan(
     return _susun(data, situasi)
 
 
+def prompt_lapor_olahraga(
+    nama_olahraga: str,
+    kalori_terbakar: float,
+    net_kalori: float,
+    target_kalori: float,
+    sisa_kalori: float,
+) -> str:
+    data = f"""\
+- Olahraga: {nama_olahraga}
+- Kalori terbakar: {kalori_terbakar:.0f} kkal
+- Kalori bersih hari ini (makan - olahraga): {net_kalori:.0f} kkal
+- Target harian: {target_kalori:.0f} kkal
+- Sisa jatah kalori: {sisa_kalori:.0f} kkal"""
+    situasi = (
+        "Pengguna lapor habis olahraga. Apresiasi usahanya, sebut kalori terbakar "
+        "dan sisa jatah harian, lalu beri komentar coach singkat."
+    )
+    return _susun(data, situasi)
+
+
+def prompt_peringatan_olahraga(
+    nama_olahraga: str,
+    kalori_terbakar: float,
+    net_kalori: float,
+    bmr: float,
+    target_kalori: float,
+) -> str:
+    data = f"""\
+- Olahraga: {nama_olahraga}
+- Kalori terbakar: {kalori_terbakar:.0f} kkal
+- Kalori bersih hari ini (makan - olahraga): {net_kalori:.0f} kkal
+- Kebutuhan dasar tubuh (BMR): {bmr:.0f} kkal
+- Target harian: {target_kalori:.0f} kkal"""
+    situasi = (
+        "Kalori bersih pengguna (makanan dikurangi olahraga) sudah di BAWAH "
+        "kebutuhan dasar tubuh (BMR). Ini tidak sehat. Ingatkan dengan lembut "
+        "untuk TIDAK olahraga berlebihan, dan sarankan makan lebih banyak & "
+        "seimbang. JANGAN menyuruh dia olahraga lagi."
+    )
+    return _susun(data, situasi)
+
+
 def prompt_tidak_ketemu(nama_dicari: str) -> str:
     situasi = (
         f'Pengguna menyebut "{nama_dicari}" tapi tidak ada di database. '
@@ -68,10 +102,6 @@ def prompt_tidak_ketemu(nama_dicari: str) -> str:
     )
     return _susun(TANPA_ANGKA, situasi)
 
-
-# ======================================================================
-# Jalur B — target / progress / penolakan guardrail
-# ======================================================================
 def prompt_target(target: NutritionTarget) -> str:
     data = f"""\
 - BMR: {target.bmr:.0f} kkal
@@ -132,10 +162,6 @@ def prompt_penolakan_guardrail(alasan: str, batas_bawah: float, batas_atas: floa
     )
     return _susun(data, situasi)
 
-
-# ======================================================================
-# Jalur A/B — rekomendasi makanan
-# ======================================================================
 def prompt_rekomendasi(rekomendasi: list[Rekomendasi], goal: Goal) -> str:
     data = "\n".join(
         f"- {r.makanan.nama} ({r.makanan.kalori:.0f} kkal/100g): {r.alasan}"
@@ -148,10 +174,6 @@ def prompt_rekomendasi(rekomendasi: list[Rekomendasi], goal: Goal) -> str:
     )
     return _susun(data, situasi)
 
-
-# ======================================================================
-# Jalur C — motivasi / percakapan (tanpa angka)
-# ======================================================================
 def prompt_motivasi(pesan_pengguna: str) -> str:
     situasi = (
         f'Pengguna berkata: "{pesan_pengguna}". Ini obrolan dukungan, bukan '

@@ -15,19 +15,28 @@ from app.llm import responder
 from app.llm.client import LLMError
 from app.nlu.nlu import analisis
 from app.rule_engine.calculator import hitung_target
+from app.rule_engine.exercise import OlahragaMatcher, hitung_kalori_olahraga
 from app.rule_engine.progress import estimasi_waktu, hitung_progress
 
 
 class Sesi:
-    def __init__(self, matcher: FoodMatcher, pakai_llm: bool = True) -> None:
+    def __init__(self, matcher: FoodMatcher, pakai_llm: bool = True,
+                 matcher_olahraga: OlahragaMatcher | None = None) -> None:
         self.matcher = matcher
+        self.matcher_olahraga = matcher_olahraga or OlahragaMatcher()
         self.pakai_llm = pakai_llm
         self.profil = ProfilPengguna()
         self.target: NutritionTarget | None = None
         self.goal: Goal | None = None
-        self.total_kalori_hari_ini = 0.0
+        self.total_kalori_hari_ini = 0.0      # jumlah kalori makanan
+        self.total_olahraga_hari_ini = 0.0    # jumlah kalori terbakar olahraga
         self.akumulasi_selisih_kkal = 0.0  # + defisit total, - surplus total
         self.hari = 1
+
+    @property
+    def net_kalori_hari_ini(self) -> float:
+        """Kalori bersih = makanan - olahraga. Ini yang dibandingkan ke target."""
+        return self.total_kalori_hari_ini - self.total_olahraga_hari_ini
 
     # ---- Kondisi A: profil dari form 2 langkah ----
     def set_profil(self, profil: ProfilPengguna) -> None:
@@ -58,6 +67,8 @@ class Sesi:
             return self._pesan_rekomendasi()
         if intent == Intent.CEK_PROGRESS:
             return self.progress_hari_ini()
+        if intent == Intent.LAPOR_OLAHRAGA:
+            return self._proses_olahraga(hasil)
         if intent in (Intent.LAPOR_MAKANAN, Intent.TANYA_KALORI):
             return self._proses_makanan(hasil, lapor=(intent == Intent.LAPOR_MAKANAN))
         if intent in (Intent.SET_PROFILE, Intent.SET_GOAL):
@@ -69,14 +80,29 @@ class Sesi:
         info = self._lihat_makanan(nama, porsi)
         if info["status"] == "ok":
             self.total_kalori_hari_ini += info["kalori"]
-            info["sisa"] = (self.target.target_kalori - self.total_kalori_hari_ini) if self.target else None
+            info["sisa"] = (self.target.target_kalori - self.net_kalori_hari_ini) if self.target else None
         return info
 
+    def catat_olahraga(self, nama: str, jam: float) -> dict:
+        """Cari MET olahraga, hitung kalori terbakar, kurangi dari kalori bersih (tanpa LLM)."""
+        o = self.matcher_olahraga.cari(nama)
+        if o is None:
+            return {"status": "tidak_ketemu", "query": nama}
+        if not self.profil.berat:
+            return {"status": "tanpa_berat", "nama": nama}
+        kalori = round(hitung_kalori_olahraga(self.profil.berat, o.met, jam), 1)
+        self.total_olahraga_hari_ini += kalori
+        sisa = (self.target.target_kalori - self.net_kalori_hari_ini) if self.target else None
+        return {"status": "ok", "nama": nama, "met": o.met, "deskripsi": o.deskripsi,
+                "jam": jam, "kalori": kalori, "sisa": sisa}
+
     def tutup_hari(self) -> str:
+        # Defisit hari ini = kebutuhan (TDEE) - kalori bersih (makan - olahraga).
         if self.target:
-            self.akumulasi_selisih_kkal += (self.target.tdee - self.total_kalori_hari_ini)
+            self.akumulasi_selisih_kkal += (self.target.tdee - self.net_kalori_hari_ini)
         pesan = self.progress_hari_ini()
         self.total_kalori_hari_ini = 0.0
+        self.total_olahraga_hari_ini = 0.0
         self.hari += 1
         return pesan
 
@@ -108,11 +134,43 @@ class Sesi:
             return f"Oke, {info['nama']} {info['kalori']:.0f} kkal aku catat. Lengkapi profilmu ya."
         return self._balas_llm(
             lambda: responder.balas_lapor_makanan(
-                info["nama"], info["kalori"], self.total_kalori_hari_ini,
+                info["nama"], info["kalori"], self.net_kalori_hari_ini,
                 self.target.target_kalori, info["sisa"]).teks,
             f"{info['nama']} {info['kalori']:.0f} kkal dicatat. Sisa jatah "
             f"{info['sisa']:.0f} kkal dari target {self.target.target_kalori:.0f}.",
         )
+
+    def _proses_olahraga(self, hasil) -> str:
+        nama = hasil.entities.olahraga
+        jam = hasil.entities.durasi_jam
+        if not nama:
+            return "Olahraga apa nih? Sebutin jenis dan durasinya ya, contoh: 'lari 30 menit'. 🏃"
+        if not jam:
+            return f"Oke, {nama}! Berapa lama olahraganya? Contoh: '{nama} 30 menit'."
+        info = self.catat_olahraga(nama, jam)
+        if info["status"] == "tidak_ketemu":
+            return f"Waduh, aku belum punya data MET buat '{info['query']}'. Coba sebut olahraga lain ya."
+        if info["status"] == "tanpa_berat":
+            return f"Oke, {info['nama']} aku catat. Lengkapi berat badanmu dulu ya biar bisa hitung kalorinya."
+        # Skenario 2: kalori bersih di bawah kebutuhan dasar (BMR) -> jangan olahraga berlebihan.
+        if self.target and self.net_kalori_hari_ini < self.target.bmr:
+            return self._balas_llm(
+                lambda: responder.balas_peringatan_olahraga(
+                    info["nama"], info["kalori"], self.net_kalori_hari_ini,
+                    self.target.bmr, self.target.target_kalori).teks,
+                f"{info['nama']} bakar {info['kalori']:.0f} kkal. Tapi asupan bersihmu tinggal "
+                f"{self.net_kalori_hari_ini:.0f} kkal, di bawah kebutuhan dasar {self.target.bmr:.0f} kkal. "
+                "Jangan olahraga berlebihan ya, mending makan lebih banyak & seimbang dulu 🙏")
+        if info["sisa"] is None:
+            return (f"Mantap, {info['nama']} bakar {info['kalori']:.0f} kkal! "
+                    "Lengkapi profilmu ya biar bisa hitung sisa jatah.")
+        return self._balas_llm(
+            lambda: responder.balas_lapor_olahraga(
+                info["nama"], info["kalori"], self.net_kalori_hari_ini,
+                self.target.target_kalori, info["sisa"]).teks,
+            f"Mantap, {info['nama']} bakar {info['kalori']:.0f} kkal! Asupan bersihmu jadi "
+            f"{self.net_kalori_hari_ini:.0f} kkal, sisa jatah {info['sisa']:.0f} kkal "
+            f"dari target {self.target.target_kalori:.0f}.")
 
     def _lihat_makanan(self, nama: str, porsi: float) -> dict:
         """Cari makanan tanpa menambah total. Kembalikan info terstruktur."""

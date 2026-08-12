@@ -1,9 +1,7 @@
 
 from __future__ import annotations
-
 from dataclasses import dataclass, field
 from enum import Enum
-
 
 class Gender(str, Enum):
     PRIA = "pria"
@@ -17,9 +15,8 @@ class Aktivitas(str, Enum):
 
 
 class Goal(str, Enum):
-    CUTTING = "cutting"  # turun berat (defisit)
-    BULKING = "bulking"  # naik massa (surplus)
-
+    CUTTING = "cutting"
+    BULKING = "bulking"
 
 # Faktor pengali aktivitas -> TDEE.
 FAKTOR_AKTIVITAS: dict[Aktivitas, float] = {
@@ -46,7 +43,6 @@ class Profile:
         if self.berat <= 0 or self.berat > 400:
             raise ValueError(f"Berat tidak wajar: {self.berat} kg")
 
-
 @dataclass
 class NutritionTarget:
     """Hasil rule engine."""
@@ -60,7 +56,6 @@ class NutritionTarget:
 
 
 # ---- Food Matcher ----
-
 @dataclass
 class Makanan:
     """Satu entri makanan. Nilai gizi per 100 gram."""
@@ -76,6 +71,16 @@ class Makanan:
 class KomponenKomposit:
     makanan: Makanan
     gram: float
+
+
+# ---- Olahraga (MET) ----
+@dataclass
+class Olahraga:
+    """Satu entri Compendium of Physical Activities 2011 (kode + MET + deskripsi)."""
+    kode: str
+    met: float
+    kategori: str = ""
+    deskripsi: str = ""
 
 
 class StatusMatch(str, Enum):
@@ -101,8 +106,9 @@ class HasilMatch:
 class Intent(str, Enum):
     SET_PROFILE = "set_profile"      
     SET_GOAL = "set_goal"             
-    LAPOR_MAKANAN = "lapor_makanan"    
-    TANYA_KALORI = "tanya_kalori"      
+    LAPOR_MAKANAN = "lapor_makanan"
+    LAPOR_OLAHRAGA = "lapor_olahraga"
+    TANYA_KALORI = "tanya_kalori"
     CEK_PROGRESS = "cek_progress"      
     MINTA_MEALPLAN = "minta_mealplan"
     BUTUH_MOTIVASI = "butuh_motivasi"  
@@ -121,6 +127,8 @@ class Entities:
     goal: Goal | None = None
     makanan: str | None = None
     porsi: float | None = None
+    olahraga: str | None = None
+    durasi_jam: float | None = None
 
 
 @dataclass
@@ -131,7 +139,6 @@ class NLUResult:
 
 
 # ---- Orkestrasi ----
-
 @dataclass
 class ProfilPengguna:
     """Profil sesi (lebih kaya dari Profile: + nama, alergi, target berat)."""

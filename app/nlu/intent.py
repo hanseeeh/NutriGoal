@@ -23,6 +23,15 @@ PENANDA_TANYA_KALORI = [
     "berapa kalori", "kalori", "berapa kal", "kandungan", "gizinya",
     "berapa protein", "kalorinya berapa",
 ]
+PENANDA_LAPOR_OLAHRAGA = [
+    "olahraga", "olah raga", "workout", "work out", "latihan", "nge-gym", "ngegym",
+    "abis lari", "habis lari", "abis olahraga", "habis olahraga", "selesai olahraga",
+    "lari", "jogging", "joging", "renang", "berenang", "sepeda", "bersepeda", "gowes",
+    "gym", "fitness", "kardio", "cardio", "hiit", "senam", "aerobik", "zumba", "yoga",
+    "badminton", "futsal", "basket", "voli", "tenis", "angkat beban", "push up",
+    "sit up", "plank", "squat", "skipping", "lompat tali", "hiking", "mendaki",
+    "tinju", "boxing", "muay thai", "silat", "karate", "taekwondo",
+]
 PENANDA_LAPOR_MAKAN = [
     "abis makan", "habis makan", "tadi makan", "barusan makan", "baru makan",
     "udah makan", "sudah makan", "gua makan", "gue makan", "aku makan",
@@ -60,6 +69,8 @@ def klasifikasi_intent(teks: str) -> Intent:
         return Intent.SET_GOAL
     if _ada(t, PENANDA_MEALPLAN):
         return Intent.MINTA_MEALPLAN
+    if _ada(t, PENANDA_LAPOR_OLAHRAGA):
+        return Intent.LAPOR_OLAHRAGA
     if _ada(t, PENANDA_LAPOR_MAKAN):
         return Intent.LAPOR_MAKANAN
     if _ada(t, PENANDA_TANYA_KALORI):

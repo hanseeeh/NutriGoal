@@ -13,20 +13,17 @@ from app.llm.client import generate
 @dataclass
 class BalasanLLM:
     teks: str
-    angka_diberikan: list[int]   # angka yang disuplai lewat [DATA]
-    angka_mengarang: list[int]   # angka di balasan yg tak ada di data (idealnya kosong)
+    angka_diberikan: list[int]
+    angka_mengarang: list[int]
 
     @property
     def terverifikasi(self) -> bool:
         return not self.angka_mengarang
 
-
 def _angka_dalam(teks: str) -> list[int]:
     return [int(x) for x in re.findall(r"\d+", teks)]
 
-
 def _periksa_grounding(balasan: str, data_prompt: str) -> tuple[list[int], list[int]]:
-    """Angka <= 12 diabaikan (wajar: '3 kali', '2 porsi'); fokus angka besar."""
     diberikan = set(_angka_dalam(data_prompt))
     mengarang = [n for n in _angka_dalam(balasan) if n > 12 and n not in diberikan]
     return sorted(diberikan), mengarang
@@ -37,15 +34,23 @@ def _jalankan(prompt_teks: str) -> BalasanLLM:
     diberikan, mengarang = _periksa_grounding(teks, prompt_teks)
     return BalasanLLM(teks=teks, angka_diberikan=diberikan, angka_mengarang=mengarang)
 
-
 def balas_target(target: NutritionTarget) -> BalasanLLM:
     return _jalankan(P.prompt_target(target))
-
 
 def balas_lapor_makanan(nama_makanan, kalori_makanan, total_kalori,
                         target_kalori, sisa_kalori) -> BalasanLLM:
     return _jalankan(P.prompt_lapor_makanan(nama_makanan, kalori_makanan, total_kalori,
                                             target_kalori, sisa_kalori))
+
+def balas_lapor_olahraga(nama_olahraga, kalori_terbakar, net_kalori,
+                         target_kalori, sisa_kalori) -> BalasanLLM:
+    return _jalankan(P.prompt_lapor_olahraga(nama_olahraga, kalori_terbakar, net_kalori,
+                                             target_kalori, sisa_kalori))
+
+def balas_peringatan_olahraga(nama_olahraga, kalori_terbakar, net_kalori,
+                              bmr, target_kalori) -> BalasanLLM:
+    return _jalankan(P.prompt_peringatan_olahraga(nama_olahraga, kalori_terbakar,
+                                                  net_kalori, bmr, target_kalori))
 
 
 def balas_penolakan(alasan, batas_bawah, batas_atas) -> BalasanLLM:

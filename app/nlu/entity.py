@@ -1,9 +1,7 @@
 """Ekstraksi entitas (regex + kamus kata kunci). Simulasi pattern matching."""
 
 from __future__ import annotations
-
 import re
-
 from app.core.models import Aktivitas, Entities, Gender, Goal
 
 KATA_GENDER: dict[str, Gender] = {
@@ -30,6 +28,12 @@ KATA_BUANG_MAKANAN = [
     "berapa", "kalori", "kalorinya", "kandungan", "gizi", "di", "ada", "itu",
 ]
 KATA_PORSI = ["porsi", "piring", "mangkok", "mangkuk", "potong", "tusuk", "gelas", "buah", "butir"]
+KATA_BUANG_OLAHRAGA = [
+    "gua", "gue", "gw", "aku", "saya", "ku", "abis", "habis", "tadi", "barusan",
+    "baru", "udah", "sudah", "selesai", "sehabis", "setelah", "olahraga", "olah",
+    "raga", "workout", "work", "out", "latihan", "nge", "ngegym", "selama", "during",
+    "nih", "dong", "sih", "kok", "tadi", "pagi", "siang", "sore", "malam", "malem",
+]
 ANGKA_KATA = {
     "se": 1, "satu": 1, "dua": 2, "tiga": 3, "empat": 4, "lima": 5,
     "enam": 6, "tujuh": 7, "delapan": 8, "sembilan": 9, "sepuluh": 10,
@@ -107,6 +111,34 @@ def _cari_porsi(t: str) -> float | None:
     if re.search(rf"\bse(?:{satuan})\b", t):
         return 1.0
     return None
+
+
+def cari_durasi_jam(teks: str) -> float | None:
+    """Durasi olahraga -> jam. '30 menit'->0.5, '1 jam'->1, '1 jam 30 menit'->1.5."""
+    t = teks.lower()
+    jam = menit = 0.0
+    ada = False
+    m = re.search(r"(\d+(?:[.,]\d+)?)\s*(?:jam|hour|jm)\b", t)
+    if m:
+        jam, ada = float(m.group(1).replace(",", ".")), True
+    m = re.search(r"(\d+(?:[.,]\d+)?)\s*(?:menit|mnt|min)\b", t)
+    if m:
+        menit, ada = float(m.group(1).replace(",", ".")), True
+    if re.search(r"\b(setengah jam|1/2 jam)\b", t):
+        jam, ada = jam + 0.5, True
+    elif re.search(r"\bsejam\b", t):
+        jam, ada = jam + 1.0, True
+    return round(jam + menit / 60.0, 3) if ada else None
+
+
+def ekstrak_olahraga(teks: str) -> str | None:
+    """Ambil nama olahraga: buang durasi, angka, kata pemicu."""
+    t = teks.lower()
+    t = re.sub(r"(\d+(?:[.,]\d+)?)\s*(?:jam|hour|jm|menit|mnt|min)\b", " ", t)
+    t = re.sub(r"\b(setengah jam|1/2 jam|sejam)\b", " ", t)
+    t = re.sub(r"[\d?!.,]+", " ", t)
+    frasa = " ".join(w for w in t.split() if w not in KATA_BUANG_OLAHRAGA).strip()
+    return frasa or None
 
 
 def ekstrak_makanan(teks: str) -> str | None:

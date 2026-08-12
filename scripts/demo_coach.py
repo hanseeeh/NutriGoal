@@ -1,5 +1,3 @@
-"""Demo chat NutriGoal di terminal. Jalankan: python scripts\\demo_coach.py"""
-
 import sys
 from pathlib import Path
 
@@ -63,7 +61,8 @@ def main() -> None:
         print(f"coach> {pesan}\n")
 
     print("-" * 60)
-    print("Ketik makananmu, 'tutup' untuk progress, 'selesai' untuk berhenti.\n")
+    print("Ketik makananmu (atau olahraga: 'abis lari 30 menit'),")
+    print("'tutup' untuk progress, 'selesai' untuk berhenti.\n")
     while True:
         teks = input("kamu > ").strip()
         low = teks.lower()
