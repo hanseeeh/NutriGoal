@@ -7,12 +7,10 @@ class Gender(str, Enum):
     PRIA = "pria"
     WANITA = "wanita"
 
-
 class Aktivitas(str, Enum):
     RINGAN = "ringan"
     SEDANG = "sedang"
     BERAT = "berat"
-
 
 class Goal(str, Enum):
     CUTTING = "cutting"
@@ -53,7 +51,6 @@ class NutritionTarget:
     karbo_g: float
     goal: Goal
 
-
 # Food Matcher 
 @dataclass
 class Makanan:
@@ -66,13 +63,6 @@ class Makanan:
     sumber: str = ""           # asal usul data makanan
     porsi_gram: float = 100.0  # berat 1 porsi (gram); default 100 (bahan)
 
-
-@dataclass
-class KomponenKomposit:
-    makanan: Makanan
-    gram: float
-
-
 # Data Olahraga (MET)
 @dataclass
 class Olahraga:
@@ -81,10 +71,8 @@ class Olahraga:
     kategori: str = ""
     deskripsi: str = ""
 
-
 class StatusMatch(str, Enum):
     KETEMU = "ketemu"
-    KOMPOSIT = "komposit"
     AMBIGU = "ambigu"
     TIDAK_KETEMU = "tidak_ketemu"
 
@@ -95,10 +83,8 @@ class HasilMatch:
     query: str
     makanan: Makanan | None = None
     skor: float | None = None
-    komponen: list[KomponenKomposit] | None = None
     klarifikasi: str | None = None
     opsi: list[str] | None = None
-
 
 # NLU Intent
 class Intent(str, Enum):
@@ -127,13 +113,11 @@ class Entities:
     olahraga: str | None = None
     durasi_jam: float | None = None
 
-
 @dataclass
 class NLUResult:
     intent: Intent
     entities: Entities
     teks_asli: str
-
 
 # Orkestrasi (Penyatu)
 @dataclass
@@ -160,14 +144,12 @@ class ProfilPengguna:
             return Goal.BULKING
         return self.goal
 
-
 @dataclass
 class EstimasiWaktu:
     selisih_kg: float
     laju_kg_per_minggu: float
     minggu: float
     hari: int
-
 
 @dataclass
 class Progress:
@@ -177,12 +159,10 @@ class Progress:
     persen: float
     sisa_kg: float
 
-
 @dataclass
 class Rekomendasi:
     makanan: Makanan
     alasan: str
-
 
 # Meal Plan (Gizi Seimbang)
 @dataclass
