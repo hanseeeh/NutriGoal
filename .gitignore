@@ -47,6 +47,9 @@ storage/
 *.sqlite3
 *.db
 
+# ==== Model hasil fine-tuning (besar) ====
+models/
+
 # ==== Editor & OS ====
 .vscode/
 .idea/
