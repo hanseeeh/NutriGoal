@@ -18,17 +18,16 @@ class Goal(str, Enum):
     CUTTING = "cutting"
     BULKING = "bulking"
 
-# Faktor pengali aktivitas -> TDEE.
+# TDEE.
 FAKTOR_AKTIVITAS: dict[Aktivitas, float] = {
     Aktivitas.RINGAN: 1.375,
     Aktivitas.SEDANG: 1.55,
     Aktivitas.BERAT: 1.725,
 }
 
-
+# Input Data Diri Pengguna dengan Beberapa Ketentuan
 @dataclass
 class Profile:
-    """Data diri untuk perhitungan BMR/TDEE."""
     gender: Gender
     umur: int          
     tinggi: float      
@@ -43,9 +42,9 @@ class Profile:
         if self.berat <= 0 or self.berat > 400:
             raise ValueError(f"Berat tidak wajar: {self.berat} kg")
 
+# Hasil Perhitungan yang Dibutuhkan
 @dataclass
 class NutritionTarget:
-    """Hasil rule engine."""
     bmr: float
     tdee: float
     target_kalori: float
@@ -55,16 +54,17 @@ class NutritionTarget:
     goal: Goal
 
 
-# ---- Food Matcher ----
+# Food Matcher 
 @dataclass
 class Makanan:
-    """Satu entri makanan. Nilai gizi per 100 gram."""
     nama: str
     kalori: float
     protein_g: float
     lemak_g: float
     karbo_g: float
     alergen: list[str] = field(default_factory=list)
+    sumber: str = ""           # asal usul data makanan
+    porsi_gram: float = 100.0  # berat 1 porsi (gram); default 100 (bahan)
 
 
 @dataclass
@@ -73,10 +73,9 @@ class KomponenKomposit:
     gram: float
 
 
-# ---- Olahraga (MET) ----
+# Data Olahraga (MET)
 @dataclass
 class Olahraga:
-    """Satu entri Compendium of Physical Activities 2011 (kode + MET + deskripsi)."""
     kode: str
     met: float
     kategori: str = ""
@@ -89,10 +88,9 @@ class StatusMatch(str, Enum):
     AMBIGU = "ambigu"
     TIDAK_KETEMU = "tidak_ketemu"
 
-
+# Hasil Match Makanan
 @dataclass
 class HasilMatch:
-    """Isi field bergantung status: KETEMU->makanan/skor, KOMPOSIT->komponen, AMBIGU->klarifikasi/opsi."""
     status: StatusMatch
     query: str
     makanan: Makanan | None = None
@@ -102,7 +100,7 @@ class HasilMatch:
     opsi: list[str] | None = None
 
 
-# ---- NLU ----
+# NLU Intent
 class Intent(str, Enum):
     SET_PROFILE = "set_profile"      
     SET_GOAL = "set_goal"             
@@ -114,10 +112,9 @@ class Intent(str, Enum):
     BUTUH_MOTIVASI = "butuh_motivasi"  
     FALLBACK = "fallback"             
 
-
+# Ekstraksi Entitas
 @dataclass
 class Entities:
-    """Entitas dari pesan. Semua opsional; hanya terisi bila disebut."""
     gender: Gender | None = None
     umur: int | None = None
     tinggi: float | None = None
@@ -138,10 +135,9 @@ class NLUResult:
     teks_asli: str
 
 
-# ---- Orkestrasi ----
+# Orkestrasi (Penyatu)
 @dataclass
 class ProfilPengguna:
-    """Profil sesi (lebih kaya dari Profile: + nama, alergi, target berat)."""
     nama: str | None = None
     gender: Gender | None = None
     umur: int | None = None
@@ -156,7 +152,6 @@ class ProfilPengguna:
         return None not in (self.gender, self.umur, self.tinggi, self.berat, self.aktivitas)
 
     def arah_goal_dari_target(self) -> Goal | None:
-        """Cutting/bulking otomatis dari berat vs target."""
         if self.berat is None or self.target_berat is None:
             return self.goal
         if self.target_berat < self.berat:
@@ -187,3 +182,25 @@ class Progress:
 class Rekomendasi:
     makanan: Makanan
     alasan: str
+
+
+# Meal Plan (Gizi Seimbang)
+@dataclass
+class ItemMakan:
+    nama: str
+    kategori: str
+    gram: float
+    kalori: float
+
+@dataclass
+class SlotMakan:
+    nama: str                 # "Sarapan", "Snack pagi", dst
+    target_kalori: float
+    items: list[ItemMakan]
+    total_kalori: float
+
+@dataclass
+class MealPlan:
+    slots: list[SlotMakan]
+    total_kalori: float
+    target_kalori: float
