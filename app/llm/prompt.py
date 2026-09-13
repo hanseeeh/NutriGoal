@@ -1,11 +1,4 @@
-"""
-Penyusun prompt untuk grounded LLM.
-
-Tiap prompt = blok [DATA] (angka dari rule engine) + blok [SITUASI] (instruksi).
-LLM hanya merangkai angka di [DATA], dilarang menghitung. Fungsi di sini murni
-membangun string (tanpa panggil API) sehingga bisa diuji deterministik.
-"""
-
+# Prompt  untuk Grounded LLM (dilarang menghitung)
 from __future__ import annotations
 from app.core.models import EstimasiWaktu, Goal, NutritionTarget, Progress, Rekomendasi
 
@@ -27,9 +20,7 @@ ATURAN KERAS (WAJIB dipatuhi):
 
 TANPA_ANGKA = "(tidak ada angka)"
 
-
 def _susun(data: str, situasi: str) -> str:
-    """Gabung blok [DATA] + [SITUASI] jadi satu prompt."""
     return f"[DATA]\n{data}\n\n[SITUASI]\n{situasi}\n"
 
 def prompt_lapor_makanan(
@@ -173,6 +164,26 @@ def prompt_rekomendasi(rekomendasi: list[Rekomendasi], goal: Goal) -> str:
         "pengguna. JANGAN menambah makanan di luar daftar."
     )
     return _susun(data, situasi)
+
+_KONDISI_RUJUK = {
+    "anak_remaja": "masih di usia pertumbuhan (di bawah 18 tahun)",
+    "lansia": "lansia (60 tahun ke atas)",
+    "underweight": "berat badannya tergolong kurang (underweight)",
+    "obesitas": "berat badannya tergolong obesitas",
+}
+
+
+def prompt_rujuk_dokter(kategori: str) -> str:
+    kondisi = _KONDISI_RUJUK.get(kategori, "kondisinya khusus")
+    situasi = (
+        f"Pengguna {kondisi}, sehingga kebutuhan gizinya TIDAK dihitung otomatis "
+        "oleh sistem demi keamanan. Sampaikan dengan lembut dan empatik bahwa untuk "
+        "kondisi ini sebaiknya perencanaan gizi dilakukan bersama dokter atau ahli "
+        "gizi, bukan lewat aplikasi. Tetap suportif. JANGAN menyebut angka, JANGAN "
+        "mendiagnosis, JANGAN memberi target kalori."
+    )
+    return _susun(TANPA_ANGKA, situasi)
+
 
 def prompt_motivasi(pesan_pengguna: str) -> str:
     situasi = (

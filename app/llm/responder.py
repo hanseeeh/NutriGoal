@@ -1,14 +1,11 @@
-"""Responder: prompt + panggilan LLM per situasi, dengan penjaga anti-halusinasi."""
+# Memeriksa dan Menjaga anti Halusinasi
 
 from __future__ import annotations
-
 import re
 from dataclasses import dataclass
-
 from app.core.models import EstimasiWaktu, Goal, NutritionTarget, Progress, Rekomendasi
 from app.llm import prompt as P
 from app.llm.client import generate
-
 
 @dataclass
 class BalasanLLM:
@@ -27,7 +24,6 @@ def _periksa_grounding(balasan: str, data_prompt: str) -> tuple[list[int], list[
     diberikan = set(_angka_dalam(data_prompt))
     mengarang = [n for n in _angka_dalam(balasan) if n > 12 and n not in diberikan]
     return sorted(diberikan), mengarang
-
 
 def _jalankan(prompt_teks: str) -> BalasanLLM:
     teks = generate(P.SYSTEM_PROMPT, prompt_teks)
@@ -52,26 +48,23 @@ def balas_peringatan_olahraga(nama_olahraga, kalori_terbakar, net_kalori,
     return _jalankan(P.prompt_peringatan_olahraga(nama_olahraga, kalori_terbakar,
                                                   net_kalori, bmr, target_kalori))
 
-
 def balas_penolakan(alasan, batas_bawah, batas_atas) -> BalasanLLM:
     return _jalankan(P.prompt_penolakan_guardrail(alasan, batas_bawah, batas_atas))
-
 
 def balas_tidak_ketemu(nama_dicari: str) -> BalasanLLM:
     return _jalankan(P.prompt_tidak_ketemu(nama_dicari))
 
-
 def balas_motivasi(pesan_pengguna: str) -> BalasanLLM:
     return _jalankan(P.prompt_motivasi(pesan_pengguna))
 
+def balas_rujuk_dokter(kategori: str) -> BalasanLLM:
+    return _jalankan(P.prompt_rujuk_dokter(kategori))
 
 def balas_onboarding(nama, target: NutritionTarget, est: EstimasiWaktu) -> BalasanLLM:
     return _jalankan(P.prompt_onboarding(nama, target, est))
 
-
 def balas_rekomendasi(rekomendasi: list[Rekomendasi], goal: Goal) -> BalasanLLM:
     return _jalankan(P.prompt_rekomendasi(rekomendasi, goal))
-
 
 def balas_progress(progress: Progress, goal: Goal) -> BalasanLLM:
     return _jalankan(P.prompt_progress(progress, goal))
