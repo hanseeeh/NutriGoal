@@ -1,9 +1,7 @@
-"""Klasifikasi intent lewat kata penanda. Urutan cek: spesifik -> umum."""
+# Intent Classification Regex
 
 from __future__ import annotations
-
 import re
-
 from app.core.models import Intent
 
 PENANDA_MOTIVASI = [
@@ -11,18 +9,24 @@ PENANDA_MOTIVASI = [
     "gagal", "susah", "berat banget", "gabisa", "ga bisa", "putus asa",
     "semangat", "motivasi", "bosen", "bosan", "stress", "stres",
 ]
+
 PENANDA_CEK_PROGRESS = [
     "progres", "progress", "sisa kalori", "udah berapa", "sudah berapa",
     "berapa lagi", "sejauh ini", "hari ini udah", "cek", "rekap", "sisa jatah",
+    "jatah harian", "jatah kalori", "jatah saya", "jatah gua", "target harian",
+    "target kalori", "kebutuhan kalori", "berapa jatah", "sisa saya", "status",
 ]
+
 PENANDA_MEALPLAN = [
     "enaknya makan", "makan apa", "rekomendasi", "saran makan", "saranin",
     "menu", "sebaiknya makan", "bagusnya makan", "mau makan apa", "usul",
 ]
+
 PENANDA_TANYA_KALORI = [
     "berapa kalori", "kalori", "berapa kal", "kandungan", "gizinya",
     "berapa protein", "kalorinya berapa",
 ]
+
 PENANDA_LAPOR_OLAHRAGA = [
     "olahraga", "olah raga", "workout", "work out", "latihan", "nge-gym", "ngegym",
     "abis lari", "habis lari", "abis olahraga", "habis olahraga", "selesai olahraga",
@@ -32,21 +36,22 @@ PENANDA_LAPOR_OLAHRAGA = [
     "sit up", "plank", "squat", "skipping", "lompat tali", "hiking", "mendaki",
     "tinju", "boxing", "muay thai", "silat", "karate", "taekwondo",
 ]
+
 PENANDA_LAPOR_MAKAN = [
     "abis makan", "habis makan", "tadi makan", "barusan makan", "baru makan",
     "udah makan", "sudah makan", "gua makan", "gue makan", "aku makan",
     "saya makan", "nyemil", "ngemil", "sarapan", "makan siang", "makan malam", "makan",
+    "minum", "abis minum", "habis minum", "tadi minum",
 ]
+
 PENANDA_GOAL = [
     "cutting", "bulking", "mau turun", "mau naik", "target berat", "pengen kurus",
     "pengen gemuk", "mau diet", "goal", "tujuan", "mau cutting", "mau bulking",
     "pengen turun", "pengen naik", "defisit", "surplus",
 ]
 
-
 def _ada(teks: str, penanda: list[str]) -> bool:
-    return any(p in teks for p in penanda)
-
+    return any(re.search(rf"\b{re.escape(p)}\b", teks) for p in penanda)
 
 def _ada_data_biometrik(t: str) -> bool:
     return bool(
@@ -55,9 +60,7 @@ def _ada_data_biometrik(t: str) -> bool:
         or re.search(r"\b(pria|wanita|cowok|cewek|laki|perempuan)\b", t)
     )
 
-
 def klasifikasi_intent(teks: str) -> Intent:
-    """Sinyal terkuat menang. Mis. 'target berat 65 kg' -> set_goal (goal dicek dulu)."""
     t = teks.lower().strip()
     if not t:
         return Intent.FALLBACK
