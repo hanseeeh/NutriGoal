@@ -1,4 +1,4 @@
-"""Ekstraksi entitas (regex + kamus kata kunci). Simulasi pattern matching."""
+# Entity REGEX
 
 from __future__ import annotations
 import re
@@ -22,18 +22,27 @@ KATA_GOAL: dict[str, Goal] = {
     "berotot": Goal.BULKING, "surplus": Goal.BULKING,
 }
 KATA_BUANG_MAKANAN = [
-    "gua", "gue", "gw", "aku", "saya", "ku", "abis", "habis", "tadi", "barusan",
-    "baru", "udah", "sudah", "makan", "makanan", "nyemil", "ngemil", "sarapan",
-    "siang", "malem", "malam", "pagi", "nih", "dong", "sih", "kok",
-    "berapa", "kalori", "kalorinya", "kandungan", "gizi", "di", "ada", "itu",
+    "gua", "gue", "gw", "aku", "saya", "ku", "abis", "habis", "tadi", "td", "barusan",
+    "baru", "udah", "sudah", "makan", "makanan", "minum", "minuman", "nyemil", "ngemil",
+    "sarapan", "siang", "malem", "malam", "pagi", "nih", "dong", "sih", "kok",
+    "berapa", "kalori", "kalorinya", "kandungan", "gizi", "di", "ada", "itu", "dgn",
 ]
-KATA_PORSI = ["porsi", "piring", "mangkok", "mangkuk", "potong", "tusuk", "gelas", "buah", "butir"]
+
+PENGHUBUNG_MAKANAN = re.compile(
+    r"\s+(?:dengan|sama|dan|serta|plus|ama|trus|terus)\s+|\s*[,+&]\s*")
+
+KATA_PORSI = [
+    "porsi", "piring", "mangkok", "mangkuk", "potong", "tusuk", "gelas", "buah", "butir"
+    "sendok", "sdt", "sdm", "scoop", "cup", "gelas", "botol", "bungkus", "bungkusnya"
+]
+
 KATA_BUANG_OLAHRAGA = [
     "gua", "gue", "gw", "aku", "saya", "ku", "abis", "habis", "tadi", "barusan",
     "baru", "udah", "sudah", "selesai", "sehabis", "setelah", "olahraga", "olah",
     "raga", "workout", "work", "out", "latihan", "nge", "ngegym", "selama", "during",
     "nih", "dong", "sih", "kok", "tadi", "pagi", "siang", "sore", "malam", "malem",
 ]
+
 ANGKA_KATA = {
     "se": 1, "satu": 1, "dua": 2, "tiga": 3, "empat": 4, "lima": 5,
     "enam": 6, "tujuh": 7, "delapan": 8, "sembilan": 9, "sepuluh": 10,
@@ -46,41 +55,40 @@ def _cari_gender(t: str) -> Gender | None:
             return nilai
     return None
 
-
+# Ambiguitas Aktivitas
 def _cari_aktivitas(t: str) -> Aktivitas | None:
-    # "berat/ringan/sedang" ambigu -> butuh konteks aktivitas di dekatnya.
     tingkat = "ringan|sedang|berat|aktif|jarang|sering|mager|lumayan"
     konteks = "aktivitas|aktifitas|olahraga|olah raga|gerak|kerja|workout|gym"
-    m = re.search(rf"(?:{konteks})\w*\s+(?:nya\s+)?({tingkat})", t)      # "aktivitas berat"
+
+    m = re.search(rf"(?:{konteks})\w*\s+(?:nya\s+)?({tingkat})", t)
     if m:
         return KATA_AKTIVITAS.get(m.group(1))
-    m = re.search(rf"({tingkat})\s+(?:banget\s+)?(?:{konteks})", t)      # "jarang olahraga"
+    m = re.search(rf"({tingkat})\s+(?:banget\s+)?(?:{konteks})", t)
     if m:
         return KATA_AKTIVITAS.get(m.group(1))
     if re.search(r"\bmager\b", t):
         return Aktivitas.RINGAN
     return None
 
-
+# Tujuan Berat Badan (Goal)
 def _cari_goal(t: str) -> Goal | None:
     for kata, nilai in KATA_GOAL.items():
         if re.search(rf"\b{re.escape(kata)}\b", t):
             return nilai
     return None
 
-
+# Tinggi Badan Pengguna
 def _cari_tinggi(t: str) -> float | None:
     m = re.search(r"(\d{2,3}(?:[.,]\d+)?)\s*cm\b", t) or re.search(r"\btinggi(?:nya)?\s*(\d{2,3})", t)
     return float(m.group(1).replace(",", ".")) if m else None
 
-
+# Umur Pengguna
 def _cari_umur(t: str) -> int | None:
     m = re.search(r"\b(?:umur|usia)\s*(\d{1,3})", t) or re.search(r"\b(\d{1,3})\s*(?:tahun|thn|th)\b", t)
     return int(m.group(1)) if m else None
 
-
+# Berat Badan & Target Berat Badan
 def _klasifikasi_berat(t: str, ada_konteks_goal: bool) -> tuple[float | None, float | None]:
-    """Pisahkan angka kg jadi (berat, target) dari kata sebelum angka."""
     berat = target = None
     tanpa_konteks: list[float] = []
     for m in re.finditer(r"(\d{2,3}(?:[.,]\d+)?)\s*kg\b", t):
@@ -101,7 +109,7 @@ def _klasifikasi_berat(t: str, ada_konteks_goal: bool) -> tuple[float | None, fl
             berat = nilai
     return berat, target
 
-
+# Porsi Makanan & Durasi Olahraga Pengguna
 def _cari_porsi(t: str) -> float | None:
     satuan = "|".join(KATA_PORSI)
     m = re.search(rf"\b(\d+|{'|'.join(ANGKA_KATA)})\s*(?:{satuan})\b", t)
@@ -112,9 +120,8 @@ def _cari_porsi(t: str) -> float | None:
         return 1.0
     return None
 
-
+# Durasi Olahraga (jam)
 def cari_durasi_jam(teks: str) -> float | None:
-    """Durasi olahraga -> jam. '30 menit'->0.5, '1 jam'->1, '1 jam 30 menit'->1.5."""
     t = teks.lower()
     jam = menit = 0.0
     ada = False
@@ -130,9 +137,8 @@ def cari_durasi_jam(teks: str) -> float | None:
         jam, ada = jam + 1.0, True
     return round(jam + menit / 60.0, 3) if ada else None
 
-
+# Jenis Olahraga
 def ekstrak_olahraga(teks: str) -> str | None:
-    """Ambil nama olahraga: buang durasi, angka, kata pemicu."""
     t = teks.lower()
     t = re.sub(r"(\d+(?:[.,]\d+)?)\s*(?:jam|hour|jm|menit|mnt|min)\b", " ", t)
     t = re.sub(r"\b(setengah jam|1/2 jam|sejam)\b", " ", t)
@@ -140,9 +146,20 @@ def ekstrak_olahraga(teks: str) -> str | None:
     frasa = " ".join(w for w in t.split() if w not in KATA_BUANG_OLAHRAGA).strip()
     return frasa or None
 
+# Pemisahan Makanan dalam Porsi
+def pisah_makanan(teks: str) -> list[tuple[str, float]]:
+    hasil = []
+    for bagian in PENGHUBUNG_MAKANAN.split(teks.lower()):
+        bagian = bagian.strip()
+        if not bagian:
+            continue
+        nama = ekstrak_makanan(bagian)
+        if nama:
+            hasil.append((nama, _cari_porsi(bagian) or 1.0))
+    return hasil
+
 
 def ekstrak_makanan(teks: str) -> str | None:
-    """Ambil frasa makanan: buang porsi, angka, kata pemicu."""
     satuan = "|".join(KATA_PORSI)
     t = teks.lower()
     t = re.sub(rf"\b(\d+|{'|'.join(ANGKA_KATA)})\s*(?:{satuan})\b", " ", t)
@@ -153,7 +170,6 @@ def ekstrak_makanan(teks: str) -> str | None:
 
 
 def ekstrak_entitas(teks: str, ada_konteks_goal: bool = False) -> Entities:
-    """ada_konteks_goal=True (intent set_goal) -> angka kg cenderung target_berat."""
     t = teks.lower()
     ent = Entities(
         gender=_cari_gender(t), umur=_cari_umur(t), tinggi=_cari_tinggi(t),
