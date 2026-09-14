@@ -151,3 +151,15 @@ def test_analisis_makanan_tidak_diekstrak_untuk_motivasi():
     hasil = analisis("gua lagi males banget")
     assert hasil.intent == Intent.BUTUH_MOTIVASI
     assert hasil.entities.makanan is None
+
+
+def test_pisah_makanan_multi():
+    from app.nlu.entity import pisah_makanan
+    d = dict(pisah_makanan("nasi dengan 10 tusuk sate"))
+    assert d.get("nasi") == 1.0
+    assert d.get("sate") == 10.0
+
+
+def test_pisah_makanan_tunggal():
+    from app.nlu.entity import pisah_makanan
+    assert len(pisah_makanan("nasi goreng")) == 1        # tanpa penghubung -> 1 item

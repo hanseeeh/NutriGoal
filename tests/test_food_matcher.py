@@ -1,58 +1,15 @@
-"""
-Unit test Food Matcher (Tahap 2).
+"""Unit test Food Matcher: normalizer, loader, dan percabangan matcher.
 
-Strategi:
-  - Normalizer & loader diuji murni (tanpa model, cepat).
-  - Logika percabangan matcher (komposit / ambigu / ketemu / tolak) diuji
-    dengan EMBEDDER PALSU yang deterministik -> cepat & tidak butuh internet.
-  - Kualitas semantic search MODEL ASLI diuji terpisah (test_semantic_asli.py),
-    hanya jalan bila diminta, karena mengunduh model ±470MB.
-"""
-
-import math
-import os
+Matcher diuji lewat fixture `matcher` (embedder palsu, lihat conftest.py) -> cepat
+& tanpa unduh model. Kualitas semantic search model asli diuji terpisah di
+test_semantic_asli.py."""
 
 import pytest
 
 from app.core.models import StatusMatch
-from app.food_matcher.embedder import Embedder
-from app.food_matcher.loader import PATH_CSV_DUMMY, muat_kamus_komposit, muat_makanan
-from app.food_matcher.matcher import FoodMatcher, hitung_gizi_porsi
+from app.food_matcher.loader import PATH_CSV_DUMMY, muat_makanan
+from app.food_matcher.matcher import hitung_gizi_porsi
 from app.food_matcher.normalizer import normalisasi
-
-ALPHABET = "abcdefghijklmnopqrstuvwxyz "
-
-
-class FakeEmbedder(Embedder):
-    """
-    Embedder deterministik berbasis 'bag of characters'.
-
-    Teks identik -> vektor identik -> similarity 1.0. Teks dengan huruf yang
-    tak muncul di makanan mana pun -> similarity mendekati 0. Cukup untuk
-    menguji logika threshold & percabangan tanpa model berat.
-    """
-
-    def __init__(self) -> None:  # sengaja tidak panggil super (tanpa model)
-        pass
-
-    def embed(self, teks: list[str]) -> list[list[float]]:
-        return [self._vec(t) for t in teks]
-
-    @staticmethod
-    def _vec(t: str) -> list[float]:
-        v = [0.0] * len(ALPHABET)
-        for ch in t.lower():
-            i = ALPHABET.find(ch)
-            if i >= 0:
-                v[i] += 1.0
-        norm = math.sqrt(sum(x * x for x in v)) or 1.0
-        return [x / norm for x in v]
-
-
-@pytest.fixture
-def matcher() -> FoodMatcher:
-    # data dummy kecil + embedder palsu -> cepat, terkontrol, tanpa unduh model.
-    return FoodMatcher(path_csv=PATH_CSV_DUMMY, embedder=FakeEmbedder(), threshold=0.5)
 
 
 # ---------------------------------------------------------------- Normalizer
@@ -86,6 +43,26 @@ def test_normalisasi_kata_makanan_tidak_berubah():
         assert normalisasi(w) == w
 
 
+# ---------------------------------------------------------------- Disambiguasi
+def test_cari_varian_umum_diutamakan():
+    from app.core.models import Makanan
+    from app.food_matcher.matcher import cari_varian
+    lst = [Makanan("sate ubi", 100, 1, 1, 1, [], "tkpi"),
+           Makanan("sate ayam", 225, 20, 13, 6, [], "umum"),
+           Makanan("sate kambing", 240, 22, 16, 2, [], "umum"),
+           Makanan("nasi goreng", 186, 4, 6, 28, [], "umum")]
+    v = cari_varian(lst, "sate")
+    assert v[:2] == ["sate ayam", "sate kambing"]     # varian umum dulu
+    assert "nasi goreng" not in v                      # beda kategori
+
+
+def test_cari_varian_query_spesifik_kosong():
+    from app.core.models import Makanan
+    from app.food_matcher.matcher import cari_varian
+    lst = [Makanan("sate ayam madura enak", 225, 20, 13, 6, [], "umum")]
+    assert cari_varian(lst, "sate ayam madura enak") == []   # query > 2 kata
+
+
 # ---------------------------------------------------------------- Loader
 
 def test_loader_baca_semua_makanan():
@@ -97,10 +74,11 @@ def test_loader_baca_semua_makanan():
     assert isinstance(m.kalori, float)
 
 
-def test_loader_kamus_buang_keterangan():
-    kamus = muat_kamus_komposit()
-    assert "_keterangan" not in kamus
-    assert "nasi padang" in kamus
+def test_loader_baca_alergen():
+    makanan = {m.nama: m for m in muat_makanan(PATH_CSV_DUMMY)}
+    assert "telur" in makanan["nasi goreng"].alergen
+    assert "gluten" in makanan["roti tawar"].alergen
+    assert makanan["nasi putih"].alergen == []          # tanpa alergen
 
 
 # ---------------------------------------------------------------- Matcher: KETEMU
@@ -119,27 +97,11 @@ def test_matcher_slang_masuk_ke_ketemu(matcher):
     assert hasil.makanan.nama == "nasi goreng"
 
 
-# ---------------------------------------------------------------- Matcher: KOMPOSIT
-
-def test_matcher_komposit_dipecah(matcher):
-    hasil = matcher.cari("nasi padang")
-    assert hasil.status == StatusMatch.KOMPOSIT
-    nama_komponen = [k.makanan.nama for k in hasil.komponen]
-    assert "nasi putih" in nama_komponen
-    assert "rendang daging" in nama_komponen
-    # setiap komponen punya porsi gram > 0
-    assert all(k.gram > 0 for k in hasil.komponen)
-
-
-def test_matcher_komposit_dicek_sebelum_semantic(matcher):
-    # "nasi padang" ada di kamus -> harus KOMPOSIT, bukan KETEMU tunggal.
-    assert matcher.cari("nasi padang").status == StatusMatch.KOMPOSIT
-
-
 # ---------------------------------------------------------------- Matcher: AMBIGU
 
 def test_matcher_ambigu_minta_klarifikasi(matcher):
-    hasil = matcher.cari("nasi ayam")
+    # "ayam" punya banyak varian di DB -> minta klarifikasi (disambiguasi)
+    hasil = matcher.cari("ayam")
     assert hasil.status == StatusMatch.AMBIGU
     assert hasil.klarifikasi
     assert "ayam goreng" in hasil.opsi

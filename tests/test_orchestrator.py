@@ -1,27 +1,11 @@
-"""
-Unit test orkestrator sesi (Tahap 5A).
-
-Pakai mode pakai_llm=False (deterministik) + FakeEmbedder -> cepat, tanpa API,
-tanpa unduh model. Fokus: alur state & angka, bukan gaya bahasa LLM.
-"""
+"""Unit test orkestrator (Sesi): alur state & angka dalam mode deterministik
+(pakai_llm=False). Memakai fixture `sesi`/`matcher` bersama dari conftest.py.
+Fokus: alur state & angka, bukan gaya bahasa LLM."""
 
 import pytest
 
 from app.core.models import Aktivitas, Gender, Goal, ProfilPengguna
-from app.food_matcher.matcher import FoodMatcher
-from app.orchestrator.session import Sesi
-from app.food_matcher.loader import PATH_CSV_DUMMY
-from tests.test_food_matcher import FakeEmbedder
-
-
-@pytest.fixture
-def matcher() -> FoodMatcher:
-    return FoodMatcher(path_csv=PATH_CSV_DUMMY, embedder=FakeEmbedder(), threshold=0.5)
-
-
-@pytest.fixture
-def sesi(matcher) -> Sesi:
-    return Sesi(matcher, pakai_llm=False)
+from app.orchestrator.session import Sesi   # dipakai test enforcement (pakai_llm=True)
 
 
 def _profil_cutting() -> ProfilPengguna:
@@ -100,6 +84,52 @@ def test_pesan_lapor_makanan(sesi):
     sesi.set_profil(_profil_cutting())
     balasan = sesi.pesan("gua abis makan ayam bakar")
     assert "220" in balasan                      # kalori muncul di balasan template
+
+
+def test_enforcement_halusinasi_pakai_template(matcher):
+    # LLM aktif: balasan yang mengarang angka -> ditolak, pakai template aman
+    from app.llm.responder import BalasanLLM
+    s = Sesi(matcher, pakai_llm=True)
+    halu = BalasanLLM(teks="kamu perlu 920 kkal", angka_diberikan=[209], angka_mengarang=[920])
+    assert s._balas_llm(lambda: halu, "TEMPLATE AMAN") == "TEMPLATE AMAN"
+    ok = BalasanLLM(teks="oke 209 kkal dicatat", angka_diberikan=[209], angka_mengarang=[])
+    assert s._balas_llm(lambda: ok, "cadangan") == "oke 209 kkal dicatat"
+
+
+def test_undo_makanan(sesi):
+    # catat lalu 'batal' -> total balik nol
+    sesi.set_profil(_profil_cutting())
+    sesi.pesan("makan ayam bakar")
+    assert sesi.total_kalori_hari_ini == pytest.approx(220, abs=1)
+    balasan = sesi.pesan("batal")
+    assert "hapus" in balasan.lower()
+    assert sesi.total_kalori_hari_ini == pytest.approx(0, abs=1)
+
+
+def test_koreksi_langsung(sesi):
+    # 'bukan, X' -> hapus terakhir + catat X
+    sesi.set_profil(_profil_cutting())
+    sesi.pesan("makan ayam bakar")               # 220
+    balasan = sesi.pesan("bukan, tahu goreng").lower()
+    assert "hapus" in balasan and "tahu goreng" in balasan
+    assert sesi.total_kalori_hari_ini != pytest.approx(220, abs=1)   # bukan ayam bakar lagi
+
+
+def test_multi_makanan(sesi):
+    # dua makanan dalam satu kalimat -> keduanya dicatat + total
+    sesi.set_profil(_profil_cutting())
+    balasan = sesi.pesan("makan ayam bakar dan tahu goreng").lower()
+    assert "ayam bakar" in balasan and "tahu goreng" in balasan
+    assert "total" in balasan
+
+
+def test_klarifikasi_makanan_dijawab(sesi):
+    # setelah pertanyaan varian (mis. "sate mana?"), pesan berikut = jawaban makanan
+    sesi.set_profil(_profil_cutting())
+    sesi._klarifikasi_makanan = True             # simulasi menunggu jawaban (mode lapor)
+    balasan = sesi.pesan("ayam bakar")           # bukan kalimat 'makan ...', tetap diproses
+    assert "220" in balasan                      # tercatat
+    assert sesi._klarifikasi_makanan is None     # flag sudah bersih
 
 
 # ---------------------------------------------------------------- Guardrail terintegrasi

@@ -3,14 +3,10 @@
 import pytest
 
 from app.core.models import Aktivitas, Gender, Intent, ProfilPengguna
-from app.food_matcher.loader import PATH_CSV_DUMMY
-from app.food_matcher.matcher import FoodMatcher
 from app.nlu.entity import cari_durasi_jam, ekstrak_olahraga
 from app.nlu.intent import klasifikasi_intent
 from app.nlu.nlu import analisis
-from app.orchestrator.session import Sesi
 from app.rule_engine.exercise import OlahragaMatcher, hitung_kalori_olahraga
-from tests.test_food_matcher import FakeEmbedder
 
 
 # ---------------------------------------------------------------- Rumus MET
@@ -81,12 +77,6 @@ def test_analisis_lapor_olahraga():
 
 
 # ---------------------------------------------------------------- Orkestrator: net
-@pytest.fixture
-def sesi() -> Sesi:
-    m = FoodMatcher(path_csv=PATH_CSV_DUMMY, embedder=FakeEmbedder(), threshold=0.5)
-    return Sesi(m, pakai_llm=False)
-
-
 def _profil() -> ProfilPengguna:
     return ProfilPengguna(nama="Budi", gender=Gender.PRIA, umur=25, tinggi=175,
                           berat=70, target_berat=65, aktivitas=Aktivitas.SEDANG)
