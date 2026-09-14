@@ -26,6 +26,7 @@ def muat_makanan(path_csv: Path | str = PATH_CSV_DEFAULT) -> list[Makanan]:
     ada_alergen = "alergen" in df.columns
     ada_sumber = "sumber" in df.columns
     ada_porsi = "porsi_gram" in df.columns
+    ada_kategori = "kategori" in df.columns
     return [
         Makanan(
             nama=str(row["nama"]).strip().lower(),
@@ -34,6 +35,7 @@ def muat_makanan(path_csv: Path | str = PATH_CSV_DEFAULT) -> list[Makanan]:
             alergen=_parse_alergen(row["alergen"]) if ada_alergen else [],
             sumber=str(row["sumber"]).strip().lower() if ada_sumber else "",
             porsi_gram=float(row["porsi_gram"]) if ada_porsi and str(row["porsi_gram"]).strip() else 100.0,
+            kategori=str(row["kategori"]).strip().lower() if ada_kategori else "",
         )
         for _, row in df.iterrows()
     ]
