@@ -89,3 +89,186 @@
 {"text": "hari ini cuaca panas ya", "intent": "fallback", "entities": {}}
 {"text": "gua mau cerita dong", "intent": "fallback", "entities": {}}
 {"text": "selamat pagi", "intent": "fallback", "entities": {}}
+{"text": "tadi siang aku makan nasi ayam", "intent": "lapor_makanan"}
+{"text": "barusan sarapan nasi uduk", "intent": "lapor_makanan"}
+{"text": "gua abis makan pecel lele", "intent": "lapor_makanan"}
+{"text": "abis nyantap mie goreng tadi", "intent": "lapor_makanan"}
+{"text": "makan malam tadi ikan bakar", "intent": "lapor_makanan"}
+{"text": "aku ngemil martabak manis", "intent": "lapor_makanan"}
+{"text": "tadi makan ketoprak seporsi", "intent": "lapor_makanan"}
+{"text": "gw barusan makan capcay", "intent": "lapor_makanan"}
+{"text": "abis makan nasi goreng spesial", "intent": "lapor_makanan"}
+{"text": "siang ini makan gado-gado", "intent": "lapor_makanan"}
+{"text": "udah sarapan roti bakar tadi", "intent": "lapor_makanan"}
+{"text": "gua makan nasi kuning pagi ini", "intent": "lapor_makanan"}
+{"text": "tadi minum es teh manis", "intent": "lapor_makanan"}
+{"text": "abis makan burger sama kentang goreng", "intent": "lapor_makanan"}
+{"text": "makan tempe goreng tiga potong", "intent": "lapor_makanan"}
+{"text": "gua abis lari 30 menit", "intent": "lapor_olahraga"}
+{"text": "tadi olahraga gym 1 jam", "intent": "lapor_olahraga"}
+{"text": "barusan renang setengah jam", "intent": "lapor_olahraga"}
+{"text": "abis futsal tadi sore", "intent": "lapor_olahraga"}
+{"text": "gw jogging tadi pagi 45 menit", "intent": "lapor_olahraga"}
+{"text": "habis angkat beban di gym", "intent": "lapor_olahraga"}
+{"text": "tadi main badminton 1 jam", "intent": "lapor_olahraga"}
+{"text": "abis senam aerobik 30 menit", "intent": "lapor_olahraga"}
+{"text": "gua yoga tadi pagi", "intent": "lapor_olahraga"}
+{"text": "barusan gowes 20 km", "intent": "lapor_olahraga"}
+{"text": "abis lari pagi keliling komplek", "intent": "lapor_olahraga"}
+{"text": "tadi workout di rumah 40 menit", "intent": "lapor_olahraga"}
+{"text": "gw main basket 2 jam tadi", "intent": "lapor_olahraga"}
+{"text": "abis push up sama sit up", "intent": "lapor_olahraga"}
+{"text": "habis naik sepeda ke kantor", "intent": "lapor_olahraga"}
+{"text": "tadi zumba 1 jam", "intent": "lapor_olahraga"}
+{"text": "gua abis hiit 20 menit", "intent": "lapor_olahraga"}
+{"text": "barusan plank sama squat", "intent": "lapor_olahraga"}
+{"text": "abis mendaki tadi pagi", "intent": "lapor_olahraga"}
+{"text": "tadi lari di treadmill 30 menit", "intent": "lapor_olahraga"}
+{"text": "gw abis muay thai latihan", "intent": "lapor_olahraga"}
+{"text": "habis berenang 10 lap", "intent": "lapor_olahraga"}
+{"text": "abis main bola sama temen", "intent": "lapor_olahraga"}
+{"text": "tadi olahraga lari 5 km", "intent": "lapor_olahraga"}
+{"text": "gua senam pagi tadi", "intent": "lapor_olahraga"}
+{"text": "abis skipping 15 menit", "intent": "lapor_olahraga"}
+{"text": "barusan latihan beban 1 jam", "intent": "lapor_olahraga"}
+{"text": "tadi jalan cepat 30 menit", "intent": "lapor_olahraga"}
+{"text": "gw abis fitness tadi malam", "intent": "lapor_olahraga"}
+{"text": "habis pencak silat latihan tadi", "intent": "lapor_olahraga"}
+{"text": "abis nge-gym 90 menit", "intent": "lapor_olahraga"}
+{"text": "tadi dayung 40 menit", "intent": "lapor_olahraga"}
+{"text": "gua abis pilates tadi", "intent": "lapor_olahraga"}
+{"text": "barusan tenis sama bos", "intent": "lapor_olahraga"}
+{"text": "abis jalan santai sore-sore", "intent": "lapor_olahraga"}
+{"text": "nasi goreng berapa kalori sih", "intent": "tanya_kalori"}
+{"text": "kalori sepiring nasi padang berapa", "intent": "tanya_kalori"}
+{"text": "berapa kalori bakso semangkok", "intent": "tanya_kalori"}
+{"text": "ayam geprek kalorinya berapa ya", "intent": "tanya_kalori"}
+{"text": "kandungan gizi tempe goreng apa aja", "intent": "tanya_kalori"}
+{"text": "berapa kalori dalam sate ayam", "intent": "tanya_kalori"}
+{"text": "mie ayam berapa kalori", "intent": "tanya_kalori"}
+{"text": "kalori martabak manis berapa", "intent": "tanya_kalori"}
+{"text": "berapa protein di dada ayam", "intent": "tanya_kalori"}
+{"text": "gizi nasi uduk gimana", "intent": "tanya_kalori"}
+{"text": "es teh manis berapa kalori", "intent": "tanya_kalori"}
+{"text": "berapa kalori gorengan satu", "intent": "tanya_kalori"}
+{"text": "kalorinya pisang berapa", "intent": "tanya_kalori"}
+{"text": "sepiring gado-gado berapa kalori", "intent": "tanya_kalori"}
+{"text": "berapa kalori roti tawar", "intent": "tanya_kalori"}
+{"text": "kalori indomie satu bungkus", "intent": "tanya_kalori"}
+{"text": "berapa kalori susu segelas", "intent": "tanya_kalori"}
+{"text": "kandungan kalori pecel lele", "intent": "tanya_kalori"}
+{"text": "berapa kalori kentang goreng", "intent": "tanya_kalori"}
+{"text": "telur rebus berapa kalori", "intent": "tanya_kalori"}
+{"text": "aku cowok umur 22 tinggi 170 berat 65", "intent": "set_profile"}
+{"text": "gua cewek 28 tahun tinggi 158", "intent": "set_profile"}
+{"text": "berat badan aku 80 kg tinggi 175", "intent": "set_profile"}
+{"text": "umur gue 30 tahun berat 90", "intent": "set_profile"}
+{"text": "saya pria tinggi 168 berat 72", "intent": "set_profile"}
+{"text": "aku perempuan umur 24", "intent": "set_profile"}
+{"text": "tinggi gua 180 berat 78 kg", "intent": "set_profile"}
+{"text": "gw laki-laki 26 tahun", "intent": "set_profile"}
+{"text": "berat aku 55 kg umur 21", "intent": "set_profile"}
+{"text": "cewek nih umur 19 tinggi 160", "intent": "set_profile"}
+{"text": "gua 25 tahun tinggi 173 cm", "intent": "set_profile"}
+{"text": "aktivitas gua sedang kerja kantoran", "intent": "set_profile"}
+{"text": "aku jarang olahraga aktivitas ringan", "intent": "set_profile"}
+{"text": "gue aktif banget tiap hari", "intent": "set_profile"}
+{"text": "berat badanku 68 tinggi 165", "intent": "set_profile"}
+{"text": "pria umur 35 berat 85 kg tinggi 178", "intent": "set_profile"}
+{"text": "aku mager banget jarang gerak", "intent": "set_profile"}
+{"text": "tinggi 155 berat 50 umur 20", "intent": "set_profile"}
+{"text": "gua cowok berat 70 aktivitas berat", "intent": "set_profile"}
+{"text": "usia saya 40 tinggi 170 berat 75", "intent": "set_profile"}
+{"text": "gua mau turun 5 kg", "intent": "set_goal"}
+{"text": "pengen bulking naikin massa otot", "intent": "set_goal"}
+{"text": "target berat aku 60 kg", "intent": "set_goal"}
+{"text": "mau cutting nih bulan ini", "intent": "set_goal"}
+{"text": "pengen kurusan lagi", "intent": "set_goal"}
+{"text": "aku mau naik berat ke 70", "intent": "set_goal"}
+{"text": "target gua 55 kg dari 65", "intent": "set_goal"}
+{"text": "mau diet turunin berat", "intent": "set_goal"}
+{"text": "pengen gemukin badan", "intent": "set_goal"}
+{"text": "gw mau defisit kalori", "intent": "set_goal"}
+{"text": "tujuan aku nurunin lemak perut", "intent": "set_goal"}
+{"text": "mau surplus buat naik massa", "intent": "set_goal"}
+{"text": "pengen berat ideal 58 kg", "intent": "set_goal"}
+{"text": "target mau langsing", "intent": "set_goal"}
+{"text": "gua mau naik 3 kg", "intent": "set_goal"}
+{"text": "pengen berotot bulking", "intent": "set_goal"}
+{"text": "mau turunin 10 kg dalam 3 bulan", "intent": "set_goal"}
+{"text": "target berat badan 62 kg", "intent": "set_goal"}
+{"text": "aku pengen cutting turun berat", "intent": "set_goal"}
+{"text": "mau nambah berat badan", "intent": "set_goal"}
+{"text": "udah berapa kalori gua hari ini", "intent": "cek_progress"}
+{"text": "sisa jatah kalori aku berapa", "intent": "cek_progress"}
+{"text": "cek dong progress diet gua", "intent": "cek_progress"}
+{"text": "berat gua udah turun belum", "intent": "cek_progress"}
+{"text": "sejauh ini gimana perkembangan", "intent": "cek_progress"}
+{"text": "rekap makan gua hari ini dong", "intent": "cek_progress"}
+{"text": "udah sampe mana target gua", "intent": "cek_progress"}
+{"text": "sisa kalori gua tinggal berapa", "intent": "cek_progress"}
+{"text": "gimana progress minggu ini", "intent": "cek_progress"}
+{"text": "aku udah defisit berapa", "intent": "cek_progress"}
+{"text": "cek perkembangan berat badan", "intent": "cek_progress"}
+{"text": "hari ini udah makan berapa kalori", "intent": "cek_progress"}
+{"text": "berapa lagi ke target gua", "intent": "cek_progress"}
+{"text": "progress penurunan berat gimana", "intent": "cek_progress"}
+{"text": "udah berapa persen ke target", "intent": "cek_progress"}
+{"text": "rekap kalori hari ini gimana", "intent": "cek_progress"}
+{"text": "gua masih on track ga", "intent": "cek_progress"}
+{"text": "estimasi berat gua sekarang berapa", "intent": "cek_progress"}
+{"text": "cek status diet aku", "intent": "cek_progress"}
+{"text": "rekomendasi menu sarapan dong", "intent": "minta_mealplan"}
+{"text": "saranin makanan rendah kalori", "intent": "minta_mealplan"}
+{"text": "menu apa yang bagus buat bulking", "intent": "minta_mealplan"}
+{"text": "mau makan apa ya biar sehat", "intent": "minta_mealplan"}
+{"text": "kasih saran makanan tinggi protein", "intent": "minta_mealplan"}
+{"text": "rekomendasiin cemilan sehat", "intent": "minta_mealplan"}
+{"text": "menu diet buat malam apa", "intent": "minta_mealplan"}
+{"text": "makan apa yang cocok buat cutting", "intent": "minta_mealplan"}
+{"text": "saran menu buat naik massa", "intent": "minta_mealplan"}
+{"text": "bagusnya makan apa abis olahraga", "intent": "minta_mealplan"}
+{"text": "kasih ide menu makan dong", "intent": "minta_mealplan"}
+{"text": "mau menu murah tapi bergizi", "intent": "minta_mealplan"}
+{"text": "rekomendasi makanan buat sarapan", "intent": "minta_mealplan"}
+{"text": "enaknya sarapan apa ya", "intent": "minta_mealplan"}
+{"text": "saranin lauk sehat dong", "intent": "minta_mealplan"}
+{"text": "menu apa yang mengenyangkan tapi rendah kalori", "intent": "minta_mealplan"}
+{"text": "usulin makanan buat diet gua", "intent": "minta_mealplan"}
+{"text": "gua capek banget pengen berhenti diet", "intent": "butuh_motivasi"}
+{"text": "susah banget nurunin berat", "intent": "butuh_motivasi"}
+{"text": "aku ngerasa gagal terus", "intent": "butuh_motivasi"}
+{"text": "pengen nyerah aja nih", "intent": "butuh_motivasi"}
+{"text": "gabisa nahan laper terus", "intent": "butuh_motivasi"}
+{"text": "diet gua gak ada hasilnya", "intent": "butuh_motivasi"}
+{"text": "bosen makan sehat mulu", "intent": "butuh_motivasi"}
+{"text": "stress banget mikirin berat badan", "intent": "butuh_motivasi"}
+{"text": "gua lemes gamau ngapa-ngapain", "intent": "butuh_motivasi"}
+{"text": "berat banget jalanin ini", "intent": "butuh_motivasi"}
+{"text": "putus asa sama badan gua", "intent": "butuh_motivasi"}
+{"text": "kayaknya gua gabisa deh", "intent": "butuh_motivasi"}
+{"text": "cape mental gua", "intent": "butuh_motivasi"}
+{"text": "gamau olahraga males banget", "intent": "butuh_motivasi"}
+{"text": "aku butuh semangat nih", "intent": "butuh_motivasi"}
+{"text": "motivasi dong biar ga nyerah", "intent": "butuh_motivasi"}
+{"text": "ngerasa berat badan naik terus", "intent": "butuh_motivasi"}
+{"text": "sedih liat timbangan", "intent": "butuh_motivasi"}
+{"text": "pengen makan junk food terus", "intent": "butuh_motivasi"}
+{"text": "halo bang apa kabar", "intent": "fallback"}
+{"text": "lagi ngapain nih", "intent": "fallback"}
+{"text": "hari ini cuaca gimana ya", "intent": "fallback"}
+{"text": "makasih ya infonya", "intent": "fallback"}
+{"text": "oke sip mantap", "intent": "fallback"}
+{"text": "wkwk lucu juga", "intent": "fallback"}
+{"text": "besok libur ga ya", "intent": "fallback"}
+{"text": "bot ini bisa apa aja", "intent": "fallback"}
+{"text": "test test", "intent": "fallback"}
+{"text": "kamu pinter juga ya", "intent": "fallback"}
+{"text": "boleh nanya-nanya ga", "intent": "fallback"}
+{"text": "gimana caranya pake ini", "intent": "fallback"}
+{"text": "oh gitu ya oke", "intent": "fallback"}
+{"text": "hmm menarik", "intent": "fallback"}
+{"text": "lagi sibuk ga", "intent": "fallback"}
+{"text": "namamu siapa", "intent": "fallback"}
+{"text": "aku bingung nih", "intent": "fallback"}
+{"text": "terima kasih banyak", "intent": "fallback"}
