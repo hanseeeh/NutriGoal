@@ -1,41 +1,28 @@
+# MET (Metabolic Equivalent of Task), Compendium of Physical Activities 2011
+# (Compendium berbahasa Inggris, jadi butuh jembatan istilah Indonesia).
 
 from __future__ import annotations
+import csv
 from pathlib import Path
 from app.core.models import Olahraga
 from app.food_matcher.loader import muat_olahraga
 
-INDEKS_ID: dict[str, str] = {
-    "jalan santai": "17190", "jalan cepat": "17220", "jalan kaki": "17200", "jalan": "17200",
-    "jogging": "12020", "joging": "12020", "lari santai": "12020",
-    "lari cepat": "12070", "sprint": "12090", "lari": "12030", "treadmill": "12030",
-    "naik tangga": "17130",
-    "sepeda statis": "02010", "bersepeda": "01015", "sepeda": "01015", "gowes": "01015",
-    "renang cepat": "18230", "berenang": "18310", "renang": "18310",
-    "gym": "02050", "nge-gym": "02050", "ngegym": "02050", "fitness": "02050",
-    "angkat beban": "02050", "latihan beban": "02050",
-    "push up": "02020", "sit up": "02020", "calisthenics": "02020",
-    "plank": "02022", "squat": "02052", "hiit": "02040", "circuit": "02040",
-    "dayung": "02070", "lompat tali": "02068", "skipping": "02068", "elliptical": "02048",
-    "senam": "03015", "aerobik": "03015", "aerobic": "03015", "zumba": "03016",
-    "yoga": "02150", "pilates": "02105",
-    "badminton kompetitif": "15020", "badminton": "15030",
-    "futsal": "15610", "sepak bola": "15610", "basket": "15055", "voli": "15720",
-    "tenis meja": "15660", "pingpong": "15660", "tenis": "15675", "golf": "15255",
-    "tinju": "15110", "boxing": "15110", "muay thai": "15430", "pencak silat": "15430",
-    "silat": "15430", "karate": "15430", "taekwondo": "15430", "beladiri": "15430",
-    "mendaki gunung": "17080", "mendaki": "17080", "hiking": "17080",
-    "berkebun": "08245", "bersih bersih": "05010", "beres beres": "05010", "menyapu": "05010",
-}
+PATH_ALIAS = Path(__file__).resolve().parents[2] / "data" / "processed" / "olahraga_alias.csv"
 
+def _muat_alias(path: Path | str = PATH_ALIAS) -> dict[str, str]:
+    path = Path(path)
+    if not path.exists():
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return {r["alias"].strip().lower(): r["kode"].strip()
+                for r in csv.DictReader(f) if r.get("alias")}
+
+INDEKS_ID = _muat_alias()
 
 def hitung_kalori_olahraga(berat_kg: float, met: float, jam: float) -> float:
-    """Kalori terbakar = MET x berat badan (kg) x durasi (jam)."""
     return met * berat_kg * jam
 
-
 class OlahragaMatcher:
-    """Cari MET dari nama olahraga: indeks Indonesia dulu, lalu deskripsi Compendium."""
-
     def __init__(self, path_csv: Path | str | None = None) -> None:
         self._daftar = muat_olahraga(path_csv) if path_csv else muat_olahraga()
         self._by_kode = {o.kode: o for o in self._daftar}
