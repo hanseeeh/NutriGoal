@@ -5,11 +5,11 @@
 {"tokens": ["gw", "ngemil", "gorengan", "tadi", "sore"], "labels": ["O", "O", "O", "O", "O"]}
 {"tokens": ["abis", "makan", "bakso", "semangkok"], "labels": ["O", "O", "B-FOOD", "B-QUANTITY"]}
 {"tokens": ["makan", "mie", "ayam", "satu", "porsi"], "labels": ["O", "B-FOOD", "I-FOOD", "B-QUANTITY", "I-QUANTITY"]}
-{"tokens": ["gua", "td", "makan", "ayam", "geprek"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["gua", "td", "makan", "ayam", "geprek"], "labels": ["O", "O", "O", "B-FOOD", "I-FOOD"]}
 {"tokens": ["habis", "makan", "gado", "gado"], "labels": ["O", "O", "B-FOOD", "I-FOOD"]}
 {"tokens": ["nyemil", "keripik", "tadi"], "labels": ["O", "B-FOOD", "O"]}
 {"tokens": ["aku", "barusan", "makan", "soto", "ayam", "dua", "mangkok"], "labels": ["O", "O", "O", "B-FOOD", "I-FOOD", "B-QUANTITY", "I-QUANTITY"]}
-{"tokens": ["td", "malem", "gua", "makan", "indomie"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["td", "malem", "gua", "makan", "indomie"], "labels": ["O", "O", "O", "O", "B-FOOD"]}
 {"tokens": ["sarapan", "bubur", "ayam", "tadi", "pagi"], "labels": ["O", "B-FOOD", "I-FOOD", "O", "O"]}
 {"tokens": ["gua", "makan", "rendang", "sama", "nasi"], "labels": ["O", "O", "B-FOOD", "I-FOOD", "I-FOOD"]}
 {"tokens": ["abis", "nyemil", "pisang", "goreng", "3", "potong"], "labels": ["O", "O", "B-FOOD", "I-FOOD", "B-QUANTITY", "I-QUANTITY"]}
@@ -20,7 +20,7 @@
 {"tokens": ["kalori", "bakso", "berapa", "ya"], "labels": ["O", "O", "O", "O"]}
 {"tokens": ["sate", "ayam", "kalorinya", "berapa"], "labels": ["B-FOOD", "I-FOOD", "O", "O"]}
 {"tokens": ["berapa", "kandungan", "gizi", "tempe", "goreng"], "labels": ["O", "O", "O", "B-FOOD", "I-FOOD"]}
-{"tokens": ["kalorinya", "gado", "gado", "berapa", "sih"], "labels": ["O", "B-FOOD", "I-FOOD", "O", "O"]}
+{"tokens": ["kalorinya", "gado", "gado", "berapa", "sih"], "labels": ["O", "O", "O", "O", "O"]}
 {"tokens": ["mie", "ayam", "itu", "berapa", "kalori"], "labels": ["B-FOOD", "I-FOOD", "O", "O", "O"]}
 {"tokens": ["berapa", "kalori", "nasgor"], "labels": ["O", "O", "B-FOOD"]}
 {"tokens": ["ayam", "geprek", "berapa", "kalori", "bang"], "labels": ["O", "O", "O", "O", "O"]}
@@ -101,7 +101,7 @@
 {"tokens": ["siang", "ini", "makan", "gado-gado"], "labels": ["O", "O", "O", "O"]}
 {"tokens": ["udah", "sarapan", "roti", "bakar", "tadi"], "labels": ["O", "O", "B-FOOD", "I-FOOD", "O"]}
 {"tokens": ["gua", "makan", "nasi", "kuning", "pagi", "ini"], "labels": ["O", "O", "O", "O", "O", "O"]}
-{"tokens": ["tadi", "minum", "es", "teh", "manis"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["tadi", "minum", "es", "teh", "manis"], "labels": ["O", "O", "B-FOOD", "I-FOOD", "I-FOOD"]}
 {"tokens": ["abis", "makan", "burger", "sama", "kentang", "goreng"], "labels": ["O", "O", "B-FOOD", "I-FOOD", "I-FOOD", "I-FOOD"]}
 {"tokens": ["makan", "tempe", "goreng", "tiga", "potong"], "labels": ["O", "B-FOOD", "I-FOOD", "B-QUANTITY", "I-QUANTITY"]}
 {"tokens": ["gua", "abis", "lari", "30", "menit"], "labels": ["O", "O", "B-ACTIVITY", "B-DURATION", "I-DURATION"]}
@@ -151,10 +151,10 @@
 {"tokens": ["gizi", "nasi", "uduk", "gimana"], "labels": ["O", "O", "O", "O"]}
 {"tokens": ["es", "teh", "manis", "berapa", "kalori"], "labels": ["B-FOOD", "I-FOOD", "I-FOOD", "O", "O"]}
 {"tokens": ["berapa", "kalori", "gorengan", "satu"], "labels": ["O", "O", "B-FOOD", "I-FOOD"]}
-{"tokens": ["kalorinya", "pisang", "berapa"], "labels": ["O", "B-FOOD", "O"]}
+{"tokens": ["kalorinya", "pisang", "berapa"], "labels": ["O", "O", "O"]}
 {"tokens": ["sepiring", "gado-gado", "berapa", "kalori"], "labels": ["B-QUANTITY", "B-FOOD", "O", "O"]}
 {"tokens": ["berapa", "kalori", "roti", "tawar"], "labels": ["O", "O", "B-FOOD", "I-FOOD"]}
-{"tokens": ["kalori", "indomie", "satu", "bungkus"], "labels": ["O", "B-FOOD", "I-FOOD", "I-FOOD"]}
+{"tokens": ["kalori", "indomie", "satu", "bungkus"], "labels": ["O", "B-FOOD", "B-QUANTITY", "I-QUANTITY"]}
 {"tokens": ["berapa", "kalori", "susu", "segelas"], "labels": ["O", "O", "B-FOOD", "B-QUANTITY"]}
 {"tokens": ["kandungan", "kalori", "pecel", "lele"], "labels": ["O", "O", "B-FOOD", "I-FOOD"]}
 {"tokens": ["berapa", "kalori", "kentang", "goreng"], "labels": ["O", "O", "B-FOOD", "I-FOOD"]}
@@ -195,7 +195,7 @@
 {"tokens": ["target", "mau", "langsing"], "labels": ["O", "O", "B-GOAL"]}
 {"tokens": ["gua", "mau", "naik", "3", "kg"], "labels": ["O", "O", "B-GOAL", "B-WEIGHT", "I-WEIGHT"]}
 {"tokens": ["pengen", "berotot", "bulking"], "labels": ["O", "B-GOAL", "O"]}
-{"tokens": ["mau", "turunin", "10", "kg", "dalam", "3", "bulan"], "labels": ["O", "O", "B-TARGET_WEIGHT", "I-TARGET_WEIGHT", "O", "O", "O"]}
+{"tokens": ["mau", "turunin", "10", "kg", "dalam", "3", "bulan"], "labels": ["O", "O", "B-WEIGHT", "I-WEIGHT", "O", "O", "O"]}
 {"tokens": ["target", "berat", "badan", "62", "kg"], "labels": ["O", "O", "O", "B-WEIGHT", "I-WEIGHT"]}
 {"tokens": ["aku", "pengen", "cutting", "turun", "berat"], "labels": ["O", "O", "B-GOAL", "O", "O"]}
 {"tokens": ["mau", "nambah", "berat", "badan"], "labels": ["O", "O", "O", "O"]}
