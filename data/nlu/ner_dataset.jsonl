@@ -1,0 +1,274 @@
+{"tokens": ["gua", "abis", "makan", "nasgor", "2", "porsi"], "labels": ["O", "O", "O", "B-FOOD", "B-QUANTITY", "I-QUANTITY"]}
+{"tokens": ["tadi", "sarapan", "roti", "sama", "telur"], "labels": ["O", "O", "B-FOOD", "I-FOOD", "I-FOOD"]}
+{"tokens": ["barusan", "makan", "sate", "ayam", "10", "tusuk"], "labels": ["O", "O", "B-FOOD", "I-FOOD", "B-QUANTITY", "I-QUANTITY"]}
+{"tokens": ["udah", "makan", "siang", "nasi", "padang"], "labels": ["O", "O", "O", "B-FOOD", "I-FOOD"]}
+{"tokens": ["gw", "ngemil", "gorengan", "tadi", "sore"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["abis", "makan", "bakso", "semangkok"], "labels": ["O", "O", "B-FOOD", "B-QUANTITY"]}
+{"tokens": ["makan", "mie", "ayam", "satu", "porsi"], "labels": ["O", "B-FOOD", "I-FOOD", "B-QUANTITY", "I-QUANTITY"]}
+{"tokens": ["gua", "td", "makan", "ayam", "geprek"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["habis", "makan", "gado", "gado"], "labels": ["O", "O", "B-FOOD", "I-FOOD"]}
+{"tokens": ["nyemil", "keripik", "tadi"], "labels": ["O", "B-FOOD", "O"]}
+{"tokens": ["aku", "barusan", "makan", "soto", "ayam", "dua", "mangkok"], "labels": ["O", "O", "O", "B-FOOD", "I-FOOD", "B-QUANTITY", "I-QUANTITY"]}
+{"tokens": ["td", "malem", "gua", "makan", "indomie"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["sarapan", "bubur", "ayam", "tadi", "pagi"], "labels": ["O", "B-FOOD", "I-FOOD", "O", "O"]}
+{"tokens": ["gua", "makan", "rendang", "sama", "nasi"], "labels": ["O", "O", "B-FOOD", "I-FOOD", "I-FOOD"]}
+{"tokens": ["abis", "nyemil", "pisang", "goreng", "3", "potong"], "labels": ["O", "O", "B-FOOD", "I-FOOD", "B-QUANTITY", "I-QUANTITY"]}
+{"tokens": ["udah", "makan", "nasi", "uduk", "pagi", "ini"], "labels": ["O", "O", "O", "O", "O", "O"]}
+{"tokens": ["gw", "makan", "tempe", "goreng", "tadi"], "labels": ["O", "O", "B-FOOD", "I-FOOD", "O"]}
+{"tokens": ["nasi", "goreng", "berapa", "kalori", "?"], "labels": ["B-FOOD", "I-FOOD", "O", "O", "O"]}
+{"tokens": ["berapa", "kalori", "sepiring", "nasi", "padang"], "labels": ["O", "O", "B-QUANTITY", "B-FOOD", "I-FOOD"]}
+{"tokens": ["kalori", "bakso", "berapa", "ya"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["sate", "ayam", "kalorinya", "berapa"], "labels": ["B-FOOD", "I-FOOD", "O", "O"]}
+{"tokens": ["berapa", "kandungan", "gizi", "tempe", "goreng"], "labels": ["O", "O", "O", "B-FOOD", "I-FOOD"]}
+{"tokens": ["kalorinya", "gado", "gado", "berapa", "sih"], "labels": ["O", "B-FOOD", "I-FOOD", "O", "O"]}
+{"tokens": ["mie", "ayam", "itu", "berapa", "kalori"], "labels": ["B-FOOD", "I-FOOD", "O", "O", "O"]}
+{"tokens": ["berapa", "kalori", "nasgor"], "labels": ["O", "O", "B-FOOD"]}
+{"tokens": ["ayam", "geprek", "berapa", "kalori", "bang"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["kandungan", "protein", "telur", "berapa"], "labels": ["O", "B-FOOD", "I-FOOD", "O"]}
+{"tokens": ["berapa", "kalori", "satu", "porsi", "rendang"], "labels": ["O", "O", "B-QUANTITY", "I-QUANTITY", "B-FOOD"]}
+{"tokens": ["gua", "cowok", "umur", "25", "tinggi", "175", "berat", "70", "kg", "aktivitas", "sedang"], "labels": ["O", "B-GENDER", "O", "B-AGE", "O", "B-HEIGHT", "O", "B-WEIGHT", "I-WEIGHT", "O", "B-ACTIVITY_LEVEL"]}
+{"tokens": ["aku", "wanita", "30", "tahun"], "labels": ["O", "B-GENDER", "B-AGE", "I-AGE"]}
+{"tokens": ["saya", "pria", "tinggi", "168", "cm", "berat", "60", "kg"], "labels": ["O", "B-GENDER", "O", "B-HEIGHT", "I-HEIGHT", "O", "B-WEIGHT", "I-WEIGHT"]}
+{"tokens": ["gua", "cewek", "umur", "22", "tinggi", "160"], "labels": ["O", "B-GENDER", "O", "B-AGE", "O", "B-HEIGHT"]}
+{"tokens": ["berat", "badan", "gua", "80", "kg", "tinggi", "178"], "labels": ["O", "O", "O", "B-WEIGHT", "I-WEIGHT", "O", "B-HEIGHT"]}
+{"tokens": ["aku", "laki", "laki", "28", "tahun", "aktivitas", "berat"], "labels": ["O", "B-GENDER", "O", "B-AGE", "I-AGE", "O", "B-ACTIVITY_LEVEL"]}
+{"tokens": ["umur", "saya", "35", "berat", "75", "kg"], "labels": ["O", "O", "O", "O", "B-WEIGHT", "I-WEIGHT"]}
+{"tokens": ["gw", "cowo", "27", "taun", "tinggi", "172", "berat", "68"], "labels": ["O", "O", "O", "O", "O", "B-HEIGHT", "O", "B-WEIGHT"]}
+{"tokens": ["aku", "perempuan", "aktivitas", "ringan"], "labels": ["O", "B-GENDER", "O", "B-ACTIVITY_LEVEL"]}
+{"tokens": ["tinggi", "gua", "180", "cm", "berat", "85", "kg", "umur", "24"], "labels": ["O", "O", "B-HEIGHT", "I-HEIGHT", "O", "B-WEIGHT", "I-WEIGHT", "O", "B-AGE"]}
+{"tokens": ["saya", "wanita", "40", "tahun", "jarang", "olahraga"], "labels": ["O", "B-GENDER", "B-AGE", "I-AGE", "B-ACTIVITY_LEVEL", "O"]}
+{"tokens": ["gua", "mau", "cutting"], "labels": ["O", "O", "B-GOAL"]}
+{"tokens": ["target", "berat", "gua", "65", "kg"], "labels": ["O", "O", "O", "B-TARGET_WEIGHT", "I-TARGET_WEIGHT"]}
+{"tokens": ["pengen", "bulking", "dong"], "labels": ["O", "B-GOAL", "O"]}
+{"tokens": ["mau", "turun", "ke", "60", "kg"], "labels": ["O", "B-GOAL", "O", "B-TARGET_WEIGHT", "I-TARGET_WEIGHT"]}
+{"tokens": ["aku", "pengen", "naik", "berat", "ke", "70", "kg"], "labels": ["O", "O", "B-GOAL", "O", "O", "B-TARGET_WEIGHT", "I-TARGET_WEIGHT"]}
+{"tokens": ["tujuan", "gua", "diet", "turunin", "berat"], "labels": ["O", "O", "B-GOAL", "O", "O"]}
+{"tokens": ["mau", "nambah", "massa", "otot", "bulking"], "labels": ["O", "O", "O", "O", "B-GOAL"]}
+{"tokens": ["gua", "mau", "kurus", "targetnya", "55", "kg"], "labels": ["O", "O", "B-GOAL", "O", "B-TARGET_WEIGHT", "I-TARGET_WEIGHT"]}
+{"tokens": ["pengen", "gemuk", "mau", "naik", "berat"], "labels": ["O", "B-GOAL", "O", "O", "O"]}
+{"tokens": ["target", "gua", "jadi", "62", "kg"], "labels": ["O", "O", "O", "B-TARGET_WEIGHT", "I-TARGET_WEIGHT"]}
+{"tokens": ["mau", "defisit", "kalori", "buat", "cutting"], "labels": ["O", "B-GOAL", "O", "O", "O"]}
+{"tokens": ["progres", "gua", "gimana", "hari", "ini"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["sisa", "kalori", "gua", "berapa"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["udah", "berapa", "kalori", "hari", "ini"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["cek", "progres", "dong", "bang"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["berapa", "lagi", "sisa", "jatah", "kalori", "gua"], "labels": ["O", "O", "O", "O", "O", "O"]}
+{"tokens": ["rekap", "makan", "gua", "hari", "ini", "gimana"], "labels": ["O", "O", "O", "O", "O", "O"]}
+{"tokens": ["sejauh", "ini", "progresku", "gimana"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["udah", "sampe", "mana", "nih", "dietku"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["hari", "ini", "gua", "udah", "makan", "berapa", "kalori"], "labels": ["B-FOOD", "I-FOOD", "O", "O", "O", "O", "O"]}
+{"tokens": ["gimana", "perkembangan", "berat", "badan", "gua"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["enaknya", "makan", "apa", "buat", "diet"], "labels": ["O", "O", "O", "O", "B-GOAL"]}
+{"tokens": ["rekomendasi", "menu", "dong"], "labels": ["O", "O", "O"]}
+{"tokens": ["saranin", "makan", "apa", "buat", "bulking"], "labels": ["O", "O", "O", "O", "B-GOAL"]}
+{"tokens": ["menu", "sehat", "apa", "ya", "buat", "cutting"], "labels": ["O", "O", "O", "O", "O", "B-GOAL"]}
+{"tokens": ["sebaiknya", "gua", "makan", "apa"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["usul", "menu", "makan", "siang", "dong"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["bagusnya", "makan", "apa", "biar", "cepet", "turun"], "labels": ["O", "O", "O", "O", "O", "B-GOAL"]}
+{"tokens": ["mau", "makan", "apa", "yg", "tinggi", "protein"], "labels": ["O", "O", "O", "O", "O", "O"]}
+{"tokens": ["kasih", "rekomendasi", "makanan", "diet", "dong"], "labels": ["O", "O", "O", "B-GOAL", "O"]}
+{"tokens": ["menu", "apa", "yg", "cocok", "buat", "gua"], "labels": ["O", "O", "O", "O", "O", "O"]}
+{"tokens": ["bang", "gua", "lagi", "males", "banget"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["gua", "capek", "pengen", "nyerah"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["susah", "banget", "diet", "ini"], "labels": ["O", "O", "B-GOAL", "O"]}
+{"tokens": ["gua", "ngerasa", "gagal", "terus"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["males", "olahraga", "hari", "ini"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["udah", "gak", "semangat", "lagi", "nih"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["gua", "stress", "diet", "gak", "turun", "turun"], "labels": ["O", "O", "B-GOAL", "O", "O", "O"]}
+{"tokens": ["pengen", "give", "up", "aja", "rasanya"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["cape", "banget", "bang", "mau", "berhenti"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["butuh", "motivasi", "nih", "lagi", "down"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["bosen", "makan", "sehat", "terus"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["halo", "bang"], "labels": ["O", "O"]}
+{"tokens": ["kamu", "siapa", "sih"], "labels": ["O", "O", "O"]}
+{"tokens": ["makasih", "ya", "bang"], "labels": ["O", "O", "O"]}
+{"tokens": ["apa", "kabar"], "labels": ["O", "O"]}
+{"tokens": ["kamu", "bisa", "apa", "aja"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["oke", "sip"], "labels": ["O", "O"]}
+{"tokens": ["lucu", "juga", "kamu"], "labels": ["O", "O", "O"]}
+{"tokens": ["hari", "ini", "cuaca", "panas", "ya"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["gua", "mau", "cerita", "dong"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["selamat", "pagi"], "labels": ["O", "O"]}
+{"tokens": ["tadi", "siang", "aku", "makan", "nasi", "ayam"], "labels": ["O", "O", "O", "O", "B-FOOD", "I-FOOD"]}
+{"tokens": ["barusan", "sarapan", "nasi", "uduk"], "labels": ["O", "O", "B-FOOD", "I-FOOD"]}
+{"tokens": ["gua", "abis", "makan", "pecel", "lele"], "labels": ["O", "O", "O", "B-FOOD", "I-FOOD"]}
+{"tokens": ["abis", "nyantap", "mie", "goreng", "tadi"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["makan", "malam", "tadi", "ikan", "bakar"], "labels": ["O", "O", "O", "B-FOOD", "I-FOOD"]}
+{"tokens": ["aku", "ngemil", "martabak", "manis"], "labels": ["O", "O", "B-FOOD", "I-FOOD"]}
+{"tokens": ["tadi", "makan", "ketoprak", "seporsi"], "labels": ["O", "O", "B-FOOD", "B-QUANTITY"]}
+{"tokens": ["gw", "barusan", "makan", "capcay"], "labels": ["O", "O", "O", "B-FOOD"]}
+{"tokens": ["abis", "makan", "nasi", "goreng", "spesial"], "labels": ["O", "O", "B-FOOD", "I-FOOD", "I-FOOD"]}
+{"tokens": ["siang", "ini", "makan", "gado-gado"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["udah", "sarapan", "roti", "bakar", "tadi"], "labels": ["O", "O", "B-FOOD", "I-FOOD", "O"]}
+{"tokens": ["gua", "makan", "nasi", "kuning", "pagi", "ini"], "labels": ["O", "O", "O", "O", "O", "O"]}
+{"tokens": ["tadi", "minum", "es", "teh", "manis"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["abis", "makan", "burger", "sama", "kentang", "goreng"], "labels": ["O", "O", "B-FOOD", "I-FOOD", "I-FOOD", "I-FOOD"]}
+{"tokens": ["makan", "tempe", "goreng", "tiga", "potong"], "labels": ["O", "B-FOOD", "I-FOOD", "B-QUANTITY", "I-QUANTITY"]}
+{"tokens": ["gua", "abis", "lari", "30", "menit"], "labels": ["O", "O", "B-ACTIVITY", "B-DURATION", "I-DURATION"]}
+{"tokens": ["tadi", "olahraga", "gym", "1", "jam"], "labels": ["O", "O", "B-ACTIVITY", "B-DURATION", "I-DURATION"]}
+{"tokens": ["barusan", "renang", "setengah", "jam"], "labels": ["O", "B-ACTIVITY", "B-DURATION", "I-DURATION"]}
+{"tokens": ["abis", "futsal", "tadi", "sore"], "labels": ["O", "B-ACTIVITY", "O", "O"]}
+{"tokens": ["gw", "jogging", "tadi", "pagi", "45", "menit"], "labels": ["O", "B-ACTIVITY", "O", "O", "B-DURATION", "I-DURATION"]}
+{"tokens": ["habis", "angkat", "beban", "di", "gym"], "labels": ["O", "B-ACTIVITY", "I-ACTIVITY", "I-ACTIVITY", "I-ACTIVITY"]}
+{"tokens": ["tadi", "main", "badminton", "1", "jam"], "labels": ["O", "B-ACTIVITY", "I-ACTIVITY", "B-DURATION", "I-DURATION"]}
+{"tokens": ["abis", "senam", "aerobik", "30", "menit"], "labels": ["O", "B-ACTIVITY", "I-ACTIVITY", "B-DURATION", "I-DURATION"]}
+{"tokens": ["gua", "yoga", "tadi", "pagi"], "labels": ["O", "B-ACTIVITY", "O", "O"]}
+{"tokens": ["barusan", "gowes", "20", "km"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["abis", "lari", "pagi", "keliling", "komplek"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["tadi", "workout", "di", "rumah", "40", "menit"], "labels": ["O", "O", "B-ACTIVITY", "I-ACTIVITY", "B-DURATION", "I-DURATION"]}
+{"tokens": ["gw", "main", "basket", "2", "jam", "tadi"], "labels": ["O", "B-ACTIVITY", "I-ACTIVITY", "B-DURATION", "I-DURATION", "O"]}
+{"tokens": ["abis", "push", "up", "sama", "sit", "up"], "labels": ["O", "B-ACTIVITY", "I-ACTIVITY", "I-ACTIVITY", "I-ACTIVITY", "I-ACTIVITY"]}
+{"tokens": ["habis", "naik", "sepeda", "ke", "kantor"], "labels": ["O", "B-ACTIVITY", "I-ACTIVITY", "I-ACTIVITY", "I-ACTIVITY"]}
+{"tokens": ["tadi", "zumba", "1", "jam"], "labels": ["O", "B-ACTIVITY", "B-DURATION", "I-DURATION"]}
+{"tokens": ["gua", "abis", "hiit", "20", "menit"], "labels": ["O", "O", "B-ACTIVITY", "B-DURATION", "I-DURATION"]}
+{"tokens": ["barusan", "plank", "sama", "squat"], "labels": ["O", "B-ACTIVITY", "I-ACTIVITY", "I-ACTIVITY"]}
+{"tokens": ["abis", "mendaki", "tadi", "pagi"], "labels": ["O", "B-ACTIVITY", "O", "O"]}
+{"tokens": ["tadi", "lari", "di", "treadmill", "30", "menit"], "labels": ["O", "B-ACTIVITY", "I-ACTIVITY", "I-ACTIVITY", "B-DURATION", "I-DURATION"]}
+{"tokens": ["gw", "abis", "muay", "thai", "latihan"], "labels": ["O", "O", "B-ACTIVITY", "I-ACTIVITY", "O"]}
+{"tokens": ["habis", "berenang", "10", "lap"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["abis", "main", "bola", "sama", "temen"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["tadi", "olahraga", "lari", "5", "km"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["gua", "senam", "pagi", "tadi"], "labels": ["O", "B-ACTIVITY", "O", "O"]}
+{"tokens": ["abis", "skipping", "15", "menit"], "labels": ["O", "B-ACTIVITY", "B-DURATION", "I-DURATION"]}
+{"tokens": ["barusan", "latihan", "beban", "1", "jam"], "labels": ["O", "O", "B-ACTIVITY", "B-DURATION", "I-DURATION"]}
+{"tokens": ["tadi", "jalan", "cepat", "30", "menit"], "labels": ["O", "O", "O", "B-DURATION", "I-DURATION"]}
+{"tokens": ["gw", "abis", "fitness", "tadi", "malam"], "labels": ["O", "O", "B-ACTIVITY", "O", "O"]}
+{"tokens": ["habis", "pencak", "silat", "latihan", "tadi"], "labels": ["O", "B-ACTIVITY", "I-ACTIVITY", "O", "O"]}
+{"tokens": ["abis", "nge-gym", "90", "menit"], "labels": ["O", "B-ACTIVITY", "B-DURATION", "I-DURATION"]}
+{"tokens": ["tadi", "dayung", "40", "menit"], "labels": ["O", "O", "B-DURATION", "I-DURATION"]}
+{"tokens": ["gua", "abis", "pilates", "tadi"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["barusan", "tenis", "sama", "bos"], "labels": ["O", "B-ACTIVITY", "I-ACTIVITY", "I-ACTIVITY"]}
+{"tokens": ["abis", "jalan", "santai", "sore-sore"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["nasi", "goreng", "berapa", "kalori", "sih"], "labels": ["B-FOOD", "I-FOOD", "O", "O", "O"]}
+{"tokens": ["kalori", "sepiring", "nasi", "padang", "berapa"], "labels": ["O", "B-QUANTITY", "B-FOOD", "I-FOOD", "O"]}
+{"tokens": ["berapa", "kalori", "bakso", "semangkok"], "labels": ["O", "O", "B-FOOD", "B-QUANTITY"]}
+{"tokens": ["ayam", "geprek", "kalorinya", "berapa", "ya"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["kandungan", "gizi", "tempe", "goreng", "apa", "aja"], "labels": ["O", "O", "B-FOOD", "I-FOOD", "I-FOOD", "I-FOOD"]}
+{"tokens": ["berapa", "kalori", "dalam", "sate", "ayam"], "labels": ["O", "O", "B-FOOD", "I-FOOD", "I-FOOD"]}
+{"tokens": ["mie", "ayam", "berapa", "kalori"], "labels": ["B-FOOD", "I-FOOD", "O", "O"]}
+{"tokens": ["kalori", "martabak", "manis", "berapa"], "labels": ["O", "B-FOOD", "I-FOOD", "O"]}
+{"tokens": ["berapa", "protein", "di", "dada", "ayam"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["gizi", "nasi", "uduk", "gimana"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["es", "teh", "manis", "berapa", "kalori"], "labels": ["B-FOOD", "I-FOOD", "I-FOOD", "O", "O"]}
+{"tokens": ["berapa", "kalori", "gorengan", "satu"], "labels": ["O", "O", "B-FOOD", "I-FOOD"]}
+{"tokens": ["kalorinya", "pisang", "berapa"], "labels": ["O", "B-FOOD", "O"]}
+{"tokens": ["sepiring", "gado-gado", "berapa", "kalori"], "labels": ["B-QUANTITY", "B-FOOD", "O", "O"]}
+{"tokens": ["berapa", "kalori", "roti", "tawar"], "labels": ["O", "O", "B-FOOD", "I-FOOD"]}
+{"tokens": ["kalori", "indomie", "satu", "bungkus"], "labels": ["O", "B-FOOD", "I-FOOD", "I-FOOD"]}
+{"tokens": ["berapa", "kalori", "susu", "segelas"], "labels": ["O", "O", "B-FOOD", "B-QUANTITY"]}
+{"tokens": ["kandungan", "kalori", "pecel", "lele"], "labels": ["O", "O", "B-FOOD", "I-FOOD"]}
+{"tokens": ["berapa", "kalori", "kentang", "goreng"], "labels": ["O", "O", "B-FOOD", "I-FOOD"]}
+{"tokens": ["telur", "rebus", "berapa", "kalori"], "labels": ["B-FOOD", "I-FOOD", "O", "O"]}
+{"tokens": ["aku", "cowok", "umur", "22", "tinggi", "170", "berat", "65"], "labels": ["O", "B-GENDER", "O", "B-AGE", "O", "B-HEIGHT", "O", "B-WEIGHT"]}
+{"tokens": ["gua", "cewek", "28", "tahun", "tinggi", "158"], "labels": ["O", "B-GENDER", "B-AGE", "I-AGE", "O", "B-HEIGHT"]}
+{"tokens": ["berat", "badan", "aku", "80", "kg", "tinggi", "175"], "labels": ["O", "O", "O", "B-WEIGHT", "I-WEIGHT", "O", "B-HEIGHT"]}
+{"tokens": ["umur", "gue", "30", "tahun", "berat", "90"], "labels": ["O", "O", "B-AGE", "I-AGE", "O", "B-WEIGHT"]}
+{"tokens": ["saya", "pria", "tinggi", "168", "berat", "72"], "labels": ["O", "B-GENDER", "O", "B-HEIGHT", "O", "B-WEIGHT"]}
+{"tokens": ["aku", "perempuan", "umur", "24"], "labels": ["O", "B-GENDER", "O", "B-AGE"]}
+{"tokens": ["tinggi", "gua", "180", "berat", "78", "kg"], "labels": ["O", "O", "O", "O", "B-WEIGHT", "I-WEIGHT"]}
+{"tokens": ["gw", "laki-laki", "26", "tahun"], "labels": ["O", "B-GENDER", "B-AGE", "I-AGE"]}
+{"tokens": ["berat", "aku", "55", "kg", "umur", "21"], "labels": ["O", "O", "B-WEIGHT", "I-WEIGHT", "O", "B-AGE"]}
+{"tokens": ["cewek", "nih", "umur", "19", "tinggi", "160"], "labels": ["B-GENDER", "O", "O", "B-AGE", "O", "B-HEIGHT"]}
+{"tokens": ["gua", "25", "tahun", "tinggi", "173", "cm"], "labels": ["O", "B-AGE", "I-AGE", "O", "B-HEIGHT", "I-HEIGHT"]}
+{"tokens": ["aktivitas", "gua", "sedang", "kerja", "kantoran"], "labels": ["O", "O", "B-ACTIVITY_LEVEL", "O", "O"]}
+{"tokens": ["aku", "jarang", "olahraga", "aktivitas", "ringan"], "labels": ["O", "B-ACTIVITY_LEVEL", "O", "O", "O"]}
+{"tokens": ["gue", "aktif", "banget", "tiap", "hari"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["berat", "badanku", "68", "tinggi", "165"], "labels": ["O", "O", "O", "O", "B-HEIGHT"]}
+{"tokens": ["pria", "umur", "35", "berat", "85", "kg", "tinggi", "178"], "labels": ["B-GENDER", "O", "B-AGE", "O", "B-WEIGHT", "I-WEIGHT", "O", "B-HEIGHT"]}
+{"tokens": ["aku", "mager", "banget", "jarang", "gerak"], "labels": ["O", "B-ACTIVITY_LEVEL", "O", "O", "O"]}
+{"tokens": ["tinggi", "155", "berat", "50", "umur", "20"], "labels": ["O", "B-HEIGHT", "O", "B-WEIGHT", "O", "B-AGE"]}
+{"tokens": ["gua", "cowok", "berat", "70", "aktivitas", "berat"], "labels": ["O", "B-GENDER", "B-ACTIVITY_LEVEL", "B-WEIGHT", "O", "O"]}
+{"tokens": ["usia", "saya", "40", "tinggi", "170", "berat", "75"], "labels": ["O", "O", "O", "O", "B-HEIGHT", "O", "B-WEIGHT"]}
+{"tokens": ["gua", "mau", "turun", "5", "kg"], "labels": ["O", "O", "B-GOAL", "B-WEIGHT", "I-WEIGHT"]}
+{"tokens": ["pengen", "bulking", "naikin", "massa", "otot"], "labels": ["O", "B-GOAL", "O", "O", "O"]}
+{"tokens": ["target", "berat", "aku", "60", "kg"], "labels": ["O", "O", "O", "B-TARGET_WEIGHT", "I-TARGET_WEIGHT"]}
+{"tokens": ["mau", "cutting", "nih", "bulan", "ini"], "labels": ["O", "B-GOAL", "O", "O", "O"]}
+{"tokens": ["pengen", "kurusan", "lagi"], "labels": ["O", "O", "O"]}
+{"tokens": ["aku", "mau", "naik", "berat", "ke", "70"], "labels": ["O", "O", "B-GOAL", "O", "O", "O"]}
+{"tokens": ["target", "gua", "55", "kg", "dari", "65"], "labels": ["O", "O", "B-TARGET_WEIGHT", "I-TARGET_WEIGHT", "O", "O"]}
+{"tokens": ["mau", "diet", "turunin", "berat"], "labels": ["O", "B-GOAL", "O", "O"]}
+{"tokens": ["pengen", "gemukin", "badan"], "labels": ["O", "O", "O"]}
+{"tokens": ["gw", "mau", "defisit", "kalori"], "labels": ["O", "O", "B-GOAL", "O"]}
+{"tokens": ["tujuan", "aku", "nurunin", "lemak", "perut"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["mau", "surplus", "buat", "naik", "massa"], "labels": ["O", "B-GOAL", "O", "O", "O"]}
+{"tokens": ["pengen", "berat", "ideal", "58", "kg"], "labels": ["O", "O", "O", "B-WEIGHT", "I-WEIGHT"]}
+{"tokens": ["target", "mau", "langsing"], "labels": ["O", "O", "B-GOAL"]}
+{"tokens": ["gua", "mau", "naik", "3", "kg"], "labels": ["O", "O", "B-GOAL", "B-WEIGHT", "I-WEIGHT"]}
+{"tokens": ["pengen", "berotot", "bulking"], "labels": ["O", "B-GOAL", "O"]}
+{"tokens": ["mau", "turunin", "10", "kg", "dalam", "3", "bulan"], "labels": ["O", "O", "B-TARGET_WEIGHT", "I-TARGET_WEIGHT", "O", "O", "O"]}
+{"tokens": ["target", "berat", "badan", "62", "kg"], "labels": ["O", "O", "O", "B-WEIGHT", "I-WEIGHT"]}
+{"tokens": ["aku", "pengen", "cutting", "turun", "berat"], "labels": ["O", "O", "B-GOAL", "O", "O"]}
+{"tokens": ["mau", "nambah", "berat", "badan"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["udah", "berapa", "kalori", "gua", "hari", "ini"], "labels": ["O", "O", "O", "O", "O", "O"]}
+{"tokens": ["sisa", "jatah", "kalori", "aku", "berapa"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["cek", "dong", "progress", "diet", "gua"], "labels": ["O", "O", "O", "B-GOAL", "O"]}
+{"tokens": ["berat", "gua", "udah", "turun", "belum"], "labels": ["O", "O", "O", "B-GOAL", "O"]}
+{"tokens": ["sejauh", "ini", "gimana", "perkembangan"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["rekap", "makan", "gua", "hari", "ini", "dong"], "labels": ["O", "O", "O", "O", "O", "O"]}
+{"tokens": ["udah", "sampe", "mana", "target", "gua"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["sisa", "kalori", "gua", "tinggal", "berapa"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["gimana", "progress", "minggu", "ini"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["aku", "udah", "defisit", "berapa"], "labels": ["O", "O", "B-GOAL", "O"]}
+{"tokens": ["cek", "perkembangan", "berat", "badan"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["hari", "ini", "udah", "makan", "berapa", "kalori"], "labels": ["O", "O", "O", "O", "O", "O"]}
+{"tokens": ["berapa", "lagi", "ke", "target", "gua"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["progress", "penurunan", "berat", "gimana"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["udah", "berapa", "persen", "ke", "target"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["rekap", "kalori", "hari", "ini", "gimana"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["gua", "masih", "on", "track", "ga"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["estimasi", "berat", "gua", "sekarang", "berapa"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["cek", "status", "diet", "aku"], "labels": ["O", "O", "B-GOAL", "O"]}
+{"tokens": ["rekomendasi", "menu", "sarapan", "dong"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["saranin", "makanan", "rendah", "kalori"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["menu", "apa", "yang", "bagus", "buat", "bulking"], "labels": ["O", "O", "O", "O", "O", "B-GOAL"]}
+{"tokens": ["mau", "makan", "apa", "ya", "biar", "sehat"], "labels": ["O", "O", "O", "O", "O", "O"]}
+{"tokens": ["kasih", "saran", "makanan", "tinggi", "protein"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["rekomendasiin", "cemilan", "sehat"], "labels": ["O", "O", "O"]}
+{"tokens": ["menu", "diet", "buat", "malam", "apa"], "labels": ["O", "B-GOAL", "O", "O", "O"]}
+{"tokens": ["makan", "apa", "yang", "cocok", "buat", "cutting"], "labels": ["O", "O", "O", "O", "O", "B-GOAL"]}
+{"tokens": ["saran", "menu", "buat", "naik", "massa"], "labels": ["O", "O", "O", "B-GOAL", "O"]}
+{"tokens": ["bagusnya", "makan", "apa", "abis", "olahraga"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["kasih", "ide", "menu", "makan", "dong"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["mau", "menu", "murah", "tapi", "bergizi"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["rekomendasi", "makanan", "buat", "sarapan"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["enaknya", "sarapan", "apa", "ya"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["saranin", "lauk", "sehat", "dong"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["menu", "apa", "yang", "mengenyangkan", "tapi", "rendah", "kalori"], "labels": ["O", "O", "O", "O", "O", "O", "O"]}
+{"tokens": ["usulin", "makanan", "buat", "diet", "gua"], "labels": ["O", "O", "O", "B-GOAL", "O"]}
+{"tokens": ["gua", "capek", "banget", "pengen", "berhenti", "diet"], "labels": ["O", "O", "O", "O", "O", "B-GOAL"]}
+{"tokens": ["susah", "banget", "nurunin", "berat"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["aku", "ngerasa", "gagal", "terus"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["pengen", "nyerah", "aja", "nih"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["gabisa", "nahan", "laper", "terus"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["diet", "gua", "gak", "ada", "hasilnya"], "labels": ["B-GOAL", "O", "O", "O", "O"]}
+{"tokens": ["bosen", "makan", "sehat", "mulu"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["stress", "banget", "mikirin", "berat", "badan"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["gua", "lemes", "gamau", "ngapa-ngapain"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["berat", "banget", "jalanin", "ini"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["putus", "asa", "sama", "badan", "gua"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["kayaknya", "gua", "gabisa", "deh"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["cape", "mental", "gua"], "labels": ["O", "O", "O"]}
+{"tokens": ["gamau", "olahraga", "males", "banget"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["aku", "butuh", "semangat", "nih"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["motivasi", "dong", "biar", "ga", "nyerah"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["ngerasa", "berat", "badan", "naik", "terus"], "labels": ["O", "O", "O", "B-GOAL", "O"]}
+{"tokens": ["sedih", "liat", "timbangan"], "labels": ["O", "O", "O"]}
+{"tokens": ["pengen", "makan", "junk", "food", "terus"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["halo", "bang", "apa", "kabar"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["lagi", "ngapain", "nih"], "labels": ["O", "O", "O"]}
+{"tokens": ["hari", "ini", "cuaca", "gimana", "ya"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["makasih", "ya", "infonya"], "labels": ["O", "O", "O"]}
+{"tokens": ["oke", "sip", "mantap"], "labels": ["O", "O", "O"]}
+{"tokens": ["wkwk", "lucu", "juga"], "labels": ["O", "O", "O"]}
+{"tokens": ["besok", "libur", "ga", "ya"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["bot", "ini", "bisa", "apa", "aja"], "labels": ["O", "O", "O", "O", "O"]}
+{"tokens": ["test", "test"], "labels": ["O", "O"]}
+{"tokens": ["kamu", "pinter", "juga", "ya"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["boleh", "nanya-nanya", "ga"], "labels": ["O", "O", "O"]}
+{"tokens": ["gimana", "caranya", "pake", "ini"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["oh", "gitu", "ya", "oke"], "labels": ["O", "O", "O", "O"]}
+{"tokens": ["hmm", "menarik"], "labels": ["O", "O"]}
+{"tokens": ["lagi", "sibuk", "ga"], "labels": ["O", "O", "O"]}
+{"tokens": ["namamu", "siapa"], "labels": ["O", "O"]}
+{"tokens": ["aku", "bingung", "nih"], "labels": ["O", "O", "O"]}
+{"tokens": ["terima", "kasih", "banyak"], "labels": ["O", "O", "O"]}
