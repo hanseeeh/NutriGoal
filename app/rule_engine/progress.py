@@ -1,15 +1,12 @@
-"""Estimasi waktu & progress berat (rule-based). Dasar: 1 kg lemak ~ 7700 kkal."""
+# Progress Tracker
 
 from __future__ import annotations
-
 from app.core.models import EstimasiWaktu, Goal, Progress
 from app.rule_engine.calculator import DEFISIT_CUTTING, SURPLUS_BULKING
 
 KKAL_PER_KG = 7700
 
-
 def estimasi_waktu(berat: float, target_berat: float, goal: Goal) -> EstimasiWaktu:
-    """Perkiraan lama mencapai target: laju/minggu = (perubahan harian x 7) / 7700."""
     selisih = abs(berat - target_berat)
     kalori_harian = DEFISIT_CUTTING if goal == Goal.CUTTING else SURPLUS_BULKING
     laju = (kalori_harian * 7) / KKAL_PER_KG
@@ -21,9 +18,7 @@ def estimasi_waktu(berat: float, target_berat: float, goal: Goal) -> EstimasiWak
 
 
 def estimasi_berat_sekarang(berat_awal: float, akumulasi_selisih_kkal: float) -> float:
-    """Selisih kkal positif = defisit (berat turun), negatif = surplus (naik)."""
     return berat_awal - akumulasi_selisih_kkal / KKAL_PER_KG
-
 
 def hitung_progress(berat_awal: float, target_berat: float,
                     akumulasi_selisih_kkal: float) -> Progress:

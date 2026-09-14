@@ -1,14 +1,11 @@
-"""Guardrail dua arah: tolak defisit/surplus ekstrem. Keputusan rule-based."""
+#Guardrail
 
 from __future__ import annotations
-
 from dataclasses import dataclass
-
 from app.core.models import Goal, Profile
 from app.rule_engine.calculator import hitung_bmr, hitung_tdee
 
-BATAS_SURPLUS_BULKING = 900  # batas surplus di atas TDEE
-
+BATAS_SURPLUS_BULKING = 900 
 
 @dataclass
 class HasilGuardrail:
@@ -17,9 +14,7 @@ class HasilGuardrail:
     batas_bawah: float | None = None
     batas_atas: float | None = None
 
-
 def periksa_asupan(profile: Profile, goal: Goal, asupan_kalori: float) -> HasilGuardrail:
-    """Cek apakah rencana asupan harian masih di rentang aman."""
     bmr = round(hitung_bmr(profile), 1)
     tdee = round(hitung_tdee(profile), 1)
 
