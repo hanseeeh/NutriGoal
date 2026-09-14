@@ -1,5 +1,7 @@
-"""Bangun food_db.csv dari TKPI (PDF) + dataset masakan (JSON). Semua per 100 g,
-divalidasi cek energi Atwater. Jalankan: python scripts\\build_food_db.py"""
+"""Bangun food_db.csv dari 4 sumber: TKPI (PDF), resep Mendeley (JSON),
+nilaigizi.com (CSV Kaggle), dan makanan umum kurasi (CSV). Semua dinormalisasi
+ke per 100 g & divalidasi cek energi Atwater, lalu digabung (dedup per nama,
+sumber tepercaya menang). Jalankan: python scripts\\build_food_db.py"""
 
 import csv
 import json
@@ -11,9 +13,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from pypdf import PdfReader
 
-PDF = Path("data/raw/TKPI_2017.pdf")
-JSON_RESEP = Path("data/raw/data_updated_sampai_1400.json")
-OUT = Path("data/processed/food_db.csv")
+from app.planner.kategori import kategori_makanan
+
+ROOT = Path(__file__).resolve().parents[1]
+PDF = ROOT / "data/raw/TKPI_2017.pdf"
+JSON_RESEP = ROOT / "data/raw/data_updated_sampai_1400.json"
+OUT = ROOT / "data/processed/food_db.csv"
 
 NUM_RE = re.compile(r"^\d+(?:[.,]\d+)?$")
 
@@ -111,21 +116,73 @@ def ekstrak_resep() -> list[dict]:
     return hasil
 
 
+JSON_UMUM = ROOT / "data/raw/makanan_umum.csv"
+
+
+def ekstrak_umum() -> list[dict]:
+    """Daftar makanan umum Indonesia (nilai gizi rujukan per 100 g)."""
+    if not JSON_UMUM.exists():
+        return []
+    hasil = []
+    for row in csv.DictReader(open(JSON_UMUM, encoding="utf-8")):
+        hasil.append({"nama": row["nama"].strip().lower(),
+                      "kalori": _num(row["kalori"]), "protein_g": _num(row["protein_g"]),
+                      "lemak_g": _num(row["lemak_g"]), "karbo_g": _num(row["karbo_g"]),
+                      "alergen": (row.get("alergen") or "").strip(), "sumber": "umum",
+                      "porsi_gram": _num(row.get("porsi_gram")) or 100})
+    return hasil
+
+
+# ---- Sumber 4: nilaigizi.com (Kaggle) -> makanan & produk ber-label gizi ----
+CSV_GIZI = ROOT / "data/raw/nilai-gizi.csv"
+
+
+def ekstrak_nilaigizi() -> list[dict]:
+    """Data gizi nilaigizi.com (per 100 g). Divalidasi Atwater untuk membuang
+    baris produk kemasan yang angkanya tak konsisten (mis. energi per takaran)."""
+    if not CSV_GIZI.exists():
+        return []
+    hasil, seen = [], set()
+    for row in csv.DictReader(open(CSV_GIZI, encoding="utf-8")):
+        nama = re.sub(r"\s+", " ", str(row.get("name", "")).strip()).lower()
+        e = _num(row.get("energy_kcal"))
+        p, l, k = (_num(row.get(x)) for x in ("protein_g", "fat_g", "carbohydrate_g"))
+        if not nama or nama in seen or not _valid_energi(e, p, l, k):
+            continue
+        seen.add(nama)
+        tags = {tag for kata, tag in ALERGEN_KATA.items() if kata in nama}
+        hasil.append({"nama": nama, "kalori": round(e, 1), "protein_g": round(p, 1),
+                      "lemak_g": round(l, 1), "karbo_g": round(k, 1),
+                      "alergen": ";".join(sorted(tags)), "sumber": "nilaigizi",
+                      "porsi_gram": 100})
+    return hasil
+
+
 def main() -> None:
-    tkpi, masakan = ekstrak_tkpi(), ekstrak_resep()
-    gabung = {r["nama"]: r for r in tkpi + masakan}  # nama sama -> masakan menang
+    for _f in (PDF, JSON_RESEP):
+        if not _f.exists():
+            raise SystemExit(f"File mentah tak ada: {_f}. Unduh dulu (lihat scripts/README.md).")
+    tkpi, masakan, umum = ekstrak_tkpi(), ekstrak_resep(), ekstrak_umum()
+    nilaigizi = ekstrak_nilaigizi()
+    # Prioritas (nama sama -> yang belakangan menang): nilaigizi (scrape, paling
+    # rendah) < tkpi (resmi) < masakan (Mendeley) < umum (kurasi per-porsi).
+    # nilaigizi hanya mengisi makanan yang BELUM ada di sumber tepercaya.
+    gabung = {r["nama"]: r for r in nilaigizi + tkpi + masakan + umum}
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["nama", "kalori", "protein_g", "lemak_g", "karbo_g", "alergen", "sumber"])
+        w.writerow(["nama", "kalori", "protein_g", "lemak_g", "karbo_g", "alergen", "sumber", "porsi_gram", "kategori"])
         for r in gabung.values():
+            # kategori Gizi Seimbang (pokok/protein_*/sayur/buah/lain) -> dipakai planner
             w.writerow([r["nama"], r["kalori"], r["protein_g"], r["lemak_g"],
-                        r["karbo_g"], r["alergen"], r["sumber"]])
+                        r["karbo_g"], r["alergen"], r["sumber"], r.get("porsi_gram", 100),
+                        kategori_makanan(r["nama"])])
 
-    n_t = sum(1 for r in gabung.values() if r["sumber"] == "tkpi")
-    print(f"TKPI {len(tkpi)} + Masakan {len(masakan)} -> food_db.csv: {len(gabung)} "
-          f"(tkpi {n_t} + masakan {len(gabung) - n_t})")
+    sumber = ("nilaigizi", "tkpi", "masakan", "umum")
+    n = {s: sum(1 for r in gabung.values() if r["sumber"] == s) for s in sumber}
+    print(f"nilaigizi {len(nilaigizi)} + TKPI {len(tkpi)} + Masakan {len(masakan)} + Umum {len(umum)} -> "
+          f"food_db.csv: {len(gabung)} " + "(" + ", ".join(f"{s} {n[s]}" for s in sumber) + ")")
 
 
 if __name__ == "__main__":

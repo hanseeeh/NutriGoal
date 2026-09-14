@@ -2,8 +2,9 @@ import csv
 import re
 from pathlib import Path
 
-SQL = Path("data/raw/compendium_2011.sql")
-OUT = Path("data/processed/met.csv")
+ROOT = Path(__file__).resolve().parents[1]
+SQL = ROOT / "data/raw/compendium_2011.sql"
+OUT = ROOT / "data/processed/met.csv"
 
 # category_id -> nama kategori (Indonesia).
 KATEGORI_ID = {
@@ -19,6 +20,8 @@ KATEGORI_ID = {
 BARIS_RE = re.compile(r"\('(\d+)',([\d.]+|NULL),(\d+),'((?:[^'\\]|\\.)*)'\)")
 
 def main() -> None:
+    if not SQL.exists():
+        raise SystemExit(f"File mentah tak ada: {SQL}. Unduh dulu (lihat scripts/README.md).")
     teks = SQL.read_text(encoding="utf-8", errors="replace")
     rows, seen = [], set()
     for kode, met, kat, deskripsi in BARIS_RE.findall(teks):
