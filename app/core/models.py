@@ -60,8 +60,9 @@ class Makanan:
     lemak_g: float
     karbo_g: float
     alergen: list[str] = field(default_factory=list)
-    sumber: str = ""           # asal usul data makanan
-    porsi_gram: float = 100.0  # berat 1 porsi (gram); default 100 (bahan)
+    sumber: str = "" 
+    porsi_gram: float = 100.0 
+    kategori: str = "" 
 
 # Data Olahraga (MET)
 @dataclass
@@ -174,7 +175,7 @@ class ItemMakan:
 
 @dataclass
 class SlotMakan:
-    nama: str                 # "Sarapan", "Snack pagi", dst
+    nama: str                 
     target_kalori: float
     items: list[ItemMakan]
     total_kalori: float
