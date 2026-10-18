@@ -1,0 +1,103 @@
+"""Lapisan penyimpanan (Supabase) — satu-satunya tempat query basis data.
+
+Dipisah dari API supaya logika bisnis (Sesi) tidak tahu-menahu soal DB, dan
+backend tetap bisa dites dengan mengganti lapisan ini.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from typing import Any
+
+from app.db.supabase_client import get_supabase
+
+
+# ------------------------------------------------------------- pengguna
+def buat_pengguna(data: dict[str, Any]) -> str:
+    """Simpan profil + hasil rule engine. Kembalikan id (uuid)."""
+    hasil = get_supabase().table("pengguna").insert(data).execute()
+    return hasil.data[0]["id"]
+
+
+def ambil_pengguna(pengguna_id: str) -> dict | None:
+    hasil = (get_supabase().table("pengguna")
+             .select("*").eq("id", pengguna_id).limit(1).execute())
+    return hasil.data[0] if hasil.data else None
+
+
+def ubah_pengguna(pengguna_id: str, data: dict[str, Any]) -> None:
+    get_supabase().table("pengguna").update(data).eq("id", pengguna_id).execute()
+
+
+# -------------------------------------------------------------- catatan
+def simpan_makan(pengguna_id: str, nama: str, porsi: float, kalori: float,
+                 tanggal: date | None = None) -> None:
+    get_supabase().table("catatan_makan").insert({
+        "pengguna_id": pengguna_id, "nama": nama, "porsi": porsi,
+        "kalori": kalori, "tanggal": str(tanggal or date.today()),
+    }).execute()
+
+
+def simpan_olahraga(pengguna_id: str, nama: str, jam: float, kalori: float,
+                    tanggal: date | None = None) -> None:
+    get_supabase().table("catatan_olahraga").insert({
+        "pengguna_id": pengguna_id, "nama": nama, "durasi_jam": jam,
+        "kalori": kalori, "tanggal": str(tanggal or date.today()),
+    }).execute()
+
+
+def catatan_hari(pengguna_id: str, tanggal: date | None = None) -> tuple[list, list]:
+    """(catatan_makan, catatan_olahraga) untuk satu hari — dipakai memulihkan
+    state sesi setelah server restart."""
+    hari = str(tanggal or date.today())
+    sb = get_supabase()
+    makan = (sb.table("catatan_makan").select("*")
+             .eq("pengguna_id", pengguna_id).eq("tanggal", hari)
+             .order("dicatat_pada").execute().data)
+    olahraga = (sb.table("catatan_olahraga").select("*")
+                .eq("pengguna_id", pengguna_id).eq("tanggal", hari)
+                .order("dicatat_pada").execute().data)
+    return makan, olahraga
+
+
+def hapus_makan_terakhir(pengguna_id: str, tanggal: date | None = None) -> None:
+    """Dipakai saat pengguna mengetik 'batal' (undo)."""
+    hari = str(tanggal or date.today())
+    sb = get_supabase()
+    baris = (sb.table("catatan_makan").select("id")
+             .eq("pengguna_id", pengguna_id).eq("tanggal", hari)
+             .order("dicatat_pada", desc=True).limit(1).execute().data)
+    if baris:
+        sb.table("catatan_makan").delete().eq("id", baris[0]["id"]).execute()
+
+
+# ----------------------------------------------------------- percakapan
+def simpan_percakapan(pengguna_id: str, peran: str, teks: str) -> None:
+    get_supabase().table("percakapan").insert({
+        "pengguna_id": pengguna_id, "peran": peran, "teks": teks,
+    }).execute()
+
+
+def ambil_percakapan(pengguna_id: str, batas: int = 50) -> list[dict]:
+    hasil = (get_supabase().table("percakapan").select("peran, teks, waktu")
+             .eq("pengguna_id", pengguna_id).order("waktu").limit(batas).execute())
+    return hasil.data
+
+
+# -------------------------------------------------------- riwayat harian
+def simpan_riwayat(pengguna_id: str, tanggal: date, total_makan: float,
+                   total_olahraga: float, target_kalori: float | None) -> None:
+    net = total_makan - total_olahraga
+    get_supabase().table("riwayat_harian").upsert({
+        "pengguna_id": pengguna_id, "tanggal": str(tanggal),
+        "total_makan": total_makan, "total_olahraga": total_olahraga,
+        "net_kalori": net, "target_kalori": target_kalori,
+        "selisih": (target_kalori - net) if target_kalori else None,
+    }, on_conflict="pengguna_id,tanggal").execute()
+
+
+def ambil_riwayat(pengguna_id: str, batas: int = 30) -> list[dict]:
+    hasil = (get_supabase().table("riwayat_harian").select("*")
+             .eq("pengguna_id", pengguna_id)
+             .order("tanggal", desc=True).limit(batas).execute())
+    return list(reversed(hasil.data))
