@@ -123,3 +123,24 @@ def test_lapor_olahraga_normal_end_to_end(sesi):
     sesi.total_kalori_hari_ini = 2500.0        # sudah kelebihan (skenario 1)
     balasan = sesi.pesan("gua abis lari 1 jam")      # 8.3 x 70 x 1 = 581
     assert "581" in balasan                     # kalori terbakar disebut
+
+
+# --- Lapisan fuzzy: toleransi typo pada nama olahraga ---
+
+@pytest.mark.parametrize("typo, kode_benar", [
+    ("joggning", "jogging"),      # huruf tertukar di tengah
+    ("joging", "jogging"),        # huruf hilang
+    ("brenang", "berenang"),      # huruf hilang
+    ("sepedah", "sepeda"),        # huruf tambahan
+    ("angkat bebam", "angkat beban"),   # typo pada alias multi-kata
+])
+def test_fuzzy_memperbaiki_typo(typo, kode_benar):
+    m = OlahragaMatcher()
+    assert m.cari(typo) is not None
+    assert m.cari(typo).kode == m.cari(kode_benar).kode
+
+
+@pytest.mark.parametrize("bukan_olahraga", ["senang", "makan", "tidur"])
+def test_fuzzy_tidak_asal_cocok(bukan_olahraga):
+    """Ambang 0.85 menjaga kata mirip tapi bukan olahraga tetap ditolak."""
+    assert OlahragaMatcher().cari(bukan_olahraga) is None

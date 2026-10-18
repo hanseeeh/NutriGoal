@@ -65,7 +65,7 @@ PRODUK: list[tuple[str, re.Pattern]] = [
     ("bumbu_pelengkap", rx([
         r"bumbu", r"kecap", r"penyedap", r"kaldu", r"royco", r"masako",
         r"bamboe", r"saori", r"kokita", r"maggi", r"bango", r"sasa",
-        r"magic lezat", r"selera pedas", r"terasi", r"petis",
+        r"magic lezat", r"selera pedas", r"terasi", r"petis", r"kewpie",
         r"mayonnaise", r"mayones", r"margarin", r"margarine", r"mentega",
     ])),
     ("makanan_siap_saji", rx([
@@ -113,6 +113,18 @@ HIDANGAN = rx([
     r"mi goreng", r"mie goreng", r"capcay", r"cap cay", r"asam padeh",
     r"masak santan", r"masak padang", r"masak lemak", r"masak kuning",
     r"masak habang", r"masak saus", r"gorengan", r"sayur sop",
+    # Metode masak -> menandai makanan SUDAH DIOLAH, bukan bahan mentah.
+    # ("ayam bakar", "tahu bacem", "ikan asap" tadinya salah dibaca 'bahan'.)
+    r"bakar", r"bacem", r"panggang", r"kukus", r"rebus", r"goreng",
+    r"asap", r"sangrai", r"tumis",
+    # Hidangan bernama sederhana yang tak memuat kata hidangan di atas.
+    r"nasi ayam", r"nasi uduk", r"nasi kuning", r"nasi campur",
+    r"nasi liwet", r"nasi kebuli", r"nasi padang", r"nasi rames",
+    r"mie ayam", r"mi ayam", r"bubur ayam", r"bubur kacang",
+    r"mie bakso", r"mi bakso", r"lontong sayur", r"ketoprak",
+    # Cara penyajian khas Indonesia (penanda hidangan, bukan bahan).
+    r"geprek", r"kremes", r"penyet", r"dadar", r"cah", r"pais",
+    r"gepuk", r"empal", r"bistik", r"sambal goreng", r"acar",
 ])
 
 # ===========================================================================

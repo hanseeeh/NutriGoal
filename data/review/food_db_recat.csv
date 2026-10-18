@@ -23,7 +23,7 @@ outback steackhouse slow roasted prime rib,700.0,46.0,57.0,0.0,,nilaigizi,100,ma
 es krim diamond vanilla,110.0,2.0,6.0,12.0,,nilaigizi,100,kudapan,lain,produk_kemasan
 "genjer, segar",35.0,1.7,0.2,7.7,,tkpi,100,sayur,sayur,bahan
 "taoge kacang kedelai, segar",76.0,9.0,2.6,6.4,,tkpi,100,protein_nabati,protein_nabati,bahan
-renggi goreng,471.0,4.7,21.8,64.1,,tkpi,100,kudapan,lain,bahan
+renggi goreng,471.0,4.7,21.8,64.1,,tkpi,100,kudapan,lain,hidangan
 saus char siu (chinese bbq),60.0,0.0,0.0,14.0,,nilaigizi,100,bumbu_pelengkap,lain,bahan
 "daun kedongdong, segar",59.0,3.5,0.3,13.4,,nilaigizi,100,sayur,sayur,bahan
 semur jengkol,163.9,4.6,12.9,7.3,kedelai,masakan,100,protein_nabati,sayur,hidangan
@@ -78,7 +78,7 @@ mr. bread roti tawar gandum,199.0,7.0,3.0,36.0,gluten,nilaigizi,100,pokok,pokok,
 wingko babat,355.0,3.2,15.1,51.4,,tkpi,100,protein_hewani,lain,bahan
 "daun kecipir, segar",52.0,5.0,0.5,8.5,,tkpi,100,buah,buah,bahan
 frisian flag french vanilla low fat,110.0,7.0,2.5,16.0,,nilaigizi,100,minuman,lain,produk_kemasan
-cumi-cumi goreng,265.0,40.6,10.1,0.0,udang,nilaigizi,100,protein_hewani,protein_hewani,bahan
+cumi-cumi goreng,265.0,40.6,10.1,0.0,udang,nilaigizi,100,protein_hewani,protein_hewani,hidangan
 melinjo emping tipis goreng,485.0,11.5,24.5,59.1,,tkpi,100,kudapan,lain,produk_kemasan
 "apem, kue",148.0,2.0,0.5,33.9,,tkpi,100,kudapan,lain,bahan
 beef teriyaki,151.0,8.6,3.1,22.3,ikan,nilaigizi,100,protein_hewani,protein_hewani,bahan
@@ -92,14 +92,14 @@ coklat pahit batang,615.0,5.5,42.6,29.2,,nilaigizi,100,kudapan,lain,bahan
 coco pops,120.0,2.0,0.5,26.0,,nilaigizi,100,kudapan,lain,produk_kemasan
 "buah naga merah, segar",71.0,1.7,3.1,9.1,,tkpi,100,buah,buah,bahan
 "gulai keumamah, masakan",110.0,5.9,8.2,3.2,,tkpi,100,lain,lain,hidangan
-ampas tahu kukus,75.0,4.1,2.1,10.7,,tkpi,100,protein_nabati,protein_nabati,bahan
+ampas tahu kukus,75.0,4.1,2.1,10.7,,tkpi,100,protein_nabati,protein_nabati,hidangan
 cold stone creamery chocolate devotion,870.0,13.0,45.0,108.0,,nilaigizi,100,makanan_siap_saji,lain,produk_kemasan
 lepok / ubi rumput,181.0,2.8,1.2,39.8,,nilaigizi,100,pokok,pokok,bahan
 "rajungan, segar",76.0,12.1,2.0,2.4,,tkpi,100,protein_hewani,lain,bahan
 permen mentos peppermint,5.0,0.0,0.0,1.0,,nilaigizi,100,kudapan,lain,produk_kemasan
 pop mie kuah pedes dower,360.0,6.0,16.0,46.0,,nilaigizi,100,makanan_siap_saji,pokok,produk_kemasan
 "ketimun madura, segar",9.0,0.5,0.1,1.9,,tkpi,100,sayur,sayur,bahan
-getuk goreng,360.0,1.3,6.4,74.3,,tkpi,100,kudapan,lain,bahan
+getuk goreng,360.0,1.3,6.4,74.3,,tkpi,100,kudapan,lain,hidangan
 laksa/putu mayang,121.0,1.7,3.4,21.1,,tkpi,100,lain,lain,bahan
 ultramilk law fat source of calcium,90.0,7.0,2.5,11.0,,nilaigizi,100,minuman,lain,produk_kemasan
 kacang urei,354.0,12.8,1.8,69.3,kacang,nilaigizi,100,protein_nabati,lain,bahan
@@ -137,8 +137,8 @@ royco sup krim ayam,50.0,2.0,1.0,9.0,,nilaigizi,100,bumbu_pelengkap,protein_hewa
 snow skin lotus paste mooncake,187.0,2.1,8.0,26.4,,nilaigizi,100,lain,lain,bahan
 adem sari herbal lemon,60.0,0.0,0.0,16.0,,nilaigizi,100,minuman,lain,produk_kemasan
 "pucuk lumai / daun leunca, segar",33.0,4.5,0.4,2.8,,nilaigizi,100,sayur,sayur,bahan
-"ayam goreng church texas, sayap",295.0,34.0,16.0,1.5,,tkpi,100,protein_hewani,protein_hewani,bahan
-wortel rebus,28.0,0.7,0.5,6.3,,nilaigizi,100,sayur,sayur,bahan
+"ayam goreng church texas, sayap",295.0,34.0,16.0,1.5,,tkpi,100,protein_hewani,protein_hewani,hidangan
+wortel rebus,28.0,0.7,0.5,6.3,,nilaigizi,100,sayur,sayur,hidangan
 "babi, hati, segar",129.0,19.7,4.8,1.7,,tkpi,100,protein_hewani,lain,bahan
 kopi indocafe coffemix 3 in 1,90.0,1.0,2.0,17.0,,nilaigizi,100,minuman,lain,produk_kemasan
 nutri boost orange,170.0,2.0,1.5,37.0,,nilaigizi,100,minuman,lain,produk_kemasan
@@ -149,7 +149,7 @@ kacang merah / banda,350.0,13.9,3.0,66.9,kacang,nilaigizi,100,protein_nabati,pro
 mr. bread roti tawar choco chips,227.0,7.0,5.0,38.5,gluten,nilaigizi,100,pokok,pokok,bahan
 starbucks iced caffe latte (notfat milk),90.0,8.0,0.0,13.0,,nilaigizi,100,minuman,lain,produk_kemasan
 starbucks hot caffe latte (notfat milk),130.0,13.0,0.0,20.0,,nilaigizi,100,minuman,lain,produk_kemasan
-tempe kedelai murni goreng,350.0,24.5,26.6,10.4,kedelai,nilaigizi,100,protein_nabati,protein_nabati,bahan
+tempe kedelai murni goreng,350.0,24.5,26.6,10.4,kedelai,nilaigizi,100,protein_nabati,protein_nabati,hidangan
 chitato keripik kentang rasa original,100.0,1.0,5.0,12.0,,nilaigizi,100,kudapan,pokok,produk_kemasan
 "beras ketan hitam tumbuk, mentah",360.0,8.0,2.3,74.5,,tkpi,100,pokok,pokok,bahan
 khong guan malkist abon,80.0,2.0,3.0,13.0,,nilaigizi,100,kudapan,lain,produk_kemasan
@@ -175,7 +175,7 @@ keripik tempe abadi telur,529.0,20.8,31.7,40.2,,tkpi,100,kudapan,protein_nabati,
 keripik tempe abadi sedang,510.0,12.3,27.9,52.4,,tkpi,100,kudapan,protein_nabati,produk_kemasan
 goodday funtastic mocacinno,140.0,3.0,2.5,26.0,,nilaigizi,100,lain,lain,bahan
 lovamil minuman khusus ibu hamil dan menyusui rasa kacang hijau,160.0,8.0,3.0,25.0,kacang,nilaigizi,100,protein_nabati,protein_nabati,bahan
-wortel kukus,37.0,1.0,0.6,8.3,,nilaigizi,100,sayur,sayur,bahan
+wortel kukus,37.0,1.0,0.6,8.3,,nilaigizi,100,sayur,sayur,hidangan
 mie bendo,353.0,0.3,0.0,88.0,,tkpi,100,pokok,pokok,bahan
 cheesecake factory oreo milkshake,1680.0,27.0,94.0,183.0,,nilaigizi,100,kudapan,lain,produk_kemasan
 roma marie gold,90.0,2.0,3.0,15.0,,nilaigizi,100,kudapan,lain,bahan
@@ -189,7 +189,7 @@ topoki mujigae,410.0,11.0,7.0,78.0,,nilaigizi,100,lain,lain,bahan
 starbucks butter croissant,260.0,5.0,15.0,27.0,,nilaigizi,100,minuman,lain,produk_kemasan
 "daun mengkudu, segar",65.0,4.0,1.7,11.4,,tkpi,100,sayur,sayur,bahan
 sagu sinole,354.0,0.8,8.3,68.9,,tkpi,100,pokok,pokok,bahan
-nasi rames,155.0,10.3,4.2,19.1,,tkpi,100,pokok,pokok,bahan
+nasi rames,155.0,10.3,4.2,19.1,,tkpi,100,pokok,pokok,hidangan
 maestro mayonaise,90.0,0.0,9.0,2.0,,nilaigizi,100,lain,lain,bahan
 susu ultra milk low fat,90.0,7.0,2.5,11.0,susu,nilaigizi,100,minuman,lain,produk_kemasan
 "ikan baronang, segar",78.0,14.5,0.6,3.7,,tkpi,100,protein_hewani,protein_hewani,bahan
@@ -204,7 +204,7 @@ teh kotak rasa lemon,100.0,0.0,0.0,23.0,,nilaigizi,100,minuman,lain,produk_kemas
 "jambu air, segar",46.0,0.6,0.2,11.8,,tkpi,100,buah,buah,bahan
 sun bubur bayi,160.0,4.0,2.5,31.0,,nilaigizi,100,pokok,pokok,bahan
 "eceng, segar",19.0,1.0,0.2,3.8,,tkpi,100,sayur,lain,bahan
-"jagung muda,rebus",142.0,5.0,0.7,30.3,,nilaigizi,100,pokok,pokok,bahan
+"jagung muda,rebus",142.0,5.0,0.7,30.3,,nilaigizi,100,pokok,pokok,hidangan
 getuk pisang,144.0,1.1,0.4,34.1,,tkpi,100,buah,buah,bahan
 lupis ketan,164.0,1.8,2.1,34.5,,tkpi,100,pokok,pokok,bahan
 "jambu monyet, segar",64.0,0.7,0.6,15.8,,tkpi,100,buah,buah,bahan
@@ -238,7 +238,7 @@ starbucks cappuccino (wholemilk),140.0,7.0,7.0,12.0,,nilaigizi,100,minuman,lain,
 kopi seduh,5.0,0.7,0.0,0.4,,nilaigizi,100,minuman,lain,bahan
 mie lemonilo kari ayam,270.0,8.0,5.0,48.0,,nilaigizi,100,makanan_siap_saji,protein_hewani,produk_kemasan
 bamboe bumbu rawon,15.0,1.0,1.5,2.0,,nilaigizi,100,bumbu_pelengkap,lain,produk_kemasan
-kacang mete/biji jambu monyet goreng,629.0,20.4,56.3,19.8,kacang,nilaigizi,100,buah,buah,bahan
+kacang mete/biji jambu monyet goreng,629.0,20.4,56.3,19.8,kacang,nilaigizi,100,protein_nabati,buah,hidangan
 "daun ndusuk, segar",166.0,1.7,0.5,38.8,,tkpi,100,sayur,sayur,bahan
 kotiu hinela tawang nggole,46.0,2.2,1.5,6.0,,tkpi,100,lain,lain,bahan
 fruit tea yuzu,220.0,0.0,0.0,54.0,,nilaigizi,100,minuman,lain,bahan
@@ -250,7 +250,7 @@ kfc extra crispy paha bawah,170.0,10.0,12.0,5.0,,nilaigizi,100,makanan_siap_saji
 superior bihun jagung urai,250.0,0.0,0.0,61.0,,nilaigizi,100,pokok,pokok,bahan
 roti warna sawo matang,249.0,7.9,1.5,49.7,,tkpi,100,buah,buah,bahan
 "tauco cap das, cake",358.0,7.5,4.3,70.4,,tkpi,100,kudapan,lain,bahan
-paria putih kukus,16.0,0.8,0.2,3.4,,nilaigizi,100,lain,lain,bahan
+paria putih kukus,16.0,0.8,0.2,3.4,,nilaigizi,100,lain,lain,hidangan
 "daun jambu mente muda, segar",78.0,4.6,0.5,16.2,,nilaigizi,100,buah,buah,bahan
 burger double whopper,900.0,48.0,58.0,49.0,,nilaigizi,100,makanan_siap_saji,lain,produk_kemasan
 "kacang hijau var. bakti, kering",350.0,17.1,1.8,70.7,kacang,nilaigizi,100,protein_nabati,protein_nabati,bahan
@@ -259,7 +259,7 @@ keripik tempe abadi murni,542.0,40.3,42.4,11.6,,tkpi,100,kudapan,protein_nabati,
 kerupuk kemplang panggang,356.0,9.7,1.1,76.9,,tkpi,100,kudapan,lain,produk_kemasan
 woku ubi,143.0,3.1,7.8,15.0,,tkpi,100,pokok,pokok,hidangan
 fox's fruits,15.0,0.0,0.0,4.0,,nilaigizi,100,lain,lain,bahan
-"ayam goreng poineer, dada",295.0,37.4,14.7,0.6,,nilaigizi,100,protein_hewani,protein_hewani,bahan
+"ayam goreng poineer, dada",295.0,37.4,14.7,0.6,,nilaigizi,100,protein_hewani,protein_hewani,hidangan
 keju greenfields ricotta,110.0,4.0,9.0,2.0,susu,nilaigizi,100,protein_hewani,lain,bahan
 indomie goreng jumbo,560.0,21.0,13.0,80.0,,nilaigizi,100,makanan_siap_saji,pokok,produk_kemasan
 "beras giling var pelita,mentah",369.0,9.5,1.4,77.1,,nilaigizi,100,pokok,pokok,bahan
@@ -270,7 +270,7 @@ sagu lempeng,347.0,0.9,0.3,85.2,,tkpi,100,pokok,pokok,bahan
 bamboe soto daging,5.0,1.0,0.5,2.0,,nilaigizi,100,bumbu_pelengkap,protein_hewani,produk_kemasan
 "jagung, tepung putih",355.0,9.2,3.9,73.7,,tkpi,100,pokok,pokok,bahan
 saladstop hail caesar w/o chicken,471.9,22.8,34.3,19.0,,nilaigizi,100,makanan_siap_saji,lain,produk_kemasan
-enting-enting gepuk hello kity,538.0,13.6,30.3,52.6,,tkpi,100,kudapan,lain,bahan
+enting-enting gepuk hello kity,538.0,13.6,30.3,52.6,,tkpi,100,kudapan,lain,hidangan
 cimory fresh milk cashew,260.0,10.0,9.0,33.0,,nilaigizi,100,lain,lain,bahan
 outback steackhouse victoria's filet,320.0,53.0,12.0,0.0,,nilaigizi,100,makanan_siap_saji,lain,produk_kemasan
 kereput,580.0,4.8,39.6,51.1,,tkpi,100,lain,lain,bahan
@@ -293,7 +293,7 @@ susu ultra rasa strawberry,140.0,6.0,3.5,22.0,susu,nilaigizi,100,buah,buah,bahan
 coklat bubuk,311.0,8.0,4.0,48.9,,tkpi,100,kudapan,lain,bahan
 mcdonald double cheeseburger,430.0,25.0,21.0,35.0,,nilaigizi,100,makanan_siap_saji,lain,produk_kemasan
 wrp on the go (cokelat),150.0,7.0,3.0,24.0,,nilaigizi,100,kudapan,lain,bahan
-ikan gete goreng,267.0,23.1,19.4,0.2,ikan,nilaigizi,100,protein_hewani,protein_hewani,bahan
+ikan gete goreng,267.0,23.1,19.4,0.2,ikan,nilaigizi,100,protein_hewani,protein_hewani,hidangan
 "ikan baung, segar",123.0,15.1,5.5,3.3,,tkpi,100,protein_hewani,protein_hewani,bahan
 lemon pepper (classic wings),180.0,15.0,13.0,1.0,,nilaigizi,100,lain,lain,bahan
 kue jahe,425.0,1.6,8.8,84.6,,tkpi,100,kudapan,lain,bahan
@@ -352,7 +352,7 @@ good day cappuccino with cocoa granule,110.0,1.0,2.5,21.0,,nilaigizi,100,minuman
 starbucks hot caramel macchiato (wholemilk),280.0,10.0,11.0,35.0,,nilaigizi,100,minuman,lain,produk_kemasan
 "soto padang, masakan",127.0,5.9,6.6,11.0,,tkpi,100,lain,lain,hidangan
 "soto kudus, masakan",38.0,2.6,2.3,1.8,,tkpi,100,lain,lain,hidangan
-tahubaxo rebus,109.0,11.0,0.0,16.0,kedelai,nilaigizi,100,protein_nabati,protein_nabati,bahan
+tahubaxo rebus,109.0,11.0,0.0,16.0,kedelai,nilaigizi,100,protein_nabati,protein_nabati,hidangan
 meises coklat,120.0,0.0,4.0,20.0,,nilaigizi,100,kudapan,lain,bahan
 "jeruk kalamansi, segar",39.0,0.3,0.3,8.9,,tkpi,100,buah,buah,bahan
 batar daan,107.0,2.2,2.2,19.6,,tkpi,100,lain,lain,bahan
@@ -380,8 +380,8 @@ niu zuzu rasa coklat,120.0,2.0,3.0,22.0,,nilaigizi,100,kudapan,lain,bahan
 "jeruk bali, segar",48.0,0.6,0.2,12.4,,tkpi,100,buah,buah,bahan
 delfi chacha peanut,160.0,3.0,8.0,17.0,,nilaigizi,100,lain,lain,bahan
 "kacang endel, biji",331.0,25.0,1.0,58.0,kacang,nilaigizi,100,protein_nabati,lain,bahan
-bihun goreng instan,381.0,6.1,3.9,80.3,,tkpi,100,pokok,pokok,bahan
-mie ayam,130.0,6.0,4.0,18.0,gluten,umum,200.0,protein_hewani,protein_hewani,bahan
+bihun goreng instan,381.0,6.1,3.9,80.3,,tkpi,100,pokok,pokok,hidangan
+mie ayam,130.0,6.0,4.0,18.0,gluten,umum,200.0,pokok,protein_hewani,hidangan
 "koro benguk, biji",332.0,24.0,3.0,55.0,,nilaigizi,100,protein_nabati,lain,bahan
 nongshim shin cup,309.0,10.9,6.0,46.8,,nilaigizi,100,lain,lain,bahan
 biji nangka / biji salak,262.0,2.3,5.4,51.1,,nilaigizi,100,buah,buah,bahan
@@ -397,7 +397,7 @@ kin bulgarian yogurt orange,150.0,3.0,2.5,28.0,,nilaigizi,100,protein_hewani,lai
 tapai singkong,169.0,1.4,0.3,40.2,,tkpi,100,pokok,pokok,bahan
 "buncis, segar",34.0,2.4,0.3,7.2,,tkpi,100,sayur,sayur,bahan
 biskuit serena egg rolls chocolate,80.0,1.0,4.5,8.0,,nilaigizi,100,kudapan,lain,produk_kemasan
-ikan mujahir / mujair goreng,416.0,46.9,23.9,0.0,ikan,nilaigizi,100,protein_hewani,protein_hewani,bahan
+ikan mujahir / mujair goreng,416.0,46.9,23.9,0.0,ikan,nilaigizi,100,protein_hewani,protein_hewani,hidangan
 kue ku temu,214.0,3.5,0.2,49.6,,tkpi,100,kudapan,lain,bahan
 coklat ferrero rocher,238.0,3.0,16.0,18.0,,nilaigizi,100,kudapan,lain,bahan
 outback steackhouse outback special,280.0,51.0,9.0,0.0,,nilaigizi,100,makanan_siap_saji,lain,produk_kemasan
@@ -409,7 +409,7 @@ indofood cap enak (kental manis),120.0,1.0,4.0,21.0,,nilaigizi,100,lain,lain,bah
 pastel,307.0,4.5,13.3,42.4,,tkpi,100,kudapan,lain,bahan
 momogi bintang coklat,50.0,1.0,3.0,6.0,,nilaigizi,100,kudapan,lain,bahan
 king's fisher sarden goreng balado,120.0,8.0,8.0,4.0,,nilaigizi,100,protein_hewani,protein_hewani,hidangan
-kewpie caesar,70.0,1.0,6.0,3.0,,nilaigizi,100,lain,lain,bahan
+kewpie caesar,70.0,1.0,6.0,3.0,,nilaigizi,100,bumbu_pelengkap,lain,produk_kemasan
 getuk singkong,204.0,0.5,1.4,47.4,,tkpi,100,pokok,pokok,bahan
 kenari banda,616.0,13.9,56.2,13.7,,nilaigizi,100,protein_nabati,lain,bahan
 "anak sapi, daging, gemuk,segar",184.0,18.8,14.0,0.0,,nilaigizi,100,protein_hewani,protein_hewani,bahan
@@ -433,7 +433,7 @@ royco sup krim jagung,70.0,1.0,2.0,11.0,,nilaigizi,100,bumbu_pelengkap,pokok,pro
 bango kecap manis light,40.0,0.0,0.0,10.0,kedelai,nilaigizi,100,bumbu_pelengkap,lain,produk_kemasan
 super bubur rasa ayam,170.0,3.0,3.0,32.0,,nilaigizi,100,protein_hewani,protein_hewani,bahan
 yoshinoya veggie beef bowl (large bowl),960.0,35.0,29.0,141.0,,nilaigizi,100,makanan_siap_saji,lain,produk_kemasan
-intip goreng,474.0,7.6,21.6,62.3,,tkpi,100,lain,lain,bahan
+intip goreng,474.0,7.6,21.6,62.3,,tkpi,100,lain,lain,hidangan
 "daun pohpohan, segar",37.0,2.5,0.8,6.9,,tkpi,100,sayur,sayur,bahan
 suki rasa ayam kecap,100.0,2.0,4.0,13.0,kedelai,nilaigizi,100,bumbu_pelengkap,protein_hewani,produk_kemasan
 "soto betawi, masakan",135.0,2.5,8.8,11.5,,tkpi,100,lain,lain,hidangan
@@ -475,7 +475,7 @@ dalgona coffe,306.0,9.2,7.0,52.8,,nilaigizi,100,minuman,lain,bahan
 lousiana rub (classic wings),171.0,15.0,12.0,1.0,,nilaigizi,100,lain,lain,bahan
 outback steackhouse ribeye,540.0,58.0,35.0,0.0,,nilaigizi,100,makanan_siap_saji,lain,produk_kemasan
 bonchon spicy wings,800.0,56.0,54.0,18.0,,nilaigizi,100,lain,lain,bahan
-talas bogor kukus,120.0,1.5,0.3,28.2,,nilaigizi,100,pokok,pokok,bahan
+talas bogor kukus,120.0,1.5,0.3,28.2,,nilaigizi,100,pokok,pokok,hidangan
 "cempedak, segar",116.0,3.0,0.4,28.6,,tkpi,100,lain,lain,bahan
 pronas sarden saus pedas (425 g),80.0,8.0,4.0,2.0,,nilaigizi,100,protein_hewani,protein_hewani,bahan
 "terung belanda, segar",52.0,2.1,1.1,8.6,,tkpi,100,sayur,sayur,bahan
@@ -513,7 +513,7 @@ indomie mi kuah,300.0,7.0,11.0,43.0,,nilaigizi,100,makanan_siap_saji,pokok,produ
 saladstop bold bulgogi,411.8,17.7,25.7,30.6,,nilaigizi,100,makanan_siap_saji,lain,produk_kemasan
 kue sus,221.0,7.5,10.2,24.8,,tkpi,100,kudapan,lain,bahan
 dodol galamai,348.0,0.4,3.8,76.1,,tkpi,100,kudapan,lain,bahan
-ketoprak,130.0,6.0,6.0,14.0,kacang,umum,200.0,lain,lain,bahan
+ketoprak,130.0,6.0,6.0,14.0,kacang,umum,200.0,lain,lain,hidangan
 kue koa,340.0,4.8,0.4,79.3,,tkpi,100,kudapan,lain,bahan
 keju mozzarella,280.0,27.5,17.1,3.1,susu,nilaigizi,100,protein_hewani,lain,bahan
 espresso,3.0,0.0,0.1,0.5,,nilaigizi,100,minuman,lain,bahan
@@ -537,7 +537,7 @@ mi basah,88.0,0.6,3.3,14.0,,tkpi,100,pokok,pokok,bahan
 sagu forno,291.0,0.5,4.0,63.4,,tkpi,100,pokok,pokok,bahan
 gado-gado,42.1,3.4,2.3,3.2,kacang;kedelai,masakan,100,sayur,lain,hidangan
 coklat hershey's milk chocolate,22.0,0.3,1.3,2.8,,nilaigizi,100,kudapan,lain,produk_kemasan
-mie aceh rebus,113.0,3.0,3.2,18.1,,tkpi,100,pokok,pokok,bahan
+mie aceh rebus,113.0,3.0,3.2,18.1,,tkpi,100,pokok,pokok,hidangan
 jagung gerontol,156.0,2.7,1.3,33.3,,tkpi,100,pokok,pokok,bahan
 puff pastry sheet,200.0,3.0,13.0,18.0,,nilaigizi,100,lain,lain,bahan
 melinjo emping tebal goreng asin,431.0,11.1,16.2,63.0,,nilaigizi,100,kudapan,lain,produk_kemasan
@@ -577,14 +577,14 @@ krupuk bocah tua (mentah),340.0,1.0,0.0,84.0,,nilaigizi,100,kudapan,lain,produk_
 richeese nabati,40.0,0.0,1.5,6.0,,nilaigizi,100,kudapan,lain,produk_kemasan
 kfc extra crispy sayap,170.0,10.0,13.0,5.0,,nilaigizi,100,makanan_siap_saji,lain,produk_kemasan
 kacang uci,358.0,23.4,2.4,60.6,kacang,nilaigizi,100,lain,lain,bahan
-kecimpring singkong goreng,464.0,1.2,18.6,73.0,,tkpi,100,pokok,pokok,bahan
+kecimpring singkong goreng,464.0,1.2,18.6,73.0,,tkpi,100,pokok,pokok,hidangan
 sariroti sandwich krim keju,130.0,3.0,6.0,17.0,gluten;susu,nilaigizi,100,makanan_siap_saji,pokok,produk_kemasan
 susu my protein impact whey protein,105.0,20.0,1.8,3.0,susu,nilaigizi,100,protein_hewani,lain,bahan
 "ubi jalar kuning, segar",119.0,0.5,0.4,25.1,,nilaigizi,100,pokok,pokok,bahan
 "amparan, tatak",191.0,1.3,5.5,34.0,,nilaigizi,100,lain,lain,bahan
 kluwek,310.0,10.0,24.0,13.5,,tkpi,100,lain,lain,bahan
 keripik qtela singkong,100.0,0.0,5.0,14.0,,nilaigizi,100,kudapan,pokok,produk_kemasan
-ketela pohon kukus,153.0,1.2,0.3,36.4,,nilaigizi,100,lain,lain,bahan
+ketela pohon kukus,153.0,1.2,0.3,36.4,,nilaigizi,100,lain,lain,hidangan
 caotina,114.0,1.0,7.4,10.4,,nilaigizi,100,lain,lain,bahan
 "jahe, segar",51.0,1.5,1.0,10.1,,tkpi,100,lain,lain,bahan
 "lamtoro biji tua, segar",148.0,10.6,0.5,26.2,,nilaigizi,100,protein_nabati,lain,bahan
@@ -594,13 +594,13 @@ teajus gula batu,25.0,0.0,0.0,6.0,,nilaigizi,100,lain,lain,bahan
 sowa,48.0,1.6,0.6,9.1,,nilaigizi,100,lain,lain,bahan
 nestle cerelac bubur sereal susu rasa ayam sayur,210.0,8.0,5.0,34.0,susu,nilaigizi,100,sayur,sayur,bahan
 ricola herb canndy,60.0,0.0,0.0,15.0,,nilaigizi,100,lain,lain,bahan
-"jagung kuning pipil, rebus",154.0,3.8,3.5,28.4,,tkpi,100,pokok,pokok,bahan
+"jagung kuning pipil, rebus",154.0,3.8,3.5,28.4,,tkpi,100,pokok,pokok,hidangan
 "beras tumbuk, mentah",354.0,7.8,0.4,79.9,,tkpi,100,pokok,pokok,bahan
 mostarda metan-sawi,33.0,2.3,0.5,4.7,,nilaigizi,100,sayur,sayur,bahan
 abc minuman asam jawa,140.0,0.0,0.0,34.0,,nilaigizi,100,minuman,lain,bahan
 "labu siam, segar",30.0,0.6,0.1,6.7,,tkpi,100,sayur,sayur,bahan
 sirup sunquick orange,45.0,0.0,0.0,11.0,,nilaigizi,100,minuman,lain,bahan
-kembang tahu rebus,90.0,10.7,4.0,4.7,,tkpi,100,protein_nabati,protein_nabati,bahan
+kembang tahu rebus,90.0,10.7,4.0,4.7,,tkpi,100,protein_nabati,protein_nabati,hidangan
 tahu telur,328.0,12.6,19.9,24.6,,tkpi,100,protein_nabati,protein_nabati,bahan
 tempe bongkrek,119.0,4.4,3.5,18.3,,tkpi,100,protein_nabati,protein_nabati,bahan
 royco ayam bumbu rujak,10.0,0.0,0.0,2.0,,nilaigizi,100,bumbu_pelengkap,protein_hewani,produk_kemasan
@@ -615,18 +615,18 @@ sambal terasi kokita,30.0,1.0,1.0,5.0,,nilaigizi,100,bumbu_pelengkap,lain,produk
 susu mama minuman khusus ibu hamil & menyusui rasa cokelat,190.0,9.0,5.0,26.0,susu,nilaigizi,100,protein_hewani,lain,bahan
 ubi jalar tinta / kemayung,108.0,0.5,0.4,25.6,,nilaigizi,100,pokok,pokok,bahan
 cengkeh kering,330.0,5.2,8.9,57.4,,nilaigizi,100,lain,lain,bahan
-kacang kedelai goreng,521.0,32.2,37.7,22.9,kacang;kedelai,nilaigizi,100,protein_nabati,protein_nabati,bahan
+kacang kedelai goreng,521.0,32.2,37.7,22.9,kacang;kedelai,nilaigizi,100,protein_nabati,protein_nabati,hidangan
 kfc extra crispy dada,530.0,35.0,35.0,18.0,,nilaigizi,100,makanan_siap_saji,lain,produk_kemasan
 mi abc cup mi ayam jamur,390.0,7.0,20.0,45.0,,nilaigizi,100,makanan_siap_saji,sayur,produk_kemasan
 permen relaxa,10.0,0.0,0.0,2.0,,nilaigizi,100,kudapan,lain,produk_kemasan
 kopi good day chococinno,98.0,1.0,2.0,17.0,,nilaigizi,100,minuman,lain,produk_kemasan
 koro andong,356.0,20.5,4.1,61.6,,nilaigizi,100,protein_nabati,lain,bahan
 "jeruk manis, segar",45.0,0.9,0.2,11.2,,tkpi,100,buah,buah,bahan
-"ayam goreng kalasan, paha",275.0,37.4,12.2,1.3,,tkpi,100,protein_hewani,protein_hewani,bahan
+"ayam goreng kalasan, paha",275.0,37.4,12.2,1.3,,tkpi,100,protein_hewani,protein_hewani,hidangan
 bamboe lodeh,10.0,1.0,1.0,0.0,,nilaigizi,100,bumbu_pelengkap,lain,produk_kemasan
 pizza hut meat lovers,210.0,8.0,12.0,17.0,,nilaigizi,100,makanan_siap_saji,lain,produk_kemasan
 starbucks chocolate croissant,340.0,5.0,20.0,38.0,,nilaigizi,100,minuman,lain,produk_kemasan
-mie gaga goreng lada hitam,390.0,9.0,16.0,53.0,,nilaigizi,100,pokok,pokok,bahan
+mie gaga goreng lada hitam,390.0,9.0,16.0,53.0,,nilaigizi,100,pokok,pokok,hidangan
 spaghetti,139.0,7.4,2.1,22.6,,tkpi,100,pokok,pokok,bahan
 eskrim walls feast vanila,140.0,2.0,8.0,15.0,,nilaigizi,100,kudapan,protein_hewani,produk_kemasan
 ham,384.0,16.9,35.0,0.3,,tkpi,100,lain,lain,bahan
@@ -647,7 +647,7 @@ royco nasi goreng,15.0,0.0,0.0,2.0,,nilaigizi,100,bumbu_pelengkap,pokok,produk_k
 starbucks almond croissant,420.0,10.0,22.0,45.0,,nilaigizi,100,minuman,lain,produk_kemasan
 mom miyuki go roa keripik pisang goroho (roa pedas),180.0,1.0,8.0,24.0,,nilaigizi,100,kudapan,buah,produk_kemasan
 emping beras,403.0,10.6,2.2,85.3,,tkpi,100,kudapan,pokok,produk_kemasan
-tahu goreng,115.0,10.0,8.0,3.0,kedelai,umum,60.0,protein_nabati,protein_nabati,bahan
+tahu goreng,115.0,10.0,8.0,3.0,kedelai,umum,60.0,protein_nabati,protein_nabati,hidangan
 kopi kapal api grande white coffe,90.0,1.0,2.0,17.0,,nilaigizi,100,minuman,lain,bahan
 "bayam, sayur bayam, segar",16.0,0.9,0.4,2.9,,nilaigizi,100,sayur,sayur,bahan
 nissin gekikara ramen rasa carbonara pedas,350.0,7.0,12.0,53.0,,nilaigizi,100,lain,lain,bahan
@@ -661,13 +661,13 @@ tepung jalejo,388.0,19.0,7.5,61.2,,tkpi,100,pokok,pokok,bahan
 "kacang arab, kering",330.0,23.8,1.4,60.2,,tkpi,100,lain,lain,bahan
 yummy bites banana flavor,190.0,2.0,0.0,44.0,,nilaigizi,100,lain,lain,bahan
 "oramu ninahu ndawa olaho, masakan",117.0,13.7,5.0,4.3,,tkpi,100,lain,lain,bahan
-"ayam goreng church texas, paha",287.0,31.0,15.7,1.7,,nilaigizi,100,protein_hewani,protein_hewani,bahan
+"ayam goreng church texas, paha",287.0,31.0,15.7,1.7,,nilaigizi,100,protein_hewani,protein_hewani,hidangan
 brem,249.0,3.4,0.4,58.0,,tkpi,100,lain,lain,bahan
 kopiko 78'c coffe latte,160.0,4.0,3.0,28.0,,nilaigizi,100,minuman,lain,bahan
 sayur ndusuk,49.0,3.1,2.5,3.6,,tkpi,100,sayur,sayur,bahan
 hershey's spreads,190.0,3.0,12.0,20.0,,nilaigizi,100,kudapan,lain,produk_kemasan
 gery saluut malkist double abon,90.0,1.0,2.5,15.0,,nilaigizi,100,kudapan,lain,produk_kemasan
-suweg kukus,93.0,1.5,0.1,21.9,,nilaigizi,100,lain,lain,bahan
+suweg kukus,93.0,1.5,0.1,21.9,,nilaigizi,100,lain,lain,hidangan
 "kentang hitam, segar",142.0,0.9,0.4,33.7,,tkpi,100,pokok,pokok,bahan
 cangkuning,204.0,2.8,7.5,31.4,,tkpi,100,lain,lain,bahan
 "daun tespong, segar",70.0,2.9,0.3,13.9,,tkpi,100,sayur,sayur,bahan
@@ -719,7 +719,7 @@ starbucks hot caffe mocha (whole milk),330.0,13.0,12.0,42.0,,nilaigizi,100,minum
 yogurt greek heavenly blush strawberrt,170.0,5.0,9.0,18.0,,nilaigizi,100,protein_hewani,lain,bahan
 ceriping getuk singkong,462.0,1.2,20.7,67.7,,tkpi,100,pokok,pokok,bahan
 "matoa, segar",90.0,1.2,0.1,21.1,,tkpi,100,lain,lain,bahan
-bayam kukus,30.0,1.3,0.7,5.8,,nilaigizi,100,sayur,sayur,bahan
+bayam kukus,30.0,1.3,0.7,5.8,,nilaigizi,100,sayur,sayur,hidangan
 "telur bebek albino, segar",187.0,11.8,14.2,3.0,telur,nilaigizi,100,protein_hewani,protein_hewani,bahan
 mie pangsit basah,105.0,5.9,4.9,9.4,,tkpi,100,pokok,pokok,bahan
 frisian flag california strawberry low fat,150.0,7.0,2.5,24.0,,nilaigizi,100,minuman,buah,produk_kemasan
@@ -765,7 +765,7 @@ tepung terigu,333.0,9.0,1.0,77.2,,tkpi,100,protein_hewani,protein_hewani,bahan
 "kelapa muda,air, segar",17.0,0.2,0.1,3.8,,nilaigizi,100,lain,lain,bahan
 richeese nabati wafer krim keju,40.0,0.0,1.5,6.0,susu,nilaigizi,100,kudapan,lain,produk_kemasan
 dairy queen vanilla cone,330.0,9.0,9.0,52.0,,nilaigizi,100,makanan_siap_saji,lain,produk_kemasan
-kacang gude rebus,147.0,9.0,0.5,27.5,kacang,nilaigizi,100,protein_nabati,lain,bahan
+kacang gude rebus,147.0,9.0,0.5,27.5,kacang,nilaigizi,100,protein_nabati,lain,hidangan
 carman's bircher muesli,421.0,14.7,17.1,48.1,,nilaigizi,100,lain,lain,bahan
 "ikan pomo, segar",147.0,22.5,5.2,2.6,,tkpi,100,protein_hewani,protein_hewani,bahan
 "taoge, segar",34.0,3.7,1.2,4.3,,tkpi,100,sayur,lain,bahan
@@ -806,17 +806,17 @@ golden farm corn kernel,70.0,3.0,1.0,14.0,,nilaigizi,100,lain,lain,bahan
 nutrisari florida orange,50.0,0.0,0.0,13.0,,nilaigizi,100,minuman,lain,produk_kemasan
 ultra sari kacang ijo,90.0,2.0,0.0,22.0,kacang,nilaigizi,100,lain,lain,bahan
 quinoa,120.0,4.4,1.9,21.3,,nilaigizi,100,lain,lain,bahan
-kacang tolo rebus,138.0,10.7,1.1,22.6,kacang,nilaigizi,100,protein_nabati,lain,bahan
+kacang tolo rebus,138.0,10.7,1.1,22.6,kacang,nilaigizi,100,protein_nabati,lain,hidangan
 "lamtoro biji muda, segar",85.0,5.7,0.3,15.4,,nilaigizi,100,protein_nabati,lain,bahan
 roma malkist,120.0,2.0,4.5,19.0,,nilaigizi,100,kudapan,lain,produk_kemasan
 tahu bakso,231.0,11.8,12.2,21.4,kedelai,nilaigizi,100,protein_hewani,protein_nabati,hidangan
 sonice bakso kuah sapi,160.0,8.0,5.0,20.0,,nilaigizi,100,protein_hewani,protein_hewani,hidangan
-"ayam goreng church texas, dada",338.0,35.2,20.6,0.4,,tkpi,100,protein_hewani,protein_hewani,bahan
+"ayam goreng church texas, dada",338.0,35.2,20.6,0.4,,tkpi,100,protein_hewani,protein_hewani,hidangan
 saladstop tingtong,843.4,30.6,46.2,83.3,,nilaigizi,100,makanan_siap_saji,lain,produk_kemasan
 takwa,148.0,13.8,8.5,4.0,,tkpi,100,lain,lain,bahan
 monde boromon cookies original flavor,80.0,0.0,0.0,18.0,,nilaigizi,100,lain,lain,bahan
 keju lemnos grated parmesan,38.0,3.3,5.6,1.0,susu,nilaigizi,100,protein_hewani,lain,bahan
-kacang garuda roste kacang panggang,130.0,5.0,5.0,16.0,kacang,nilaigizi,100,lain,lain,bahan
+kacang garuda roste kacang panggang,130.0,5.0,5.0,16.0,kacang,nilaigizi,100,lain,lain,hidangan
 tepung tales banten,332.0,5.7,0.6,76.1,,nilaigizi,100,pokok,pokok,bahan
 coklat toblerone,130.0,1.0,7.0,15.0,,nilaigizi,100,kudapan,lain,produk_kemasan
 cashew,553.0,18.2,43.9,30.2,,nilaigizi,100,lain,lain,bahan
@@ -853,7 +853,7 @@ nasi coklat,112.0,2.3,0.8,23.5,,nilaigizi,100,pokok,pokok,bahan
 chicki taro net rasa bbq,90.0,1.0,2.5,15.0,,nilaigizi,100,lain,lain,bahan
 saladstop jai ho,324.9,22.3,14.3,28.3,,nilaigizi,100,makanan_siap_saji,lain,produk_kemasan
 "asam masak pohon, segar",267.0,2.8,0.6,62.5,,tkpi,100,lain,lain,bahan
-bayam rebus,23.0,1.2,0.6,3.7,,nilaigizi,100,sayur,sayur,bahan
+bayam rebus,23.0,1.2,0.6,3.7,,nilaigizi,100,sayur,sayur,hidangan
 "kelio telur, masakan",193.0,10.6,12.4,9.7,telur,nilaigizi,100,protein_hewani,protein_hewani,bahan
 tahu,76.0,8.0,5.0,2.0,kedelai,umum,100.0,protein_nabati,protein_nabati,bahan
 sariroti roti tawar double soft,140.0,4.0,3.0,23.0,gluten,nilaigizi,100,pokok,pokok,bahan
@@ -886,7 +886,7 @@ nasi tim,120.0,2.4,0.4,26.0,,tkpi,100,pokok,pokok,bahan
 buah merah,87.0,2.6,2.7,13.1,,tkpi,100,buah,buah,bahan
 subway steak and cheese sandwich,360.0,24.0,10.0,43.0,,nilaigizi,100,makanan_siap_saji,lain,produk_kemasan
 "beras hitam, mentah",351.0,8.0,1.3,76.9,,tkpi,100,pokok,pokok,bahan
-"apang kukus, kue",202.0,3.0,0.3,46.7,,tkpi,100,kudapan,lain,bahan
+"apang kukus, kue",202.0,3.0,0.3,46.7,,tkpi,100,kudapan,lain,hidangan
 "talas viqueque, segar",115.0,1.8,0.5,25.9,,tkpi,100,pokok,pokok,bahan
 indofood kecap manis (135 ml),45.0,0.0,0.0,11.0,kedelai,nilaigizi,100,bumbu_pelengkap,lain,produk_kemasan
 tanderloin,151.0,20.5,7.6,0.0,,nilaigizi,100,lain,lain,bahan
@@ -903,7 +903,7 @@ susu bubuk dancow fullcream,120.0,5.0,6.0,13.0,susu,nilaigizi,100,minuman,lain,p
 roma sari gandum,100.0,2.0,4.0,13.0,gluten,nilaigizi,100,pokok,pokok,bahan
 "bihun jagung, mentah",354.0,0.5,0.3,87.4,,tkpi,100,pokok,pokok,bahan
 cuka,21.0,0.1,0.1,5.0,,tkpi,100,lain,lain,bahan
-gadung kukus,88.0,0.6,0.3,20.9,,nilaigizi,100,lain,lain,bahan
+gadung kukus,88.0,0.6,0.3,20.9,,nilaigizi,100,lain,lain,hidangan
 "akar tonjong, segar",45.0,1.1,0.4,10.8,,tkpi,100,lain,lain,bahan
 "lemon, segar",34.0,0.5,0.8,6.2,,tkpi,100,lain,lain,bahan
 sariroti sandwich kacang,140.0,5.0,6.0,18.0,gluten;kacang,nilaigizi,100,makanan_siap_saji,pokok,produk_kemasan
@@ -934,7 +934,7 @@ bagea kenari asin,529.0,3.2,29.1,63.6,,tkpi,100,protein_nabati,lain,bahan
 keripik bayam,586.0,4.9,40.6,50.2,,tkpi,100,kudapan,sayur,produk_kemasan
 coklat silverqueen chunky almond bar,170.0,3.0,11.0,15.0,,nilaigizi,100,kudapan,lain,produk_kemasan
 ritz creackers original (isis 3 pack),140.0,2.0,6.0,20.0,,nilaigizi,100,lain,lain,bahan
-ubi jalar tinta / kemayung kukus,165.0,0.9,0.2,39.8,,nilaigizi,100,pokok,pokok,bahan
+ubi jalar tinta / kemayung kukus,165.0,0.9,0.2,39.8,,nilaigizi,100,pokok,pokok,hidangan
 "buah kom, segar",264.0,4.0,1.1,59.6,,tkpi,100,buah,buah,bahan
 frisian flag cokelat (kental manis),135.0,1.0,4.5,23.0,,nilaigizi,100,minuman,lain,produk_kemasan
 bagea kelapa manis,452.0,1.3,13.8,80.6,,tkpi,100,kudapan,lain,bahan
@@ -956,7 +956,7 @@ kratingdaeng pro,120.0,0.0,0.0,27.0,,nilaigizi,100,lain,lain,bahan
 "ikan heu, segar",81.0,10.0,1.6,6.6,,tkpi,100,protein_hewani,protein_hewani,bahan
 "daun gandaria, segar",63.0,3.1,0.3,14.0,,tkpi,100,sayur,sayur,bahan
 sagu aren kering,355.0,0.6,1.1,85.6,,nilaigizi,100,pokok,pokok,bahan
-ganyong rebus,100.0,0.8,0.2,23.8,,nilaigizi,100,lain,lain,bahan
+ganyong rebus,100.0,0.8,0.2,23.8,,nilaigizi,100,lain,lain,hidangan
 "rendang sapi, masakan",193.0,22.6,7.9,7.8,,tkpi,100,protein_hewani,protein_hewani,hidangan
 roma : biskuit kelapa,130.0,2.0,5.0,19.0,,nilaigizi,100,kudapan,lain,produk_kemasan
 superco,80.0,1.0,3.0,13.0,,nilaigizi,100,lain,lain,bahan
@@ -975,7 +975,7 @@ soesnack cheese,45.0,1.0,3.5,3.0,,nilaigizi,100,lain,lain,bahan
 vigus,44.0,2.4,0.1,8.3,,nilaigizi,100,lain,lain,bahan
 "sapi, daging, sosis (worst)",448.0,14.5,42.3,2.3,,tkpi,100,protein_hewani,protein_hewani,bahan
 permen xylitol jeruk nipis,10.0,0.0,0.0,2.0,,nilaigizi,100,kudapan,buah,produk_kemasan
-taoge goreng,88.0,3.2,2.1,14.0,,nilaigizi,100,sayur,lain,bahan
+taoge goreng,88.0,3.2,2.1,14.0,,nilaigizi,100,sayur,lain,hidangan
 sariroti sandwich pandan sarikaya,110.0,2.0,2.5,19.0,gluten,nilaigizi,100,makanan_siap_saji,pokok,produk_kemasan
 garlic parmesan (classic wings),206.0,16.0,15.0,1.0,,nilaigizi,100,lain,lain,bahan
 "sapi, hati, sosis (leverworst)",274.0,16.0,22.0,3.0,,nilaigizi,100,protein_hewani,protein_hewani,bahan
@@ -1015,8 +1015,8 @@ roti putih / roti tawar,248.0,8.0,1.2,50.0,gluten,nilaigizi,100,pokok,pokok,baha
 prenagen esensis susu bubuk rasa moka,150.0,7.0,1.0,29.0,susu,nilaigizi,100,protein_hewani,lain,bahan
 bango kecap manis (400 ml),60.0,0.0,0.0,15.0,kedelai,nilaigizi,100,bumbu_pelengkap,lain,produk_kemasan
 gulai pliek,176.0,7.3,14.9,3.2,,tkpi,100,lain,lain,hidangan
-kacang hijau rebus,109.0,8.7,0.5,18.3,kacang,nilaigizi,100,protein_nabati,protein_nabati,bahan
-gendar goreng,407.0,6.4,28.2,32.0,,tkpi,100,lain,lain,bahan
+kacang hijau rebus,109.0,8.7,0.5,18.3,kacang,nilaigizi,100,protein_nabati,protein_nabati,hidangan
+gendar goreng,407.0,6.4,28.2,32.0,,tkpi,100,lain,lain,hidangan
 keju kraft quick melt,100.0,5.0,7.0,4.0,susu,nilaigizi,100,protein_hewani,lain,bahan
 haverjoy,140.0,3.0,3.5,25.0,,nilaigizi,100,lain,lain,bahan
 "maizena, tepung",341.0,0.3,0.0,85.0,,tkpi,100,pokok,pokok,bahan
@@ -1048,7 +1048,7 @@ yoshinoya beef bowl (reguler bowl),730.0,30.0,27.0,91.0,,nilaigizi,100,makanan_s
 yoshinoya teriyaki (reguler bowl),790.0,48.0,18.0,110.0,ikan,nilaigizi,100,makanan_siap_saji,protein_hewani,produk_kemasan
 chatime milk tea(no sugar),142.0,1.5,13.0,5.0,,nilaigizi,100,minuman,lain,produk_kemasan
 "sapi, usus, segar",126.0,14.0,7.2,1.5,,tkpi,100,protein_hewani,protein_hewani,bahan
-"ayam, usus, goreng",473.0,45.2,26.3,13.9,,tkpi,100,protein_hewani,protein_hewani,bahan
+"ayam, usus, goreng",473.0,45.2,26.3,13.9,,tkpi,100,protein_hewani,protein_hewani,hidangan
 "sapi, daging, lemak, sedang, segar",201.0,18.8,14.0,0.0,,nilaigizi,100,protein_hewani,protein_hewani,bahan
 energen oat milk,100.0,3.0,2.0,16.0,,nilaigizi,100,pokok,pokok,bahan
 "sop saudara, masakan",89.0,7.2,5.0,3.9,,tkpi,100,lain,lain,hidangan
@@ -1067,11 +1067,11 @@ gulai kambing,126.0,4.2,9.4,6.2,,tkpi,100,protein_hewani,protein_hewani,hidangan
 kacang tanah sari,561.0,25.5,43.8,26.0,,tkpi,100,protein_nabati,protein_nabati,bahan
 tempe pasar,150.0,14.0,7.7,9.1,,tkpi,100,protein_nabati,protein_nabati,bahan
 diabetasol (vanilla malt),170.0,8.0,4.0,26.0,,nilaigizi,100,lain,lain,bahan
-"ayam goreng pasundan, paha",245.0,33.1,11.4,0.3,,tkpi,100,protein_hewani,protein_hewani,bahan
-"ayam goreng pasundan, dada",246.0,37.9,9.0,0.7,,tkpi,100,protein_hewani,protein_hewani,bahan
+"ayam goreng pasundan, paha",245.0,33.1,11.4,0.3,,tkpi,100,protein_hewani,protein_hewani,hidangan
+"ayam goreng pasundan, dada",246.0,37.9,9.0,0.7,,tkpi,100,protein_hewani,protein_hewani,hidangan
 minyak wijen,881.0,0.2,99.7,0.0,,tkpi,100,protein_nabati,lain,bahan
 indomie soto padang,330.0,8.0,14.0,44.0,,nilaigizi,100,makanan_siap_saji,pokok,produk_kemasan
-batatas kelapa bakar,110.0,1.4,1.1,23.4,,nilaigizi,100,lain,lain,bahan
+batatas kelapa bakar,110.0,1.4,1.1,23.4,,nilaigizi,100,lain,lain,hidangan
 selai nutella,200.0,2.0,12.0,23.0,,nilaigizi,100,lain,lain,bahan
 peanut,567.0,25.8,49.2,16.1,,nilaigizi,100,lain,lain,bahan
 kacang walnut,654.0,15.2,65.2,13.7,kacang,nilaigizi,100,lain,lain,bahan
@@ -1110,7 +1110,7 @@ beetroot (mentah),43.0,1.6,0.2,9.6,,nilaigizi,100,lain,lain,bahan
 french fries 2000 dengan saos sambal colek,45.0,0.0,1.5,8.0,,nilaigizi,100,makanan_siap_saji,lain,produk_kemasan
 pizza hut super supreme personal,170.0,7.0,9.0,17.0,,nilaigizi,100,makanan_siap_saji,lain,produk_kemasan
 super bihun kuah,190.0,4.0,2.5,36.0,,nilaigizi,100,pokok,pokok,hidangan
-super bihun goreng,250.0,4.0,5.0,46.0,,nilaigizi,100,pokok,pokok,bahan
+super bihun goreng,250.0,4.0,5.0,46.0,,nilaigizi,100,pokok,pokok,hidangan
 burger carl's jr super star with cheese,920.0,48.0,56.0,59.0,,nilaigizi,100,makanan_siap_saji,lain,produk_kemasan
 coca cola,136.0,0.3,0.1,35.2,,nilaigizi,100,minuman,lain,produk_kemasan
 gulai pakis,143.0,4.0,11.4,6.0,,tkpi,100,lain,lain,hidangan
@@ -1130,7 +1130,7 @@ cheesecake factory ultimate red velvet cake cheesecake,1570.0,14.0,116.0,125.0,,
 susu kedelai v soy multigrain,169.0,6.1,6.9,20.4,kedelai;susu,nilaigizi,100,protein_nabati,protein_nabati,bahan
 multigrain bread,240.0,8.0,6.0,38.0,,nilaigizi,100,lain,lain,bahan
 beberuk,65.0,1.1,5.2,3.5,,tkpi,100,lain,lain,bahan
-"bebek, daging, goreng",300.0,24.0,20.7,4.5,,tkpi,100,protein_hewani,protein_hewani,bahan
+"bebek, daging, goreng",300.0,24.0,20.7,4.5,,tkpi,100,protein_hewani,protein_hewani,hidangan
 sagu kasbi segar,230.0,0.6,0.2,56.5,,tkpi,100,pokok,pokok,bahan
 "kedongdong masak, segar",46.0,1.0,0.1,10.3,,nilaigizi,100,lain,lain,bahan
 tauji cap singa,277.0,9.1,4.7,49.6,,tkpi,100,lain,lain,bahan
@@ -1167,7 +1167,7 @@ pecel sayur dengan lauk,408.0,25.2,25.2,27.1,,nilaigizi,100,sayur,sayur,hidangan
 "bawang merah, segar",46.0,1.5,0.3,9.2,,tkpi,100,lain,lain,bahan
 "bawang putih, segar",112.0,4.5,0.2,23.1,,tkpi,100,lain,lain,bahan
 balichong,152.0,13.2,0.8,22.9,,tkpi,100,lain,lain,bahan
-batatas kelapa kukus,92.0,1.2,0.3,21.0,,nilaigizi,100,lain,lain,bahan
+batatas kelapa kukus,92.0,1.2,0.3,21.0,,nilaigizi,100,lain,lain,hidangan
 kuaci rebo origial,110.0,5.0,9.0,3.0,,nilaigizi,100,lain,lain,bahan
 kfc original recipe dada,390.0,39.0,21.0,11.0,,nilaigizi,100,makanan_siap_saji,lain,produk_kemasan
 kfc original recipe paha bawah,130.0,12.0,8.0,4.0,,nilaigizi,100,makanan_siap_saji,lain,produk_kemasan
@@ -1220,15 +1220,15 @@ lays krim dan bawang,110.0,2.0,6.0,11.0,,nilaigizi,100,lain,lain,bahan
 jagung titi,374.0,9.4,2.2,79.1,,tkpi,100,pokok,pokok,bahan
 "kepiting, , segar",151.0,13.8,3.8,14.1,udang,nilaigizi,100,protein_hewani,protein_hewani,bahan
 del monte barbaque sauce (250 g),60.0,0.0,0.0,14.0,,nilaigizi,100,lain,lain,bahan
-kacang belimbing rebus,204.0,16.9,8.8,17.5,kacang,nilaigizi,100,buah,buah,bahan
+kacang belimbing rebus,204.0,16.9,8.8,17.5,kacang,nilaigizi,100,buah,buah,hidangan
 tempe kacang belimbing,212.0,17.5,10.0,12.9,,tkpi,100,buah,buah,bahan
 "belimbing, segar",36.0,0.4,0.4,8.8,,tkpi,100,buah,buah,bahan
 nutrisari es rujak,50.0,0.0,0.0,12.0,,nilaigizi,100,minuman,lain,produk_kemasan
 rujak lontong,243.0,12.0,12.3,24.7,,nilaigizi,100,pokok,pokok,bahan
-belitung kukus,145.0,1.2,0.4,34.2,,nilaigizi,100,lain,lain,bahan
-enting-enting gepuk kacang tanah,524.0,13.3,29.2,52.0,,tkpi,100,protein_nabati,protein_nabati,bahan
+belitung kukus,145.0,1.2,0.4,34.2,,nilaigizi,100,lain,lain,hidangan
+enting-enting gepuk kacang tanah,524.0,13.3,29.2,52.0,,tkpi,100,protein_nabati,protein_nabati,hidangan
 "pisang kepok, segar",109.0,0.8,0.5,26.3,,tkpi,100,buah,buah,bahan
-pisang kepok rebus,145.0,1.6,0.4,37.9,,nilaigizi,100,buah,buah,bahan
+pisang kepok rebus,145.0,1.6,0.4,37.9,,nilaigizi,100,buah,buah,hidangan
 meiji plain crackers with oat,120.0,3.0,3.5,19.0,,nilaigizi,100,pokok,pokok,bahan
 meiji plain crackers (isi 4 bungkus),120.0,3.0,3.5,19.0,,nilaigizi,100,lain,lain,bahan
 barongko,159.0,3.1,5.8,23.5,,tkpi,100,lain,lain,bahan
@@ -1241,7 +1241,7 @@ sasa santan kelapa,35.0,0.0,4.0,1.0,,nilaigizi,100,bumbu_pelengkap,lain,produk_k
 sasa santan kelapa coconut cream,35.0,0.0,4.0,1.0,,nilaigizi,100,bumbu_pelengkap,lain,produk_kemasan
 san remo sauce tomato basil,96.0,2.0,4.6,11.5,,nilaigizi,100,sayur,sayur,bahan
 silky pudding coklat,130.0,3.0,3.5,23.0,,nilaigizi,100,kudapan,lain,bahan
-kacang kedelai rebus,189.0,20.2,8.2,12.7,kacang;kedelai,nilaigizi,100,protein_nabati,protein_nabati,bahan
+kacang kedelai rebus,189.0,20.2,8.2,12.7,kacang;kedelai,nilaigizi,100,protein_nabati,protein_nabati,hidangan
 "kacang komak, segar",327.0,16.4,4.3,55.8,,tkpi,100,protein_nabati,lain,bahan
 emping komak,355.0,17.8,4.6,60.7,,tkpi,100,kudapan,lain,produk_kemasan
 "komak, segar",99.0,3.3,0.1,21.2,,tkpi,100,protein_nabati,lain,bahan
@@ -1253,10 +1253,10 @@ mom's recipe silky pudding rasa peach (155 g),430.0,9.0,10.0,76.0,,nilaigizi,100
 mom's recipe silky pudding rasa biskuit (155 g),440.0,7.0,13.0,75.0,,nilaigizi,100,kudapan,lain,produk_kemasan
 mom's recipe silky pudding rasa cokelat (155 g),130.0,3.0,3.5,23.0,,nilaigizi,100,kudapan,lain,bahan
 mom's recipe silky pudding rasa permen karet (155 g),130.0,3.0,3.0,24.0,,nilaigizi,100,kudapan,lain,produk_kemasan
-kewpie mayonais original,100.0,1.0,11.0,0.0,,nilaigizi,100,lain,lain,bahan
-kewpie thousand island,70.0,1.0,6.0,4.0,,nilaigizi,100,lain,lain,bahan
-kewpie tomat pedas,80.0,1.0,6.0,5.0,,nilaigizi,100,sayur,sayur,bahan
-kewpie wijen sangrai,90.0,1.0,7.0,5.0,,nilaigizi,100,protein_nabati,lain,bahan
+kewpie mayonais original,100.0,1.0,11.0,0.0,,nilaigizi,100,bumbu_pelengkap,lain,produk_kemasan
+kewpie thousand island,70.0,1.0,6.0,4.0,,nilaigizi,100,bumbu_pelengkap,lain,produk_kemasan
+kewpie tomat pedas,80.0,1.0,6.0,5.0,,nilaigizi,100,bumbu_pelengkap,sayur,produk_kemasan
+kewpie wijen sangrai,90.0,1.0,7.0,5.0,,nilaigizi,100,bumbu_pelengkap,lain,produk_kemasan
 "kentang, segar",62.0,2.1,0.2,13.5,,tkpi,100,pokok,pokok,bahan
 happytos,144.0,2.0,7.0,16.0,,nilaigizi,100,lain,lain,bahan
 japato potato chips rasa happy honey butter,100.0,1.0,5.0,13.0,,nilaigizi,100,lain,lain,bahan
@@ -1273,8 +1273,8 @@ kenari kering,657.0,15.0,66.0,13.0,,nilaigizi,100,protein_nabati,lain,bahan
 "pindang kenari, masakan",124.0,9.5,9.6,0.0,,tkpi,100,protein_hewani,lain,hidangan
 "daun pepaya, segar",87.0,8.0,2.0,11.9,,tkpi,100,buah,buah,bahan
 "kabau, segar",130.0,6.7,0.3,25.2,,tkpi,100,lain,lain,bahan
-"ayam goreng sukabumi, dada",244.0,36.7,9.2,1.0,,tkpi,100,protein_hewani,protein_hewani,bahan
-"ayam goreng sukabumi, paha",283.0,35.7,14.3,0.5,,tkpi,100,protein_hewani,protein_hewani,bahan
+"ayam goreng sukabumi, dada",244.0,36.7,9.2,1.0,,tkpi,100,protein_hewani,protein_hewani,hidangan
+"ayam goreng sukabumi, paha",283.0,35.7,14.3,0.5,,tkpi,100,protein_hewani,protein_hewani,hidangan
 jamur encik,296.0,9.4,1.1,62.0,,tkpi,100,sayur,sayur,bahan
 french fries,380.0,5.0,17.0,53.0,,nilaigizi,100,makanan_siap_saji,lain,produk_kemasan
 curry croquette,180.0,1.0,9.0,21.0,,nilaigizi,100,lain,lain,bahan
@@ -1287,18 +1287,18 @@ ayam brand tuna dalam air,50.0,13.0,0.0,0.0,ikan,nilaigizi,100,protein_hewani,pr
 "daun matel ambon, segar",71.0,6.8,1.6,11.5,,tkpi,100,sayur,sayur,bahan
 "daun singkong ambon, segar",144.0,12.7,1.2,25.2,,tkpi,100,sayur,sayur,bahan
 "pisang ambon, segar",108.0,1.0,0.8,24.3,,tkpi,100,buah,buah,bahan
-ayam bacem,147.0,13.7,6.7,8.3,,nilaigizi,100,protein_hewani,protein_hewani,bahan
-tahu bacem,24.0,1.9,1.5,1.1,kedelai,nilaigizi,100,protein_nabati,protein_nabati,bahan
-cemcem pilus rasa keju panggang,100.0,1.0,5.0,13.0,susu,nilaigizi,100,protein_hewani,lain,bahan
+ayam bacem,147.0,13.7,6.7,8.3,,nilaigizi,100,protein_hewani,protein_hewani,hidangan
+tahu bacem,24.0,1.9,1.5,1.1,kedelai,nilaigizi,100,protein_nabati,protein_nabati,hidangan
+cemcem pilus rasa keju panggang,100.0,1.0,5.0,13.0,susu,nilaigizi,100,protein_hewani,lain,hidangan
 pronas kornet ayam,70.0,5.0,3.0,5.0,,nilaigizi,100,protein_hewani,protein_hewani,bahan
 "tebu terubuk (lilin), segar",30.0,4.6,0.4,3.0,,tkpi,100,lain,lain,bahan
-bentul kukus,71.0,2.3,0.3,15.4,,nilaigizi,100,lain,lain,bahan
+bentul kukus,71.0,2.3,0.3,15.4,,nilaigizi,100,lain,lain,hidangan
 "nanas palembang, segar",58.0,0.7,0.2,13.3,,tkpi,100,buah,buah,bahan
-"empal (daging) goreng, masakan",248.0,36.2,6.9,10.1,,tkpi,100,protein_hewani,protein_hewani,bahan
+"empal (daging) goreng, masakan",248.0,36.2,6.9,10.1,,tkpi,100,protein_hewani,protein_hewani,hidangan
 "ikan paling, segar",303.0,14.0,27.0,0.0,,tkpi,100,protein_hewani,protein_hewani,bahan
 esprecielo caramel macchiato,110.0,1.0,4.0,17.0,,nilaigizi,100,lain,lain,bahan
 starbucks espresso brownie,370.0,4.0,21.0,43.0,,nilaigizi,100,minuman,lain,produk_kemasan
-piatos iga penyet,60.0,0.0,3.5,7.0,,nilaigizi,100,protein_hewani,lain,bahan
+piatos iga penyet,60.0,0.0,3.5,7.0,,nilaigizi,100,protein_hewani,lain,hidangan
 pia 100 rasa kacang hijau,100.0,2.0,3.0,17.0,kacang,nilaigizi,100,protein_nabati,protein_nabati,bahan
 japato potato chips rasa rumput laut,150.0,1.0,10.0,15.0,,nilaigizi,100,lain,lain,bahan
 pork rib,211.0,19.9,12.0,0.0,,nilaigizi,100,lain,lain,bahan
@@ -1308,10 +1308,10 @@ cheetos puffs,160.0,2.0,10.0,16.0,,nilaigizi,100,lain,lain,bahan
 promina puff rasa blueberry,80.0,1.0,3.0,10.0,,nilaigizi,100,lain,lain,bahan
 floridina orange pulp & coco bitz,90.0,0.0,0.0,21.0,,nilaigizi,100,lain,lain,bahan
 minute maid pulpy rasa jeruk,130.0,0.0,0.0,34.0,,nilaigizi,100,buah,buah,bahan
-kentang rebus,76.0,1.4,0.1,17.7,,nilaigizi,100,pokok,pokok,bahan
+kentang rebus,76.0,1.4,0.1,17.7,,nilaigizi,100,pokok,pokok,hidangan
 "ikan cakalang, segar",107.0,19.6,0.7,5.5,,tkpi,100,protein_hewani,protein_hewani,bahan
 jawara cabai tabur jambal,10.0,0.0,0.0,2.0,,nilaigizi,100,bumbu_pelengkap,lain,bahan
-jawara cabai tabur bawang goreng,10.0,0.0,0.0,2.0,,nilaigizi,100,bumbu_pelengkap,lain,bahan
+jawara cabai tabur bawang goreng,10.0,0.0,0.0,2.0,,nilaigizi,100,bumbu_pelengkap,lain,hidangan
 red bull,112.0,0.0,0.0,28.0,,nilaigizi,100,lain,lain,bahan
 sushi red bull roll,484.0,28.0,7.5,72.0,,nilaigizi,100,lain,lain,bahan
 oreo soft cake,80.0,1.0,5.0,8.0,,nilaigizi,100,kudapan,lain,produk_kemasan
@@ -1345,7 +1345,7 @@ mayumi saus creamy serbaguna rasa pedas (180 g),100.0,0.0,10.0,3.0,,nilaigizi,10
 yummy bites originak,50.0,2.0,1.0,8.0,,nilaigizi,100,lain,lain,bahan
 soboro bread,300.0,7.0,7.0,56.0,,nilaigizi,100,lain,lain,bahan
 doritos nacho cheese,100.0,2.0,5.0,12.0,,nilaigizi,100,lain,lain,bahan
-"ayam, ampela, goreng",270.0,32.3,11.2,9.9,,tkpi,100,protein_hewani,protein_hewani,bahan
+"ayam, ampela, goreng",270.0,32.3,11.2,9.9,,tkpi,100,protein_hewani,protein_hewani,hidangan
 "sop daging sapi, masakan",49.0,5.8,0.5,5.3,,tkpi,100,protein_hewani,protein_hewani,hidangan
 "sop kaki sapi, masakan",68.0,9.0,1.9,3.7,,tkpi,100,protein_hewani,protein_hewani,hidangan
 "gatep, segar",191.0,4.5,1.5,39.7,,tkpi,100,lain,lain,bahan
@@ -1367,7 +1367,7 @@ sayur lilin-terubuk,36.0,2.7,0.7,4.8,,tkpi,100,sayur,sayur,bahan
 waluh balamak,45.0,0.8,0.9,8.1,,tkpi,100,lain,lain,bahan
 "ikan kawalinya, segar",110.0,12.6,4.2,5.4,,tkpi,100,protein_hewani,protein_hewani,bahan
 brongkos,141.0,15.3,3.3,12.6,,tkpi,100,lain,lain,bahan
-"mujahir acar kuning, masakan",330.0,17.8,23.4,12.1,,tkpi,100,lain,lain,bahan
+"mujahir acar kuning, masakan",330.0,17.8,23.4,12.1,,tkpi,100,lain,lain,hidangan
 kuaci rebo salted caramel,50.0,2.0,4.0,1.0,,nilaigizi,100,lain,lain,bahan
 wajik,152.0,2.0,0.7,34.2,,nilaigizi,100,lain,lain,bahan
 "lantar, segar",34.0,2.2,0.3,5.5,,tkpi,100,lain,lain,bahan
@@ -1375,7 +1375,7 @@ wajik,152.0,2.0,0.7,34.2,,nilaigizi,100,lain,lain,bahan
 "tekokak, segar",34.0,2.0,0.1,7.9,,tkpi,100,lain,lain,bahan
 tekokak kering,302.0,8.3,1.7,72.6,,nilaigizi,100,lain,lain,bahan
 "ikan kakap, segar",92.0,20.0,0.7,0.0,,tkpi,100,protein_hewani,protein_hewani,bahan
-ikan papuyu bakar,152.0,17.6,6.1,6.7,ikan,nilaigizi,100,protein_hewani,protein_hewani,bahan
+ikan papuyu bakar,152.0,17.6,6.1,6.7,ikan,nilaigizi,100,protein_hewani,protein_hewani,hidangan
 "udang papay, mentah",273.0,47.8,3.8,12.5,,tkpi,100,protein_hewani,protein_hewani,bahan
 san remo pasta sauce wholemeal (mentah),452.0,19.0,4.0,78.0,,nilaigizi,100,pokok,pokok,bahan
 san remo pasta sauce spinach fettuccine(mentah),457.0,15.0,2.5,89.0,,nilaigizi,100,pokok,pokok,bahan
@@ -1399,7 +1399,7 @@ nugget ayam akumo,340.0,13.0,19.0,30.0,,nilaigizi,100,protein_hewani,protein_hew
 ellenka fiber creme,10.0,0.0,1.0,2.0,,nilaigizi,100,lain,lain,bahan
 teh pucuk harum,140.0,0.0,0.0,36.0,,nilaigizi,100,minuman,lain,bahan
 sambal cuk original cabe,160.0,1.0,13.0,9.0,,nilaigizi,100,bumbu_pelengkap,lain,bahan
-sambal cuk ikan roa asap,220.0,4.0,20.0,7.0,ikan,nilaigizi,100,protein_hewani,protein_hewani,bahan
+sambal cuk ikan roa asap,220.0,4.0,20.0,7.0,ikan,nilaigizi,100,protein_hewani,protein_hewani,hidangan
 ladaku merica bubuk,10.0,0.0,0.0,2.0,,nilaigizi,100,lain,lain,bahan
 gerry salut malkist rasa chocolate,130.0,2.0,5.0,19.0,,nilaigizi,100,kudapan,lain,produk_kemasan
 lobster,77.0,16.5,0.8,0.0,,nilaigizi,100,lain,lain,bahan
@@ -1484,7 +1484,7 @@ yupi bolicious very strawberry,50.0,1.0,0.0,12.0,,nilaigizi,100,buah,buah,bahan
 chicken nugget,297.0,15.6,18.8,16.3,,nilaigizi,100,protein_hewani,protein_hewani,bahan
 belfoods chicken nugget crunch,290.0,15.0,19.0,15.0,,nilaigizi,100,protein_hewani,protein_hewani,bahan
 "selada, segar",18.0,1.2,0.2,2.9,,tkpi,100,sayur,sayur,bahan
-selada rebus,19.0,2.7,0.2,2.9,,nilaigizi,100,sayur,sayur,bahan
+selada rebus,19.0,2.7,0.2,2.9,,nilaigizi,100,sayur,sayur,hidangan
 "teri belado, masakan",365.0,23.7,22.3,17.5,,tkpi,100,protein_hewani,protein_hewani,bahan
 "daun lobak, segar",30.0,2.3,0.4,5.8,,tkpi,100,sayur,sayur,bahan
 "lobak, segar",21.0,0.9,0.1,4.2,,tkpi,100,lain,lain,bahan
@@ -1501,7 +1501,7 @@ v-soy soya bean milk low sugar,56.0,2.7,2.7,5.2,,nilaigizi,100,lain,lain,bahan
 prenagen esensis,150.0,6.0,1.0,29.0,,nilaigizi,100,lain,lain,bahan
 "pisang ketip, segar",145.0,1.1,0.3,34.5,,tkpi,100,buah,buah,bahan
 "buaya, daging, dendeng, mentah",365.0,49.6,4.8,30.8,,tkpi,100,protein_hewani,protein_hewani,hidangan
-kacang tanah rebus dengan kulit,360.0,13.5,31.2,12.8,kacang,nilaigizi,100,protein_nabati,protein_nabati,bahan
+kacang tanah rebus dengan kulit,360.0,13.5,31.2,12.8,kacang,nilaigizi,100,protein_nabati,protein_nabati,hidangan
 "beras giling var pelita, mentah",369.0,9.5,1.4,77.1,,tkpi,100,pokok,pokok,bahan
 "beras jagung kuning, kering, mentah",358.0,5.5,0.1,82.7,,tkpi,100,pokok,pokok,bahan
 "cantel, mentah",366.0,11.0,3.3,73.0,,tkpi,100,pokok,pokok,bahan
@@ -1511,7 +1511,7 @@ kacang tanah rebus dengan kulit,360.0,13.5,31.2,12.8,kacang,nilaigizi,100,protei
 "jawawut, mentah",364.0,9.7,3.5,73.4,,tkpi,100,pokok,pokok,bahan
 nasi,180.0,3.0,0.3,39.8,,tkpi,100,pokok,pokok,bahan
 "beras merah, nasi",149.0,2.8,0.4,32.5,,tkpi,100,pokok,pokok,bahan
-"jagung muda, rebus",142.0,5.0,0.7,30.3,,tkpi,100,pokok,pokok,bahan
+"jagung muda, rebus",142.0,5.0,0.7,30.3,,tkpi,100,pokok,pokok,hidangan
 roti putih,248.0,8.0,1.2,50.0,,tkpi,100,pokok,pokok,bahan
 amparan tatak,191.0,1.3,5.5,34.0,,tkpi,100,lain,lain,bahan
 dodol kedondong,331.0,1.9,7.6,63.8,,tkpi,100,buah,buah,bahan
@@ -1528,18 +1528,18 @@ lepok/ubi rumput,181.0,2.8,1.2,39.8,,tkpi,100,pokok,pokok,bahan
 "sente, talas, segar",353.0,0.7,0.2,84.7,,tkpi,100,pokok,pokok,bahan
 "ubi jalar, kuning, segar",119.0,0.5,0.4,25.1,,tkpi,100,pokok,pokok,bahan
 ubi jalar tinta/ kemayung,108.0,0.5,0.4,25.6,,tkpi,100,pokok,pokok,bahan
-"batatas kelapa, ubi, bakar",110.0,1.4,1.1,23.4,,tkpi,100,pokok,pokok,bahan
-"batatas kelapa, ubi, kukus",92.0,1.2,0.3,21.0,,tkpi,100,pokok,pokok,bahan
-"batatas tali, ubi, rebus",182.0,2.4,0.4,42.2,,tkpi,100,pokok,pokok,bahan
-"belitung, talas, kukus",145.0,1.2,0.4,34.2,,tkpi,100,pokok,pokok,bahan
-"bentul, talas, kukus",71.0,2.3,0.3,15.4,,tkpi,100,pokok,pokok,bahan
-"gadung, ubi, kukus",88.0,0.6,0.3,20.9,,tkpi,100,pokok,pokok,bahan
-"ganyong, rebus",100.0,0.8,0.2,23.8,,tkpi,100,lain,lain,bahan
-ketela pohon/ singkong kukus,153.0,1.2,0.3,36.4,,tkpi,100,pokok,pokok,bahan
-"suweg, talas, kukus",93.0,1.5,0.1,21.9,,tkpi,100,pokok,pokok,bahan
-"talas bogor, kukus",120.0,1.5,0.3,28.2,,tkpi,100,pokok,pokok,bahan
-"ubi jalar, kuning, kukus",100.0,0.7,0.3,23.8,,tkpi,100,pokok,pokok,bahan
-ubi jalar tinta/ kemayung kukus,165.0,0.9,0.2,39.8,,tkpi,100,pokok,pokok,bahan
+"batatas kelapa, ubi, bakar",110.0,1.4,1.1,23.4,,tkpi,100,pokok,pokok,hidangan
+"batatas kelapa, ubi, kukus",92.0,1.2,0.3,21.0,,tkpi,100,pokok,pokok,hidangan
+"batatas tali, ubi, rebus",182.0,2.4,0.4,42.2,,tkpi,100,pokok,pokok,hidangan
+"belitung, talas, kukus",145.0,1.2,0.4,34.2,,tkpi,100,pokok,pokok,hidangan
+"bentul, talas, kukus",71.0,2.3,0.3,15.4,,tkpi,100,pokok,pokok,hidangan
+"gadung, ubi, kukus",88.0,0.6,0.3,20.9,,tkpi,100,pokok,pokok,hidangan
+"ganyong, rebus",100.0,0.8,0.2,23.8,,tkpi,100,lain,lain,hidangan
+ketela pohon/ singkong kukus,153.0,1.2,0.3,36.4,,tkpi,100,pokok,pokok,hidangan
+"suweg, talas, kukus",93.0,1.5,0.1,21.9,,tkpi,100,pokok,pokok,hidangan
+"talas bogor, kukus",120.0,1.5,0.3,28.2,,tkpi,100,pokok,pokok,hidangan
+"ubi jalar, kuning, kukus",100.0,0.7,0.3,23.8,,tkpi,100,pokok,pokok,hidangan
+ubi jalar tinta/ kemayung kukus,165.0,0.9,0.2,39.8,,tkpi,100,pokok,pokok,hidangan
 biji nangka/biji salak,262.0,2.3,5.4,51.1,,tkpi,100,buah,buah,bahan
 keripik kentang,448.0,2.7,18.8,67.1,,tkpi,100,kudapan,pokok,produk_kemasan
 keripik singkong,478.0,0.9,20.7,72.0,,tkpi,100,kudapan,pokok,produk_kemasan
@@ -1594,20 +1594,20 @@ kacang tanah sangan kzgpi- l990,560.0,29.5,43.0,24.1,,tkpi,100,protein_nabati,pr
 "lamtoro var, lokal dengan kulit",336.0,23.8,1.2,59.7,,tkpi,100,protein_nabati,lain,bahan
 "nangka, biji, segar",165.0,4.2,0.1,36.7,,tkpi,100,buah,buah,bahan
 "wijen, mentah",568.0,19.3,51.1,18.1,,tkpi,100,protein_nabati,lain,bahan
-"kacang belimbing, rebus",204.0,16.9,8.8,17.5,,tkpi,100,buah,buah,bahan
-"kacang bogor, goreng",479.0,12.7,23.2,58.9,,tkpi,100,protein_nabati,lain,bahan
-"kacang bogor, rebus",161.0,7.7,2.8,27.1,,tkpi,100,protein_nabati,lain,bahan
-"kacang gude, rebus",147.0,9.0,0.5,27.5,,tkpi,100,protein_nabati,lain,bahan
-"kacang hijau, rebus",109.0,8.7,0.5,18.3,,tkpi,100,protein_nabati,protein_nabati,bahan
-"kacang kedelai, goreng",521.0,32.2,37.7,22.9,,tkpi,100,protein_nabati,protein_nabati,bahan
-"kacang kedelai, rebus",189.0,20.2,8.2,12.7,,tkpi,100,protein_nabati,protein_nabati,bahan
-"kacang merah kering, rebus kzgpi- l990",158.0,10.3,0.9,28.2,,tkpi,100,protein_nabati,protein_nabati,bahan
-"kacang merah segar, rebus kzgpi- l990",144.0,10.0,1.0,24.7,,tkpi,100,protein_nabati,protein_nabati,bahan
-"kacang mete/biji jambu monyet, goreng",629.0,20.4,56.3,19.8,,tkpi,100,buah,buah,bahan
-kacang tanah rebus dg kulit,360.0,13.5,31.2,12.8,,tkpi,100,protein_nabati,protein_nabati,bahan
-"kacang tanah, goreng kzgpi- l990",564.0,25.5,44.4,25.5,,tkpi,100,protein_nabati,protein_nabati,bahan
-"kacang tanah, rebus kzgpi- l990",220.0,10.6,18.0,8.0,,tkpi,100,protein_nabati,protein_nabati,bahan
-"kacang tolo, rebus kzgpi- l990",138.0,10.7,1.1,22.6,,tkpi,100,protein_nabati,lain,bahan
+"kacang belimbing, rebus",204.0,16.9,8.8,17.5,,tkpi,100,buah,buah,hidangan
+"kacang bogor, goreng",479.0,12.7,23.2,58.9,,tkpi,100,protein_nabati,lain,hidangan
+"kacang bogor, rebus",161.0,7.7,2.8,27.1,,tkpi,100,protein_nabati,lain,hidangan
+"kacang gude, rebus",147.0,9.0,0.5,27.5,,tkpi,100,protein_nabati,lain,hidangan
+"kacang hijau, rebus",109.0,8.7,0.5,18.3,,tkpi,100,protein_nabati,protein_nabati,hidangan
+"kacang kedelai, goreng",521.0,32.2,37.7,22.9,,tkpi,100,protein_nabati,protein_nabati,hidangan
+"kacang kedelai, rebus",189.0,20.2,8.2,12.7,,tkpi,100,protein_nabati,protein_nabati,hidangan
+"kacang merah kering, rebus kzgpi- l990",158.0,10.3,0.9,28.2,,tkpi,100,protein_nabati,protein_nabati,hidangan
+"kacang merah segar, rebus kzgpi- l990",144.0,10.0,1.0,24.7,,tkpi,100,protein_nabati,protein_nabati,hidangan
+"kacang mete/biji jambu monyet, goreng",629.0,20.4,56.3,19.8,,tkpi,100,protein_nabati,buah,hidangan
+kacang tanah rebus dg kulit,360.0,13.5,31.2,12.8,,tkpi,100,protein_nabati,protein_nabati,hidangan
+"kacang tanah, goreng kzgpi- l990",564.0,25.5,44.4,25.5,,tkpi,100,protein_nabati,protein_nabati,hidangan
+"kacang tanah, rebus kzgpi- l990",220.0,10.6,18.0,8.0,,tkpi,100,protein_nabati,protein_nabati,hidangan
+"kacang tolo, rebus kzgpi- l990",138.0,10.7,1.1,22.6,,tkpi,100,protein_nabati,lain,hidangan
 "ampas tahu, mentah",67.0,5.0,2.1,8.1,,tkpi,100,protein_nabati,protein_nabati,bahan
 "ampas tahu, kering",414.0,26.6,18.3,41.3,,tkpi,100,protein_nabati,protein_nabati,bahan
 emping (kerupuk melinjo),345.0,12.0,1.5,71.5,,tkpi,100,kudapan,lain,produk_kemasan
@@ -1617,13 +1617,13 @@ kerupik tempe abadi prima,540.0,16.7,33.9,42.0,,tkpi,100,protein_nabati,protein_
 oncom kacang hijau + singkong,351.0,11.0,5.3,65.9,,tkpi,100,protein_nabati,protein_nabati,bahan
 "tahu, mentah",80.0,10.9,4.7,0.8,,tkpi,100,protein_nabati,protein_nabati,bahan
 tempe kedelai + jagung,143.0,12.0,5.5,11.4,,tkpi,100,protein_nabati,protein_nabati,bahan
-"tempe kedelai murni, goreng",350.0,24.5,26.6,10.4,,tkpi,100,protein_nabati,protein_nabati,bahan
+"tempe kedelai murni, goreng",350.0,24.5,26.6,10.4,,tkpi,100,protein_nabati,protein_nabati,hidangan
 "tempe kedelai murni, mentah",201.0,20.8,8.8,13.5,,tkpi,100,protein_nabati,protein_nabati,bahan
 tempe koro benguk,141.0,10.2,1.3,23.2,,tkpi,100,protein_nabati,protein_nabati,bahan
 tempe lamtoro,128.0,10.7,0.5,21.3,,tkpi,100,protein_nabati,protein_nabati,bahan
 "tempe lamtoro var, gung dengan kulit",146.0,11.7,2.3,19.6,,tkpi,100,protein_nabati,protein_nabati,bahan
 "tempe lamtoro var, gung tanpa kulit",131.0,18.0,0.8,13.0,,tkpi,100,protein_nabati,protein_nabati,bahan
-tempe pasar goreng,336.0,20.0,28.0,7.8,,tkpi,100,protein_nabati,protein_nabati,bahan
+tempe pasar goreng,336.0,20.0,28.0,7.8,,tkpi,100,protein_nabati,protein_nabati,hidangan
 "ale,toge, segar",37.0,4.4,0.5,3.8,,tkpi,100,sayur,sayur,bahan
 "bakung, segar",27.0,2.0,0.2,4.2,,tkpi,100,lain,lain,bahan
 "baligo, segar",15.0,0.4,0.2,3.0,,tkpi,100,lain,lain,bahan
@@ -1690,27 +1690,27 @@ rumput laut,41.0,1.4,0.3,8.1,,tkpi,100,lain,lain,bahan
 terung panjang,25.0,2.1,0.1,5.3,,tkpi,100,sayur,sayur,bahan
 "uceng/ bunga melinjo, segar",82.0,5.8,1.3,11.7,,tkpi,100,lain,lain,bahan
 "wortel, segar",36.0,1.0,0.6,7.9,,tkpi,100,sayur,sayur,bahan
-"bayam, kukus",30.0,1.3,0.7,5.8,,tkpi,100,sayur,sayur,bahan
-"bayam,rebus",23.0,1.2,0.6,3.7,,tkpi,100,sayur,sayur,bahan
-"buncis, rebus",30.0,2.2,0.2,6.4,,tkpi,100,sayur,sayur,bahan
-"daun kacang panjang, kukus",40.0,3.7,0.3,8.0,,tkpi,100,sayur,sayur,bahan
-"daun katuk, rebus",53.0,5.3,0.9,9.1,,tkpi,100,sayur,sayur,bahan
-"daun kelor, rebus",61.0,6.1,0.9,10.0,,tkpi,100,sayur,sayur,bahan
-"daun mengkudu, kukus",63.0,3.8,1.5,11.5,,tkpi,100,sayur,sayur,bahan
-"daun singkong, rebus",31.0,3.7,0.6,4.8,,tkpi,100,sayur,sayur,bahan
-"daun talas, rebus",27.0,1.3,0.2,5.9,,tkpi,100,sayur,sayur,bahan
-"daun ubi merah, kukus",56.0,3.1,0.3,13.0,,tkpi,100,sayur,sayur,bahan
-"kacang panjang,kukus",39.0,3.0,0.6,7.6,,tkpi,100,sayur,sayur,bahan
-"kacang panjang, rebus",30.0,2.3,0.4,5.8,,tkpi,100,sayur,sayur,bahan
-"kangkung, kukus",30.0,3.2,0.7,4.7,,tkpi,100,sayur,sayur,bahan
-"kangkung, rebus",22.0,2.5,0.6,3.1,,tkpi,100,sayur,sayur,bahan
-"paria putih, kukus",16.0,0.8,0.2,3.4,,tkpi,100,lain,lain,bahan
-"selada, rebus",19.0,2.7,0.2,2.9,,tkpi,100,sayur,sayur,bahan
-"taoge, goreng",88.0,3.2,2.1,14.0,,tkpi,100,sayur,lain,bahan
+"bayam, kukus",30.0,1.3,0.7,5.8,,tkpi,100,sayur,sayur,hidangan
+"bayam,rebus",23.0,1.2,0.6,3.7,,tkpi,100,sayur,sayur,hidangan
+"buncis, rebus",30.0,2.2,0.2,6.4,,tkpi,100,sayur,sayur,hidangan
+"daun kacang panjang, kukus",40.0,3.7,0.3,8.0,,tkpi,100,sayur,sayur,hidangan
+"daun katuk, rebus",53.0,5.3,0.9,9.1,,tkpi,100,sayur,sayur,hidangan
+"daun kelor, rebus",61.0,6.1,0.9,10.0,,tkpi,100,sayur,sayur,hidangan
+"daun mengkudu, kukus",63.0,3.8,1.5,11.5,,tkpi,100,sayur,sayur,hidangan
+"daun singkong, rebus",31.0,3.7,0.6,4.8,,tkpi,100,pokok,sayur,hidangan
+"daun talas, rebus",27.0,1.3,0.2,5.9,,tkpi,100,pokok,sayur,hidangan
+"daun ubi merah, kukus",56.0,3.1,0.3,13.0,,tkpi,100,pokok,sayur,hidangan
+"kacang panjang,kukus",39.0,3.0,0.6,7.6,,tkpi,100,sayur,sayur,hidangan
+"kacang panjang, rebus",30.0,2.3,0.4,5.8,,tkpi,100,sayur,sayur,hidangan
+"kangkung, kukus",30.0,3.2,0.7,4.7,,tkpi,100,sayur,sayur,hidangan
+"kangkung, rebus",22.0,2.5,0.6,3.1,,tkpi,100,sayur,sayur,hidangan
+"paria putih, kukus",16.0,0.8,0.2,3.4,,tkpi,100,lain,lain,hidangan
+"selada, rebus",19.0,2.7,0.2,2.9,,tkpi,100,sayur,sayur,hidangan
+"taoge, goreng",88.0,3.2,2.1,14.0,,tkpi,100,sayur,lain,hidangan
 "taoge, seduh",28.0,3.0,0.8,4.0,,tkpi,100,sayur,lain,bahan
-"terung panjang, kukus",23.0,1.8,0.1,4.9,,tkpi,100,sayur,sayur,bahan
-"wortel, rebus",28.0,0.7,0.5,6.3,,tkpi,100,sayur,sayur,bahan
-"wortel, kukus",37.0,1.0,0.6,8.3,,tkpi,100,sayur,sayur,bahan
+"terung panjang, kukus",23.0,1.8,0.1,4.9,,tkpi,100,sayur,sayur,hidangan
+"wortel, rebus",28.0,0.7,0.5,6.3,,tkpi,100,sayur,sayur,hidangan
+"wortel, kukus",37.0,1.0,0.6,8.3,,tkpi,100,sayur,sayur,hidangan
 "asinan bogor, sayuran",98.0,3.9,2.6,14.8,,tkpi,100,sayur,sayur,bahan
 "ares, sayur",113.0,0.9,7.2,11.2,,tkpi,100,sayur,sayur,bahan
 botok lamtoro,186.0,11.7,9.7,13.0,,tkpi,100,protein_nabati,lain,hidangan
@@ -1808,21 +1808,21 @@ tepung sukun,353.0,2.9,0.5,84.4,,tkpi,100,pokok,pokok,bahan
 ulat sagu segar,241.0,5.8,21.6,5.8,,tkpi,100,pokok,pokok,bahan
 kerupuk urat,588.0,53.7,40.9,1.2,,tkpi,100,kudapan,lain,produk_kemasan
 "menjangan, daging, dendeng, mentah",322.0,55.8,2.0,22.7,,tkpi,100,protein_hewani,protein_hewani,hidangan
-"punai, daging, goreng",224.0,26.2,11.3,4.4,,tkpi,100,protein_hewani,protein_hewani,bahan
+"punai, daging, goreng",224.0,26.2,11.3,4.4,,tkpi,100,protein_hewani,protein_hewani,hidangan
 "rusa, daging, dendeng, mentah",536.0,40.5,41.5,0.0,,tkpi,100,protein_hewani,protein_hewani,hidangan
 "sapi, abon, asli",358.0,14.6,16.1,38.6,,tkpi,100,protein_hewani,protein_hewani,hidangan
-"sapi, daging, asap",182.0,32.0,6.0,0.0,,tkpi,100,protein_hewani,protein_hewani,bahan
+"sapi, daging, asap",182.0,32.0,6.0,0.0,,tkpi,100,protein_hewani,protein_hewani,hidangan
 "sapi, daging, dendeng, mentah",301.0,55.0,9.0,0.0,,tkpi,100,protein_hewani,protein_hewani,hidangan
 "sapi, hati, sosis (liverworst)",274.0,16.0,22.0,3.0,,tkpi,100,protein_hewani,protein_hewani,bahan
 "sapi, paru, dendeng, mentah",360.0,57.3,6.0,19.2,,tkpi,100,protein_hewani,protein_hewani,hidangan
-"sapi, paru, goreng",268.0,23.9,12.7,14.5,,tkpi,100,protein_hewani,protein_hewani,bahan
-"ulat sagu, panggang",380.0,11.9,30.3,14.9,,tkpi,100,pokok,pokok,bahan
-"ayam goreng church,texas paha",287.0,31.0,15.7,1.7,,tkpi,100,protein_hewani,protein_hewani,bahan
-"ayam goreng kentucky, dada",298.0,34.2,16.8,0.1,,tkpi,100,protein_hewani,protein_hewani,bahan
-"ayam goreng kentucky, paha",286.0,32.1,16.1,1.1,,tkpi,100,protein_hewani,protein_hewani,bahan
-"ayam goreng kentucky,sayap",297.0,35.9,15.2,1.6,,tkpi,100,protein_hewani,protein_hewani,bahan
-ayam goreng mbok berek dada,295.0,39.2,13.6,1.0,,tkpi,100,protein_hewani,protein_hewani,bahan
-"ayam goreng pioneer, dada",295.0,37.4,14.7,0.6,,tkpi,100,protein_hewani,protein_hewani,bahan
+"sapi, paru, goreng",268.0,23.9,12.7,14.5,,tkpi,100,protein_hewani,protein_hewani,hidangan
+"ulat sagu, panggang",380.0,11.9,30.3,14.9,,tkpi,100,pokok,pokok,hidangan
+"ayam goreng church,texas paha",287.0,31.0,15.7,1.7,,tkpi,100,protein_hewani,protein_hewani,hidangan
+"ayam goreng kentucky, dada",298.0,34.2,16.8,0.1,,tkpi,100,protein_hewani,protein_hewani,hidangan
+"ayam goreng kentucky, paha",286.0,32.1,16.1,1.1,,tkpi,100,protein_hewani,protein_hewani,hidangan
+"ayam goreng kentucky,sayap",297.0,35.9,15.2,1.6,,tkpi,100,protein_hewani,protein_hewani,hidangan
+ayam goreng mbok berek dada,295.0,39.2,13.6,1.0,,tkpi,100,protein_hewani,protein_hewani,hidangan
+"ayam goreng pioneer, dada",295.0,37.4,14.7,0.6,,tkpi,100,protein_hewani,protein_hewani,hidangan
 "ayam taliwang, masakan",264.0,18.2,20.1,2.7,,tkpi,100,protein_hewani,protein_hewani,bahan
 "beef teriyaki, masakan",151.0,8.6,3.1,22.3,,tkpi,100,protein_hewani,protein_hewani,bahan
 "beef yakiniku, masakan",132.0,9.8,1.1,20.7,,tkpi,100,lain,lain,bahan
@@ -1890,28 +1890,28 @@ rusip,110.0,11.5,2.0,11.7,,tkpi,100,lain,lain,bahan
 "udang, besar, segar",56.0,11.4,0.6,1.2,,tkpi,100,protein_hewani,protein_hewani,bahan
 "udang, segar",91.0,21.0,0.2,0.1,,tkpi,100,protein_hewani,protein_hewani,bahan
 "bekicot, dendeng, mentah",441.0,48.7,20.3,15.8,,tkpi,100,protein_hewani,lain,hidangan
-"belut, goreng",417.0,25.9,19.4,32.0,,tkpi,100,protein_hewani,lain,bahan
-"cumi-cumi, goreng",265.0,40.6,10.1,0.0,,tkpi,100,protein_hewani,protein_hewani,bahan
+"belut, goreng",417.0,25.9,19.4,32.0,,tkpi,100,protein_hewani,lain,hidangan
+"cumi-cumi, goreng",265.0,40.6,10.1,0.0,,tkpi,100,protein_hewani,protein_hewani,hidangan
 "ikan asin, kering",193.0,42.0,1.5,0.0,,tkpi,100,protein_hewani,protein_hewani,bahan
-ikan baung bakar,144.0,17.8,5.8,5.2,,tkpi,100,protein_hewani,protein_hewani,bahan
-ikan belida bakar,128.0,18.0,3.0,7.2,,tkpi,100,protein_hewani,protein_hewani,bahan
-"ikan cakalang asap, mentah",204.0,34.2,5.6,1.9,,tkpi,100,protein_hewani,protein_hewani,bahan
+ikan baung bakar,144.0,17.8,5.8,5.2,,tkpi,100,protein_hewani,protein_hewani,hidangan
+ikan belida bakar,128.0,18.0,3.0,7.2,,tkpi,100,protein_hewani,protein_hewani,hidangan
+"ikan cakalang asap, mentah",204.0,34.2,5.6,1.9,,tkpi,100,protein_hewani,protein_hewani,hidangan
 "ikan cakalang asin, mentah",198.0,36.5,2.2,5.5,,tkpi,100,protein_hewani,protein_hewani,bahan
 "ikan calo/ peda, mentah",81.0,11.4,1.9,3.8,,tkpi,100,protein_hewani,protein_hewani,bahan
-"ikan gabus asap, mentah",261.0,38.1,2.3,21.9,,tkpi,100,protein_hewani,protein_hewani,bahan
+"ikan gabus asap, mentah",261.0,38.1,2.3,21.9,,tkpi,100,protein_hewani,protein_hewani,hidangan
 "ikan gabus, kering",268.0,58.0,4.0,0.0,,tkpi,100,protein_hewani,protein_hewani,bahan
-"ikan gete, goreng",267.0,23.1,19.4,0.2,,tkpi,100,protein_hewani,protein_hewani,bahan
+"ikan gete, goreng",267.0,23.1,19.4,0.2,,tkpi,100,protein_hewani,protein_hewani,hidangan
 "ikan hiu, kering",298.0,46.3,3.6,20.2,,tkpi,100,protein_hewani,protein_hewani,bahan
 "ikan katombo, asin",162.0,31.7,2.8,0.3,,tkpi,100,protein_hewani,protein_hewani,bahan
 "ikan kayu, kering",302.0,70.7,1.9,0.4,,tkpi,100,protein_hewani,protein_hewani,bahan
-ikan lais bakar,147.0,17.5,6.5,5.4,,tkpi,100,protein_hewani,protein_hewani,bahan
+ikan lais bakar,147.0,17.5,6.5,5.4,,tkpi,100,protein_hewani,protein_hewani,hidangan
 "ikan lomak asin, mentah",258.0,40.3,2.3,18.9,,tkpi,100,protein_hewani,protein_hewani,bahan
 ikan mas pepes,209.0,15.2,11.3,11.8,,tkpi,100,protein_hewani,protein_hewani,hidangan
-ikan mujahir goreng,416.0,46.9,23.9,0.0,,tkpi,100,protein_hewani,protein_hewani,bahan
+ikan mujahir goreng,416.0,46.9,23.9,0.0,,tkpi,100,protein_hewani,protein_hewani,hidangan
 ikan mujahir pepes,121.0,21.7,2.8,0.8,,tkpi,100,protein_hewani,protein_hewani,hidangan
 "ikan mujahir, dendeng, mentah",582.0,68.3,15.2,37.2,,tkpi,100,protein_hewani,protein_hewani,hidangan
-"ikan papuyu, bakar",152.0,17.6,6.1,6.7,,tkpi,100,protein_hewani,protein_hewani,bahan
-"ikan patin, bakar",144.0,17.5,6.3,4.3,,tkpi,100,protein_hewani,protein_hewani,bahan
+"ikan papuyu, bakar",152.0,17.6,6.1,6.7,,tkpi,100,protein_hewani,protein_hewani,hidangan
+"ikan patin, bakar",144.0,17.5,6.3,4.3,,tkpi,100,protein_hewani,protein_hewani,hidangan
 "ikan peda banjar, mentah",156.0,28.0,4.0,2.0,,tkpi,100,protein_hewani,protein_hewani,bahan
 "ikan pepetek, mentah dabm- 60/64",176.0,32.0,4.4,2.0,,tkpi,100,protein_hewani,protein_hewani,bahan
 "ikan pindang banjar, mentah dabm- 60/64",157.0,28.0,4.2,1.8,,tkpi,100,protein_hewani,protein_hewani,hidangan
@@ -1931,7 +1931,7 @@ ikan mujahir pepes,121.0,21.7,2.8,0.8,,tkpi,100,protein_hewani,protein_hewani,hi
 "ikan teri, kering, mentah dabm- 60/64",170.0,33.4,3.0,0.0,,tkpi,100,protein_hewani,protein_hewani,bahan
 "ikan teri, kering, tawar, mentah dabm- 60/64",331.0,68.7,4.2,0.0,,tkpi,100,protein_hewani,protein_hewani,bahan
 "ikan teri, tepung, mentah",347.0,48.8,6.4,19.6,,tkpi,100,protein_hewani,protein_hewani,bahan
-"kerang, asap, mentah",393.0,38.9,13.3,29.4,,tkpi,100,protein_hewani,protein_hewani,bahan
+"kerang, asap, mentah",393.0,38.9,13.3,29.4,,tkpi,100,protein_hewani,protein_hewani,hidangan
 "kerang, dendeng, mentah",357.0,41.1,10.0,25.6,,tkpi,100,protein_hewani,protein_hewani,hidangan
 "rebon, kering, mentah dabm- 60/64",299.0,59.4,3.6,3.2,,tkpi,100,lain,lain,bahan
 "rebung laut, mentah",320.0,7.2,4.2,63.3,,tkpi,100,sayur,sayur,bahan
@@ -1940,13 +1940,13 @@ sardines dalam kaleng dabm- 60/64,338.0,21.1,27.0,1.0,,tkpi,100,lain,lain,bahan
 "udang kering, mentah",278.0,62.6,4.1,2.2,,tkpi,100,protein_hewani,protein_hewani,bahan
 abon haruwan,513.0,23.7,37.0,21.3,,tkpi,100,protein_hewani,lain,hidangan
 abon ikan,435.0,27.2,20.2,36.1,,tkpi,100,protein_hewani,protein_hewani,hidangan
-cakalang asar (asap),155.0,20.1,3.8,10.2,,tkpi,100,lain,lain,bahan
+cakalang asar (asap),155.0,20.1,3.8,10.2,,tkpi,100,lain,lain,hidangan
 "dendeng belut, goreng, masakan",382.0,55.7,14.1,8.0,,tkpi,100,protein_hewani,lain,hidangan
 "dendeng mujahir, goreng, masakan",598.0,74.3,26.9,9.2,,tkpi,100,protein_hewani,lain,hidangan
 "gulai ikan paya, masakan",148.0,10.0,9.8,5.0,,tkpi,100,protein_hewani,protein_hewani,hidangan
 "gulai tiram, masakan",132.0,9.0,7.2,7.8,,tkpi,100,lain,lain,hidangan
 "ikan asar merah, masakan",146.0,17.7,5.9,5.6,,tkpi,100,protein_hewani,protein_hewani,bahan
-"jambal goreng, masakan",286.0,48.5,9.2,2.3,,tkpi,100,lain,lain,bahan
+"jambal goreng, masakan",286.0,48.5,9.2,2.3,,tkpi,100,lain,lain,hidangan
 lawara penjah,207.0,7.4,15.4,9.6,,tkpi,100,lain,lain,bahan
 "pempek kelesan, masakan",211.0,12.3,6.1,26.6,,tkpi,100,protein_hewani,lain,hidangan
 "pempek kulit, masakan",243.0,5.2,7.3,39.1,,tkpi,100,protein_hewani,lain,hidangan
@@ -1961,9 +1961,9 @@ lawara penjah,207.0,7.4,15.4,9.6,,tkpi,100,lain,lain,bahan
 "telur bebek tambak, segar",187.0,10.9,12.4,7.9,,tkpi,100,protein_hewani,protein_hewani,bahan
 "telur penyu, segar",136.0,8.6,10.1,2.7,,tkpi,100,protein_hewani,protein_hewani,bahan
 "telur burung puyuh, segar",116.0,10.7,7.0,1.6,,tkpi,100,protein_hewani,protein_hewani,bahan
-"telur ayam, dadar, masakan",251.0,16.3,19.4,1.4,,tkpi,100,protein_hewani,protein_hewani,bahan
+"telur ayam, dadar, masakan",251.0,16.3,19.4,1.4,,tkpi,100,protein_hewani,protein_hewani,hidangan
 "telur bebek, asin, mentah dabm- 60/64",179.0,13.6,13.3,4.4,,tkpi,100,protein_hewani,protein_hewani,bahan
-"telur bebek, dadar, masakan",301.0,20.0,23.7,0.0,,tkpi,100,protein_hewani,protein_hewani,bahan
+"telur bebek, dadar, masakan",301.0,20.0,23.7,0.0,,tkpi,100,protein_hewani,protein_hewani,hidangan
 "ikan, telur, asin, mentah",358.0,20.7,26.4,9.4,,tkpi,100,protein_hewani,protein_hewani,bahan
 "bayau mi balu, masakan",313.0,6.0,12.2,44.8,,tkpi,100,pokok,pokok,bahan
 "kalio telur, masakan",193.0,10.6,12.4,9.7,,tkpi,100,protein_hewani,protein_hewani,hidangan
@@ -2022,7 +2022,7 @@ gulai pisang telur (masakan jadul yang endul),122.7,3.4,11.6,2.6,telur;udang,mas
 gulai tunjang (masakan minang),84.7,2.1,8.1,2.3,,masakan,100,lain,lain,hidangan
 "woku ikan kembung, masakan rumah rasa manado",58.0,8.3,1.6,2.9,ikan,masakan,100,protein_hewani,protein_hewani,hidangan
 "sambal untuk masakan berkuah (soto, bakso, mi ayam dll)",23.1,1.2,0.5,4.5,,masakan,100,pokok,protein_hewani,hidangan
-bistik ayam (masakan khas banjar),121.5,6.6,8.2,5.5,kedelai;telur,masakan,100,protein_hewani,protein_hewani,bahan
+bistik ayam (masakan khas banjar),121.5,6.6,8.2,5.5,kedelai;telur,masakan,100,protein_hewani,protein_hewani,hidangan
 ratatouille tempe telur nusantara perpaduan masakan perancis dan indonesia,80.8,5.9,2.7,9.3,kedelai;telur,masakan,100,protein_nabati,protein_nabati,bahan
 "masakan china mapo doufu dengan potongan ati ayam, mengunakan bahan indonesia",126.9,7.7,10.0,2.6,kedelai,masakan,100,protein_hewani,protein_hewani,bahan
 gulai sungua dan kemumu (masakan minang) / gulai cingur sapi,308.6,4.0,32.7,5.3,,masakan,100,protein_hewani,protein_hewani,hidangan
@@ -2034,8 +2034,8 @@ tongseng grubyukan ????_ modifikasi seru masakan????,27.5,1.0,0.3,5.2,kedelai,ma
 sambal mangut masakan simpel,54.4,6.0,1.6,4.4,ikan;kedelai,masakan,100,bumbu_pelengkap,lain,hidangan
 sambal tumis untuk bumbu masakan,210.1,2.3,17.6,11.2,,masakan,100,bumbu_pelengkap,lain,produk_kemasan
 balado ikan tongkol (masakan khas cirebon),100.0,13.7,1.5,8.0,ikan,masakan,100,protein_hewani,sayur,hidangan
-sambal goreng kentang hati sapi spesial masakan mama,163.3,8.9,11.1,7.2,,masakan,100,protein_hewani,protein_hewani,bahan
-[masakan nusantara] nasi kuning tanpa kunyit ???,148.0,2.5,8.4,17.0,,masakan,100,pokok,pokok,bahan
+sambal goreng kentang hati sapi spesial masakan mama,163.3,8.9,11.1,7.2,,masakan,100,pokok,protein_hewani,hidangan
+[masakan nusantara] nasi kuning tanpa kunyit ???,148.0,2.5,8.4,17.0,,masakan,100,pokok,pokok,hidangan
 sambal balado udang kentang pete ala masakan padang,55.6,2.4,1.3,9.0,udang,masakan,100,pokok,protein_hewani,hidangan
 suir ayam sambal matah (masakan bali),96.4,5.6,7.3,2.0,,masakan,100,protein_hewani,protein_hewani,bahan
 sambal balado ayam (edisi masakan padang),141.4,5.7,11.8,3.4,,masakan,100,protein_hewani,protein_hewani,hidangan
@@ -2050,7 +2050,7 @@ ikan tongkol balado (masakan padang),93.7,12.5,1.4,7.8,ikan,masakan,100,protein_
 krecek pedas ketofy masakan nusantara,109.4,2.7,8.7,5.7,,masakan,100,lain,lain,bahan
 "masakan rumahan (tumis selada air, pindang deles, sambal kecap)",70.1,12.1,1.2,2.6,ikan,masakan,100,bumbu_pelengkap,sayur,produk_kemasan
 gulai kuning ikan patin (masakan padang),205.0,9.2,18.0,4.1,ikan,masakan,100,protein_hewani,protein_hewani,hidangan
-kohu-kohu ikan kuwe asap (masakan khas maluku),0.1,0.0,0.0,0.0,kacang,masakan,100,protein_hewani,protein_hewani,bahan
+kohu-kohu ikan kuwe asap (masakan khas maluku),0.1,0.0,0.0,0.0,kacang,masakan,100,protein_hewani,protein_hewani,hidangan
 sambal ijo (hijau) ala masakan padang,28.8,1.4,0.4,5.3,,masakan,100,bumbu_pelengkap,lain,bahan
 masakan nusantara: asem asem daging khas semarang,36.4,1.3,0.3,7.5,kedelai,masakan,100,protein_hewani,protein_hewani,bahan
 sambal ijo masakan padang,42.8,1.9,0.8,7.1,,masakan,100,bumbu_pelengkap,lain,bahan
@@ -2120,7 +2120,7 @@ masakan jawa tahu tempe lombok ijo,49.0,2.4,1.8,6.2,,masakan,100,protein_nabati,
 rendang daging ala -ala masakan padang,115.2,2.4,8.8,7.2,,masakan,100,protein_hewani,protein_hewani,hidangan
 masakan khas palembang,141.1,15.8,6.1,5.4,ikan,masakan,100,lain,lain,bahan
 gulai kulit sapi ala masakan padang,7.6,0.2,0.2,1.2,kacang,masakan,100,protein_hewani,protein_hewani,hidangan
-sambal untuk masakan bakar,59.6,2.0,0.5,12.3,kedelai,masakan,100,bumbu_pelengkap,lain,bahan
+sambal untuk masakan bakar,59.6,2.0,0.5,12.3,kedelai,masakan,100,bumbu_pelengkap,lain,hidangan
 sambal cabe hijau masakan padang ala seadanya,13.7,0.5,0.2,2.7,,masakan,100,bumbu_pelengkap,lain,bahan
 udang saus padang ala masakan resto seafood,59.2,13.5,0.1,0.2,kedelai;udang,masakan,100,protein_hewani,protein_hewani,bahan
 pindang tulang masakan khas palembang,14.4,0.5,0.2,2.8,kedelai,masakan,100,protein_hewani,lain,hidangan
@@ -2134,14 +2134,14 @@ pindang ikan gabus / masakan khas palembang,56.3,9.8,0.5,3.4,ikan,masakan,100,pr
 ayam woku khas manado (masakan khas sulawesi),88.9,2.5,6.5,5.2,telur,masakan,100,protein_hewani,protein_hewani,hidangan
 "asam padeh ikan dan tahu,masakan padang",34.0,1.1,0.4,6.8,kedelai,masakan,100,protein_hewani,protein_nabati,hidangan
 sambal hijau padang#masakan rumahan#,29.1,1.5,0.5,5.0,,masakan,100,bumbu_pelengkap,lain,bahan
-pais mentog (masakan khas banten / seri masakan banten 1),86.7,1.2,8.7,2.3,,masakan,100,lain,lain,bahan
+pais mentog (masakan khas banten / seri masakan banten 1),86.7,1.2,8.7,2.3,,masakan,100,lain,lain,hidangan
 lontong tauco ala masakan padang,223.7,3.4,22.9,4.9,,masakan,100,pokok,pokok,bahan
 sambal terasi asam belimbing wuluh dijamin enak cocok untuk teman masakan apa saja ??,79.9,7.5,1.0,10.3,,masakan,100,bumbu_pelengkap,buah,produk_kemasan
 gulai ikan tongkol (masakan khas minang) masakan rumahan,55.0,6.4,0.8,5.7,ikan;kacang,masakan,100,protein_hewani,sayur,hidangan
 "masakan jawa (oseng buncis, melinjo, telor puyuh)",35.0,1.3,1.7,3.9,kedelai,masakan,100,sayur,sayur,hidangan
 gulai ikan padang (masakan rumahan),107.1,2.8,10.3,2.6,ikan;kacang,masakan,100,protein_hewani,protein_hewani,hidangan
 sambal ijo khas masakan padang,1.1,0.0,0.0,0.2,,masakan,100,bumbu_pelengkap,lain,bahan
-sambal goreng kentang (masakan rumahan),49.9,1.7,0.2,10.8,,masakan,100,pokok,pokok,bahan
+sambal goreng kentang (masakan rumahan),49.9,1.7,0.2,10.8,,masakan,100,pokok,pokok,hidangan
 iwak betuup (masakan banjar),44.9,5.4,0.8,3.9,ikan,masakan,100,lain,lain,bahan
 sambal nelongso |masakan rumahan,61.1,2.2,0.6,11.9,,masakan,100,bumbu_pelengkap,lain,bahan
 resep sayur ketupat lebaran - menu masakan lebaran,117.9,2.2,10.6,5.4,udang,masakan,100,sayur,sayur,bahan
@@ -2178,11 +2178,11 @@ singang masakan khas sumbawa,97.6,2.9,6.5,6.8,,masakan,100,lain,lain,bahan
 masakan rumahan : plencing kangkung jawa ala ss,134.9,1.0,0.3,32.3,,masakan,100,sayur,sayur,bahan
 sayur lodeh rebung + kacang |masakan rumahan,127.0,3.6,9.3,7.7,kacang,masakan,100,sayur,sayur,hidangan
 masakan banjar kalsel iwak anakan pepuyu halus2 betanak ramania,144.7,3.9,10.8,7.9,,masakan,100,lain,lain,bahan
-sambal goreng kentang + wortel | masakan rumahan,33.0,1.1,0.3,6.8,,masakan,100,sayur,sayur,bahan
+sambal goreng kentang + wortel | masakan rumahan,33.0,1.1,0.3,6.8,,masakan,100,pokok,sayur,hidangan
 rendang daging sapi masakan rumahan (padang asli),167.3,2.3,16.5,5.2,,masakan,100,protein_hewani,protein_hewani,hidangan
 gulai kepala kakap ala masakan padang,25.5,0.5,1.3,3.1,,masakan,100,protein_hewani,lain,hidangan
 sosis bakso asem manis |masakan rumahan,18.4,0.7,0.2,3.8,,masakan,100,protein_hewani,protein_hewani,hidangan
-nasi liwet daun jeruk rice cooker masakan rumahan,112.8,2.7,1.2,23.0,,masakan,100,buah,buah,bahan
+nasi liwet daun jeruk rice cooker masakan rumahan,112.8,2.7,1.2,23.0,,masakan,100,pokok,buah,hidangan
 masakan rumahan : pepes tahu,98.5,6.3,6.3,5.6,kedelai,masakan,100,protein_nabati,protein_nabati,hidangan
 resep diet sayur asem enak khas masakan sunda,80.3,4.3,5.3,5.5,kacang,masakan,100,sayur,sayur,hidangan
 sate taichan #dapurbundaqila (masakan rumah sederhana),168.5,10.3,14.1,0.0,,masakan,100,lain,lain,hidangan
@@ -2201,7 +2201,7 @@ ketupat kari sambal trasi/menu masakan idul adha,70.8,2.8,4.1,6.4,kedelai,masaka
 "ikan asam padeh (masakan minang super gampang, cuma 1 step)",90.4,11.4,1.3,8.4,ikan,masakan,100,protein_hewani,protein_hewani,hidangan
 asam padeh tahu patin buncis (masakan padang),104.4,11.1,5.2,4.0,ikan;kedelai,masakan,100,protein_hewani,sayur,hidangan
 balado ati daging sapi masakan khas lebaran empuk nikmat ala ugrdkitchen beserta video,274.0,16.0,22.0,3.0,,masakan,100,protein_hewani,protein_hewani,hidangan
-ikan pais patin dan nila simple masakan khas banjar,52.3,1.6,3.7,3.3,,masakan,100,protein_hewani,protein_hewani,bahan
+ikan pais patin dan nila simple masakan khas banjar,52.3,1.6,3.7,3.3,,masakan,100,protein_hewani,protein_hewani,hidangan
 selat solo (masakan jawa),21.8,0.8,1.2,2.1,kedelai;telur,masakan,100,lain,lain,bahan
 haruan masak kecap (masakan banjar),19.7,0.7,0.1,4.1,kedelai,masakan,100,bumbu_pelengkap,lain,produk_kemasan
 gulai nangka ala masakan padang#bikinramadanberkesan,34.3,1.2,0.3,6.7,,masakan,100,sayur,buah,hidangan
@@ -2212,15 +2212,15 @@ ikan teri balado (masakan rumahan),58.4,6.9,1.0,5.2,ikan;kacang,masakan,100,prot
 "pepes tahu (bisa untuk batita, masakan rumah sederhana)",66.8,5.4,2.8,4.7,telur;udang,masakan,100,protein_nabati,protein_nabati,hidangan
 rendang #rabubaru (masakan rumahan),123.4,2.0,11.8,4.6,,masakan,100,protein_hewani,lain,hidangan
 kikil gulai merah(masakan rumahan sederhana),104.3,2.4,8.1,6.4,,masakan,100,lain,lain,hidangan
-sambal goreng level (masakan sederhana rumahan),84.6,4.4,5.2,6.0,kedelai,masakan,100,bumbu_pelengkap,lain,bahan
+sambal goreng level (masakan sederhana rumahan),84.6,4.4,5.2,6.0,kedelai,masakan,100,bumbu_pelengkap,lain,hidangan
 ikan pindang suwir bumbu iris (masakan rumah sederhana),45.7,1.3,2.2,5.5,,masakan,100,bumbu_pelengkap,protein_hewani,produk_kemasan
 soto ayam kuah bening(masakan rumah sederhana),68.4,3.2,3.4,6.4,kedelai,masakan,100,protein_hewani,protein_hewani,hidangan
 soto ayam kuning kental (masakan rumahan sederhana),256.2,10.0,21.0,6.9,,masakan,100,protein_hewani,protein_hewani,hidangan
-aneka bacem (masakan jawa) #kamismanis,83.7,5.3,4.0,7.3,kedelai,masakan,100,lain,lain,bahan
+aneka bacem (masakan jawa) #kamismanis,83.7,5.3,4.0,7.3,kedelai,masakan,100,lain,lain,hidangan
 balado ikan asin pakang (masakan rumahan sederhana),43.3,1.2,0.2,9.0,,masakan,100,protein_hewani,protein_hewani,hidangan
 sambal cengek (masakan rumahan sederhana),90.2,0.9,0.2,21.4,,masakan,100,bumbu_pelengkap,lain,bahan
 pindang bawal (masakan sumatera),26.1,5.0,0.4,0.5,ikan,masakan,100,protein_hewani,lain,hidangan
-nasi uduk komplit (masakan rumah sederhana),292.1,8.6,5.7,52.7,ikan;kedelai,masakan,100,pokok,pokok,bahan
+nasi uduk komplit (masakan rumah sederhana),292.1,8.6,5.7,52.7,ikan;kedelai,masakan,100,pokok,pokok,hidangan
 kella (masakan) kecut sambal petis khas madura#seafood festival,89.8,12.7,3.0,3.1,ikan,masakan,100,bumbu_pelengkap,lain,produk_kemasan
 sambal telur (masakan rumahan sederhana),89.1,1.8,0.9,17.9,telur,masakan,100,protein_hewani,protein_hewani,bahan
 sayur asem sederhana (masakan rumahan sederhana),44.8,2.0,2.5,4.3,kacang,masakan,100,sayur,sayur,hidangan
@@ -2258,7 +2258,7 @@ tumis tahu kentang baso ikan (masakan sehari hari),53.8,3.2,2.2,6.1,kedelai,masa
 sayur asem kepala patin (masakan banjar),2.6,0.2,0.0,0.4,kacang,masakan,100,protein_hewani,sayur,hidangan
 pindang jamur tiram (masakan khas komering),30.0,1.9,0.1,5.5,,masakan,100,protein_hewani,sayur,hidangan
 telur goreng balado (#pr_recook masakan pedas),150.5,2.3,13.3,5.8,,masakan,100,protein_hewani,protein_hewani,hidangan
-#pr_recook masakan pedas kembung goreng siram sambal dabu dabu,25.0,0.9,0.3,5.0,,masakan,100,bumbu_pelengkap,lain,bahan
+#pr_recook masakan pedas kembung goreng siram sambal dabu dabu,25.0,0.9,0.3,5.0,,masakan,100,bumbu_pelengkap,lain,hidangan
 gulai tahu ayam edisi kangen masakan ibu,212.9,7.7,19.1,2.9,,masakan,100,protein_hewani,protein_nabati,hidangan
 pepes ikan bilis (masakan khas aceh),71.8,1.1,5.3,5.2,,masakan,100,protein_hewani,protein_hewani,hidangan
 gulai ikan mas masakan padang,63.3,4.6,4.6,1.3,ikan;kacang,masakan,100,protein_hewani,protein_hewani,hidangan
@@ -2271,10 +2271,10 @@ kacang panjang pedes masakan jawa,59.0,1.5,1.6,9.7,kacang,masakan,100,sayur,sayu
 ayam balado masakan favorit anakku ??,107.0,5.9,7.7,3.4,,masakan,100,protein_hewani,protein_hewani,hidangan
 pepes dage kalileungkong (masakan khas sunda),12.3,0.5,0.2,2.2,,masakan,100,lain,lain,hidangan
 balado telur ala2 masakan padang,85.3,6.1,4.9,3.8,telur,masakan,100,protein_hewani,protein_hewani,hidangan
-bistik ayam.. masakan banjar,143.8,5.3,10.0,8.4,kedelai,masakan,100,protein_hewani,protein_hewani,bahan
+bistik ayam.. masakan banjar,143.8,5.3,10.0,8.4,kedelai,masakan,100,protein_hewani,protein_hewani,hidangan
 balado daging (empal balado) ala masakan padang,14.4,0.3,0.1,2.9,,masakan,100,protein_hewani,protein_hewani,hidangan
 sate sapi saus kacang masakan rumahan,32.3,1.0,1.3,4.2,kedelai,masakan,100,protein_hewani,protein_hewani,hidangan
-"masakan nusantara, ayam bakar padang",71.8,1.2,6.5,3.2,,masakan,100,protein_hewani,protein_hewani,bahan
+"masakan nusantara, ayam bakar padang",71.8,1.2,6.5,3.2,,masakan,100,protein_hewani,protein_hewani,hidangan
 pindang siput (masakan daerah curup-bengkulu),27.5,1.1,0.4,5.0,,masakan,100,protein_hewani,lain,hidangan
 kuah pliek ue ( masakan gulai khas aceh),12.8,0.9,0.1,2.0,kacang;udang,masakan,100,lain,lain,hidangan
 gulai babat ala masakan padang,87.6,1.2,8.9,2.2,,masakan,100,protein_hewani,lain,hidangan
@@ -2289,7 +2289,7 @@ haruan/gabus masak kecap khas banjar,11.0,0.4,0.1,2.1,kedelai,masakan,100,bumbu_
 tongseng ayam khas solo (masak simpel sat-set),171.8,10.5,14.4,0.0,kedelai,masakan,100,protein_hewani,protein_hewani,hidangan
 sate daging sapi rumahan,174.1,8.8,11.7,11.1,kacang;kedelai,masakan,100,protein_hewani,protein_hewani,hidangan
 pindang masak sambal,197.0,0.0,0.0,47.0,,masakan,100,protein_hewani,lain,hidangan
-ketoprak rumahan,67.8,3.6,3.0,6.9,kedelai;telur,masakan,100,lain,lain,bahan
+ketoprak rumahan,67.8,3.6,3.0,6.9,kedelai;telur,masakan,100,lain,lain,hidangan
 "menu makan siang ala warung sunda (ulukutek leunca, ayam serundeng, sambal)",35.6,1.9,0.6,5.7,,masakan,100,protein_hewani,protein_hewani,bahan
 kacang panjang+tahu masak santan (gulai kacang panjang tahu),220.9,4.5,21.5,6.3,kacang;kedelai,masakan,100,protein_nabati,sayur,hidangan
 bakso rumahan simpel,28.6,1.7,2.4,0.1,,masakan,100,protein_hewani,protein_hewani,hidangan
@@ -2305,7 +2305,7 @@ kuwe masak woku khas manado,68.3,1.8,4.3,5.6,,masakan,100,lain,lain,hidangan
 "resep telor ceplok balado ala rumahan, mudah banget untuk pemula!",145.9,4.2,11.0,7.4,,masakan,100,lain,lain,hidangan
 sate ayam madura (rumahan),204.9,12.1,17.1,1.6,kacang;kedelai,masakan,100,protein_hewani,protein_hewani,hidangan
 pindang keranjang masak merah,183.7,21.8,9.3,2.0,ikan,masakan,100,protein_hewani,lain,hidangan
-bekal sat set nasi kuning lauk ayam krispi #bekalpraktis,48.7,3.0,4.1,0.0,kedelai,masakan,100,protein_hewani,protein_hewani,bahan
+bekal sat set nasi kuning lauk ayam krispi #bekalpraktis,48.7,3.0,4.1,0.0,kedelai,masakan,100,pokok,protein_hewani,hidangan
 mpasi lauk 1 - bakso teri nasi,36.2,4.3,0.1,4.2,ikan,masakan,100,pokok,protein_hewani,hidangan
 balado telur dan ikan teri nikmat makan sampai nambah�,43.0,2.3,1.0,6.3,ikan;kedelai;telur,masakan,100,protein_hewani,protein_hewani,hidangan
 pindang ikan patin rumahan versi satset,98.2,10.1,3.9,5.9,ikan,masakan,100,protein_hewani,protein_hewani,hidangan
@@ -2333,7 +2333,7 @@ nasi kuning & telor masak habang khas kalimantan selatan,215.7,2.9,13.4,22.1,,ma
 mie goreng jawa ala rumahan,50.2,1.8,2.8,4.3,kedelai,masakan,100,pokok,pokok,hidangan
 baso ayam rumahan super endeus,47.0,2.8,3.7,0.6,,masakan,100,protein_hewani,protein_hewani,bahan
 sate ayam rumahan,51.5,0.8,4.7,1.8,kedelai,masakan,100,protein_hewani,protein_hewani,hidangan
-nasi liwet sunda (masak magic com),416.8,5.8,19.8,55.1,,masakan,100,pokok,pokok,bahan
+nasi liwet sunda (masak magic com),416.8,5.8,19.8,55.1,,masakan,100,pokok,pokok,hidangan
 lontong plastik masak dgn magic com,62.6,1.2,0.6,13.0,,masakan,100,pokok,pokok,bahan
 rendang rumahan sat set,95.4,1.3,10.0,1.9,,masakan,100,protein_hewani,lain,hidangan
 sate kerang masak pedas,127.5,2.7,10.7,7.1,kedelai,masakan,100,protein_hewani,protein_hewani,hidangan
@@ -2413,13 +2413,13 @@ mie tulang bakso,40.5,0.2,4.3,0.5,kedelai,masakan,100,protein_hewani,protein_hew
 rica rica bebek,112.4,3.1,5.0,13.8,,masakan,100,protein_hewani,protein_hewani,hidangan
 garang asem simple,169.5,10.3,14.2,0.0,,masakan,100,lain,lain,hidangan
 bolu sarang semut mini,113.5,2.0,1.8,21.2,susu;telur,masakan,100,kudapan,lain,bahan
-nasi kuning homemade,187.6,3.1,2.7,37.7,kedelai,masakan,100,pokok,pokok,bahan
+nasi kuning homemade,187.6,3.1,2.7,37.7,kedelai,masakan,100,pokok,pokok,hidangan
 sate jamur tiram bumbu kecap,43.7,2.4,1.3,5.9,kacang,masakan,100,bumbu_pelengkap,sayur,produk_kemasan
 sambal matah endes,58.8,2.2,0.4,11.5,,masakan,100,bumbu_pelengkap,lain,bahan
 semur telur tahu kentang,47.1,2.5,1.6,6.0,kedelai;telur,masakan,100,pokok,protein_nabati,hidangan
-nasi kuning simple magic com,59.1,1.3,0.4,12.5,,masakan,100,pokok,pokok,bahan
+nasi kuning simple magic com,59.1,1.3,0.4,12.5,,masakan,100,pokok,pokok,hidangan
 sate bacem telur puyuh,3.9,0.1,0.1,0.7,,masakan,100,protein_hewani,protein_hewani,hidangan
-nasi uduk rice cooker,177.9,3.5,5.7,29.1,,masakan,100,pokok,pokok,bahan
+nasi uduk rice cooker,177.9,3.5,5.7,29.1,,masakan,100,pokok,pokok,hidangan
 bubur ase khas betawi,226.6,7.5,18.0,10.4,ikan;kacang;kedelai;telur,masakan,100,pokok,pokok,bahan
 es teler kekinian,30.3,0.0,0.0,7.2,,masakan,100,lain,lain,bahan
 sate tuna manis pedas,43.6,0.7,2.8,4.0,kedelai,masakan,100,protein_hewani,protein_hewani,hidangan
@@ -2435,7 +2435,7 @@ sate telur puyuh,15.3,0.7,0.6,2.3,,masakan,100,protein_hewani,protein_hewani,hid
 semur ati ampela pedas manis,73.6,2.3,5.0,4.9,,masakan,100,protein_hewani,lain,hidangan
 pindang ikan patin,74.6,8.8,3.3,2.4,ikan,masakan,100,protein_hewani,protein_hewani,hidangan
 sate usus angkringan,4.6,0.1,0.1,0.8,,masakan,100,protein_hewani,lain,hidangan
-bubur ayam banjar,38.6,0.6,3.6,1.1,telur,masakan,100,protein_hewani,protein_hewani,bahan
+bubur ayam banjar,38.6,0.6,3.6,1.1,telur,masakan,100,pokok,protein_hewani,hidangan
 bandeng kecap betawi atau semur bandeng,155.1,0.9,15.3,4.1,,masakan,100,bumbu_pelengkap,protein_hewani,produk_kemasan
 semur soun telur puyuh,66.9,1.2,0.1,15.5,,masakan,100,pokok,protein_hewani,hidangan
 sambal kecap cocol,31.2,1.2,0.3,5.9,,masakan,100,bumbu_pelengkap,lain,produk_kemasan
@@ -2456,15 +2456,15 @@ teri balado,74.0,10.3,1.4,4.1,ikan;kacang,masakan,100,protein_hewani,protein_hew
 gulai tempe tahu kacang panjang,278.4,8.0,26.4,6.2,kacang;kedelai,masakan,100,protein_nabati,sayur,hidangan
 sate semur telur puyuh,72.6,5.6,1.4,9.4,kedelai,masakan,100,protein_hewani,protein_hewani,hidangan
 semur ayam,150.0,14.0,8.0,5.0,,umum,150.0,protein_hewani,protein_hewani,hidangan
-nasi uduk simple magic com,200.6,3.5,11.6,22.7,,masakan,100,pokok,pokok,bahan
-sambal goreng manis pedas,44.9,2.5,0.4,7.7,,masakan,100,bumbu_pelengkap,lain,bahan
+nasi uduk simple magic com,200.6,3.5,11.6,22.7,,masakan,100,pokok,pokok,hidangan
+sambal goreng manis pedas,44.9,2.5,0.4,7.7,,masakan,100,bumbu_pelengkap,lain,hidangan
 pepes tahu jamur,102.6,3.3,9.1,1.8,telur,masakan,100,protein_nabati,sayur,hidangan
 pepes ayam,179.1,8.3,15.2,2.3,,masakan,100,protein_hewani,protein_hewani,hidangan
 sup bakso ikan kriwil,66.0,5.5,1.1,8.7,ikan;telur,masakan,100,protein_hewani,protein_hewani,hidangan
 semur daging jagung creamy,95.2,4.0,5.6,8.2,kedelai;telur,masakan,100,pokok,protein_hewani,hidangan
 tumis sawi baso jagung manis ??????,16.3,0.6,0.1,3.4,,masakan,100,pokok,sayur,hidangan
 ikan pindang cabe hijau,5.1,0.2,0.1,0.9,,masakan,100,protein_hewani,protein_hewani,hidangan
-bubur lemu (bubur sambal goreng),95.4,1.7,7.2,7.1,kacang;kedelai,masakan,100,pokok,pokok,bahan
+bubur lemu (bubur sambal goreng),95.4,1.7,7.2,7.1,kacang;kedelai,masakan,100,pokok,pokok,hidangan
 pempek dos ebi,241.4,2.1,1.2,55.3,telur;udang,masakan,100,protein_hewani,lain,hidangan
 sop bakso sapi,6.3,0.2,0.0,1.3,,masakan,100,protein_hewani,protein_hewani,hidangan
 kentang pete balado,52.7,1.8,0.2,11.5,,masakan,100,pokok,pokok,hidangan
@@ -2482,7 +2482,7 @@ sayur lodeh labu iga sapi,74.3,1.2,6.7,3.3,,masakan,100,protein_hewani,sayur,hid
 gulai labu siam,22.1,0.5,1.7,1.6,,masakan,100,sayur,sayur,hidangan
 kue lumpang labu kuning,123.4,0.4,0.1,29.0,,masakan,100,sayur,sayur,bahan
 ayam kentang balado,76.5,4.3,5.1,3.4,,masakan,100,pokok,protein_hewani,hidangan
-sambal goreng kentang ati ampela,167.8,2.2,14.7,7.5,,masakan,100,pokok,pokok,bahan
+sambal goreng kentang ati ampela,167.8,2.2,14.7,7.5,,masakan,100,pokok,pokok,hidangan
 soto ayam ala bangkong semarang,101.1,3.1,7.5,5.4,,masakan,100,protein_hewani,protein_hewani,hidangan
 sambal teri,8.2,0.5,0.1,1.3,,masakan,100,protein_hewani,protein_hewani,bahan
 pempek labu parang,116.2,0.1,13.1,0.0,telur,masakan,100,protein_hewani,sayur,hidangan
@@ -2492,7 +2492,7 @@ sambal tempong,86.7,3.4,1.7,14.4,,masakan,100,bumbu_pelengkap,lain,bahan
 pastel tutup labu kuning,38.0,1.4,0.8,6.3,susu,masakan,100,sayur,sayur,bahan
 sambal kencur daging sapi,2.3,0.1,0.0,0.4,,masakan,100,protein_hewani,protein_hewani,bahan
 sop gulai ayam khas jogja,43.1,2.6,3.6,0.1,,masakan,100,protein_hewani,protein_hewani,hidangan
-bola bola labu (baso goreng),15.0,0.5,0.1,2.9,,masakan,100,sayur,sayur,bahan
+bola bola labu (baso goreng),15.0,0.5,0.1,2.9,,masakan,100,sayur,sayur,hidangan
 mie goreng jawa tek tek,27.4,2.2,1.9,0.1,kedelai;telur,masakan,100,pokok,pokok,hidangan
 gulai terong ungu telur puyuh,58.9,1.8,4.6,2.9,,masakan,100,protein_hewani,sayur,hidangan
 bumbu gulai tersimpel ala aku,65.3,2.0,2.9,7.9,,masakan,100,bumbu_pelengkap,lain,produk_kemasan
@@ -2516,7 +2516,7 @@ sambal matah khas bali: mudah dan praktis,25.6,0.9,0.4,4.5,,masakan,100,bumbu_pe
 soto betawi kuah susu,103.6,3.1,9.4,2.0,,masakan,100,protein_hewani,lain,hidangan
 garang asem tomat merah (bisa untuk mpasi),109.0,6.2,7.6,4.4,,masakan,100,sayur,sayur,hidangan
 sambal terong ungu,12.3,0.6,0.2,2.5,,masakan,100,sayur,sayur,bahan
-sambal goreng udang + tahu kuning,37.0,5.5,0.3,3.1,udang,masakan,100,protein_nabati,protein_nabati,bahan
+sambal goreng udang + tahu kuning,37.0,5.5,0.3,3.1,udang,masakan,100,protein_hewani,protein_nabati,hidangan
 opor ayam suwir,215.9,4.1,19.4,7.4,,masakan,100,protein_hewani,protein_hewani,hidangan
 semur tahu tempe daging tanpa pala,105.6,2.0,9.6,4.2,kedelai,masakan,100,protein_hewani,protein_nabati,hidangan
 rawon bumbu bamboe,9.8,0.4,0.1,2.0,,masakan,100,bumbu_pelengkap,lain,produk_kemasan
@@ -2543,11 +2543,11 @@ balado telur,53.0,3.1,2.2,5.2,telur,masakan,100,protein_hewani,protein_hewani,hi
 ikan goreng sambal kecap,74.0,10.3,1.4,4.1,ikan;kedelai,masakan,100,bumbu_pelengkap,protein_hewani,produk_kemasan
 pempek telur ikan kakap mix ikan tenggiri,13.6,0.7,1.1,0.1,telur,masakan,100,protein_hewani,protein_hewani,hidangan
 terong teri balado,144.0,32.5,0.6,0.0,ikan,masakan,100,protein_hewani,sayur,hidangan
-tahu goreng saus bulgogi ala jawa,65.0,4.8,3.8,3.9,kedelai,masakan,100,protein_nabati,protein_nabati,bahan
+tahu goreng saus bulgogi ala jawa,65.0,4.8,3.8,3.9,kedelai,masakan,100,protein_nabati,protein_nabati,hidangan
 tongseng ayam,26.4,1.0,0.9,3.6,kedelai,masakan,100,protein_hewani,protein_hewani,hidangan
 fishroll mercon / otak2 mercon,66.6,1.3,4.2,5.9,kedelai,masakan,100,lain,lain,bahan
 balado tongkol,91.4,10.7,1.4,9.3,ikan,masakan,100,protein_hewani,sayur,hidangan
-nasi kuning (rice cooker),154.6,2.9,3.9,27.4,,masakan,100,pokok,pokok,bahan
+nasi kuning (rice cooker),154.6,2.9,3.9,27.4,,masakan,100,pokok,pokok,hidangan
 bumbu soto ayam lamongan (resep) istimewa,129.4,3.7,9.3,7.9,,masakan,100,bumbu_pelengkap,protein_hewani,produk_kemasan
 opor ayam putih,40.5,0.9,3.0,2.8,,masakan,100,protein_hewani,protein_hewani,hidangan
 bakso tawon ??,15.7,0.3,0.2,3.3,,masakan,100,protein_hewani,protein_hewani,hidangan
@@ -2578,16 +2578,16 @@ otak otak ekonomis,6.6,0.0,0.0,1.6,,masakan,100,protein_hewani,lain,hidangan
 soto bandung,14.0,0.2,1.0,1.1,,masakan,100,lain,lain,hidangan
 pempek ikan teri,152.9,3.0,2.2,30.1,telur,masakan,100,protein_hewani,protein_hewani,hidangan
 tongseng ayam tanpa santan,114.1,4.9,9.5,2.6,,masakan,100,protein_hewani,protein_hewani,hidangan
-pais labu kuning,190.9,1.2,9.9,25.7,,masakan,100,sayur,sayur,bahan
+pais labu kuning,190.9,1.2,9.9,25.7,,masakan,100,sayur,sayur,hidangan
 gabua goreng balado,25.2,0.8,0.1,5.1,,masakan,100,lain,lain,hidangan
 opor paha ayam,64.9,0.1,7.2,0.1,,masakan,100,protein_hewani,protein_hewani,hidangan
-nasi kuning labu ??,234.5,5.5,10.7,29.6,,masakan,100,sayur,sayur,bahan
+nasi kuning labu ??,234.5,5.5,10.7,29.6,,masakan,100,pokok,sayur,hidangan
 paru sapi goreng kentang balado,284.9,0.9,30.6,2.8,,masakan,100,pokok,protein_hewani,hidangan
 rica-rica daging sapi,38.4,1.3,2.1,3.6,kedelai,masakan,100,protein_hewani,protein_hewani,hidangan
 pindang ayam,70.3,3.2,2.7,8.6,,masakan,100,protein_hewani,protein_hewani,hidangan
 udang balado,36.6,4.0,0.5,4.0,udang,masakan,100,protein_hewani,protein_hewani,hidangan
 bandeng balado,243.2,0.3,27.3,0.1,,masakan,100,protein_hewani,protein_hewani,hidangan
-ayam goreng sambal matha,49.4,2.7,1.0,7.6,kedelai,masakan,100,protein_hewani,protein_hewani,bahan
+ayam goreng sambal matha,49.4,2.7,1.0,7.6,kedelai,masakan,100,protein_hewani,protein_hewani,hidangan
 gulai telur daun mangkokan,137.1,11.0,9.6,0.6,telur,masakan,100,protein_hewani,sayur,hidangan
 balado kentang dan pete,51.1,1.8,0.2,11.0,,masakan,100,pokok,pokok,hidangan
 gule (gule jawa),183.6,4.8,9.4,20.9,,masakan,100,lain,lain,hidangan
@@ -2607,16 +2607,16 @@ jongkong/ bubur sumsum,106.3,0.7,5.9,13.1,,masakan,100,pokok,pokok,bahan
 balado telur puyuh(sambal goreng kentang telur puyuh),48.6,1.6,1.9,6.5,,masakan,100,pokok,protein_hewani,hidangan
 oseng ikan pindang,12.2,0.5,0.1,2.4,kedelai,masakan,100,protein_hewani,protein_hewani,hidangan
 pok coy saus tiram bakso,6.7,0.4,0.1,1.2,kedelai,masakan,100,protein_hewani,protein_hewani,hidangan
-sambal goreng terong bulat,16.3,0.7,0.2,3.0,,masakan,100,sayur,sayur,bahan
+sambal goreng terong bulat,16.3,0.7,0.2,3.0,,masakan,100,sayur,sayur,hidangan
 makaroni sambal daun jeruk,165.3,6.6,3.2,27.2,telur,masakan,100,buah,buah,bahan
 gado gado simple,181.6,8.4,12.2,12.5,kacang;kedelai;telur,masakan,100,sayur,lain,hidangan
-spagety goreng jawa,8.5,0.7,0.6,0.1,kedelai;telur,masakan,100,lain,lain,bahan
+spagety goreng jawa,8.5,0.7,0.6,0.1,kedelai;telur,masakan,100,lain,lain,hidangan
 pepes ikan lele (bisa mpasi),43.4,1.4,1.9,5.4,,masakan,100,protein_hewani,protein_hewani,hidangan
 sate ubi,84.3,0.4,0.3,17.8,,masakan,100,pokok,pokok,hidangan
 asam padeh ikan tongkol,50.2,6.8,0.7,4.1,ikan,masakan,100,protein_hewani,sayur,hidangan
 spaghetti rendang,73.7,0.9,7.2,2.5,,masakan,100,pokok,pokok,hidangan
 pindang patin,55.0,6.3,2.4,2.1,ikan,masakan,100,protein_hewani,protein_hewani,hidangan
-spaghetti goreng jawa,100.6,4.8,3.6,12.2,kedelai;telur,masakan,100,pokok,pokok,bahan
+spaghetti goreng jawa,100.6,4.8,3.6,12.2,kedelai;telur,masakan,100,pokok,pokok,hidangan
 tongseng sapi,44.6,1.6,2.3,4.5,kedelai,masakan,100,protein_hewani,protein_hewani,hidangan
 asam padeh ikan,3.2,0.0,0.0,0.8,,masakan,100,protein_hewani,protein_hewani,hidangan
 gulai ikan patin pakis khas riau,162.1,9.1,12.2,5.3,ikan,masakan,100,protein_hewani,protein_hewani,hidangan
@@ -2631,7 +2631,7 @@ cilung(acigulung)/papeda,66.5,5.4,4.7,0.3,telur,masakan,100,lain,lain,bahan
 spaghetti bumbu rendang,50.9,1.1,3.9,3.2,,masakan,100,bumbu_pelengkap,pokok,produk_kemasan
 bakso tahu,64.0,5.3,4.5,1.5,kedelai;telur,masakan,100,protein_hewani,protein_nabati,hidangan
 sayur lodeh merah,26.5,0.3,2.0,2.1,,masakan,100,sayur,sayur,hidangan
-sambal goreng teri medan ??,34.5,1.2,0.4,6.5,,masakan,100,protein_hewani,protein_hewani,bahan
+sambal goreng teri medan ??,34.5,1.2,0.4,6.5,,masakan,100,protein_hewani,protein_hewani,hidangan
 balado tempe tahu,64.0,5.1,4.3,2.6,kedelai,masakan,100,protein_nabati,protein_nabati,hidangan
 boh itek teupeulemak | gulai telur bebek aceh,169.4,2.7,16.0,6.4,,masakan,100,protein_hewani,protein_hewani,hidangan
 telur pindang,129.3,10.4,9.1,0.6,telur,masakan,100,protein_hewani,protein_hewani,hidangan
@@ -2642,11 +2642,11 @@ fettuccine salem sambal ijo,30.9,0.4,0.1,6.9,,masakan,100,bumbu_pelengkap,lain,b
 spaghetti bolognese bakso sosis,60.1,2.2,2.8,6.6,,masakan,100,pokok,protein_hewani,hidangan
 balado sarden terong,7.1,0.0,0.0,1.7,,masakan,100,protein_hewani,sayur,hidangan
 ikan kuah pindang,10.9,0.4,0.1,2.1,,masakan,100,protein_hewani,protein_hewani,hidangan
-spagetty goreng jawa,53.3,2.2,0.6,9.8,kedelai;telur;udang,masakan,100,lain,lain,bahan
-nasi kuning,150.0,3.0,3.0,28.0,,umum,200.0,pokok,pokok,bahan
+spagetty goreng jawa,53.3,2.2,0.6,9.8,kedelai;telur;udang,masakan,100,lain,lain,hidangan
+nasi kuning,150.0,3.0,3.0,28.0,,umum,200.0,pokok,pokok,hidangan
 pecel burger pancake,44.3,1.9,1.6,5.2,telur,masakan,100,makanan_siap_saji,lain,produk_kemasan
 penne rigati bakso keju pedas,3.2,0.1,0.0,0.6,,masakan,100,protein_hewani,protein_hewani,hidangan
-tempe katsu sambal geprek,12.8,0.8,0.5,1.2,telur,masakan,100,protein_nabati,protein_nabati,bahan
+tempe katsu sambal geprek,12.8,0.8,0.5,1.2,telur,masakan,100,protein_nabati,protein_nabati,hidangan
 nasi bayam sambal brambang asem,327.0,6.5,3.3,67.8,,masakan,100,sayur,sayur,bahan
 kue ombus ombus khas batak,32.0,0.0,0.0,7.6,,masakan,100,kudapan,lain,bahan
 comro isi tempe,301.2,4.3,29.4,6.8,kedelai,masakan,100,protein_nabati,protein_nabati,bahan
@@ -2658,10 +2658,10 @@ sambal kelapa tempe mangga muda,20.2,0.4,0.1,4.9,,masakan,100,buah,buah,bahan
 opor ayam,165.0,15.0,10.0,4.0,,umum,150.0,protein_hewani,protein_hewani,hidangan
 macaroni telur sambal kacang,72.7,4.9,4.0,4.0,telur,masakan,100,protein_hewani,protein_hewani,bahan
 spaghetti saus padang udang,70.8,1.8,3.6,7.8,,masakan,100,protein_hewani,protein_hewani,bahan
-spaghetti goreng ala mie jawa,53.7,2.5,0.9,9.0,kedelai,masakan,100,pokok,pokok,bahan
+spaghetti goreng ala mie jawa,53.7,2.5,0.9,9.0,kedelai,masakan,100,pokok,pokok,hidangan
 sambal kuini,43.0,0.2,0.1,9.8,,masakan,100,bumbu_pelengkap,lain,bahan
 soto daging/soto sulung,44.7,0.2,4.5,1.0,udang,masakan,100,protein_hewani,protein_hewani,hidangan
-nasi uduk simpel,246.8,4.5,11.3,33.6,,masakan,100,pokok,pokok,bahan
+nasi uduk simpel,246.8,4.5,11.3,33.6,,masakan,100,pokok,pokok,hidangan
 sayur lodeh,104.8,2.4,6.9,9.8,kacang,masakan,100,sayur,sayur,hidangan
 garang asem,132.8,4.7,11.1,5.1,,masakan,100,lain,lain,hidangan
 panada isi sayuran,70.6,1.3,4.1,7.6,,masakan,100,sayur,sayur,bahan
@@ -2698,7 +2698,7 @@ oseng pindang cabe ijo,32.8,0.7,2.4,2.4,kedelai,masakan,100,protein_hewani,lain,
 pempek lenjer,153.4,0.4,0.2,37.2,,masakan,100,protein_hewani,lain,hidangan
 pindang serani,92.0,20.0,0.7,0.0,ikan,masakan,100,protein_hewani,lain,hidangan
 pempek dos rebon,15.4,2.0,0.1,1.4,telur,masakan,100,protein_hewani,lain,hidangan
-mie ayam baso ala anak kos,149.9,9.2,12.0,1.3,kedelai,masakan,100,protein_hewani,protein_hewani,bahan
+mie ayam baso ala anak kos,149.9,9.2,12.0,1.3,kedelai,masakan,100,pokok,protein_hewani,hidangan
 spaghetti sambal matah,38.4,1.4,2.6,2.4,telur,masakan,100,pokok,pokok,bahan
 sambal teri mangga muda,82.6,0.7,0.2,19.0,,masakan,100,buah,buah,bahan
 jengkol cumi sambal ijo,6.1,0.2,0.1,1.2,,masakan,100,sayur,sayur,bahan
@@ -2715,9 +2715,9 @@ h208. omelet baso udang (12 month+),65.5,5.2,4.5,0.5,telur,masakan,100,protein_h
 spaghetti bakso keju,139.5,6.7,3.4,20.6,,masakan,100,pokok,protein_hewani,hidangan
 spaghetti salmon sambal hijau,95.1,4.1,1.2,16.8,,masakan,100,protein_hewani,protein_hewani,bahan
 telor balado,86.8,6.0,4.6,4.8,telur,masakan,100,lain,lain,hidangan
-sambal goreng buncis ati ampela,17.1,0.8,0.1,3.5,,masakan,100,sayur,sayur,bahan
+sambal goreng buncis ati ampela,17.1,0.8,0.1,3.5,,masakan,100,protein_hewani,sayur,hidangan
 tahu tek tek,162.2,8.2,9.0,14.5,kacang;kedelai,masakan,100,protein_nabati,protein_nabati,bahan
-nasi bakar tongkol suwir,363.1,7.0,7.2,68.4,,masakan,100,sayur,sayur,bahan
+nasi bakar tongkol suwir,363.1,7.0,7.2,68.4,,masakan,100,pokok,sayur,hidangan
 gulai nangka muda,38.5,0.6,3.9,1.1,,masakan,100,sayur,buah,hidangan
 spaghetti rica-rica,87.8,4.1,2.2,12.8,,masakan,100,pokok,pokok,hidangan
 gulai pondoh(umbut kelapa),16.1,0.7,0.6,2.7,,masakan,100,sayur,lain,hidangan
@@ -2745,12 +2745,12 @@ ikan bawal sambal jahe,72.7,10.4,1.2,5.3,ikan,masakan,100,protein_hewani,protein
 kerang hijau jamur enoki saus padang,18.6,0.2,1.4,1.5,,masakan,100,sayur,sayur,bahan
 pasta aglio e olio sambal matah,99.4,0.5,10.6,0.8,udang,masakan,100,pokok,pokok,bahan
 balado ikan tongkol petai,62.4,5.1,0.6,9.3,ikan,masakan,100,protein_hewani,sayur,hidangan
-nasi kuning ayam crispy,35.8,2.2,3.0,0.0,,masakan,100,protein_hewani,protein_hewani,bahan
-spaghetti goreng jawa pedas,137.2,6.0,8.8,8.6,kedelai;telur;udang,masakan,100,pokok,pokok,bahan
+nasi kuning ayam crispy,35.8,2.2,3.0,0.0,,masakan,100,pokok,protein_hewani,hidangan
+spaghetti goreng jawa pedas,137.2,6.0,8.8,8.6,kedelai;telur;udang,masakan,100,pokok,pokok,hidangan
 pepes ikan,77.0,2.3,6.0,3.6,,masakan,100,protein_hewani,protein_hewani,hidangan
 sayur lodeh labu parang,61.8,2.4,5.3,1.1,udang,masakan,100,sayur,sayur,hidangan
 lontong kikil,1.5,0.1,0.0,0.3,,masakan,100,pokok,pokok,bahan
-sambal terong rebus,33.6,1.7,0.5,5.7,,masakan,100,sayur,sayur,bahan
+sambal terong rebus,33.6,1.7,0.5,5.7,,masakan,100,sayur,sayur,hidangan
 sambal strowberry,20.5,0.6,0.1,4.1,,masakan,100,bumbu_pelengkap,lain,bahan
 sambal tempe teri nasi,386.1,12.9,35.7,5.5,ikan;kedelai,masakan,100,protein_nabati,protein_nabati,bahan
 gulai daun singkong ayam cincang,139.4,4.8,13.4,1.3,,masakan,100,pokok,sayur,hidangan
@@ -2771,7 +2771,7 @@ pindang daging sapi,25.7,0.7,0.5,4.9,,masakan,100,protein_hewani,protein_hewani,
 pasta rendang,62.9,0.8,6.7,1.1,,masakan,100,pokok,pokok,hidangan
 celimpungan (pempek berkuah santan rasa kare),15.5,0.5,1.0,1.1,udang,masakan,100,protein_hewani,lain,hidangan
 ayam woku manado,172.8,10.6,14.5,0.0,,masakan,100,protein_hewani,protein_hewani,hidangan
-nasi bakar ayam suwir,57.6,3.5,4.8,0.0,,masakan,100,protein_hewani,protein_hewani,bahan
+nasi bakar ayam suwir,57.6,3.5,4.8,0.0,,masakan,100,pokok,protein_hewani,hidangan
 opor ayam sehat,144.8,6.9,13.0,0.7,,masakan,100,protein_hewani,protein_hewani,hidangan
 "set menu padang (gulai kacang panjang, ayam panggang bumbu padang, sambalado hijau)",58.3,3.4,4.5,1.1,ikan;kacang,masakan,100,bumbu_pelengkap,sayur,produk_kemasan
 ?? bihun goreng bakso dan kol ala anak kos,129.2,2.9,4.8,18.4,kedelai;telur,masakan,100,pokok,sayur,hidangan
@@ -2779,11 +2779,11 @@ model (pempek tahu tempe berkuah),3.3,0.2,0.2,0.2,kedelai;telur,masakan,100,prot
 tahu telur balado,97.8,7.4,6.0,4.4,kedelai;telur,masakan,100,protein_hewani,protein_nabati,hidangan
 kuah bakso,19.0,0.2,1.8,0.5,,masakan,100,protein_hewani,protein_hewani,hidangan
 ikan cue (pindang) kuah sarden,31.6,1.3,0.5,5.9,,masakan,100,protein_hewani,protein_hewani,hidangan
-pasta spaghetti kearifan lokal (tek tek goreng jawa),50.0,1.9,3.2,3.4,telur,masakan,100,pokok,pokok,bahan
+pasta spaghetti kearifan lokal (tek tek goreng jawa),50.0,1.9,3.2,3.4,telur,masakan,100,pokok,pokok,hidangan
 gulai ikan tongkol kemangi tanpa santan,118.1,13.0,4.1,7.6,ikan,masakan,100,protein_hewani,sayur,hidangan
 tahu bakso ayam lezat dan sehat,86.0,5.5,6.7,1.0,telur,masakan,100,protein_hewani,protein_nabati,hidangan
 pepes jamur tiram tahu putih.,54.0,3.9,2.4,4.7,kedelai;telur,masakan,100,protein_nabati,sayur,hidangan
-nasi bakar ikan tongkol,162.2,10.4,1.9,26.0,ikan,masakan,100,sayur,sayur,bahan
+nasi bakar ikan tongkol,162.2,10.4,1.9,26.0,ikan,masakan,100,pokok,sayur,hidangan
 ayam tumis sambal nagih,92.1,4.9,5.0,6.9,kedelai,masakan,100,protein_hewani,protein_hewani,hidangan
 asam padeh cakalang khas aceh,61.6,9.3,0.5,5.2,ikan,masakan,100,lain,lain,hidangan
 lontong daun pisang,149.8,3.0,1.5,31.1,,masakan,100,buah,buah,bahan
@@ -2791,7 +2791,7 @@ lontong daun pisang,149.8,3.0,1.5,31.1,,masakan,100,buah,buah,bahan
 nasi goreng bumbu balado,46.5,2.5,0.6,7.7,kedelai;telur;udang,masakan,100,bumbu_pelengkap,pokok,produk_kemasan
 spaghetti sambal mattah,82.6,4.8,3.1,8.9,,masakan,100,pokok,pokok,bahan
 tongseng daging kambing muda,38.3,0.9,2.7,2.7,kedelai,masakan,100,protein_hewani,protein_hewani,hidangan
-spaghetti goreng jawa ??,92.5,2.7,6.7,5.4,kedelai;telur,masakan,100,pokok,pokok,bahan
+spaghetti goreng jawa ??,92.5,2.7,6.7,5.4,kedelai;telur,masakan,100,pokok,pokok,hidangan
 sambal pecak,46.2,1.7,0.6,8.4,,masakan,100,bumbu_pelengkap,lain,bahan
 model khas palembang (pempek tahu berkuah),106.8,1.4,8.2,7.4,kedelai;telur;udang,masakan,100,protein_hewani,protein_nabati,hidangan
 beef rendang macaroni schotel,175.8,8.4,10.1,12.9,susu,masakan,100,protein_hewani,lain,hidangan
@@ -2802,7 +2802,7 @@ pempek tahu ??,35.1,3.0,2.6,0.8,kedelai,masakan,100,protein_hewani,protein_nabat
 bakso ayam daging sapi,5.3,0.0,0.0,1.3,,masakan,100,protein_hewani,protein_hewani,hidangan
 gulai pare,33.8,0.5,2.6,2.3,,masakan,100,sayur,sayur,hidangan
 gulai kacang panjang & tahu,87.0,2.5,6.8,4.0,,masakan,100,protein_nabati,sayur,hidangan
-nasi kuning magic com,126.0,2.4,2.5,23.7,,masakan,100,pokok,pokok,bahan
+nasi kuning magic com,126.0,2.4,2.5,23.7,,masakan,100,pokok,pokok,hidangan
 gulai telur sederhana untuk mpasi 8m+,60.0,3.1,3.8,3.6,telur,masakan,100,protein_hewani,protein_hewani,hidangan
 telur balado bumbu instan,227.4,2.3,21.6,6.9,telur,masakan,100,bumbu_pelengkap,protein_hewani,produk_kemasan
 balado ikan mas cabe hijau,56.6,7.5,1.1,3.7,ikan,masakan,100,protein_hewani,protein_hewani,hidangan
@@ -2835,7 +2835,7 @@ gulai cubadak (nangka) khas padang,14.8,0.5,0.1,3.0,,masakan,100,sayur,buah,hida
 sate ayam kuah kacang,105.2,4.7,6.4,8.7,kacang;kedelai,masakan,100,protein_hewani,protein_hewani,hidangan
 model ikan palembang (pempek tahu berkuah),16.6,1.5,1.0,0.7,kedelai;udang,masakan,100,protein_hewani,protein_nabati,hidangan
 rica-rica ati ampela khas jawa,103.5,3.2,7.2,6.6,kedelai,masakan,100,protein_hewani,lain,hidangan
-sambal goreng ati ayam dan kentang,182.9,2.5,16.6,6.6,,masakan,100,protein_hewani,protein_hewani,bahan
+sambal goreng ati ayam dan kentang,182.9,2.5,16.6,6.6,,masakan,100,pokok,protein_hewani,hidangan
 pempek model,12.6,2.8,0.0,0.1,kedelai;udang,masakan,100,protein_hewani,lain,hidangan
 ayam garang asem tanpa santan,68.1,4.1,5.2,1.3,,masakan,100,protein_hewani,protein_hewani,hidangan
 sate ayam marinasi bumbu kacang #andalandapur,2.9,0.2,0.1,0.4,kedelai,masakan,100,bumbu_pelengkap,protein_hewani,produk_kemasan
@@ -2845,7 +2845,7 @@ pepes tahu sat set,38.1,2.1,1.6,3.7,telur,masakan,100,protein_nabati,protein_nab
 garang asem tanpa santan,16.6,0.7,0.2,3.1,,masakan,100,bumbu_pelengkap,lain,hidangan
 opor kuning,160.0,7.8,8.2,18.8,,masakan,100,lain,lain,hidangan
 tekwan dan pempek model,48.3,2.1,2.9,4.0,kedelai;udang,masakan,100,protein_hewani,lain,hidangan
-resep bola-bola nasi uduk,0.9,0.0,0.0,0.2,,masakan,100,pokok,pokok,bahan
+resep bola-bola nasi uduk,0.9,0.0,0.0,0.2,,masakan,100,pokok,pokok,hidangan
 model berkuah (pempek isi tahu berkuah),105.3,2.8,4.6,13.4,udang,masakan,100,protein_hewani,protein_nabati,hidangan
 rica-rica ayam kemangi pedas,90.9,2.8,4.8,9.4,,masakan,100,protein_hewani,protein_hewani,hidangan
 balado tempe telur puyuh,163.8,11.8,10.5,7.9,kedelai,masakan,100,protein_hewani,protein_nabati,hidangan
@@ -2864,7 +2864,7 @@ gulai ayam tahu buncis (128),218.1,6.9,21.1,3.7,kedelai,masakan,100,protein_hewa
 sei sapi sambal sereh,16.6,0.2,1.5,0.7,,masakan,100,protein_hewani,protein_hewani,bahan
 ayam woku,50.5,1.6,3.9,2.4,,masakan,100,protein_hewani,protein_hewani,hidangan
 sambal kecombrang teri ??,39.6,2.7,0.7,5.9,ikan,masakan,100,protein_hewani,protein_hewani,bahan
-ayam bakar taliwang,165.1,3.9,12.3,10.7,,masakan,100,protein_hewani,protein_hewani,bahan
+ayam bakar taliwang,165.1,3.9,12.3,10.7,,masakan,100,protein_hewani,protein_hewani,hidangan
 ayam asam manis banjar,86.7,3.9,4.5,7.5,kedelai,masakan,100,protein_hewani,protein_hewani,bahan
 pepes tahu telur bumbu cincang,33.8,0.8,2.6,2.0,telur,masakan,100,bumbu_pelengkap,protein_nabati,produk_kemasan
 sayur asem kangkung jagung,9.3,0.4,0.1,1.8,,masakan,100,pokok,sayur,hidangan
@@ -2893,7 +2893,7 @@ pempek ikan tenggiri,34.7,0.1,0.0,8.6,,masakan,100,protein_hewani,protein_hewani
 ?? sate taichan,53.6,0.9,3.9,3.8,,masakan,100,lain,lain,hidangan
 model pempek tahu berkuah (kuah tanpa ebi dan udang),0.8,0.1,0.0,0.1,kedelai;udang,masakan,100,protein_hewani,protein_nabati,hidangan
 soto ayam simple,183.3,9.0,14.6,3.9,,masakan,100,protein_hewani,protein_hewani,hidangan
-nasi uduk,190.0,4.0,7.0,27.0,,umum,200.0,pokok,pokok,bahan
+nasi uduk,190.0,4.0,7.0,27.0,,umum,200.0,pokok,pokok,hidangan
 semur ayam telur kecap,173.3,10.5,14.4,0.4,kedelai;telur,masakan,100,bumbu_pelengkap,protein_hewani,produk_kemasan
 balado telur ceplok,85.5,6.0,4.5,5.3,kedelai;telur,masakan,100,protein_hewani,protein_hewani,hidangan
 bandrek jahe khas medan,39.1,0.1,0.1,9.3,,masakan,100,minuman,lain,bahan
@@ -2904,7 +2904,7 @@ model (pempek tahu kuah),22.9,2.6,0.9,1.0,ikan;kedelai;udang,masakan,100,protein
 ati ampela tempe balado,75.4,7.8,3.3,5.1,kedelai,masakan,100,protein_hewani,protein_nabati,hidangan
 opor ayam tempe telur,154.2,9.8,10.7,5.3,kedelai;telur,masakan,100,protein_hewani,protein_nabati,hidangan
 pempek sutra,33.7,0.8,0.3,7.1,,masakan,100,protein_hewani,lain,hidangan
-nasi kuning magicom,164.3,3.3,1.8,33.7,,masakan,100,pokok,pokok,bahan
+nasi kuning magicom,164.3,3.3,1.8,33.7,,masakan,100,pokok,pokok,hidangan
 celimpungan ikan barakuda (pempek kuah santan gurih),36.1,0.9,3.3,1.1,udang,masakan,100,protein_hewani,protein_hewani,hidangan
 opor sayap dan ceker ayam,82.7,2.7,6.9,3.3,telur,masakan,100,protein_hewani,protein_hewani,hidangan
 pepes ikan saluang,55.6,5.8,2.0,3.7,ikan,masakan,100,protein_hewani,protein_hewani,hidangan
@@ -2925,15 +2925,15 @@ ceker ayam sambal mercon,3.1,0.1,0.1,0.6,,masakan,100,protein_hewani,protein_hew
 ikan woku,6.8,0.2,0.4,0.6,,masakan,100,protein_hewani,protein_hewani,hidangan
 mi goreng jawa,77.1,2.9,6.8,1.1,kedelai;telur,masakan,100,pokok,pokok,hidangan
 laksan (pempek berkuah santan),23.7,0.9,1.5,1.6,udang,masakan,100,protein_hewani,lain,hidangan
-nasi kuning khas jawa,171.1,3.6,2.7,33.1,,masakan,100,pokok,pokok,bahan
+nasi kuning khas jawa,171.1,3.6,2.7,33.1,,masakan,100,pokok,pokok,hidangan
 sayur asem jagung manis (pakai terasi),27.8,1.2,0.2,5.4,kacang,masakan,100,bumbu_pelengkap,sayur,produk_kemasan
 pempek keriting,34.9,0.1,0.0,8.5,,masakan,100,protein_hewani,lain,hidangan
 balado telur terong ala imaimey,388.3,2.6,40.7,4.6,telur,masakan,100,protein_hewani,sayur,hidangan
-nasi uduk ubi ungu,254.4,4.9,4.5,48.9,,masakan,100,pokok,pokok,bahan
+nasi uduk ubi ungu,254.4,4.9,4.5,48.9,,masakan,100,pokok,pokok,hidangan
 balado pindang tongkol,53.3,0.4,5.2,1.6,,masakan,100,protein_hewani,sayur,hidangan
 pindang patin khas meranjat (dengan kemangi),15.8,0.5,0.1,3.3,,masakan,100,protein_hewani,protein_hewani,hidangan
 boh itek peuleumak | gulai telur bebek khas aceh,80.9,1.3,6.9,3.9,,masakan,100,protein_hewani,protein_hewani,hidangan
-ikan tenggiri goreng sambal dadak,17.5,0.7,0.4,2.9,,masakan,100,protein_hewani,protein_hewani,bahan
+ikan tenggiri goreng sambal dadak,17.5,0.7,0.4,2.9,,masakan,100,protein_hewani,protein_hewani,hidangan
 gulai rebung kuah santan,10.1,0.5,0.1,2.0,kacang,masakan,100,sayur,sayur,hidangan
 lepet ketan jagung manis (48-gas2025),46.0,0.0,0.0,11.0,,masakan,100,pokok,pokok,bahan
 pindang sayap ayam,113.9,5.3,4.0,18.7,,masakan,100,protein_hewani,protein_hewani,hidangan
@@ -2944,14 +2944,14 @@ tahu bakso goreng kriuk,40.8,0.7,0.4,8.4,telur,masakan,100,protein_hewani,protei
 pepes ikan khas aceh | payeh eungkot,48.2,0.3,4.9,1.0,,masakan,100,protein_hewani,protein_hewani,hidangan
 soto ayam segar,74.7,3.7,6.2,1.1,telur,masakan,100,protein_hewani,protein_hewani,hidangan
 sayur lodeh pepaya muda dan tahu,23.9,0.7,1.8,1.5,,masakan,100,sayur,buah,hidangan
-jambal roti sambal penyet,8.2,0.3,0.1,1.6,,masakan,100,pokok,pokok,bahan
+jambal roti sambal penyet,8.2,0.3,0.1,1.6,,masakan,100,pokok,pokok,hidangan
 tumis kol ayam bakso,12.1,0.5,0.2,2.1,,masakan,100,protein_hewani,sayur,hidangan
 sayur tempe telur bumbu lodeh,81.0,5.1,5.4,3.5,kedelai;telur,masakan,100,bumbu_pelengkap,sayur,produk_kemasan
 celimpungan tuna (pempek kuah santan),82.0,1.2,3.3,12.1,udang,masakan,100,protein_hewani,protein_hewani,hidangan
 ikan gurame masak gulai,101.6,2.2,7.5,6.5,,masakan,100,protein_hewani,protein_hewani,hidangan
 tongkol tahu balado,96.1,12.4,1.8,7.7,ikan;kedelai;telur,masakan,100,protein_hewani,sayur,hidangan
 tahu saus padang,46.5,0.8,4.1,1.7,telur,masakan,100,protein_nabati,protein_nabati,bahan
-(595) bakakak ayam bakar taliwang,127.7,2.8,8.1,11.0,,masakan,100,protein_hewani,protein_hewani,bahan
+(595) bakakak ayam bakar taliwang,127.7,2.8,8.1,11.0,,masakan,100,protein_hewani,protein_hewani,hidangan
 pempek mini kapal selam,64.7,0.1,0.0,16.0,telur,masakan,100,protein_hewani,lain,hidangan
 ayam woku kemangi,111.3,4.8,8.5,4.2,,masakan,100,protein_hewani,protein_hewani,hidangan
 "sambal serai pedas, gurih & nikmat",82.1,2.9,1.3,14.7,,masakan,100,bumbu_pelengkap,lain,bahan
@@ -2972,10 +2972,10 @@ rendang ayam telur tempe,202.5,8.1,18.6,2.2,kedelai;telur,masakan,100,protein_he
 pempek/ bola ikan/ pentol tekwan,49.1,9.9,0.3,1.6,ikan,masakan,100,protein_hewani,protein_hewani,hidangan
 dendeng paru balado,34.3,1.3,0.6,6.5,,masakan,100,protein_hewani,lain,hidangan
 pempek adaan ikan tenggiri,27.7,0.3,1.9,2.5,,masakan,100,protein_hewani,protein_hewani,hidangan
-sambal goreng kentang ampela ayam,51.4,1.7,0.2,11.2,,masakan,100,protein_hewani,protein_hewani,bahan
+sambal goreng kentang ampela ayam,51.4,1.7,0.2,11.2,,masakan,100,pokok,protein_hewani,hidangan
 semur tahu telur tempe,105.8,8.9,5.6,6.1,kedelai;telur,masakan,100,protein_hewani,protein_nabati,hidangan
 tengkleng ayam pedas khas solo,24.2,0.9,0.9,3.4,,masakan,100,protein_hewani,protein_hewani,hidangan
-egg roll tahu kukus dengan sambal homemade (ide jualan),24.7,0.4,1.7,2.1,,masakan,100,protein_nabati,protein_nabati,bahan
+egg roll tahu kukus dengan sambal homemade (ide jualan),24.7,0.4,1.7,2.1,,masakan,100,protein_nabati,protein_nabati,hidangan
 tongseng ayam santan - inspirasi bekal suami,172.8,10.6,14.5,0.0,kedelai,masakan,100,protein_hewani,buah,hidangan
 capcay sayur bakso ayam,13.4,0.4,0.8,1.3,,masakan,100,protein_hewani,sayur,hidangan
 "ayam charsiu, pekcamke & telor pindang",40.5,1.9,2.1,3.6,,masakan,100,protein_hewani,protein_hewani,hidangan
@@ -2995,7 +2995,7 @@ pepes benggol (ikan mackarel) sedep seger no amis,12.3,0.5,0.3,2.1,,masakan,100,
 sayur asem bumbu iris,25.2,0.9,0.3,5.1,,masakan,100,bumbu_pelengkap,sayur,produk_kemasan
 celimpungan (udang) ~ pempek kuah santan gurih,49.2,1.1,3.1,4.5,udang,masakan,100,protein_hewani,protein_hewani,hidangan
 pepes tahu udang mama akbar ais,93.8,9.5,5.8,1.8,kedelai;telur;udang,masakan,100,protein_hewani,protein_nabati,hidangan
-sambal goreng kentang telur puyuh,15.0,0.5,0.6,2.1,,masakan,100,protein_hewani,protein_hewani,bahan
+sambal goreng kentang telur puyuh,15.0,0.5,0.6,2.1,,masakan,100,pokok,protein_hewani,hidangan
 nasi tutug tempe child friendly,222.1,18.1,12.3,13.3,kedelai,masakan,100,protein_nabati,protein_nabati,bahan
 semur telur tahu,87.5,2.8,7.6,2.5,kedelai;telur,masakan,100,protein_hewani,protein_nabati,hidangan
 semur telur ayam,711.6,0.8,73.5,14.1,kedelai;telur,masakan,100,protein_hewani,protein_hewani,hidangan
@@ -3032,14 +3032,14 @@ pepes telur asin mix tahu + jamur,30.0,3.5,0.2,4.0,kedelai,masakan,100,protein_h
 sambal kecap ulek enak,89.6,3.5,1.2,16.2,kedelai,masakan,100,bumbu_pelengkap,lain,produk_kemasan
 [286] telur ceplok balado,81.2,6.0,5.0,2.5,telur,masakan,100,protein_hewani,protein_hewani,hidangan
 tahu walik bakso goreng,121.2,4.5,1.7,22.3,kedelai;telur;udang,masakan,100,protein_hewani,protein_nabati,hidangan
-sambal terong kukus mommylicious,24.9,0.8,0.2,5.0,,masakan,100,sayur,sayur,bahan
+sambal terong kukus mommylicious,24.9,0.8,0.2,5.0,,masakan,100,sayur,sayur,hidangan
 pempek tahu berkuah model khas palembang,16.6,0.1,1.2,1.3,kedelai,masakan,100,protein_hewani,protein_nabati,hidangan
-sambal tempe kukus mommylicious,193.7,19.9,8.4,13.3,kedelai,masakan,100,protein_nabati,protein_nabati,bahan
+sambal tempe kukus mommylicious,193.7,19.9,8.4,13.3,kedelai,masakan,100,protein_nabati,protein_nabati,hidangan
 sayur bening bakso tulang ayam,11.8,0.3,0.7,1.3,,masakan,100,protein_hewani,sayur,hidangan
 oseng ayam sambal matah,404.0,7.4,42.2,0.0,,masakan,100,protein_hewani,protein_hewani,hidangan
 rica rica ayam kuning daun kemangi,108.0,5.4,7.7,4.3,,masakan,100,protein_hewani,sayur,hidangan
 terik telur dan ceker,43.9,1.0,3.3,2.9,telur,masakan,100,protein_hewani,protein_hewani,bahan
-telur dadar sambal teri kecombrang,103.8,8.4,7.3,0.5,telur,masakan,100,protein_hewani,protein_hewani,bahan
+telur dadar sambal teri kecombrang,103.8,8.4,7.3,0.5,telur,masakan,100,protein_hewani,protein_hewani,hidangan
 451 ayam kampung rica rica (29 - gas2025),44.9,1.5,2.6,4.0,,masakan,100,protein_hewani,protein_hewani,hidangan
 bakso tempe,264.8,11.7,9.9,33.9,kedelai;telur,masakan,100,protein_hewani,protein_nabati,hidangan
 ?ikan salem sambal pete?,30.6,1.1,0.4,5.7,,masakan,100,protein_hewani,protein_hewani,bahan
@@ -3054,7 +3054,7 @@ ayam goreng balado,131.9,5.9,5.8,13.6,,masakan,100,protein_hewani,protein_hewani
 tekwan (pempek berkuah),3.9,0.2,0.0,0.8,,masakan,100,protein_hewani,lain,hidangan
 balado kentang ikan rebus,43.3,1.3,0.3,9.2,,masakan,100,pokok,protein_hewani,hidangan
 rawon ayam,68.3,4.1,5.5,0.6,,masakan,100,protein_hewani,protein_hewani,hidangan
-sawi hijau cah baso,23.9,1.2,0.2,4.4,,masakan,100,sayur,sayur,bahan
+sawi hijau cah baso,23.9,1.2,0.2,4.4,,masakan,100,sayur,sayur,hidangan
 pempek lenggang,103.1,8.3,7.2,0.5,telur,masakan,100,protein_hewani,lain,hidangan
 bakso ayam homemade,50.0,3.1,4.2,0.0,,masakan,100,protein_hewani,protein_hewani,hidangan
 "bolu karamel (no mixer, pakai 4 telor)",164.4,0.0,6.0,26.2,susu,masakan,100,kudapan,lain,bahan
@@ -3082,7 +3082,7 @@ sambal telur ayam,86.7,5.4,5.4,4.1,kedelai;telur,masakan,100,protein_hewani,prot
 semur telor dadar,113.3,4.8,8.0,5.6,kedelai;telur,masakan,100,lain,lain,hidangan
 gulai telur bebek khas mandailing,237.1,2.7,23.6,4.5,kacang,masakan,100,protein_hewani,protein_hewani,hidangan
 sate lilit ayam manis,49.5,1.1,3.4,3.9,kedelai,masakan,100,protein_hewani,protein_hewani,hidangan
-ayam geprek sambal matah,180.5,7.4,15.7,2.7,,masakan,100,protein_hewani,protein_hewani,bahan
+ayam geprek sambal matah,180.5,7.4,15.7,2.7,,masakan,100,protein_hewani,protein_hewani,hidangan
 sambal pecak telur,46.8,1.9,3.7,1.4,kedelai;telur,masakan,100,protein_hewani,protein_hewani,bahan
 tekwan patin bihun instan rasa soto,0.3,0.0,0.0,0.1,,masakan,100,pokok,protein_hewani,hidangan
 ayam suwir balado,104.6,5.9,7.4,3.7,,masakan,100,protein_hewani,protein_hewani,hidangan
@@ -3107,10 +3107,10 @@ tarung babanam sambal limau kuit,38.1,1.0,0.4,7.7,,masakan,100,bumbu_pelengkap,l
 pempek kulit ikan tenggiri,178.7,1.2,18.3,3.3,telur,masakan,100,protein_hewani,protein_hewani,hidangan
 gangan asam banjar iwak haruan,66.3,6.4,2.7,4.2,ikan;kacang,masakan,100,lain,lain,bahan
 wadai ambikuk/wadai sarang semut,60.1,0.0,0.0,15.0,,masakan,100,lain,lain,bahan
-pais manis iwak patin,70.5,7.9,3.0,3.0,ikan,masakan,100,protein_hewani,protein_hewani,bahan
+pais manis iwak patin,70.5,7.9,3.0,3.0,ikan,masakan,100,protein_hewani,protein_hewani,hidangan
 bubur ayam banjar (bubur sop),54.8,1.9,1.9,7.6,,masakan,100,pokok,protein_hewani,hidangan
-lontong sayur,236.6,7.6,22.9,3.8,kedelai;udang,masakan,100,sayur,sayur,bahan
-nasi kuning banjar,156.3,4.3,8.0,17.2,telur,masakan,100,pokok,pokok,bahan
+lontong sayur,236.6,7.6,22.9,3.8,kedelai;udang,masakan,100,pokok,sayur,hidangan
+nasi kuning banjar,156.3,4.3,8.0,17.2,telur,masakan,100,pokok,pokok,hidangan
 tiwadak baparung (khas banjar),9.2,0.7,0.2,1.2,,masakan,100,lain,lain,bahan
 abon ayam untuk isian lemper / mpasi,131.3,6.2,10.2,4.2,,masakan,100,protein_hewani,protein_hewani,hidangan
 celimpungan udang (pempek kuah santan),25.6,0.3,2.7,0.4,udang,masakan,100,protein_hewani,protein_hewani,hidangan
@@ -3122,54 +3122,54 @@ bolu karamel kopi,204.3,3.9,11.6,24.1,telur,masakan,100,minuman,lain,bahan
 pecel cireng krispi,4.8,0.2,0.0,0.9,,masakan,100,sayur,lain,hidangan
 sambal kopi,668.3,1.2,73.9,2.6,,masakan,100,minuman,lain,bahan
 gulai hati ampela minang,117.7,2.0,10.7,5.3,,masakan,100,protein_hewani,protein_hewani,hidangan
-miehun goreng banjar,190.8,0.2,21.5,0.1,,masakan,100,pokok,pokok,bahan
+miehun goreng banjar,190.8,0.2,21.5,0.1,,masakan,100,pokok,pokok,hidangan
 celimpungan (pempek kuah tom kha),48.1,0.8,3.9,3.0,,masakan,100,protein_hewani,lain,hidangan
 balado bacem paru,6.1,0.2,0.1,1.2,,masakan,100,protein_hewani,lain,hidangan
 pempek model (isi tahu),3.8,0.1,0.3,0.2,udang,masakan,100,protein_hewani,protein_nabati,hidangan
 base pempek kuah (one for all),36.7,2.8,2.4,1.5,kedelai;telur,masakan,100,protein_hewani,lain,hidangan
 sate maranghih ongseng,74.0,1.9,0.4,15.6,kedelai,masakan,100,lain,lain,hidangan
 nasi putih,180.0,3.0,0.3,39.8,,umum,150.0,pokok,pokok,bahan
-nasi padang,210.0,8.0,10.0,22.0,,umum,250.0,pokok,pokok,bahan
-nasi campur,180.0,7.0,7.0,22.0,,umum,250.0,pokok,pokok,bahan
-nasi ayam,180.0,12.0,6.0,22.0,,umum,250.0,protein_hewani,protein_hewani,bahan
-bubur ayam,75.0,4.0,2.0,10.0,,umum,300.0,protein_hewani,protein_hewani,bahan
+nasi padang,210.0,8.0,10.0,22.0,,umum,250.0,pokok,pokok,hidangan
+nasi campur,180.0,7.0,7.0,22.0,,umum,250.0,pokok,pokok,hidangan
+nasi ayam,180.0,12.0,6.0,22.0,,umum,250.0,pokok,protein_hewani,hidangan
+bubur ayam,75.0,4.0,2.0,10.0,,umum,300.0,pokok,protein_hewani,hidangan
 ketupat,110.0,2.0,0.2,25.0,,umum,150.0,pokok,pokok,bahan
-ayam goreng,260.0,25.0,16.0,3.0,,umum,100.0,protein_hewani,protein_hewani,bahan
-ayam bakar,220.0,27.0,11.0,2.0,,umum,100.0,protein_hewani,protein_hewani,bahan
-ayam geprek,250.0,24.0,15.0,5.0,telur,umum,120.0,protein_hewani,protein_hewani,bahan
-ayam kremes,290.0,24.0,20.0,5.0,telur,umum,120.0,protein_hewani,protein_hewani,bahan
+ayam goreng,260.0,25.0,16.0,3.0,,umum,100.0,protein_hewani,protein_hewani,hidangan
+ayam bakar,220.0,27.0,11.0,2.0,,umum,100.0,protein_hewani,protein_hewani,hidangan
+ayam geprek,250.0,24.0,15.0,5.0,telur,umum,120.0,protein_hewani,protein_hewani,hidangan
+ayam kremes,290.0,24.0,20.0,5.0,telur,umum,120.0,protein_hewani,protein_hewani,hidangan
 ayam pop,200.0,24.0,11.0,1.0,,umum,100.0,protein_hewani,protein_hewani,bahan
 rendang,195.0,14.0,14.0,5.0,,umum,80.0,protein_hewani,lain,hidangan
 sate kambing,240.0,22.0,16.0,2.0,,umum,120.0,protein_hewani,protein_hewani,hidangan
 soto betawi,90.0,6.0,6.0,3.0,susu,umum,300.0,lain,lain,hidangan
 mie goreng,140.0,5.0,5.0,19.0,gluten,umum,200.0,pokok,pokok,hidangan
-mie rebus,90.0,4.0,2.0,14.0,gluten,umum,300.0,pokok,pokok,bahan
-kwetiau goreng,150.0,6.0,6.0,19.0,,umum,200.0,pokok,pokok,bahan
+mie rebus,90.0,4.0,2.0,14.0,gluten,umum,300.0,pokok,pokok,hidangan
+kwetiau goreng,150.0,6.0,6.0,19.0,,umum,200.0,pokok,pokok,hidangan
 capcay,60.0,4.0,3.0,6.0,,umum,150.0,sayur,sayur,hidangan
 tumis kangkung,45.0,2.0,3.0,3.0,,umum,100.0,sayur,sayur,hidangan
 gado gado,130.0,6.0,8.0,10.0,kacang,umum,200.0,sayur,lain,hidangan
 pecel,100.0,5.0,5.0,9.0,kacang,umum,150.0,sayur,lain,hidangan
-tempe goreng,190.0,14.0,12.0,9.0,kedelai,umum,50.0,protein_nabati,protein_nabati,bahan
+tempe goreng,190.0,14.0,12.0,9.0,kedelai,umum,50.0,protein_nabati,protein_nabati,hidangan
 tempe,190.0,19.0,11.0,9.0,kedelai,umum,50.0,protein_nabati,protein_nabati,bahan
 tahu isi,180.0,7.0,11.0,14.0,kedelai,umum,70.0,protein_nabati,protein_nabati,bahan
 tempe mendoan,200.0,10.0,13.0,12.0,kedelai,umum,50.0,protein_nabati,protein_nabati,bahan
-telur goreng,196.0,14.0,15.0,1.0,telur,umum,60.0,protein_hewani,protein_hewani,bahan
-telur dadar,155.0,11.0,12.0,1.0,telur,umum,60.0,protein_hewani,protein_hewani,bahan
-telur rebus,155.0,13.0,11.0,1.0,telur,umum,55.0,protein_hewani,protein_hewani,bahan
-ikan goreng,200.0,22.0,12.0,0.0,ikan,umum,100.0,protein_hewani,protein_hewani,bahan
-ikan bakar,145.0,24.0,5.0,0.0,ikan,umum,120.0,protein_hewani,protein_hewani,bahan
-lele goreng,240.0,18.0,18.0,2.0,ikan,umum,100.0,protein_hewani,protein_hewani,bahan
-gurame goreng,190.0,20.0,11.0,1.0,ikan,umum,150.0,protein_hewani,protein_hewani,bahan
-udang goreng,175.0,20.0,9.0,2.0,udang,umum,80.0,protein_hewani,protein_hewani,bahan
-cumi goreng,175.0,16.0,8.0,8.0,,umum,80.0,protein_hewani,protein_hewani,bahan
+telur goreng,196.0,14.0,15.0,1.0,telur,umum,60.0,protein_hewani,protein_hewani,hidangan
+telur dadar,155.0,11.0,12.0,1.0,telur,umum,60.0,protein_hewani,protein_hewani,hidangan
+telur rebus,155.0,13.0,11.0,1.0,telur,umum,55.0,protein_hewani,protein_hewani,hidangan
+ikan goreng,200.0,22.0,12.0,0.0,ikan,umum,100.0,protein_hewani,protein_hewani,hidangan
+ikan bakar,145.0,24.0,5.0,0.0,ikan,umum,120.0,protein_hewani,protein_hewani,hidangan
+lele goreng,240.0,18.0,18.0,2.0,ikan,umum,100.0,protein_hewani,protein_hewani,hidangan
+gurame goreng,190.0,20.0,11.0,1.0,ikan,umum,150.0,protein_hewani,protein_hewani,hidangan
+udang goreng,175.0,20.0,9.0,2.0,udang,umum,80.0,protein_hewani,protein_hewani,hidangan
+cumi goreng,175.0,16.0,8.0,8.0,,umum,80.0,protein_hewani,protein_hewani,hidangan
 gorengan,250.0,5.0,15.0,24.0,,umum,50.0,lain,lain,hidangan
-pisang goreng,200.0,2.0,8.0,32.0,,umum,60.0,buah,buah,bahan
+pisang goreng,200.0,2.0,8.0,32.0,,umum,60.0,buah,buah,hidangan
 risoles,220.0,6.0,13.0,20.0,telur;susu,umum,50.0,lain,lain,bahan
 martabak telur,270.0,10.0,18.0,18.0,telur,umum,100.0,protein_hewani,protein_hewani,hidangan
 martabak manis,300.0,6.0,12.0,42.0,telur;susu,umum,100.0,lain,lain,hidangan
 roti tawar,265.0,9.0,3.0,49.0,gluten,umum,30.0,pokok,pokok,bahan
-roti bakar,290.0,8.0,8.0,46.0,gluten,umum,60.0,pokok,pokok,bahan
-kentang goreng,312.0,3.4,15.0,41.0,,umum,100.0,pokok,pokok,bahan
+roti bakar,290.0,8.0,8.0,46.0,gluten,umum,60.0,pokok,pokok,hidangan
+kentang goreng,312.0,3.4,15.0,41.0,,umum,100.0,pokok,pokok,hidangan
 nugget ayam,245.0,14.0,15.0,14.0,telur;gluten,umum,80.0,protein_hewani,protein_hewani,bahan
 sosis,260.0,12.0,23.0,3.0,,umum,50.0,protein_hewani,protein_hewani,bahan
 teh manis,40.0,0.0,0.0,10.0,,umum,250.0,minuman,lain,bahan

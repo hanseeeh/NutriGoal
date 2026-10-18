@@ -61,8 +61,9 @@ class Makanan:
     karbo_g: float
     alergen: list[str] = field(default_factory=list)
     sumber: str = "" 
-    porsi_gram: float = 100.0 
-    kategori: str = "" 
+    porsi_gram: float = 100.0
+    kategori: str = ""              # peran gizi: pokok/protein_*/sayur/buah/...
+    bentuk: str = ""                # bentuk sajian: bahan|hidangan|produk_kemasan
 
 # Data Olahraga (MET)
 @dataclass

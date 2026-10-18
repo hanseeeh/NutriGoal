@@ -56,11 +56,18 @@ def _olahan(nama: str) -> int:
 def _bersih(nama: str) -> str:
     return nama.split(",")[0].strip()
 
+# Bentuk sajian: bahan mentah diutamakan (porsinya lebih terkontrol daripada
+# hidangan jadi). Kolom 'bentuk' OPSIONAL — bila CSV belum memilikinya semua
+# entri bernilai sama, sehingga urutan tidak berubah dari perilaku lama.
+def _bentuk(m: Makanan) -> int:
+    return 0 if getattr(m, "bentuk", "") == "bahan" else 1
+
 # Kelompok Makanan Sehat
 def _kandidat(daftar: list[Makanan], kel: str, alergi: set[str]) -> list[Makanan]:
     kand = [m for m in daftar if m.kategori == kel and layak(m.nama)
             and not any(a in m.nama for a in alergi)]
-    kand.sort(key=lambda m: (_umum(m.nama), _olahan(m.nama), m.nama.count(","), len(m.nama)))
+    kand.sort(key=lambda m: (_bentuk(m), _umum(m.nama), _olahan(m.nama),
+                             m.nama.count(","), len(m.nama)))
     return kand
 
 def _item(m: Makanan, gram: float, kategori: str) -> ItemMakan:
