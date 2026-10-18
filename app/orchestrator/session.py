@@ -49,7 +49,8 @@ class Sesi:
         self.rujuk: HasilKelayakan | None = None
         self._klarifikasi_makanan: bool | None = None
         self._konfirmasi_makanan: tuple | None = None
-        self._catatan_hari: list[tuple[str, float]] = []
+        self._catatan_hari: list[tuple[str, float]] = []          # (makanan, kalori)
+        self._olahraga_hari: list[tuple[str, float, float]] = []  # (nama, jam, kalori)
         self.total_kalori_hari_ini = 0.0
         self.total_olahraga_hari_ini = 0.0
         self.akumulasi_selisih_kkal = 0.0
@@ -171,6 +172,7 @@ class Sesi:
             return {"status": "tanpa_berat", "nama": nama}
         kalori = round(hitung_kalori_olahraga(self.profil.berat, o.met, jam), 1)
         self.total_olahraga_hari_ini += kalori
+        self._olahraga_hari.append((nama, jam, kalori))
         return {"status": "ok", "nama": nama, "met": o.met, "deskripsi": o.deskripsi,
                 "jam": jam, "kalori": kalori, "sisa": self._sisa_jatah()}
 
@@ -186,6 +188,7 @@ class Sesi:
         self.total_kalori_hari_ini = 0.0
         self.total_olahraga_hari_ini = 0.0
         self._catatan_hari.clear()
+        self._olahraga_hari.clear()
         self.hari += 1
         return pesan
 

@@ -25,8 +25,14 @@ def _periksa_grounding(balasan: str, data_prompt: str) -> tuple[list[int], list[
     mengarang = [n for n in _angka_dalam(balasan) if n > 12 and n not in diberikan]
     return sorted(diberikan), mengarang
 
-def _jalankan(prompt_teks: str) -> BalasanLLM:
-    teks = generate(P.SYSTEM_PROMPT, prompt_teks)
+# Balasan dirancang 1-3 kalimat. Batas token dipasang ketat supaya LLM lokal
+# tidak bertele-tele — waktu generasi di CPU sebanding dengan jumlah token.
+MAKS_TOKEN_PENDEK = 220      # sapaan, lapor makan/olahraga, progres, motivasi
+MAKS_TOKEN_PANJANG = 600     # meal plan & rekomendasi (berisi daftar)
+
+
+def _jalankan(prompt_teks: str, maks: int = MAKS_TOKEN_PENDEK) -> BalasanLLM:
+    teks = generate(P.SYSTEM_PROMPT, prompt_teks, max_output_tokens=maks)
     diberikan, mengarang = _periksa_grounding(teks, prompt_teks)
     return BalasanLLM(teks=teks, angka_diberikan=diberikan, angka_mengarang=mengarang)
 
