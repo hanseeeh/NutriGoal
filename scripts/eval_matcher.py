@@ -33,7 +33,7 @@ def main() -> None:
     print(f"{'query':<18}{'match':<28}{'skor':>6}  relevan")
     for q, kunci in VALID:
         h = m.cari(q)
-        ketemu = h.status in (StatusMatch.KETEMU, StatusMatch.KOMPOSIT)
+        ketemu = h.status == StatusMatch.KETEMU
         nama = h.makanan.nama if h.makanan else (h.query if ketemu else "-")
         rel = ketemu and kunci in nama
         benar_deteksi += ketemu           # valid: benar bila ketemu

@@ -5,8 +5,14 @@ model / akses internet. Kualitas semantic search MODEL ASLI diuji terpisah di
 test_semantic_asli.py (hanya jalan bila diminta)."""
 
 import math
+import os
 
 import pytest
+
+# Tes menguji lapisan rule-based: paksa jalur regex supaya cepat & deterministik
+# (tanpa memuat IndoBERT ~500 MB). Di produksi default-nya justru model IndoBERT.
+os.environ.setdefault("NLU_MODEL", "0")
+os.environ.setdefault("NLU_NER", "0")
 
 from app.food_matcher.embedder import Embedder
 from app.food_matcher.loader import PATH_CSV_DUMMY

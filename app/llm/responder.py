@@ -68,3 +68,6 @@ def balas_rekomendasi(rekomendasi: list[Rekomendasi], goal: Goal) -> BalasanLLM:
 
 def balas_progress(progress: Progress, goal: Goal) -> BalasanLLM:
     return _jalankan(P.prompt_progress(progress, goal))
+
+def balas_mealplan(mp) -> BalasanLLM:
+    return _jalankan(P.prompt_mealplan(mp))

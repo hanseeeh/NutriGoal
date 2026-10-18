@@ -191,3 +191,17 @@ def prompt_motivasi(pesan_pengguna: str) -> str:
         "soal angka. Balas empatik dan memotivasi. JANGAN menyebut angka."
     )
     return _susun(TANPA_ANGKA, situasi)
+
+
+def prompt_mealplan(mp) -> str:
+    baris = []
+    for s in mp.slots:
+        isi = ", ".join(f"{it.nama} {it.gram:.0f} g ({it.kalori:.0f} kkal)" for it in s.items)
+        baris.append(f"- {s.nama} (target {s.target_kalori:.0f} kkal): {isi}")
+    data = (f"Total menu: {mp.total_kalori:.0f} kkal dari target {mp.target_kalori:.0f} kkal\n"
+            + "\n".join(baris))
+    situasi = ("Pengguna minta rencana menu harian seimbang. Sampaikan menu di DATA dengan "
+               "hangat sebagai coach: sebutkan tiap waktu makan beserta isinya dan kalorinya. "
+               "JANGAN mengubah, membulatkan, atau menambah angka/makanan di luar DATA. "
+               "Boleh tambahkan ajakan minum air dan semangat singkat.")
+    return _susun(data, situasi)

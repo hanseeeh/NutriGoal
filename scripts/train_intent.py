@@ -14,9 +14,10 @@ from pathlib import Path
 import numpy as np
 import torch
 from sklearn.metrics import accuracy_score, classification_report
-from sklearn.model_selection import train_test_split
 from torch.utils.data import DataLoader, Dataset
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+from _split_nlu import muat_baris, split_group_aware   # split bebas leakage
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/nlu/dataset.jsonl"
@@ -58,15 +59,16 @@ def main() -> None:
     set_seed(SEED)
     device = "cuda" if torch.cuda.is_available() else "cpu"
 
-    rows = [json.loads(l) for l in DATA.read_text(encoding="utf-8").splitlines() if l.strip()]
+    rows = muat_baris(DATA)
     labels = sorted({r["intent"] for r in rows})
     l2i = {l: i for i, l in enumerate(labels)}
-    teks = [r["text"] for r in rows]
-    y = [l2i[r["intent"]] for r in rows]
     print(f"{len(rows)} contoh, {len(labels)} intent, device={device}")
 
-    x_tr, x_te, y_tr, y_te = train_test_split(teks, y, test_size=TEST_SIZE,
-                                              stratify=y, random_state=SEED)
+    # Split group-aware: test = kalimat asli held-out, variannya dibuang dari train.
+    tr, te = split_group_aware(rows, SEED, TEST_SIZE)
+    x_tr, y_tr = [r["text"] for r in tr], [l2i[r["intent"]] for r in tr]
+    x_te, y_te = [r["text"] for r in te], [l2i[r["intent"]] for r in te]
+    print(f"train {len(x_tr)} (asli+varian) | test {len(x_te)} (asli saja, bebas leakage)")
 
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
     model = AutoModelForSequenceClassification.from_pretrained(

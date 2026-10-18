@@ -8,18 +8,26 @@ from app.nlu.intent import klasifikasi_intent
 
 INTENT_BUTUH_MAKANAN = {Intent.LAPOR_MAKANAN, Intent.TANYA_KALORI}
 
+def _pakai_model(env: str) -> bool:
+    """Model IndoBERT dipakai sebagai jalur UTAMA (default aktif); regex hanya
+    lapisan cadangan bila model tak tersedia atau gagal. Set NLU_MODEL=0 /
+    NLU_NER=0 untuk memaksa jalur regex (dipakai saat pengujian & sebagai
+    baseline pembanding)."""
+    return os.getenv(env, "1") != "0"
+
+
 def _klasifikasi(teks: str) -> Intent:
-    if os.getenv("NLU_MODEL") == "1":
+    if _pakai_model("NLU_MODEL"):
         from app.nlu.intent_model import get_intent_model, tersedia
         if tersedia():
             try:
                 return get_intent_model().klasifikasi(teks)
             except Exception:
                 pass
-    return klasifikasi_intent(teks)
+    return klasifikasi_intent(teks)          # cadangan
 
 def _ekstrak_entitas(teks: str, intent: Intent):
-    if os.getenv("NLU_NER") == "1":
+    if _pakai_model("NLU_NER"):
         from app.nlu.ner_model import get_ner_model, tersedia
         if tersedia():
             try:

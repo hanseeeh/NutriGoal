@@ -11,8 +11,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from sklearn.metrics import accuracy_score, classification_report, f1_score
-from sklearn.model_selection import train_test_split
 
+from _split_nlu import muat_baris, split_group_aware   # split bebas leakage
 from app.nlu.intent import klasifikasi_intent
 from app.nlu.intent_model import get_intent_model, tersedia
 
@@ -22,15 +22,14 @@ SEED, TEST_SIZE = 42, 0.2
 
 
 def main() -> None:
-    rows = [json.loads(l) for l in DATA.read_text(encoding="utf-8").splitlines() if l.strip()]
+    rows = muat_baris(DATA)
     labels = sorted({r["intent"] for r in rows})
-    teks = [r["text"] for r in rows]
-    y = [r["intent"] for r in rows]
 
-    # split identik dengan train_intent.py
-    _, x_te, _, y_te = train_test_split(teks, y, test_size=TEST_SIZE,
-                                        stratify=y, random_state=SEED)
-    print(f"Test set: {len(x_te)} kalimat ({len(labels)} intent)\n")
+    # Split identik dengan train_intent.py (group-aware, bebas leakage)
+    tr, te = split_group_aware(rows, SEED, TEST_SIZE)
+    x_te, y_te = [r["text"] for r in te], [r["intent"] for r in te]
+    print(f"Test set: {len(x_te)} kalimat asli held-out ({len(labels)} intent) "
+          f"| train: {len(tr)} baris\n")
 
     # Baseline: pattern-matching
     pred_base = [klasifikasi_intent(t).value for t in x_te]

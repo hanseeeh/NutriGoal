@@ -340,7 +340,8 @@ class Sesi:
         mp = susun_mealplan(self.matcher.daftar_makanan, self.target, self.profil.alergi)
         if mp is None:
             return T.mealplan_gagal()
-        return T.mealplan(mp)
+        # LLM merangkai menu; kalau gagal/mengarang angka -> fallback template (grounding).
+        return self._balas_llm(lambda: responder.balas_mealplan(mp), T.mealplan(mp))
 
     def _balas_llm(self, fn, cadangan: str) -> str:
         if not self.pakai_llm:

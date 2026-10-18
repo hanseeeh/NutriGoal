@@ -1,0 +1,11 @@
+kategori,jumlah_sebelum,persen_sebelum,jumlah_sesudah,persen_sesudah,selisih
+buah,185,5.8,162,5.1,-23
+bumbu_pelengkap,0,0.0,183,5.7,183
+kudapan,0,0.0,191,6.0,191
+lain,1249,39.2,546,17.1,-703
+makanan_siap_saji,0,0.0,113,3.5,113
+minuman,0,0.0,113,3.5,113
+pokok,324,10.2,340,10.7,16
+protein_hewani,838,26.3,1049,32.9,211
+protein_nabati,215,6.7,208,6.5,-7
+sayur,377,11.8,283,8.9,-94
