@@ -94,8 +94,30 @@ LLM lokal (default): install [Ollama](https://ollama.com), lalu
 python scripts\build_all.py        # bangun seluruh data dari data/raw (sekali)
 python scripts\train_intent.py     # fine-tune IndoBERT intent
 python scripts\train_ner.py        # fine-tune IndoBERT NER
-python scripts\demo_coach.py       # chat interaktif end-to-end
+python scripts\demo_coach.py       # chat interaktif via terminal
 ```
+
+### Website
+
+Butuh Supabase (lihat [supabase/README.md](supabase/README.md)) lalu dua
+proses berjalan bersamaan:
+
+```bash
+python scripts\cek_supabase.py                        # pastikan DB siap
+uvicorn app.api.main:app --reload --port 8000         # backend  :8000
+cd frontend && npm install && npm run dev             # frontend :3000
+```
+
+Buka http://localhost:3000 → isi data diri → chat + dashboard.
+
+| Lapisan | Teknologi | Peran |
+|---|---|---|
+| Frontend | Next.js 16 + React 19 + Tailwind 4 | form onboarding, chat, dashboard |
+| Backend | FastAPI | membungkus orchestrator `Sesi`, 7 endpoint |
+| Basis data | Supabase (PostgreSQL) | profil, catatan harian, riwayat, percakapan |
+
+Model berat dimuat **sekali** saat backend start. Browser tidak pernah
+menghubungi Supabase langsung — service key hanya ada di backend.
 
 Evaluasi:
 
