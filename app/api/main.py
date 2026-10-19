@@ -3,10 +3,10 @@
 Rancangan:
   * Model berat (IndoBERT, embedder, Chroma, database makanan) dimuat SEKALI
     saat startup, lalu dipakai bersama semua pengguna.
+  * Identitas diambil dari token Supabase Auth (header Authorization), BUKAN
+    dari parameter URL — sehingga pengguna tak bisa mengakses data orang lain.
   * `Sesi` disimpan di cache memori per pengguna. Bila server restart, state
     harian dipulihkan dari Supabase (replay catatan hari ini).
-  * Seluruh akses basis data lewat lapisan `app.db.repo`, memakai service key
-    di sisi server — kunci tidak pernah sampai ke browser.
 
 Jalankan: uvicorn app.api.main:app --reload --port 8000
 """
@@ -16,12 +16,14 @@ from __future__ import annotations
 from contextlib import asynccontextmanager
 from datetime import date
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from app.core.models import Aktivitas, Gender, Goal, ProfilPengguna
 from app.db import repo
+from app.db.auth import (AuthError, auth_id_dari_token, daftar,
+                         kirim_reset_sandi, masuk)
 from app.db.supabase_client import SupabaseError, terkonfigurasi
 from app.food_matcher.matcher import FoodMatcher
 from app.orchestrator.session import Sesi
@@ -38,11 +40,22 @@ async def lifespan(app: FastAPI):
     global _matcher, _matcher_olahraga
     _matcher = FoodMatcher()
     _matcher_olahraga = OlahragaMatcher()
+    _panaskan_llm()          # hindari penalti "muat model" di permintaan pertama
     yield
     _cache.clear()
 
 
-app = FastAPI(title="NutriGoal API", version="1.0", lifespan=lifespan)
+def _panaskan_llm() -> None:
+    """Satu panggilan singkat agar bobot LLM sudah di memori saat pengguna tiba.
+    Diabaikan bila LLM tak tersedia — sistem tetap jalan memakai template."""
+    try:
+        from app.llm.client import generate
+        generate("Jawab satu kata.", "Halo", max_output_tokens=5)
+    except Exception:
+        pass
+
+
+app = FastAPI(title="NutriGoal API", version="1.1", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
@@ -51,6 +64,13 @@ app.add_middleware(
 
 
 # ----------------------------------------------------------- skema masuk
+class AkunMasuk(BaseModel):
+    # Regex sederhana, bukan EmailStr, supaya tak perlu paket email-validator.
+    # Validasi sesungguhnya tetap dilakukan Supabase Auth saat pendaftaran.
+    email: str = Field(pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$", max_length=254)
+    sandi: str = Field(min_length=6, max_length=72)
+
+
 class ProfilMasuk(BaseModel):
     nama: str | None = None
     gender: str = Field(pattern="^(pria|wanita)$")
@@ -63,8 +83,11 @@ class ProfilMasuk(BaseModel):
     alergi: list[str] = []
 
 
+class EmailSaja(BaseModel):
+    email: str = Field(pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$", max_length=254)
+
+
 class PesanMasuk(BaseModel):
-    pengguna_id: str
     teks: str = Field(min_length=1, max_length=500)
 
 
@@ -74,26 +97,23 @@ def _cek_db() -> None:
         raise HTTPException(503, "Supabase belum dikonfigurasi. Lihat supabase/README.md")
 
 
-def _profil_dari(p: ProfilMasuk) -> ProfilPengguna:
-    return ProfilPengguna(
-        nama=p.nama, gender=Gender(p.gender), umur=p.umur,
-        tinggi=p.tinggi, berat=p.berat, target_berat=p.target_berat,
-        aktivitas=Aktivitas(p.aktivitas),
-        goal=Goal(p.goal) if p.goal else None, alergi=p.alergi,
-    )
-
-
-def _sesi(pengguna_id: str) -> Sesi:
-    """Ambil sesi dari cache; bila kosong, bangun ulang dari Supabase."""
-    if pengguna_id in _cache:
-        return _cache[pengguna_id]
-
-    row = repo.ambil_pengguna(pengguna_id)
+def pengguna_saat_ini(authorization: str = Header(default="")) -> dict:
+    """Dependency: ubah header `Authorization: Bearer <token>` jadi baris pengguna."""
+    _cek_db()
+    if not authorization.lower().startswith("bearer "):
+        raise HTTPException(401, "Belum masuk.")
+    try:
+        auth_id = auth_id_dari_token(authorization[7:].strip())
+    except AuthError as e:
+        raise HTTPException(401, str(e))
+    row = repo.ambil_pengguna_by_auth(auth_id)
     if not row:
-        raise HTTPException(404, "Pengguna tidak ditemukan")
+        raise HTTPException(404, "Akun tidak memiliki data pengguna.")
+    return row
 
-    s = Sesi(_matcher, matcher_olahraga=_matcher_olahraga)
-    s.set_profil(ProfilPengguna(
+
+def _profil_dari_row(row: dict) -> ProfilPengguna:
+    return ProfilPengguna(
         nama=row.get("nama"),
         gender=Gender(row["gender"]) if row.get("gender") else None,
         umur=row.get("umur"),
@@ -103,7 +123,17 @@ def _sesi(pengguna_id: str) -> Sesi:
         aktivitas=Aktivitas(row["aktivitas"]) if row.get("aktivitas") else None,
         goal=Goal(row["goal"]) if row.get("goal") else None,
         alergi=row.get("alergi") or [],
-    ))
+    )
+
+
+def _sesi(row: dict) -> Sesi:
+    """Ambil sesi dari cache; bila kosong, bangun ulang dari Supabase."""
+    pengguna_id = row["id"]
+    if pengguna_id in _cache:
+        return _cache[pengguna_id]
+
+    s = Sesi(_matcher, matcher_olahraga=_matcher_olahraga)
+    s.set_profil(_profil_dari_row(row))
 
     # Pulihkan state hari ini supaya angka tetap benar setelah restart.
     makan, olahraga = repo.catatan_hari(pengguna_id)
@@ -118,6 +148,10 @@ def _sesi(pengguna_id: str) -> Sesi:
 
     _cache[pengguna_id] = s
     return s
+
+
+def _punya_profil(row: dict) -> bool:
+    return bool(row.get("gender") and row.get("umur") and row.get("berat"))
 
 
 def _ringkasan(s: Sesi) -> dict:
@@ -137,19 +171,75 @@ def _ringkasan(s: Sesi) -> dict:
     }
 
 
-# ------------------------------------------------------------ endpoint
+# ------------------------------------------------------- endpoint: auth
 @app.get("/api/health")
 def health() -> dict:
-    return {"status": "ok", "db": terkonfigurasi(),
-            "model": _matcher is not None}
+    return {"status": "ok", "db": terkonfigurasi(), "model": _matcher is not None}
 
 
-@app.post("/api/pengguna", status_code=201)
-def buat_pengguna(p: ProfilMasuk) -> dict:
-    """Onboarding: simpan profil, jalankan gerbang kelayakan + hitung target."""
+@app.post("/api/auth/daftar", status_code=201)
+def auth_daftar(a: AkunMasuk) -> dict:
+    """Buat akun. Profil gizi diisi menyusul lewat /api/profil."""
     _cek_db()
+    try:
+        auth_id, token = daftar(a.email, a.sandi)
+    except AuthError as e:
+        raise HTTPException(400, str(e))
+
+    if not repo.ambil_pengguna_by_auth(auth_id):
+        repo.buat_pengguna_kosong(auth_id, a.email)
+
+    if not token:          # proyek mewajibkan konfirmasi email
+        return {"token": None, "punya_profil": False,
+                "pesan": "Akun dibuat. Cek email untuk konfirmasi, lalu masuk."}
+    return {"token": token, "punya_profil": False, "pesan": "Akun berhasil dibuat."}
+
+
+@app.post("/api/auth/masuk")
+def auth_masuk(a: AkunMasuk) -> dict:
+    _cek_db()
+    try:
+        auth_id, token = masuk(a.email, a.sandi)
+    except AuthError as e:
+        raise HTTPException(401, str(e))
+
+    row = repo.ambil_pengguna_by_auth(auth_id)
+    if not row:                                   # akun lama tanpa baris profil
+        repo.buat_pengguna_kosong(auth_id, a.email)
+        row = repo.ambil_pengguna_by_auth(auth_id)
+    return {"token": token, "punya_profil": _punya_profil(row)}
+
+
+@app.post("/api/auth/lupa-sandi")
+def auth_lupa_sandi(a: EmailSaja) -> dict:
+    """Kirim tautan pemulihan sandi. Balasannya selalu sama, baik email
+    terdaftar maupun tidak, agar tak bocor akun mana yang ada."""
+    _cek_db()
+    kirim_reset_sandi(a.email)
+    return {"pesan": "Kalau email itu terdaftar, tautan pemulihan sudah dikirim."}
+
+
+@app.get("/api/saya")
+def saya(row: dict = Depends(pengguna_saat_ini)) -> dict:
+    """Status akun yang sedang masuk — dipakai frontend saat halaman dibuka."""
+    ada = _punya_profil(row)
+    return {"email": row.get("email"), "nama": row.get("nama"),
+            "punya_profil": ada,
+            "ringkasan": _ringkasan(_sesi(row)) if ada else None,
+            "layak": row.get("layak", True)}
+
+
+# ---------------------------------------------------- endpoint: aplikasi
+@app.post("/api/profil")
+def simpan_profil(p: ProfilMasuk, row: dict = Depends(pengguna_saat_ini)) -> dict:
+    """Onboarding: simpan data diri, jalankan gerbang kelayakan + hitung target."""
     s = Sesi(_matcher, matcher_olahraga=_matcher_olahraga)
-    s.set_profil(_profil_dari(p))
+    s.set_profil(ProfilPengguna(
+        nama=p.nama, gender=Gender(p.gender), umur=p.umur,
+        tinggi=p.tinggi, berat=p.berat, target_berat=p.target_berat,
+        aktivitas=Aktivitas(p.aktivitas),
+        goal=Goal(p.goal) if p.goal else None, alergi=p.alergi,
+    ))
 
     t = s.target
     data = {
@@ -168,51 +258,63 @@ def buat_pengguna(p: ProfilMasuk) -> dict:
                  "lemak_g": round(t.lemak_g, 1), "karbo_g": round(t.karbo_g, 1)}
 
     try:
-        pengguna_id = repo.buat_pengguna(data)
+        repo.ubah_pengguna(row["id"], data)
     except SupabaseError as e:
         raise HTTPException(503, str(e))
 
-    _cache[pengguna_id] = s
-    sambutan = s.sambutan()                       # memanggil LLM (bisa lambat)
+    _cache[row["id"]] = s
+    # Hanya SATU panggilan LLM di sini; rekomendasi diambil terpisah lewat
+    # /api/saran supaya pengguna tak menunggu dua generasi sekaligus.
+    sambutan = s.sambutan_cepat()
     for teks in sambutan:
-        repo.simpan_percakapan(pengguna_id, "asisten", teks)
+        repo.simpan_percakapan(row["id"], "asisten", teks)
 
-    return {"pengguna_id": pengguna_id, "layak": not s.perlu_dokter,
-            "sambutan": sambutan, "ringkasan": _ringkasan(s)}
+    return {"layak": not s.perlu_dokter, "sambutan": sambutan,
+            "ringkasan": _ringkasan(s)}
+
+
+@app.get("/api/saran")
+def saran(row: dict = Depends(pengguna_saat_ini)) -> dict:
+    """Rekomendasi menu — dipanggil frontend SETELAH sambutan tampil."""
+    s = _sesi(row)
+    if s.perlu_dokter or not s.target:
+        return {"saran": None}
+    teks = s.saran_makanan()
+    repo.simpan_percakapan(row["id"], "asisten", teks)
+    return {"saran": teks}
 
 
 @app.post("/api/chat")
-def chat(m: PesanMasuk) -> dict:
+def chat(m: PesanMasuk, row: dict = Depends(pengguna_saat_ini)) -> dict:
     """Satu giliran percakapan; catatan baru ikut disimpan ke Supabase."""
-    _cek_db()
-    s = _sesi(m.pengguna_id)
+    pengguna_id = row["id"]
+    s = _sesi(row)
 
     n_makan, n_olahraga = len(s._catatan_hari), len(s._olahraga_hari)
     balasan = s.pesan(m.teks)
 
     # Simpan hanya catatan BARU (selisih sebelum-sesudah).
     for nama, kalori in s._catatan_hari[n_makan:]:
-        repo.simpan_makan(m.pengguna_id, nama, 1.0, kalori)
+        repo.simpan_makan(pengguna_id, nama, 1.0, kalori)
     for nama, jam, kalori in s._olahraga_hari[n_olahraga:]:
-        repo.simpan_olahraga(m.pengguna_id, nama, jam, kalori)
+        repo.simpan_olahraga(pengguna_id, nama, jam, kalori)
     if len(s._catatan_hari) < n_makan:            # pengguna mengetik 'batal'
-        repo.hapus_makan_terakhir(m.pengguna_id)
+        repo.hapus_makan_terakhir(pengguna_id)
 
-    repo.simpan_percakapan(m.pengguna_id, "pengguna", m.teks)
-    repo.simpan_percakapan(m.pengguna_id, "asisten", balasan)
-    repo.simpan_riwayat(m.pengguna_id, date.today(), s.total_kalori_hari_ini,
+    repo.simpan_percakapan(pengguna_id, "pengguna", m.teks)
+    repo.simpan_percakapan(pengguna_id, "asisten", balasan)
+    repo.simpan_riwayat(pengguna_id, date.today(), s.total_kalori_hari_ini,
                         s.total_olahraga_hari_ini,
                         s.target.target_kalori if s.target else None)
 
     return {"balasan": balasan, "ringkasan": _ringkasan(s)}
 
 
-@app.get("/api/dashboard/{pengguna_id}")
-def dashboard(pengguna_id: str) -> dict:
+@app.get("/api/dashboard")
+def dashboard(row: dict = Depends(pengguna_saat_ini)) -> dict:
     """Ringkasan hari ini + rincian catatan, untuk panel di samping chat."""
-    _cek_db()
-    s = _sesi(pengguna_id)
-    makan, olahraga = repo.catatan_hari(pengguna_id)
+    s = _sesi(row)
+    makan, olahraga = repo.catatan_hari(row["id"])
     return {
         "ringkasan": _ringkasan(s),
         "catatan_makan": makan,
@@ -222,26 +324,23 @@ def dashboard(pengguna_id: str) -> dict:
     }
 
 
-@app.get("/api/percakapan/{pengguna_id}")
-def percakapan(pengguna_id: str, batas: int = 50) -> dict:
-    _cek_db()
-    return {"pesan": repo.ambil_percakapan(pengguna_id, batas)}
+@app.get("/api/percakapan")
+def percakapan(batas: int = 50, row: dict = Depends(pengguna_saat_ini)) -> dict:
+    return {"pesan": repo.ambil_percakapan(row["id"], batas)}
 
 
-@app.get("/api/riwayat/{pengguna_id}")
-def riwayat(pengguna_id: str, batas: int = 30) -> dict:
-    _cek_db()
-    return {"riwayat": repo.ambil_riwayat(pengguna_id, batas)}
+@app.get("/api/riwayat")
+def riwayat(batas: int = 30, row: dict = Depends(pengguna_saat_ini)) -> dict:
+    return {"riwayat": repo.ambil_riwayat(row["id"], batas)}
 
 
-@app.post("/api/tutup-hari/{pengguna_id}")
-def tutup_hari(pengguna_id: str) -> dict:
+@app.post("/api/tutup-hari")
+def tutup_hari(row: dict = Depends(pengguna_saat_ini)) -> dict:
     """Tutup hari: simpan ringkasan, reset hitungan harian."""
-    _cek_db()
-    s = _sesi(pengguna_id)
-    repo.simpan_riwayat(pengguna_id, date.today(), s.total_kalori_hari_ini,
+    s = _sesi(row)
+    repo.simpan_riwayat(row["id"], date.today(), s.total_kalori_hari_ini,
                         s.total_olahraga_hari_ini,
                         s.target.target_kalori if s.target else None)
     pesan = s.tutup_hari()
-    repo.simpan_percakapan(pengguna_id, "asisten", pesan)
+    repo.simpan_percakapan(row["id"], "asisten", pesan)
     return {"pesan": pesan, "ringkasan": _ringkasan(s)}

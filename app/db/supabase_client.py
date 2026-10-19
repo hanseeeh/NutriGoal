@@ -26,9 +26,7 @@ def terkonfigurasi() -> bool:
     return bool(os.getenv("SUPABASE_URL") and os.getenv("SUPABASE_SERVICE_KEY"))
 
 
-@lru_cache(maxsize=1)
-def get_supabase():
-    """Klien Supabase; dibuat sekali lalu dipakai ulang."""
+def _buat_klien():
     url = os.getenv("SUPABASE_URL")
     key = os.getenv("SUPABASE_SERVICE_KEY")
     if not (url and key):
@@ -38,3 +36,23 @@ def get_supabase():
         )
     from supabase import create_client
     return create_client(url, key)
+
+
+@lru_cache(maxsize=1)
+def get_supabase():
+    """Klien untuk akses TABEL. Dipakai ulang, selalu konteks service role.
+
+    JANGAN memakai klien ini untuk sign_in/sign_up: metode auth menyimpan sesi
+    pengguna pada klien, sehingga query tabel berikutnya berjalan sebagai
+    pengguna itu (RLS aktif) dan bisa bocor antar-permintaan.
+    """
+    return _buat_klien()
+
+
+def buat_klien_auth():
+    """Klien SEKALI PAKAI khusus operasi auth.
+
+    Dibuat baru tiap panggilan supaya sesi satu pengguna tidak pernah menempel
+    di klien bersama — penting di server yang melayani banyak pengguna.
+    """
+    return _buat_klien()

@@ -19,6 +19,20 @@ def buat_pengguna(data: dict[str, Any]) -> str:
     return hasil.data[0]["id"]
 
 
+def buat_pengguna_kosong(auth_id: str, email: str) -> str:
+    """Baris pengguna tanpa profil, dibuat tepat setelah akun terdaftar.
+    Data diri diisi menyusul lewat form onboarding."""
+    hasil = get_supabase().table("pengguna").insert(
+        {"auth_id": auth_id, "email": email}).execute()
+    return hasil.data[0]["id"]
+
+
+def ambil_pengguna_by_auth(auth_id: str) -> dict | None:
+    hasil = (get_supabase().table("pengguna")
+             .select("*").eq("auth_id", auth_id).limit(1).execute())
+    return hasil.data[0] if hasil.data else None
+
+
 def ambil_pengguna(pengguna_id: str) -> dict | None:
     hasil = (get_supabase().table("pengguna")
              .select("*").eq("id", pengguna_id).limit(1).execute())
