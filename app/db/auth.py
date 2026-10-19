@@ -14,14 +14,20 @@ class AuthError(RuntimeError):
     """Pendaftaran/login gagal (email dipakai, sandi salah, token tak sah)."""
 
 
-def daftar(email: str, sandi: str) -> tuple[str, str | None]:
+def _opsi(captcha_token: str | None) -> dict:
+    return {"options": {"captcha_token": captcha_token}} if captcha_token else {}
+
+
+def daftar(email: str, sandi: str,
+           captcha_token: str | None = None) -> tuple[str, str | None]:
     """Buat akun baru. -> (auth_id, access_token|None).
 
     Token bernilai None bila proyek Supabase mewajibkan konfirmasi email;
     pengguna harus mengeklik tautan di emailnya dulu sebelum bisa masuk.
     """
     try:
-        hasil = buat_klien_auth().auth.sign_up({"email": email, "password": sandi})
+        hasil = buat_klien_auth().auth.sign_up(
+            {"email": email, "password": sandi, **_opsi(captcha_token)})
     except Exception as e:
         raise AuthError(_pesan(e)) from e
     if not hasil.user:
@@ -29,11 +35,12 @@ def daftar(email: str, sandi: str) -> tuple[str, str | None]:
     return hasil.user.id, (hasil.session.access_token if hasil.session else None)
 
 
-def masuk(email: str, sandi: str) -> tuple[str, str]:
+def masuk(email: str, sandi: str,
+          captcha_token: str | None = None) -> tuple[str, str]:
     """Login. -> (auth_id, access_token)."""
     try:
         hasil = buat_klien_auth().auth.sign_in_with_password(
-            {"email": email, "password": sandi})
+            {"email": email, "password": sandi, **_opsi(captcha_token)})
     except Exception as e:
         raise AuthError(_pesan(e)) from e
     if not (hasil.user and hasil.session):
@@ -72,6 +79,13 @@ def _pesan(e: Exception) -> str:
         return "Kata sandi terlalu pendek (minimal 6 karakter)."
     if "email" in teks and "invalid" in teks:
         return "Format email tidak valid."
+    if "rate limit" in teks or "too many requests" in teks:
+        return ("Batas pengiriman email Supabase tercapai. Tunggu sekitar satu "
+                "jam, atau matikan konfirmasi email di pengaturan Supabase.")
+    if "for security purposes" in teks:
+        return "Terlalu cepat mencoba lagi. Tunggu sebentar lalu ulangi."
+    if "captcha" in teks:
+        return "Verifikasi CAPTCHA gagal. Coba ulangi."
     if "confirm" in teks:
         return "Email belum dikonfirmasi. Cek kotak masukmu."
     return f"Gagal memproses: {e}"

@@ -66,6 +66,7 @@ app.add_middleware(
 class AkunMasuk(BaseModel):
     email: str = Field(pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$", max_length=254)
     sandi: str = Field(min_length=6, max_length=72)
+    captcha_token: str | None = None
 
 
 class ProfilMasuk(BaseModel):
@@ -176,7 +177,7 @@ def auth_daftar(a: AkunMasuk) -> dict:
     """Buat akun. Profil gizi diisi menyusul lewat /api/profil."""
     _cek_db()
     try:
-        auth_id, token = daftar(a.email, a.sandi)
+        auth_id, token = daftar(a.email, a.sandi, a.captcha_token)
     except AuthError as e:
         raise HTTPException(400, str(e))
 
@@ -193,7 +194,7 @@ def auth_daftar(a: AkunMasuk) -> dict:
 def auth_masuk(a: AkunMasuk) -> dict:
     _cek_db()
     try:
-        auth_id, token = masuk(a.email, a.sandi)
+        auth_id, token = masuk(a.email, a.sandi, a.captcha_token)
     except AuthError as e:
         raise HTTPException(401, str(e))
 
@@ -223,10 +224,28 @@ def saya(row: dict = Depends(pengguna_saat_ini)) -> dict:
             "layak": row.get("layak", True)}
 
 
+@app.get("/api/profil")
+def ambil_profil(row: dict = Depends(pengguna_saat_ini)) -> dict:
+    """Data diri lengkap — dipakai frontend untuk mengisi form pengaturan."""
+    if not _punya_profil(row):
+        raise HTTPException(404, "Profil belum diisi.")
+    return {
+        "nama": row.get("nama"), "gender": row.get("gender"),
+        "umur": row.get("umur"),
+        "tinggi": float(row["tinggi"]) if row.get("tinggi") else None,
+        "berat": float(row["berat"]) if row.get("berat") else None,
+        "target_berat": float(row["target_berat"]) if row.get("target_berat") else None,
+        "aktivitas": row.get("aktivitas"), "goal": row.get("goal"),
+        "alergi": row.get("alergi") or [], "email": row.get("email"),
+    }
+
+
 @app.post("/api/profil")
 def simpan_profil(p: ProfilMasuk, row: dict = Depends(pengguna_saat_ini)) -> dict:
-    """Onboarding: simpan data diri, jalankan gerbang kelayakan + hitung target."""
-    s = Sesi(_matcher, matcher_olahraga=_matcher_olahraga)
+    """Onboarding dan pengaturan: simpan data diri, jalankan gerbang kelayakan
+    + hitung ulang target. Sambutan hanya dibuat saat profil pertama kali diisi."""
+    perbarui = _punya_profil(row)
+    s = _sesi(row) if perbarui else Sesi(_matcher, matcher_olahraga=_matcher_olahraga)
     s.set_profil(ProfilPengguna(
         nama=p.nama, gender=Gender(p.gender), umur=p.umur,
         tinggi=p.tinggi, berat=p.berat, target_berat=p.target_berat,
@@ -256,7 +275,7 @@ def simpan_profil(p: ProfilMasuk, row: dict = Depends(pengguna_saat_ini)) -> dic
         raise HTTPException(503, str(e))
 
     _cache[row["id"]] = s
-    sambutan = s.sambutan_cepat()
+    sambutan = [] if perbarui else s.sambutan_cepat()
     for teks in sambutan:
         repo.simpan_percakapan(row["id"], "asisten", teks)
 
