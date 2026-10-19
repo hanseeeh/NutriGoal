@@ -34,9 +34,9 @@ from app.rule_engine.exercise import hitung_kalori_olahraga
 from app.rule_engine.progress import estimasi_waktu, hitung_progress
 
 SEED = 42
-N_MAKANAN = 12          # skenario "lapor makan" yang diambil dari database
-N_OLAHRAGA = 4          # skenario "lapor olahraga"
-N_TRUTH = 8             # makanan untuk uji Hybrid vs LLM murni
+N_MAKANAN = 12
+N_OLAHRAGA = 4
+N_TRUTH = 8
 
 
 def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
@@ -49,7 +49,6 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
     return max(0.0, c - m), min(1.0, c + m)
 
 
-# ---------- Bahan dari database & rule engine (bukan angka ketikan) ----------
 _profil = Profile(Gender.PRIA, 25, 175, 70, Aktivitas.SEDANG)
 _target = hitung_target(_profil, Goal.CUTTING)
 _est = estimasi_waktu(70, 65, Goal.CUTTING)
@@ -91,7 +90,6 @@ def bangun_skenario() -> list[tuple]:
     sk += _skenario_makanan(rnd)
     sk += _skenario_olahraga(rnd)
 
-    # Jalur ringkasan & target
     sk += [
         ("target harian", lambda: responder.balas_target(_target)),
         ("onboarding", lambda: responder.balas_onboarding("Budi", _target, _est)),
@@ -103,7 +101,6 @@ def bangun_skenario() -> list[tuple]:
             _target.bmr, _target.tdee)),
     ]
 
-    # Jalur planner (data asli dari database)
     mp = susun_mealplan(_makanan, _target, set())
     if mp:
         sk.append(("meal plan", lambda: responder.balas_mealplan(mp)))
@@ -111,7 +108,6 @@ def bangun_skenario() -> list[tuple]:
     if rek:
         sk.append(("rekomendasi", lambda: responder.balas_rekomendasi(rek, Goal.CUTTING)))
 
-    # KASUS TANPA ANGKA — [DATA] kosong, angka apa pun = halusinasi.
     sk += [
         ("tanpa angka: tak ketemu", lambda: responder.balas_tidak_ketemu("mi lethek godhog")),
         ("tanpa angka: motivasi 1", lambda: responder.balas_motivasi("lagi males banget nih")),
@@ -154,7 +150,6 @@ def eval_grounding() -> None:
     print()
 
 
-# ---------- Bagian 2: Hybrid vs LLM murni (ground truth dari database) ----------
 def _angka(teks: str) -> float | None:
     m = re.search(r"\d+(?:[.,]\d+)?", teks.replace(".", ""))
     return float(m.group().replace(",", ".")) if m else None

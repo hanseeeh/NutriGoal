@@ -54,13 +54,6 @@ def rx(pola: list[str]) -> re.Pattern:
     return re.compile(r"\b(?:" + "|".join(pola) + r")\b")
 
 
-# ===========================================================================
-# DIMENSI 1 — BENTUK SAJIAN
-# ===========================================================================
-
-# Produk kemasan: MENANG atas nama hidangan. Penandanya kata produk yang
-# hampir pasti produk (bukan sekadar bahan), atau merek. Tiap pola langsung
-# menentukan kategori produknya.
 PRODUK: list[tuple[str, re.Pattern]] = [
     ("bumbu_pelengkap", rx([
         r"bumbu", r"kecap", r"penyedap", r"kaldu", r"royco", r"masako",
@@ -97,14 +90,11 @@ PRODUK: list[tuple[str, re.Pattern]] = [
     ])),
 ]
 
-# Nama hidangan: menang atas nama bahan (tapi kalah dari produk di atas).
 HIDANGAN = rx([
-    # berkuah
     r"soto", r"gulai", r"gule", r"sop", r"sup", r"pindang", r"rawon",
     r"opor", r"tongseng", r"coto", r"lodeh", r"mangut", r"kuah", r"kari",
     r"celimpungan", r"pallubasa", r"tengkleng", r"empal gentong",
     r"sayur asem", r"sayur asam", r"sayur bening", r"bakso",
-    # tidak berkuah
     r"rendang", r"balado", r"pepes", r"tumis", r"oseng", r"semur",
     r"botok", r"woku", r"rica", r"kalio", r"pempek", r"garang asem",
     r"gado-gado", r"gado gado", r"pecel", r"karedok", r"urap", r"lotek",
@@ -113,27 +103,17 @@ HIDANGAN = rx([
     r"mi goreng", r"mie goreng", r"capcay", r"cap cay", r"asam padeh",
     r"masak santan", r"masak padang", r"masak lemak", r"masak kuning",
     r"masak habang", r"masak saus", r"gorengan", r"sayur sop",
-    # Metode masak -> menandai makanan SUDAH DIOLAH, bukan bahan mentah.
-    # ("ayam bakar", "tahu bacem", "ikan asap" tadinya salah dibaca 'bahan'.)
     r"bakar", r"bacem", r"panggang", r"kukus", r"rebus", r"goreng",
     r"asap", r"sangrai", r"tumis",
-    # Hidangan bernama sederhana yang tak memuat kata hidangan di atas.
     r"nasi ayam", r"nasi uduk", r"nasi kuning", r"nasi campur",
     r"nasi liwet", r"nasi kebuli", r"nasi padang", r"nasi rames",
     r"mie ayam", r"mi ayam", r"bubur ayam", r"bubur kacang",
     r"mie bakso", r"mi bakso", r"lontong sayur", r"ketoprak",
-    # Cara penyajian khas Indonesia (penanda hidangan, bukan bahan).
     r"geprek", r"kremes", r"penyet", r"dadar", r"cah", r"pais",
     r"gepuk", r"empal", r"bistik", r"sambal goreng", r"acar",
 ])
 
-# ===========================================================================
-# DIMENSI 2 — PERAN GIZI (dipakai planner). Berlaku utk hidangan & bahan.
-# Urut prioritas: makanan pokok dulu (nasi/mi = penyumbang karbo utama),
-# lalu lauk hewani, lauk nabati, sayur, buah.
-# ===========================================================================
 
-# Buah yang dimasak sebagai SAYUR — hanya berlaku bila bentuknya hidangan.
 BUAH_SEBAGAI_SAYUR = rx([
     r"nangka", r"jantung pisang", r"pepaya muda", r"pisang muda",
     r"melinjo", r"kluwih", r"labu siam",
@@ -191,7 +171,6 @@ PERAN: list[tuple[str, re.Pattern]] = [
     ])),
 ]
 
-# Minuman & kudapan yang bukan produk bermerek (bentuk = bahan/olahan).
 PERAN_LAIN: list[tuple[str, re.Pattern]] = [
     ("minuman", rx([
         r"teh", r"tea", r"kopi", r"coffee", r"coffe", r"latte",
@@ -228,7 +207,6 @@ def tentukan_bentuk(teks: str) -> tuple[str, str | None]:
 
 def tentukan_peran(teks: str, bentuk: str) -> str | None:
     """Peran gizi dari bahan utama pada nama. None bila tak dikenali."""
-    # Buah yang dimasak sebagai sayur -> hanya bila hidangan.
     if bentuk == "hidangan" and BUAH_SEBAGAI_SAYUR.search(teks):
         return "sayur"
     for kat, pola in PERAN:
@@ -269,11 +247,11 @@ def main() -> None:
             continue
 
         if asal == "lain":
-            fase = "1-lain"                               # isi kategori kosong
+            fase = "1-lain"
         elif asal in BAHAN_KAT and bentuk != "bahan":
-            fase = "2-hidangan/produk"                    # salah peran krn bentuk
+            fase = "2-hidangan/produk"
         else:
-            continue                                      # bahan mentah: jangan diutak-atik
+            continue
 
         r["kategori"] = baru
         n1 += fase == "1-lain"

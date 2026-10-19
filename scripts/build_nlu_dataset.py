@@ -9,7 +9,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/nlu/dataset.jsonl"
 
-# Contoh tambahan per intent (teks saja; ekstraksi entitas ditangani regex NLU).
 BARU: dict[str, list[str]] = {
     "lapor_makanan": [
         "tadi siang aku makan nasi ayam", "barusan sarapan nasi uduk",

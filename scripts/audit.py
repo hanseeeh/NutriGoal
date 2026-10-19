@@ -22,14 +22,13 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REVIEW_DIR = ROOT / "data/review"          # artefak pemeriksaan, bukan data produksi
+REVIEW_DIR = ROOT / "data/review"
 SRC = REVIEW_DIR / "food_db_recat.csv"
 OUT_SAMPEL = REVIEW_DIR / "sampel_periksa.csv"
 
-SEED = 42          # tetap, supaya hasil bisa diulang & dilaporkan di skripsi
+SEED = 42
 N_SAMPEL = 30
 
-# Frasa yang secara historis sering tertukar oleh pencocokan kata kunci.
 FRASA_RAWAN = [
     "kacang panjang", "susu kedelai", "daun bawang", "air kelapa",
     "santan kelapa", "telur asin", "buah merah", "kembang kol",
@@ -100,7 +99,7 @@ def kata_tersering_lain(rows: list[dict]) -> None:
     w = Counter()
     for r in lain:
         for t in re.findall(r"[a-z]+", r["nama"].lower()):
-            if len(t) > 2:                      # buang token sangat pendek
+            if len(t) > 2:
                 w[t] += 1
 
     print("\n" + "=" * 72)

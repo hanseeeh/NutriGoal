@@ -1,5 +1,3 @@
-# MET (Metabolic Equivalent of Task), Compendium of Physical Activities 2011
-# (Compendium berbahasa Inggris, jadi butuh jembatan istilah Indonesia).
 
 from __future__ import annotations
 import csv
@@ -8,11 +6,8 @@ from pathlib import Path
 from app.core.models import Olahraga
 from app.food_matcher.loader import muat_olahraga
 
-# Ambang kemiripan untuk lapisan fuzzy (toleransi typo).
-# 0.85 dipilih supaya "joggning"~"jogging" (0.93) lolos, tapi pasangan yang
-# kebetulan mirip seperti "senang"~"renang" (0.83) tetap ditolak.
 AMBANG_FUZZY = 0.85
-PANJANG_MIN_FUZZY = 4          # kata pendek terlalu ambigu untuk difuzzykan
+PANJANG_MIN_FUZZY = 4
 
 PATH_ALIAS = Path(__file__).resolve().parents[2] / "data" / "processed" / "olahraga_alias.csv"
 
@@ -34,8 +29,8 @@ class OlahragaMatcher:
         self._daftar = muat_olahraga(path_csv) if path_csv else muat_olahraga()
         self._by_kode = {o.kode: o for o in self._daftar}
         self._alias = {k: v for k, v in INDEKS_ID.items() if v in self._by_kode}
-        self._alias_keys = sorted(self._alias, key=len, reverse=True)  # frasa panjang menang
-        self._alias_1kata = [k for k in self._alias if " " not in k]   # untuk fuzzy per kata
+        self._alias_keys = sorted(self._alias, key=len, reverse=True)
+        self._alias_1kata = [k for k in self._alias if " " not in k]
 
     @property
     def daftar(self) -> list[Olahraga]:
@@ -51,7 +46,7 @@ class OlahragaMatcher:
         for o in sorted(self._daftar, key=lambda o: len(o.deskripsi)):
             if o.deskripsi and o.deskripsi in q or (len(q) > 3 and q in o.deskripsi):
                 return o
-        kode = self._fuzzy(q)                      # lapisan terakhir: toleransi typo
+        kode = self._fuzzy(q)
         return self._by_kode[kode] if kode else None
 
     def _fuzzy(self, q: str) -> str | None:

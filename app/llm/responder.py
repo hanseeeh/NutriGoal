@@ -1,4 +1,3 @@
-# Memeriksa dan Menjaga anti Halusinasi
 
 from __future__ import annotations
 import re
@@ -25,10 +24,8 @@ def _periksa_grounding(balasan: str, data_prompt: str) -> tuple[list[int], list[
     mengarang = [n for n in _angka_dalam(balasan) if n > 12 and n not in diberikan]
     return sorted(diberikan), mengarang
 
-# Balasan dirancang 1-3 kalimat. Batas token dipasang ketat supaya LLM lokal
-# tidak bertele-tele — waktu generasi di CPU sebanding dengan jumlah token.
-MAKS_TOKEN_PENDEK = 220      # sapaan, lapor makan/olahraga, progres, motivasi
-MAKS_TOKEN_PANJANG = 600     # meal plan & rekomendasi (berisi daftar)
+MAKS_TOKEN_PENDEK = 220
+MAKS_TOKEN_PANJANG = 600
 
 
 def _jalankan(prompt_teks: str, maks: int = MAKS_TOKEN_PENDEK) -> BalasanLLM:

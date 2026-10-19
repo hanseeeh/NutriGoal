@@ -1,4 +1,3 @@
-# Ektraksi Entitas dengan IndoBERT NER
 
 from __future__ import annotations
 

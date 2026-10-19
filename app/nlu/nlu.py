@@ -1,4 +1,3 @@
-# Penggabungan Intent dan Entitas (NLU)
 
 from __future__ import annotations
 import os
@@ -24,7 +23,7 @@ def _klasifikasi(teks: str) -> Intent:
                 return get_intent_model().klasifikasi(teks)
             except Exception:
                 pass
-    return klasifikasi_intent(teks)          # cadangan
+    return klasifikasi_intent(teks)
 
 def _ekstrak_entitas(teks: str, intent: Intent):
     if _pakai_model("NLU_NER"):

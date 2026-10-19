@@ -6,7 +6,6 @@ ROOT = Path(__file__).resolve().parents[1]
 SQL = ROOT / "data/raw/compendium_2011.sql"
 OUT = ROOT / "data/processed/met.csv"
 
-# category_id -> nama kategori (Indonesia).
 KATEGORI_ID = {
     1: "bersepeda", 2: "latihan kebugaran", 3: "menari", 4: "memancing berburu",
     5: "aktivitas rumah", 6: "perbaikan rumah", 7: "tidak aktif", 8: "halaman kebun",
@@ -16,7 +15,6 @@ KATEGORI_ID = {
     21: "relawan",
 }
 
-# ('01003',14.00,1,'Bicycling, mountain, uphill, vigorous')
 BARIS_RE = re.compile(r"\('(\d+)',([\d.]+|NULL),(\d+),'((?:[^'\\]|\\.)*)'\)")
 
 def main() -> None:

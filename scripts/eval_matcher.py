@@ -12,7 +12,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app.core.models import StatusMatch
 from app.food_matcher.matcher import FoodMatcher
 
-# (query, harus_ketemu, kata_kunci_relevansi)
 VALID = [
     ("nasgor", "goreng"), ("ayam goreng", "goreng"), ("ayam bakar", "ayam"),
     ("bakso", "bakso"), ("mie ayam", "mie"), ("sate ayam", "sate"),
@@ -36,7 +35,7 @@ def main() -> None:
         ketemu = h.status == StatusMatch.KETEMU
         nama = h.makanan.nama if h.makanan else (h.query if ketemu else "-")
         rel = ketemu and kunci in nama
-        benar_deteksi += ketemu           # valid: benar bila ketemu
+        benar_deteksi += ketemu
         ketemu_valid += ketemu
         relevan += rel
         skor = h.skor if h.skor is not None else 0.0
@@ -46,7 +45,7 @@ def main() -> None:
     for q in ASING:
         h = m.cari(q)
         ditolak = h.status == StatusMatch.TIDAK_KETEMU
-        benar_deteksi += ditolak          # asing: benar bila ditolak
+        benar_deteksi += ditolak
         skor = h.skor if h.skor is not None else 0.0
         print(f"{q:<24}{'DITOLAK' if ditolak else 'lolos (salah)':<16}{skor:>6.3f}")
 

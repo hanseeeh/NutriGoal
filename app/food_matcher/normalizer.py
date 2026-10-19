@@ -12,7 +12,6 @@ from pathlib import Path
 
 PATH_KAMUS_SLANG = Path(__file__).resolve().parents[2] / "data" / "processed" / "kamus_slang.csv"
 
-# Override khusus makanan (menang atas kamus umum).
 SLANG_MAKANAN: dict[str, str] = {
     "nasgor": "nasi goreng",
     "naspad": "nasi padang",

@@ -45,7 +45,7 @@ class VectorStore:
                 name=nama_koleksi, metadata={"hnsw:space": "cosine"}
             )
             if self._collection.count() == len(nama_list):
-                return  # cache hit
+                return
             if self._collection.count() > 0:
                 client.delete_collection(nama_koleksi)
                 self._collection = client.create_collection(
@@ -66,5 +66,5 @@ class VectorStore:
     def cari_terdekat(self, query: str) -> HasilPencarian:
         qvec = self._embedder.embed_satu(query)
         res = self._collection.query(query_embeddings=[qvec], n_results=1)
-        skor = max(0.0, min(1.0, 1.0 - res["distances"][0][0]))  # cosine dist -> similarity
+        skor = max(0.0, min(1.0, 1.0 - res["distances"][0][0]))
         return HasilPencarian(makanan=self._makanan_by_nama[res["ids"][0][0]], skor=skor)

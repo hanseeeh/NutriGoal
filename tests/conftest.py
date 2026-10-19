@@ -9,8 +9,6 @@ import os
 
 import pytest
 
-# Tes menguji lapisan rule-based: paksa jalur regex supaya cepat & deterministik
-# (tanpa memuat IndoBERT ~500 MB). Di produksi default-nya justru model IndoBERT.
 os.environ.setdefault("NLU_MODEL", "0")
 os.environ.setdefault("NLU_NER", "0")
 
@@ -27,7 +25,7 @@ class FakeEmbedder(Embedder):
     teks berisi huruf langka -> similarity ~0. Cukup untuk menguji logika threshold
     & percabangan tanpa model berat."""
 
-    def __init__(self) -> None:      # sengaja tak panggil super (tanpa model)
+    def __init__(self) -> None:
         pass
 
     def embed(self, teks: list[str]) -> list[list[float]]:

@@ -21,8 +21,6 @@ export default function ChatPanel({ pesanAwal, onRingkasan }: Props) {
   const [memuat, setMemuat] = useState(false);
   const bawah = useRef<HTMLDivElement>(null);
 
-  // Badan blok (bukan arrow ringkas): useEffect tak boleh mengembalikan nilai
-  // selain fungsi pembersih.
   useEffect(() => {
     setPesan(pesanAwal);
   }, [pesanAwal]);

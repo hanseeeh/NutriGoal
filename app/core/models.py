@@ -16,14 +16,12 @@ class Goal(str, Enum):
     CUTTING = "cutting"
     BULKING = "bulking"
 
-# TDEE.
 FAKTOR_AKTIVITAS: dict[Aktivitas, float] = {
     Aktivitas.RINGAN: 1.375,
     Aktivitas.SEDANG: 1.55,
     Aktivitas.BERAT: 1.725,
 }
 
-# Input Data Diri Pengguna dengan Beberapa Ketentuan
 @dataclass
 class Profile:
     gender: Gender
@@ -40,7 +38,6 @@ class Profile:
         if self.berat <= 0 or self.berat > 400:
             raise ValueError(f"Berat tidak wajar: {self.berat} kg")
 
-# Hasil Perhitungan yang Dibutuhkan
 @dataclass
 class NutritionTarget:
     bmr: float
@@ -51,7 +48,6 @@ class NutritionTarget:
     karbo_g: float
     goal: Goal
 
-# Food Matcher 
 @dataclass
 class Makanan:
     nama: str
@@ -62,10 +58,9 @@ class Makanan:
     alergen: list[str] = field(default_factory=list)
     sumber: str = "" 
     porsi_gram: float = 100.0
-    kategori: str = ""              # peran gizi: pokok/protein_*/sayur/buah/...
-    bentuk: str = ""                # bentuk sajian: bahan|hidangan|produk_kemasan
+    kategori: str = ""
+    bentuk: str = ""
 
-# Data Olahraga (MET)
 @dataclass
 class Olahraga:
     kode: str
@@ -78,7 +73,6 @@ class StatusMatch(str, Enum):
     AMBIGU = "ambigu"
     TIDAK_KETEMU = "tidak_ketemu"
 
-# Hasil Match Makanan
 @dataclass
 class HasilMatch:
     status: StatusMatch
@@ -88,7 +82,6 @@ class HasilMatch:
     klarifikasi: str | None = None
     opsi: list[str] | None = None
 
-# NLU Intent
 class Intent(str, Enum):
     SET_PROFILE = "set_profile"      
     SET_GOAL = "set_goal"             
@@ -100,7 +93,6 @@ class Intent(str, Enum):
     BUTUH_MOTIVASI = "butuh_motivasi"  
     FALLBACK = "fallback"             
 
-# Ekstraksi Entitas
 @dataclass
 class Entities:
     gender: Gender | None = None
@@ -121,7 +113,6 @@ class NLUResult:
     entities: Entities
     teks_asli: str
 
-# Orkestrasi (Penyatu)
 @dataclass
 class ProfilPengguna:
     nama: str | None = None
@@ -166,7 +157,6 @@ class Rekomendasi:
     makanan: Makanan
     alasan: str
 
-# Meal Plan (Gizi Seimbang)
 @dataclass
 class ItemMakan:
     nama: str

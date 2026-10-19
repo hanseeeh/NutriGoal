@@ -1,4 +1,3 @@
-# Rekomendasi Makanan Sehat sesuai Goal
 
 from __future__ import annotations
 from app.core.models import Goal, Makanan, Rekomendasi
@@ -7,7 +6,6 @@ from app.planner.mealplan import _olahan, _umum, layak
 BUKAN_MENU_UTAMA = {"sambal", "kopi hitam", "teh manis", "kerupuk", "nasi putih"}
 _KELOMPOK_SEHAT = {"pokok", "protein_hewani", "protein_nabati", "sayur", "buah"}
 
-# Bahan Makanan Sehat
 def _sehat(m: Makanan) -> bool:
     return m.sumber == "tkpi" and m.kategori in _KELOMPOK_SEHAT and layak(m.nama)
 

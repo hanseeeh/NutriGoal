@@ -12,7 +12,6 @@ from typing import Any
 from app.db.supabase_client import get_supabase
 
 
-# ------------------------------------------------------------- pengguna
 def buat_pengguna(data: dict[str, Any]) -> str:
     """Simpan profil + hasil rule engine. Kembalikan id (uuid)."""
     hasil = get_supabase().table("pengguna").insert(data).execute()
@@ -43,7 +42,6 @@ def ubah_pengguna(pengguna_id: str, data: dict[str, Any]) -> None:
     get_supabase().table("pengguna").update(data).eq("id", pengguna_id).execute()
 
 
-# -------------------------------------------------------------- catatan
 def simpan_makan(pengguna_id: str, nama: str, porsi: float, kalori: float,
                  tanggal: date | None = None) -> None:
     get_supabase().table("catatan_makan").insert({
@@ -85,7 +83,6 @@ def hapus_makan_terakhir(pengguna_id: str, tanggal: date | None = None) -> None:
         sb.table("catatan_makan").delete().eq("id", baris[0]["id"]).execute()
 
 
-# ----------------------------------------------------------- percakapan
 def simpan_percakapan(pengguna_id: str, peran: str, teks: str) -> None:
     get_supabase().table("percakapan").insert({
         "pengguna_id": pengguna_id, "peran": peran, "teks": teks,
@@ -98,7 +95,6 @@ def ambil_percakapan(pengguna_id: str, batas: int = 50) -> list[dict]:
     return hasil.data
 
 
-# -------------------------------------------------------- riwayat harian
 def simpan_riwayat(pengguna_id: str, tanggal: date, total_makan: float,
                    total_olahraga: float, target_kalori: float | None) -> None:
     net = total_makan - total_olahraga

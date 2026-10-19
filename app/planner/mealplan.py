@@ -1,6 +1,3 @@
-# Meal Plan Gizi Seimbang
-# Sarapan 25%, Snack Pagi 10%, Makan Siang 30%, Snack Sore 10%, Makan Malam 25%
-# Bahan dipilih dari DB via kolom `kategori` (bukan whitelist hardcoded).
 
 from __future__ import annotations
 
@@ -18,7 +15,6 @@ SLOT = [
 
 GRAM_MIN, GRAM_MAX = 50.0, 300.0
 
-# Bentuk yang TAK layak direkomendasikan: olahan, lemak/minyak, permen/manisan,
 _TAK_LAYAK = re.compile(r"\b(?:%s)\b" % "|".join((
     "goreng", "keripik", "kerupuk", "krupuk", "stik", "krispi", "balado", "rendang",
     "mentah", "kering", "instan", "bubuk", "tepung",
@@ -29,11 +25,9 @@ _TAK_LAYAK = re.compile(r"\b(?:%s)\b" % "|".join((
     "bakso", "sosis", "nugget", "abon", "dendeng", "kornet", "ampas",
 )))
 
-# Kondisi TRUE
 def layak(nama: str) -> bool:
     return not _TAK_LAYAK.search(nama)
 
-# General Food Recommendation
 UMUM = ("nasi", "kentang", "jagung", "ubi", "singkong", "roti", "mie", "bihun",
         "ayam", "telur", "ikan tongkol", "ikan kembung", "ikan bandeng", "ikan lele",
         "ikan mas", "ikan nila", "ikan kakap", "ikan tuna", "udang", "daging sapi",
@@ -46,7 +40,6 @@ UMUM = ("nasi", "kentang", "jagung", "ubi", "singkong", "roti", "mie", "bihun",
 def _umum(nama: str) -> int:
     return 0 if any(u in nama for u in UMUM) else 1
 
-# Masakan Olahan Daerah
 PREP = ("pepes", "woku", "pelecing", "rica", "tumis", "oseng", "mostarda",
         "gulai", "semur", "opor", "pindang", "gudeg", "botok", "buntil")
 
@@ -56,13 +49,9 @@ def _olahan(nama: str) -> int:
 def _bersih(nama: str) -> str:
     return nama.split(",")[0].strip()
 
-# Bentuk sajian: bahan mentah diutamakan (porsinya lebih terkontrol daripada
-# hidangan jadi). Kolom 'bentuk' OPSIONAL — bila CSV belum memilikinya semua
-# entri bernilai sama, sehingga urutan tidak berubah dari perilaku lama.
 def _bentuk(m: Makanan) -> int:
     return 0 if getattr(m, "bentuk", "") == "bahan" else 1
 
-# Kelompok Makanan Sehat
 def _kandidat(daftar: list[Makanan], kel: str, alergi: set[str]) -> list[Makanan]:
     kand = [m for m in daftar if m.kategori == kel and layak(m.nama)
             and not any(a in m.nama for a in alergi)]

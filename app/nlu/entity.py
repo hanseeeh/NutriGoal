@@ -1,4 +1,3 @@
-# Entity REGEX
 
 from __future__ import annotations
 import re
@@ -55,7 +54,6 @@ def _cari_gender(t: str) -> Gender | None:
             return nilai
     return None
 
-# Ambiguitas Aktivitas
 def _cari_aktivitas(t: str) -> Aktivitas | None:
     tingkat = "ringan|sedang|berat|aktif|jarang|sering|mager|lumayan"
     konteks = "aktivitas|aktifitas|olahraga|olah raga|gerak|kerja|workout|gym"
@@ -70,24 +68,20 @@ def _cari_aktivitas(t: str) -> Aktivitas | None:
         return Aktivitas.RINGAN
     return None
 
-# Tujuan Berat Badan (Goal)
 def _cari_goal(t: str) -> Goal | None:
     for kata, nilai in KATA_GOAL.items():
         if re.search(rf"\b{re.escape(kata)}\b", t):
             return nilai
     return None
 
-# Tinggi Badan Pengguna
 def _cari_tinggi(t: str) -> float | None:
     m = re.search(r"(\d{2,3}(?:[.,]\d+)?)\s*cm\b", t) or re.search(r"\btinggi(?:nya)?\s*(\d{2,3})", t)
     return float(m.group(1).replace(",", ".")) if m else None
 
-# Umur Pengguna
 def _cari_umur(t: str) -> int | None:
     m = re.search(r"\b(?:umur|usia)\s*(\d{1,3})", t) or re.search(r"\b(\d{1,3})\s*(?:tahun|thn|th)\b", t)
     return int(m.group(1)) if m else None
 
-# Berat Badan & Target Berat Badan
 def _klasifikasi_berat(t: str, ada_konteks_goal: bool) -> tuple[float | None, float | None]:
     berat = target = None
     tanpa_konteks: list[float] = []
@@ -109,7 +103,6 @@ def _klasifikasi_berat(t: str, ada_konteks_goal: bool) -> tuple[float | None, fl
             berat = nilai
     return berat, target
 
-# Porsi Makanan & Durasi Olahraga Pengguna
 def _cari_porsi(t: str) -> float | None:
     satuan = "|".join(KATA_PORSI)
     m = re.search(rf"\b(\d+|{'|'.join(ANGKA_KATA)})\s*(?:{satuan})\b", t)
@@ -120,7 +113,6 @@ def _cari_porsi(t: str) -> float | None:
         return 1.0
     return None
 
-# Durasi Olahraga (jam)
 def cari_durasi_jam(teks: str) -> float | None:
     t = teks.lower()
     jam = menit = 0.0
@@ -137,7 +129,6 @@ def cari_durasi_jam(teks: str) -> float | None:
         jam, ada = jam + 1.0, True
     return round(jam + menit / 60.0, 3) if ada else None
 
-# Jenis Olahraga
 def ekstrak_olahraga(teks: str) -> str | None:
     t = teks.lower()
     t = re.sub(r"(\d+(?:[.,]\d+)?)\s*(?:jam|hour|jm|menit|mnt|min)\b", " ", t)
@@ -146,7 +137,6 @@ def ekstrak_olahraga(teks: str) -> str | None:
     frasa = " ".join(w for w in t.split() if w not in KATA_BUANG_OLAHRAGA).strip()
     return frasa or None
 
-# Pemisahan Makanan dalam Porsi
 def pisah_makanan(teks: str) -> list[tuple[str, float]]:
     hasil = []
     for bagian in PENGHUBUNG_MAKANAN.split(teks.lower()):

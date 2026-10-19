@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.food_matcher.matcher import FoodMatcher
 
-matcher = FoodMatcher(threshold=0.0)  # 0.0 -> tampilkan semua skor mentah
+matcher = FoodMatcher(threshold=0.0)
 
 KASUS_UJI = [
     ("ayam goreng", "VALID"), ("nasi yang digoreng", "VALID"),

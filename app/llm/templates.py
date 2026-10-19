@@ -1,4 +1,3 @@
-# Template Balasan LLM Sederhana (Generik)
 
 from __future__ import annotations
 from app.core.models import NutritionTarget, Progress, Rekomendasi

@@ -1,4 +1,3 @@
-# Prompt  untuk Grounded LLM (dilarang menghitung)
 from __future__ import annotations
 from app.core.models import EstimasiWaktu, Goal, NutritionTarget, Progress, Rekomendasi
 

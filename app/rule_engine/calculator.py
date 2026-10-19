@@ -1,4 +1,3 @@
-# Perhitungan BMR, TDEE, Target Kalori dan Makronutrien
 
 from __future__ import annotations
 from app.core.models import FAKTOR_AKTIVITAS, Gender, Goal, NutritionTarget, Profile
@@ -12,16 +11,13 @@ KKAL_PER_G_LEMAK = 9
 KKAL_PER_G_KARBO = 4
 KKAL_PER_G_PROTEIN = 4
 
-# BMR Mifflin-St Jeor
 def hitung_bmr(profile: Profile) -> float:
     dasar = 10 * profile.berat + 6.25 * profile.tinggi - 5 * profile.umur
     return dasar + 5 if profile.gender == Gender.PRIA else dasar - 161
 
-# TDEE
 def hitung_tdee(profile: Profile) -> float:
     return hitung_bmr(profile) * FAKTOR_AKTIVITAS[profile.aktivitas]
 
-# Target Kalori & Makro
 def hitung_target_kalori(tdee: float, goal: Goal) -> float:
     return tdee - DEFISIT_CUTTING if goal == Goal.CUTTING else tdee + SURPLUS_BULKING
 

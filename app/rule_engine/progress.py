@@ -1,4 +1,3 @@
-# Progress Tracker
 
 from __future__ import annotations
 from app.core.models import EstimasiWaktu, Goal, Progress

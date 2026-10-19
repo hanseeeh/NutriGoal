@@ -6,7 +6,6 @@ from app.food_matcher.loader import muat_makanan
 from app.food_matcher.normalizer import normalisasi
 from app.food_matcher.vector_store import VectorStore
 
-# Tingkat Kemiripan Minimal untuk dianggap Cocok
 THRESHOLD_DEFAULT = 0.88
 
 class FoodMatcher:
@@ -32,7 +31,6 @@ class FoodMatcher:
             return HasilMatch(status=StatusMatch.KETEMU, query=query,
                               makanan=self._by_nama[query], skor=1.0)
 
-        # Disambiguasi Makanan
         varian = cari_varian(self._makanan, query)
         if len(varian) >= 2:
             return HasilMatch(status=StatusMatch.AMBIGU, query=query,
@@ -44,7 +42,6 @@ class FoodMatcher:
         return HasilMatch(status=StatusMatch.KETEMU, query=query,
                           makanan=hasil.makanan, skor=round(hasil.skor, 3))
 
-# Menentukan Generik Makanan dari Ambiguasi
 def cari_varian(makanan_list: list[Makanan], query: str, maks: int = 5) -> list[str]:
     if len(query.split()) > 2:
         return []
@@ -58,7 +55,6 @@ def cari_varian(makanan_list: list[Makanan], query: str, maks: int = 5) -> list[
             out.append(m.nama)
     return out[:maks]
 
-# Gizi data per 100 g
 def hitung_gizi_porsi(makanan: Makanan, gram: float) -> dict[str, float]:
     f = gram / 100.0
     return {

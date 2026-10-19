@@ -10,7 +10,6 @@ from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent
 
-# Urutan penting: dataset NER butuh dataset.jsonl dari build_nlu_dataset.
 URUTAN = [
     "build_food_db.py",
     "build_met_db.py",

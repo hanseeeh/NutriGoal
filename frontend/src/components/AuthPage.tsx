@@ -5,10 +5,8 @@ import { ILUSTRASI } from "@/components/IlustrasiKemampuan";
 import { SOSIAL } from "@/components/IkonSosial";
 import { api, token } from "@/lib/api";
 
-const JEDA_SLIDE = 6000;      // ms per slide
+const JEDA_SLIDE = 6000;
 
-// Input: latar abu lembut yang memutih saat fokus + cincin tipis — memberi
-// kedalaman tanpa menambah warna, jadi tema hitam-putih tetap terjaga.
 const KELAS_INPUT =
   "w-full rounded-full border border-neutral-200 bg-neutral-50 py-3.5 pl-12 pr-5 " +
   "text-sm text-black placeholder-neutral-400 outline-none transition " +
@@ -39,8 +37,6 @@ function IkonGembok() {
 
 type Props = { onMasuk: (punyaProfil: boolean) => void };
 
-// Teks dibuat pendek & berorientasi manfaat — ini halaman pertama yang dilihat
-// calon pengguna, jadi yang dijual "apa untungnya", bukan istilah teknis.
 const KEMAMPUAN = [
   { judul: "Cukup cerita, tanpa formulir", isi: "Tulis seperti ngobrol biasa." },
   { judul: "Olahragamu langsung terhitung", isi: "Sebut jenis dan durasinya saja." },
@@ -48,15 +44,10 @@ const KEMAMPUAN = [
   { judul: "Bingung mau makan apa?", isi: "Minta menu seimbang sehari penuh." },
 ];
 
-/** Tampilkan ilustrasi unDraw dari /public/ilustrasi/{1..4}.svg bila ada.
- *  Selama berkasnya belum ditaruh, pakai grafik diagram bawaan — jadi tidak
- *  pernah ada gambar rusak, dan otomatis terpakai begitu berkas ditambahkan.
- *  Grayscale menjaga halaman tetap hitam-putih apa pun warna asli berkasnya. */
 function GambarSlide({ indeks, Cadangan }: { indeks: number; Cadangan: () => React.ReactElement }) {
   const [gagal, setGagal] = useState(false);
   if (gagal) return <Cadangan />;
   return (
-    // eslint-disable-next-line @next/next/no-img-element -- SVG statis, tak perlu optimasi next/image
     <img
       src={`/ilustrasi/${indeks + 1}.svg`}
       alt=""
@@ -78,10 +69,6 @@ export default function AuthPage({ onMasuk }: Props) {
 
   const daftarMode = mode === "daftar";
 
-  // Slideshow panel kiri: satu grafik per kemampuan, berganti otomatis.
-  // Bergantung pada `slide` supaya hitungan mundur DIULANG setiap kali slide
-  // berubah — termasuk saat pengguna mengeklik titik navigasi, sehingga
-  // pilihannya tidak langsung terlompati timer yang sedang berjalan.
   useEffect(() => {
     const t = setTimeout(
       () => setSlide((s) => (s + 1) % KEMAMPUAN.length), JEDA_SLIDE);
@@ -111,7 +98,7 @@ export default function AuthPage({ onMasuk }: Props) {
       if (daftarMode) {
         const h = await api.daftar(email, sandi);
         if (!h.token) {
-          setInfo(h.pesan);          // perlu konfirmasi email dulu
+          setInfo(h.pesan);
           setMode("masuk");
           return;
         }
@@ -131,10 +118,7 @@ export default function AuthPage({ onMasuk }: Props) {
 
   return (
     <div className="grid min-h-screen grid-cols-1 bg-white lg:grid-cols-2">
-      {/* --------- FORMULIR: tampil di KANAN (lg:order-2) ---------
-          Tetap didahulukan di DOM supaya pembaca layar & keyboard langsung
-          sampai ke formulir, tanpa melewati panel penjelasan. */}
-      <div className="flex items-center justify-center px-6 py-14 lg:order-2">
+            <div className="flex items-center justify-center px-6 py-14 lg:order-2">
         <div className="w-full max-w-[380px]">
           <p className="text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-neutral-400">
             NutriGoal
@@ -225,8 +209,7 @@ export default function AuthPage({ onMasuk }: Props) {
             </button>
           </form>
 
-          {/* pemisah */}
-          <div className="mt-9 flex items-center gap-4">
+                    <div className="mt-9 flex items-center gap-4">
             <span className="h-px flex-1 bg-neutral-200" />
             <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-400">
               atau lanjut dengan
@@ -234,8 +217,7 @@ export default function AuthPage({ onMasuk }: Props) {
             <span className="h-px flex-1 bg-neutral-200" />
           </div>
 
-          {/* Login sosial — tampilan saja; OAuth belum dikonfigurasi. */}
-          <div className="mt-6 flex justify-center gap-3.5">
+                    <div className="mt-6 flex justify-center gap-3.5">
             {SOSIAL.map(({ nama, Ikon }) => (
               <button key={nama} type="button"
                 onClick={() => {
@@ -263,38 +245,30 @@ export default function AuthPage({ onMasuk }: Props) {
         </div>
       </div>
 
-      {/* --------- PENJELASAN: tampil di KIRI (lg:order-1) ---------
-          Menempel penuh ke tepi layar; hanya sisi dalam yang membulat besar. */}
-      <div className="hidden lg:order-1 lg:block">
-        {/* Gambar mendominasi; hanya judul + deskripsi singkat di bawahnya. */}
-        <div className="flex h-full flex-col rounded-r-[3.5rem] bg-neutral-100 px-12 pb-14 pt-12">
-          {/* area gambar — mengisi seluruh ruang yang tersisa */}
-          <div className="relative min-h-0 flex-1">
+            <div className="hidden lg:order-1 lg:block">
+                <div className="flex h-full flex-col rounded-r-[3.5rem] bg-neutral-100 px-12 pb-14 pt-12">
+                    <div className="relative min-h-0 flex-1">
             {ILUSTRASI.map((Gambar, i) => (
               <div key={i}
                 className={`absolute inset-0 flex items-center justify-center
                             transition-opacity duration-500 ${
                   i === slide ? "opacity-100" : "pointer-events-none opacity-0"}`}
                 aria-hidden={i !== slide}>
-                {/* dibatasi agar ilustrasi tidak terlalu mendominasi panel */}
-                <div className="h-full max-h-[480px] w-[94%] max-w-[620px]">
+                                <div className="h-full max-h-[480px] w-[94%] max-w-[620px]">
                   <GambarSlide indeks={i} Cadangan={Gambar} />
                 </div>
               </div>
             ))}
           </div>
 
-          {/* judul + deskripsi singkat */}
-          {/* Teks sengaja pendek supaya judul & deskripsi masing-masing 1 baris. */}
-          <div className="mt-10 min-h-[76px] text-center">
+                              <div className="mt-10 min-h-[76px] text-center">
             <h2 className="text-2xl font-bold text-black">{KEMAMPUAN[slide].judul}</h2>
             <p className="mt-2 text-base leading-relaxed text-neutral-600">
               {KEMAMPUAN[slide].isi}
             </p>
           </div>
 
-          {/* titik navigasi — area sentuh diperbesar lewat padding */}
-          <div className="mt-7 flex justify-center">
+                    <div className="mt-7 flex justify-center">
             {KEMAMPUAN.map((k, i) => (
               <button key={k.judul} onClick={() => setSlide(i)}
                 aria-label={`Tampilkan ${k.judul}`}

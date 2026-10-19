@@ -31,7 +31,7 @@ from app.rule_engine.exercise import OlahragaMatcher
 
 _matcher: FoodMatcher | None = None
 _matcher_olahraga: OlahragaMatcher | None = None
-_cache: dict[str, Sesi] = {}            # pengguna_id -> Sesi
+_cache: dict[str, Sesi] = {}
 
 
 @asynccontextmanager
@@ -40,7 +40,7 @@ async def lifespan(app: FastAPI):
     global _matcher, _matcher_olahraga
     _matcher = FoodMatcher()
     _matcher_olahraga = OlahragaMatcher()
-    _panaskan_llm()          # hindari penalti "muat model" di permintaan pertama
+    _panaskan_llm()
     yield
     _cache.clear()
 
@@ -63,10 +63,7 @@ app.add_middleware(
 )
 
 
-# ----------------------------------------------------------- skema masuk
 class AkunMasuk(BaseModel):
-    # Regex sederhana, bukan EmailStr, supaya tak perlu paket email-validator.
-    # Validasi sesungguhnya tetap dilakukan Supabase Auth saat pendaftaran.
     email: str = Field(pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$", max_length=254)
     sandi: str = Field(min_length=6, max_length=72)
 
@@ -91,7 +88,6 @@ class PesanMasuk(BaseModel):
     teks: str = Field(min_length=1, max_length=500)
 
 
-# --------------------------------------------------------------- bantu
 def _cek_db() -> None:
     if not terkonfigurasi():
         raise HTTPException(503, "Supabase belum dikonfigurasi. Lihat supabase/README.md")
@@ -135,7 +131,6 @@ def _sesi(row: dict) -> Sesi:
     s = Sesi(_matcher, matcher_olahraga=_matcher_olahraga)
     s.set_profil(_profil_dari_row(row))
 
-    # Pulihkan state hari ini supaya angka tetap benar setelah restart.
     makan, olahraga = repo.catatan_hari(pengguna_id)
     for m in makan:
         kal = float(m["kalori"])
@@ -171,7 +166,6 @@ def _ringkasan(s: Sesi) -> dict:
     }
 
 
-# ------------------------------------------------------- endpoint: auth
 @app.get("/api/health")
 def health() -> dict:
     return {"status": "ok", "db": terkonfigurasi(), "model": _matcher is not None}
@@ -189,7 +183,7 @@ def auth_daftar(a: AkunMasuk) -> dict:
     if not repo.ambil_pengguna_by_auth(auth_id):
         repo.buat_pengguna_kosong(auth_id, a.email)
 
-    if not token:          # proyek mewajibkan konfirmasi email
+    if not token:
         return {"token": None, "punya_profil": False,
                 "pesan": "Akun dibuat. Cek email untuk konfirmasi, lalu masuk."}
     return {"token": token, "punya_profil": False, "pesan": "Akun berhasil dibuat."}
@@ -204,7 +198,7 @@ def auth_masuk(a: AkunMasuk) -> dict:
         raise HTTPException(401, str(e))
 
     row = repo.ambil_pengguna_by_auth(auth_id)
-    if not row:                                   # akun lama tanpa baris profil
+    if not row:
         repo.buat_pengguna_kosong(auth_id, a.email)
         row = repo.ambil_pengguna_by_auth(auth_id)
     return {"token": token, "punya_profil": _punya_profil(row)}
@@ -229,7 +223,6 @@ def saya(row: dict = Depends(pengguna_saat_ini)) -> dict:
             "layak": row.get("layak", True)}
 
 
-# ---------------------------------------------------- endpoint: aplikasi
 @app.post("/api/profil")
 def simpan_profil(p: ProfilMasuk, row: dict = Depends(pengguna_saat_ini)) -> dict:
     """Onboarding: simpan data diri, jalankan gerbang kelayakan + hitung target."""
@@ -263,8 +256,6 @@ def simpan_profil(p: ProfilMasuk, row: dict = Depends(pengguna_saat_ini)) -> dic
         raise HTTPException(503, str(e))
 
     _cache[row["id"]] = s
-    # Hanya SATU panggilan LLM di sini; rekomendasi diambil terpisah lewat
-    # /api/saran supaya pengguna tak menunggu dua generasi sekaligus.
     sambutan = s.sambutan_cepat()
     for teks in sambutan:
         repo.simpan_percakapan(row["id"], "asisten", teks)
@@ -293,12 +284,11 @@ def chat(m: PesanMasuk, row: dict = Depends(pengguna_saat_ini)) -> dict:
     n_makan, n_olahraga = len(s._catatan_hari), len(s._olahraga_hari)
     balasan = s.pesan(m.teks)
 
-    # Simpan hanya catatan BARU (selisih sebelum-sesudah).
     for nama, kalori in s._catatan_hari[n_makan:]:
         repo.simpan_makan(pengguna_id, nama, 1.0, kalori)
     for nama, jam, kalori in s._olahraga_hari[n_olahraga:]:
         repo.simpan_olahraga(pengguna_id, nama, jam, kalori)
-    if len(s._catatan_hari) < n_makan:            # pengguna mengetik 'batal'
+    if len(s._catatan_hari) < n_makan:
         repo.hapus_makan_terakhir(pengguna_id)
 
     repo.simpan_percakapan(pengguna_id, "pengguna", m.teks)

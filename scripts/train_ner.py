@@ -50,7 +50,7 @@ class DataNER(Dataset):
                 elif wid != prev:
                     lab_ids.append(label2id[r["labels"][wid]])
                 else:
-                    lab_ids.append(-100)              # subword lanjutan -> diabaikan
+                    lab_ids.append(-100)
                 prev = wid
             self.items.append({
                 "input_ids": torch.tensor(enc["input_ids"]),
@@ -73,7 +73,7 @@ def main() -> None:
 
     rows = [json.loads(l) for l in DATA.read_text(encoding="utf-8").splitlines() if l.strip()]
     labels = sorted({lb for r in rows for lb in r["labels"]})
-    if "O" in labels:                                # taruh 'O' di indeks 0
+    if "O" in labels:
         labels.remove("O")
         labels = ["O"] + labels
     l2i = {l: i for i, l in enumerate(labels)}
@@ -100,7 +100,6 @@ def main() -> None:
             total += out.loss.item()
         print(f"epoch {ep + 1}/{EPOCHS}  loss={total / len(dl):.4f}")
 
-    # Evaluasi entity-level (seqeval)
     model.eval()
     ds_te = DataNER(te, tokenizer, l2i)
     y_true, y_pred = [], []

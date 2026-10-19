@@ -17,7 +17,6 @@ def _parse_alergen(nilai) -> list[str]:
         return []
     return [t.strip().lower() for t in re.split(r"[;,]", str(nilai)) if t.strip()]
 
-# Baca CSV Makanan per 100
 def muat_makanan(path_csv: Path | str = PATH_CSV_DEFAULT) -> list[Makanan]:
     df = pd.read_csv(path_csv)
     kurang = [k for k in KOLOM_WAJIB if k not in df.columns]
@@ -27,7 +26,7 @@ def muat_makanan(path_csv: Path | str = PATH_CSV_DEFAULT) -> list[Makanan]:
     ada_sumber = "sumber" in df.columns
     ada_porsi = "porsi_gram" in df.columns
     ada_kategori = "kategori" in df.columns
-    ada_bentuk = "bentuk" in df.columns        # opsional (hasil recat.py)
+    ada_bentuk = "bentuk" in df.columns
     return [
         Makanan(
             nama=str(row["nama"]).strip().lower(),
@@ -42,7 +41,6 @@ def muat_makanan(path_csv: Path | str = PATH_CSV_DEFAULT) -> list[Makanan]:
         for _, row in df.iterrows()
     ]
 
-# Baca CSV MET Compendium  
 def muat_olahraga(path_csv: Path | str = PATH_MET_DEFAULT) -> list[Olahraga]:
     df = pd.read_csv(path_csv, dtype={"kode": str})
     kurang = [k for k in ("kode", "met") if k not in df.columns]

@@ -17,7 +17,7 @@ from sklearn.metrics import accuracy_score, classification_report
 from torch.utils.data import DataLoader, Dataset
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-from _split_nlu import muat_baris, split_group_aware   # split bebas leakage
+from _split_nlu import muat_baris, split_group_aware
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/nlu/dataset.jsonl"
@@ -64,7 +64,6 @@ def main() -> None:
     l2i = {l: i for i, l in enumerate(labels)}
     print(f"{len(rows)} contoh, {len(labels)} intent, device={device}")
 
-    # Split group-aware: test = kalimat asli held-out, variannya dibuang dari train.
     tr, te = split_group_aware(rows, SEED, TEST_SIZE)
     x_tr, y_tr = [r["text"] for r in tr], [l2i[r["intent"]] for r in tr]
     x_te, y_te = [r["text"] for r in te], [l2i[r["intent"]] for r in te]
@@ -89,7 +88,6 @@ def main() -> None:
             total += out.loss.item()
         print(f"epoch {ep + 1}/{EPOCHS}  loss={total / len(dl):.4f}")
 
-    # Evaluasi test set
     model.eval()
     with torch.no_grad():
         enc = tokenizer(x_te, truncation=True, padding=True, max_length=MAX_LEN,

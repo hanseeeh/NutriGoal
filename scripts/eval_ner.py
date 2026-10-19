@@ -42,8 +42,6 @@ def main() -> None:
         raise SystemExit("Model NER belum ada di models/ner_indobert/. "
                          "Jalankan scripts/train_ner.py dulu.")
 
-    # Split identik dengan eval_nlu.py: ambil grup test dari dataset intent,
-    # lalu pilih baris NER bergrup sama (hanya kalimat asli).
     intent_rows = muat_baris()
     _, te_intent = split_group_aware(intent_rows)
     grup_test = {r["grp"] for r in te_intent}
@@ -60,7 +58,7 @@ def main() -> None:
     for r in test:
         tokens, gold = r["tokens"], r["labels"]
         words, tags = model._tag(" ".join(tokens))
-        if len(words) != len(tokens):      # tokenisasi tak sejajar -> lewati
+        if len(words) != len(tokens):
             lewat += 1
             continue
         y_true.append(gold)

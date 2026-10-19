@@ -1,4 +1,3 @@
-# Klasifikasi Makanan untuk kelompok Gizi Seimbang
 
 from __future__ import annotations
 from app.core.models import Makanan
@@ -44,7 +43,6 @@ def kategori_makanan(nama: str) -> str:
                 return kel
     return "lain"
 
-#Pengelompokan Makanan per kategori Gizi Seimbang
 def kelompokkan(daftar: list[Makanan]) -> dict[str, list[Makanan]]:
     hasil: dict[str, list[Makanan]] = {k: [] for k in (*_URUT, "pokok", "lain")}
     for m in daftar:

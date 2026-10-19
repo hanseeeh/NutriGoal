@@ -47,7 +47,7 @@ def kirim_reset_sandi(email: str) -> None:
     try:
         buat_klien_auth().auth.reset_password_for_email(email)
     except Exception:
-        pass          # diamkan: pemanggil selalu membalas pesan yang sama
+        pass
 
 
 def auth_id_dari_token(token: str) -> str:

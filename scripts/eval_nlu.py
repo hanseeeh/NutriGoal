@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from sklearn.metrics import accuracy_score, classification_report, f1_score
 
-from _split_nlu import muat_baris, split_group_aware   # split bebas leakage
+from _split_nlu import muat_baris, split_group_aware
 from app.nlu.intent import klasifikasi_intent
 from app.nlu.intent_model import get_intent_model, tersedia
 
@@ -25,18 +25,15 @@ def main() -> None:
     rows = muat_baris(DATA)
     labels = sorted({r["intent"] for r in rows})
 
-    # Split identik dengan train_intent.py (group-aware, bebas leakage)
     tr, te = split_group_aware(rows, SEED, TEST_SIZE)
     x_te, y_te = [r["text"] for r in te], [r["intent"] for r in te]
     print(f"Test set: {len(x_te)} kalimat asli held-out ({len(labels)} intent) "
           f"| train: {len(tr)} baris\n")
 
-    # Baseline: pattern-matching
     pred_base = [klasifikasi_intent(t).value for t in x_te]
     acc_b = accuracy_score(y_te, pred_base)
     f1_b = f1_score(y_te, pred_base, labels=labels, average="macro", zero_division=0)
 
-    # IndoBERT
     if not tersedia():
         print("Model IndoBERT belum ada (jalankan train_intent.py). Hanya baseline dilaporkan.")
         print(f"Baseline  -> akurasi {acc_b:.3f} | macro-F1 {f1_b:.3f}")

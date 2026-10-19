@@ -1,4 +1,3 @@
-# Penggabungan Semua Komponen menjadi Satu (Orchestrator)
 
 from __future__ import annotations
 from app.core.models import Goal, Intent, NutritionTarget, Profile, ProfilPengguna, StatusMatch
@@ -27,7 +26,6 @@ KATA_YA = {
     "ya", "iya", "betul", "bener", "benar", "yoi", "yes", "yup", "iyaa"
 }
 
-# Pembuangan Kata Koreksi
 def _sisa_koreksi(teks: str) -> str:
     t = teks.lower()
     for k in (*KATA_UNDO, "makan", "harusnya", "maksudnya", "yang", "itu"):
@@ -49,8 +47,8 @@ class Sesi:
         self.rujuk: HasilKelayakan | None = None
         self._klarifikasi_makanan: bool | None = None
         self._konfirmasi_makanan: tuple | None = None
-        self._catatan_hari: list[tuple[str, float]] = []          # (makanan, kalori)
-        self._olahraga_hari: list[tuple[str, float, float]] = []  # (nama, jam, kalori)
+        self._catatan_hari: list[tuple[str, float]] = []
+        self._olahraga_hari: list[tuple[str, float, float]] = []
         self.total_kalori_hari_ini = 0.0
         self.total_olahraga_hari_ini = 0.0
         self.akumulasi_selisih_kkal = 0.0
@@ -63,7 +61,6 @@ class Sesi:
     def _sisa_jatah(self) -> float | None:
         return (self.target.target_kalori - self.net_kalori_hari_ini) if self.target else None
 
-    # Jalur A (Profil)
     def set_profil(self, profil: ProfilPengguna) -> None:
         self.profil = profil
         self.goal = profil.arah_goal_dari_target() or profil.goal or Goal.CUTTING
@@ -110,7 +107,6 @@ class Sesi:
     def saran_makanan(self) -> str:
         return self._pesan_rekomendasi()
 
-    # Klarifikasi Ambiguitas
     def pesan(self, teks: str) -> str:
         low = teks.lower().strip()
         if self._klarifikasi_makanan is not None:
@@ -118,7 +114,6 @@ class Sesi:
             self._klarifikasi_makanan = None
             return self._proses_makanan_nama(teks.strip(), 1.0, lapor)
         
-        # Jawaban konfirmasi
         if self._konfirmasi_makanan is not None:
             nama, porsi = self._konfirmasi_makanan
             self._konfirmasi_makanan = None
@@ -126,7 +121,6 @@ class Sesi:
                 return self._proses_makanan_nama(nama, porsi, True, paksa=True)
             return self._proses_makanan_nama(_sisa_koreksi(teks) or teks.strip(), 1.0, True)
         
-        # Undo / Batal
         if self._catatan_hari and any(k in low for k in KATA_UNDO):
             balasan = self._undo_makanan()
             koreksi = _sisa_koreksi(teks)
@@ -137,31 +131,24 @@ class Sesi:
         hasil = analisis(teks)
         intent = hasil.intent
 
-        # Butuh Motivasi
         if intent in (Intent.BUTUH_MOTIVASI, Intent.FALLBACK):
             return self._balas_llm(lambda: responder.balas_motivasi(teks), T.motivasi())
         
-        # Kondisi di luar Cakupan
         if self.perlu_dokter:
             return self._pesan_rujuk_dokter()
 
-        # Meal Planning
         if intent == Intent.MINTA_MEALPLAN:
             return self._pesan_mealplan()
 
-        # Cek Progress Pengguna
         if intent == Intent.CEK_PROGRESS:
             return self.progress_hari_ini()
 
-        # Report Kegiatan Olahraga
         if intent == Intent.LAPOR_OLAHRAGA:
             return self._proses_olahraga(hasil)
 
-        # Report Makanan / Cek Kalori
         if intent in (Intent.LAPOR_MAKANAN, Intent.TANYA_KALORI):
             return self._proses_makanan(hasil, lapor=(intent == Intent.LAPOR_MAKANAN))
 
-        # Cek Profil / Target / Rekomendasi
         if intent in (Intent.SET_PROFILE, Intent.SET_GOAL):
             return self._pesan_onboarding(None) if self.target else T.lengkapi_via_form()
         return T.tidak_paham()
@@ -186,7 +173,6 @@ class Sesi:
         return {"status": "ok", "nama": nama, "met": o.met, "deskripsi": o.deskripsi,
                 "jam": jam, "kalori": kalori, "sisa": self._sisa_jatah()}
 
-    # Kesimpulan Hari Ini
     def tutup_hari(self) -> str:
         g = self._cek_guardrail()
         peringatan = None if (g is None or g.aman) else g.alasan
@@ -245,23 +231,21 @@ class Sesi:
             gagal)
 
     def _proses_makanan_nama(self, nama: str, porsi: float, lapor: bool, paksa: bool = False) -> str:
-        info = self._lihat_makanan(nama, porsi)     # lihat dulu, belum ditambah
+        info = self._lihat_makanan(nama, porsi)
 
         if info["status"] == "tidak_ketemu":
             return self._balas_llm(lambda: responder.balas_tidak_ketemu(info["query"]),
                                    T.makanan_tidak_ketemu(info["query"]))
         if info["status"] == "ambigu":
-            self._klarifikasi_makanan = lapor      # pesan berikutnya = jawaban makanan
+            self._klarifikasi_makanan = lapor
             return T.makanan_ambigu(info["klarifikasi"], info["opsi"])
         if not lapor:
             return T.cek_kalori(info["nama"], info["kalori"])
 
-        # Konfirmasi Makanan
         if not paksa and info.get("skor", 1.0) < KONFIRMASI_SKOR:
             self._konfirmasi_makanan = (nama, porsi)
             return T.konfirmasi(info["nama"], info["kalori"])
 
-        # Rekam ke total + simpan ke riwayat (buat undo).
         self.total_kalori_hari_ini += info["kalori"]
         self._catatan_hari.append((info["nama"], info["kalori"]))
         sisa = self._sisa_jatah()
@@ -296,7 +280,6 @@ class Sesi:
             return T.olahraga_tanpa_berat(nama)
         kalori, net = info["kalori"], self.net_kalori_hari_ini
 
-        # Peringatan Olahraga Berlebihan
         if self.target and net < self.target.bmr:
             return self._balas_llm(
                 lambda: responder.balas_peringatan_olahraga(
@@ -309,7 +292,6 @@ class Sesi:
                 nama, kalori, net, self.target.target_kalori, info["sisa"]),
             T.olahraga_lapor(nama, kalori, net, info["sisa"], self.target.target_kalori))
 
-    # Cari Tau Informasi Makanan
     def _lihat_makanan(self, nama: str, porsi: float) -> dict:
         m = self.matcher.cari(nama)
         if m.status == StatusMatch.TIDAK_KETEMU:
@@ -353,7 +335,6 @@ class Sesi:
         mp = susun_mealplan(self.matcher.daftar_makanan, self.target, self.profil.alergi)
         if mp is None:
             return T.mealplan_gagal()
-        # LLM merangkai menu; kalau gagal/mengarang angka -> fallback template (grounding).
         return self._balas_llm(lambda: responder.balas_mealplan(mp), T.mealplan(mp))
 
     def _balas_llm(self, fn, cadangan: str) -> str:

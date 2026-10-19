@@ -1,7 +1,3 @@
-/** Klien API NutriGoal. Seluruh akses data lewat backend FastAPI —
- *  browser tidak pernah menghubungi Supabase langsung.
- *  Identitas dikirim lewat header Authorization (token Supabase Auth). */
-
 const BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000";
 const KUNCI_TOKEN = "nutrigoal_token";
 
@@ -41,7 +37,6 @@ export type CatatanMakan = { nama: string; kalori: number; porsi: number };
 export type CatatanOlahraga = { nama: string; durasi_jam: number; kalori: number };
 export type Pesan = { peran: "pengguna" | "asisten"; teks: string };
 
-/** Galat yang membawa kode status, supaya 401 bisa ditangani khusus. */
 export class ApiError extends Error {
   constructor(message: string, readonly status: number) {
     super(message);
@@ -64,7 +59,7 @@ async function minta<T>(jalur: string, init?: RequestInit): Promise<T> {
       const j = await res.json();
       if (j?.detail) pesan = typeof j.detail === "string" ? j.detail : pesan;
     } catch {
-      /* body bukan JSON — pakai pesan bawaan */
+      pesan = `${res.status} ${res.statusText}`;
     }
     throw new ApiError(pesan, res.status);
   }
@@ -74,7 +69,6 @@ async function minta<T>(jalur: string, init?: RequestInit): Promise<T> {
 export const api = {
   health: () => minta<{ status: string; db: boolean; model: boolean }>("/api/health"),
 
-  // ---- autentikasi ----
   daftar: (email: string, sandi: string) =>
     minta<{ token: string | null; punya_profil: boolean; pesan: string }>(
       "/api/auth/daftar", { method: "POST", body: JSON.stringify({ email, sandi }) }),
@@ -94,7 +88,6 @@ export const api = {
       ringkasan: Ringkasan | null; layak: boolean;
     }>("/api/saya"),
 
-  // ---- aplikasi ----
   simpanProfil: (p: ProfilMasuk) =>
     minta<{ layak: boolean; sambutan: string[]; ringkasan: Ringkasan }>(
       "/api/profil", { method: "POST", body: JSON.stringify(p) }),
@@ -112,7 +105,6 @@ export const api = {
       profil: { nama: string | null; berat: number | null; target_berat: number | null };
     }>("/api/dashboard"),
 
-  /** Rekomendasi menu — terpisah dari onboarding supaya sambutan tampil dulu. */
   saran: () => minta<{ saran: string | null }>("/api/saran"),
 
   percakapan: () => minta<{ pesan: Pesan[] }>("/api/percakapan"),

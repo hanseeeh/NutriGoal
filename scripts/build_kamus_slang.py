@@ -12,9 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "data/raw/kamus_alay.csv"
 OUT = ROOT / "data/processed/kamus_slang.csv"
 
-MIN_PANJANG = 3                       # key <=2 huruf ("yg","gw") ambigu -> buang
-KEY_VALID = re.compile(r"^[a-z]+$")   # huruf saja (buang "ala2", "kata2nyaaa")
-BLOCKLIST = {"pala", "walik"}         # tabrakan merusak nama makanan (pala=biji pala)
+MIN_PANJANG = 3
+KEY_VALID = re.compile(r"^[a-z]+$")
+BLOCKLIST = {"pala", "walik"}
 
 
 def main() -> None:
@@ -28,7 +28,7 @@ def main() -> None:
         if s and f and s != f:
             pasangan[(s, f)] += 1
 
-    terbaik: dict[str, str] = {}       # slang -> formal tersering
+    terbaik: dict[str, str] = {}
     for (s, f), _ in pasangan.most_common():
         if s in terbaik:
             continue

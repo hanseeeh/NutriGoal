@@ -36,14 +36,13 @@ def _valid_energi(kalori, protein, lemak, karbo) -> bool:
     return abs(protein * 4 + lemak * 9 + karbo * 4 - kalori) <= max(30, 0.25 * kalori)
 
 
-# ---- Sumber 1: TKPI (PDF) -> bahan ----
 SUMBER_TAHUN_RE = re.compile(r"[A-Z]{2,}-?\s*(?:19|20)\d{2}\b")
 SUMBER_RE = re.compile(r"^[A-Z][A-Z0-9]*-?\d*$")
 
 
 def _parse_baris_tkpi(isi: str):
     isi = isi.replace("\n", " ")
-    m = SUMBER_TAHUN_RE.search(isi)  # kode sumber bertahun = pembatas nama|angka
+    m = SUMBER_TAHUN_RE.search(isi)
     if m:
         nama, sisa = isi[:m.start()].strip(), isi[m.end():]
     else:
@@ -60,7 +59,7 @@ def _parse_baris_tkpi(isi: str):
     angka = [t for t in sisa.split() if NUM_RE.match(t)]
     if not nama or len(angka) < 5:
         return None
-    e, p, l, k = (_num(angka[i]) for i in (1, 2, 3, 4))  # AIR, ENERGI, PROTEIN, LEMAK, KH
+    e, p, l, k = (_num(angka[i]) for i in (1, 2, 3, 4))
     if not _valid_energi(e, p, l, k):
         return None
     return {"nama": nama.lower(), "kalori": e, "protein_g": p, "lemak_g": l,
@@ -78,7 +77,6 @@ def ekstrak_tkpi() -> list[dict]:
     return hasil
 
 
-# ---- Sumber 2: JSON resep -> masakan jadi ----
 ALERGEN_KATA = {
     "telur": "telur", "susu": "susu", "keju": "susu", "mentega": "susu",
     "udang": "udang", "kepiting": "udang", "cumi": "udang", "kerang": "udang",
@@ -104,7 +102,7 @@ def ekstrak_resep() -> list[dict]:
         berat = sum(_num(c.get("weight_in_grams")) for c in komposisi)
         if not nama or berat <= 0 or nama in seen:
             continue
-        f = 100.0 / berat  # total -> per 100 g
+        f = 100.0 / berat
         e, p, l, k = (_num(item.get(x)) * f for x in
                       ("total_calories", "total_protein", "total_fat", "total_carbohydrate"))
         if not _valid_energi(e, p, l, k):
@@ -133,7 +131,6 @@ def ekstrak_umum() -> list[dict]:
     return hasil
 
 
-# ---- Sumber 4: nilaigizi.com (Kaggle) -> makanan & produk ber-label gizi ----
 CSV_GIZI = ROOT / "data/raw/nilai-gizi.csv"
 
 
@@ -164,9 +161,6 @@ def main() -> None:
             raise SystemExit(f"File mentah tak ada: {_f}. Unduh dulu (lihat scripts/README.md).")
     tkpi, masakan, umum = ekstrak_tkpi(), ekstrak_resep(), ekstrak_umum()
     nilaigizi = ekstrak_nilaigizi()
-    # Prioritas (nama sama -> yang belakangan menang): nilaigizi (scrape, paling
-    # rendah) < tkpi (resmi) < masakan (Mendeley) < umum (kurasi per-porsi).
-    # nilaigizi hanya mengisi makanan yang BELUM ada di sumber tepercaya.
     gabung = {r["nama"]: r for r in nilaigizi + tkpi + masakan + umum}
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -174,7 +168,6 @@ def main() -> None:
         w = csv.writer(f)
         w.writerow(["nama", "kalori", "protein_g", "lemak_g", "karbo_g", "alergen", "sumber", "porsi_gram", "kategori"])
         for r in gabung.values():
-            # kategori Gizi Seimbang (pokok/protein_*/sayur/buah/lain) -> dipakai planner
             w.writerow([r["nama"], r["kalori"], r["protein_g"], r["lemak_g"],
                         r["karbo_g"], r["alergen"], r["sumber"], r.get("porsi_gram", 100),
                         kategori_makanan(r["nama"])])

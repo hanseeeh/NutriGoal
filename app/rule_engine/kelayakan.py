@@ -1,5 +1,3 @@
-# Kelayakan (Eligibility) Pengguna
-# Rujuk dokter untuk pengguna di bawah 18 tahun, lansia, underweight, atau obesitas.
 
 from __future__ import annotations
 from dataclasses import dataclass

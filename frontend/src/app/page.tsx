@@ -29,16 +29,27 @@ export default function Halaman() {
     setPesan(p.pesan);
   }, []);
 
-  // Pulihkan sesi dari token yang tersimpan saat halaman dibuka.
   useEffect(() => {
-    if (!token.ambil()) { setTahap("auth"); return; }
-    api.saya()
-      .then(async (s) => {
-        if (!s.punya_profil) { setTahap("onboarding"); return; }
+    let aktif = true;
+
+    async function pulihkanSesi(): Promise<Tahap> {
+      if (!token.ambil()) return "auth";
+      try {
+        const s = await api.saya();
+        if (!s.punya_profil) return "onboarding";
         await muatData();
-        setTahap("aplikasi");
-      })
-      .catch(() => { token.hapus(); setTahap("auth"); });
+        return "aplikasi";
+      } catch {
+        token.hapus();
+        return "auth";
+      }
+    }
+
+    pulihkanSesi().then((t) => {
+      if (aktif) setTahap(t);
+    });
+
+    return () => { aktif = false; };
   }, [muatData]);
 
   function sesudahMasuk(punyaProfil: boolean) {
@@ -50,7 +61,6 @@ export default function Halaman() {
     setPesan(sambutan.map((t) => ({ peran: "asisten" as const, teks: t })));
     setTahap("aplikasi");
     muatData().catch(() => {});
-    // Saran menyusul di latar belakang; pengguna sudah bisa membaca sambutan.
     api.saran()
       .then((h) => {
         if (h.saran) setPesan((p) => [...p, { peran: "asisten", teks: h.saran! }]);

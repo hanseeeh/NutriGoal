@@ -1,6 +1,3 @@
-/** Ikon penyedia login sosial — glif putih di atas lingkaran hitam.
- *  Disederhanakan agar konsisten dengan tema hitam-putih halaman. */
-
 export function IkonGoogle() {
   return (
     <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden>

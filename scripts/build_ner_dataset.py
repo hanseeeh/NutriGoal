@@ -55,7 +55,6 @@ def label_kalimat(teks: str) -> tuple[list[str], list[str]]:
     labels = ["O"] * len(tokens)
     e = analisis(teks).entities
 
-    # 1. FOOD & ACTIVITY (frasa) lebih dulu
     if e.makanan:
         span = _cari_frasa(tokens, e.makanan)
         if span:
@@ -65,7 +64,6 @@ def label_kalimat(teks: str) -> tuple[list[str], list[str]]:
         if span:
             _set(labels, *span, "ACTIVITY")
 
-    # 2. Angka + satuan
     for i, tok in enumerate(tokens):
         if not NUM.match(tok):
             continue
@@ -95,19 +93,17 @@ def label_kalimat(teks: str) -> tuple[list[str], list[str]]:
         if label:
             _set(labels, i, end, label)
 
-    # 3. QUANTITY & DURATION berbasis kata
     for i, tok in enumerate(tokens):
         nxt = tokens[i + 1] if i + 1 < len(tokens) else ""
         if tok in ANGKA_KATA and nxt in KATA_PORSI:
             _set(labels, i, i + 2, "QUANTITY")
-        elif tok.startswith("se") and tok[2:] in KATA_PORSI:   # sepiring, seporsi
+        elif tok.startswith("se") and tok[2:] in KATA_PORSI:
             _set(labels, i, i + 1, "QUANTITY")
         elif tok == "sejam":
             _set(labels, i, i + 1, "DURATION")
         elif tok == "setengah" and nxt == "jam":
             _set(labels, i, i + 2, "DURATION")
 
-    # 4. Kategorikal (gender/aktivitas/goal) hanya bila entitas terdeteksi
     def tag_kategori(kamus, nilai, label):
         if nilai is None:
             return

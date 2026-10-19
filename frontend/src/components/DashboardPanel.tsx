@@ -35,8 +35,7 @@ export default function DashboardPanel({
 
   return (
     <aside className="flex h-full flex-col gap-4 overflow-y-auto">
-      {/* Ringkasan kalori */}
-      <section className="rounded-xl border border-neutral-200 bg-white p-4">
+            <section className="rounded-xl border border-neutral-200 bg-white p-4">
         <h2 className="text-sm font-bold text-neutral-900">
           Hari Ini{namaPengguna ? ` — ${namaPengguna}` : ""}
         </h2>
@@ -65,8 +64,7 @@ export default function DashboardPanel({
         </div>
       </section>
 
-      {/* Target & makro */}
-      <section className="rounded-xl border border-neutral-200 bg-white p-4">
+            <section className="rounded-xl border border-neutral-200 bg-white p-4">
         <h2 className="text-sm font-bold text-neutral-900">Target Gizi</h2>
         <div className="mt-2 divide-y divide-neutral-100">
           <Baris label="BMR" nilai={`${n(ringkasan?.bmr)} kkal`} />
@@ -78,8 +76,7 @@ export default function DashboardPanel({
         </div>
       </section>
 
-      {/* Catatan hari ini */}
-      <section className="rounded-xl border border-neutral-200 bg-white p-4">
+            <section className="rounded-xl border border-neutral-200 bg-white p-4">
         <h2 className="text-sm font-bold text-neutral-900">Catatan Hari Ini</h2>
 
         <h3 className="mt-3 text-xs font-semibold text-neutral-500">MAKANAN</h3>
