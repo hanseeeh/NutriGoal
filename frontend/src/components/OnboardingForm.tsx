@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { api, type ProfilMasuk } from "@/lib/api";
 
-type Props = { onSelesai: (id: string, sambutan: string[]) => void };
+type Props = { onSelesai: (sambutan: string[]) => void };
 
 const inputKelas =
   "w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm " +
@@ -36,8 +36,8 @@ export default function OnboardingForm({ onSelesai }: Props) {
         goal: form.goal as ProfilMasuk["goal"],
         alergi: form.alergi.split(",").map((a) => a.trim()).filter(Boolean),
       };
-      const hasil = await api.buatPengguna(data);
-      onSelesai(hasil.pengguna_id, hasil.sambutan);
+      const hasil = await api.simpanProfil(data);
+      onSelesai(hasil.sambutan);
     } catch (err) {
       setGalat(err instanceof Error ? err.message : "Gagal menghubungi server");
     } finally {

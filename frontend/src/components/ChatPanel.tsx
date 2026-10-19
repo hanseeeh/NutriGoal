@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { api, type Pesan, type Ringkasan } from "@/lib/api";
 
 type Props = {
-  penggunaId: string;
   pesanAwal: Pesan[];
   onRingkasan: (r: Ringkasan) => void;
 };
@@ -16,7 +15,7 @@ const CONTOH = [
   "enaknya makan apa ya?",
 ];
 
-export default function ChatPanel({ penggunaId, pesanAwal, onRingkasan }: Props) {
+export default function ChatPanel({ pesanAwal, onRingkasan }: Props) {
   const [pesan, setPesan] = useState<Pesan[]>(pesanAwal);
   const [teks, setTeks] = useState("");
   const [memuat, setMemuat] = useState(false);
@@ -39,7 +38,7 @@ export default function ChatPanel({ penggunaId, pesanAwal, onRingkasan }: Props)
     setTeks("");
     setMemuat(true);
     try {
-      const hasil = await api.chat(penggunaId, bersih);
+      const hasil = await api.chat(bersih);
       setPesan((p) => [...p, { peran: "asisten", teks: hasil.balasan }]);
       onRingkasan(hasil.ringkasan);
     } catch (err) {
