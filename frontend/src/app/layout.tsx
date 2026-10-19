@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NutriGoal — AI Meal Planner & Diet Coach",
+  title: "NutriGoal",
   description: "Perencanaan pola makan untuk manajemen berat badan, berbasis rule-based dan LLM.",
 };
 

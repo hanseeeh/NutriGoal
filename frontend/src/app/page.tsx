@@ -3,10 +3,14 @@
 import { useCallback, useEffect, useState } from "react";
 import AuthPage from "@/components/AuthPage";
 import ChatPanel from "@/components/ChatPanel";
-import DashboardPanel from "@/components/DashboardPanel";
+import Notifikasi from "@/components/Notifikasi";
 import OnboardingForm from "@/components/OnboardingForm";
+import ProfilPanel from "@/components/ProfilPanel";
+import RingkasanPanel from "@/components/RingkasanPanel";
+import Sidebar, { type Halaman as HalamanAktif } from "@/components/Sidebar";
 import {
-  api, token, type CatatanMakan, type CatatanOlahraga, type Pesan, type Ringkasan,
+  api, token, type CatatanMakan, type CatatanOlahraga, type HariRiwayat,
+  type Pesan, type Ringkasan,
 } from "@/lib/api";
 
 type Tahap = "memuat" | "auth" | "onboarding" | "aplikasi";
@@ -18,15 +22,25 @@ export default function Halaman() {
   const [makan, setMakan] = useState<CatatanMakan[]>([]);
   const [olahraga, setOlahraga] = useState<CatatanOlahraga[]>([]);
   const [nama, setNama] = useState<string | null>(null);
+  const [email, setEmail] = useState<string | null>(null);
+  const [riwayat, setRiwayat] = useState<HariRiwayat[]>([]);
+  const [halaman, setHalaman] = useState<HalamanAktif>("percakapan");
   const [sibuk, setSibuk] = useState(false);
+  const [notifikasi, setNotifikasi] = useState<string | null>(null);
+
+  const tutupNotifikasi = useCallback(() => setNotifikasi(null), []);
 
   const muatData = useCallback(async () => {
-    const [d, p] = await Promise.all([api.dashboard(), api.percakapan()]);
+    const [d, p, r, s] = await Promise.all([
+      api.dashboard(), api.percakapan(), api.riwayat(), api.saya(),
+    ]);
     setRingkasan(d.ringkasan);
     setMakan(d.catatan_makan);
     setOlahraga(d.catatan_olahraga);
     setNama(d.profil.nama);
     setPesan(p.pesan);
+    setRiwayat(r.riwayat);
+    setEmail(s.email);
   }, []);
 
   useEffect(() => {
@@ -52,7 +66,8 @@ export default function Halaman() {
     return () => { aktif = false; };
   }, [muatData]);
 
-  function sesudahMasuk(punyaProfil: boolean) {
+  function sesudahMasuk(punyaProfil: boolean, pesanSukses: string) {
+    setNotifikasi(pesanSukses);
     if (!punyaProfil) { setTahap("onboarding"); return; }
     muatData().then(() => setTahap("aplikasi")).catch(() => setTahap("onboarding"));
   }
@@ -82,52 +97,66 @@ export default function Halaman() {
   function keluar() {
     token.hapus();
     setPesan([]); setRingkasan(null); setMakan([]); setOlahraga([]); setNama(null);
+    setEmail(null); setRiwayat([]); setHalaman("percakapan");
     setTahap("auth");
+    setNotifikasi(null);
   }
+
+  const notif = notifikasi && (
+    <Notifikasi pesan={notifikasi} onTutup={tutupNotifikasi} />
+  );
 
   if (tahap === "memuat") {
     return <p className="py-32 text-center text-sm text-neutral-500">Memuat…</p>;
   }
-  if (tahap === "auth") return <AuthPage onMasuk={sesudahMasuk} />;
+  if (tahap === "auth") {
+    return <><AuthPage onMasuk={sesudahMasuk} />{notif}</>;
+  }
+  if (tahap === "onboarding") {
+    return (
+      <>
+        <OnboardingForm onSelesai={selesaiOnboarding} onKeluar={keluar} />
+        {notif}
+      </>
+    );
+  }
 
   return (
-    <div className="flex min-h-screen flex-col bg-neutral-50">
-      <header className="border-b border-neutral-200 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
-          <div>
-            <h1 className="text-lg font-bold text-black">NutriGoal</h1>
-            <p className="text-xs text-neutral-500">
-              Perencanaan pola makan berbasis rule-based &amp; LLM
-            </p>
-          </div>
-          <button onClick={keluar}
-            className="rounded-lg border border-neutral-300 px-3 py-1.5 text-xs
-                       text-neutral-600 hover:border-black hover:text-black">
-            Keluar
-          </button>
-        </div>
-      </header>
+    <div className="grid h-screen grid-cols-[76px_1fr] bg-neutral-50 lg:grid-cols-[248px_1fr]">
+      {notif}
+      <Sidebar aktif={halaman} onPindah={setHalaman} nama={nama} email={email}
+        onKeluar={keluar} />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-5">
-        {tahap === "onboarding" ? (
-          <OnboardingForm onSelesai={selesaiOnboarding} />
-        ) : (
-          <div className="grid h-[calc(100vh-140px)] grid-cols-1 gap-5 lg:grid-cols-[1fr_340px]">
-            <ChatPanel
-              pesanAwal={pesan}
-              onRingkasan={(r) => {
+      <main className="min-w-0 overflow-hidden p-4 lg:p-6">
+        <div className="grid h-full min-h-0 grid-cols-1 gap-5 lg:grid-cols-[1fr_340px]
+                        xl:grid-cols-[1fr_380px]">
+          <div className="min-h-0">
+            {halaman === "percakapan" ? (
+              <ChatPanel
+                pesanAwal={pesan}
+                onRingkasan={(r) => {
+                  setRingkasan(r);
+                  api.dashboard()
+                    .then((d) => { setMakan(d.catatan_makan); setOlahraga(d.catatan_olahraga); })
+                    .catch(() => {});
+                }}
+              />
+            ) : (
+              <ProfilPanel onSimpan={(r) => {
                 setRingkasan(r);
-                api.dashboard()
-                  .then((d) => { setMakan(d.catatan_makan); setOlahraga(d.catatan_olahraga); })
-                  .catch(() => {});
-              }}
-            />
-            <DashboardPanel
+                setNotifikasi("Profil tersimpan!");
+                muatData().catch(() => {});
+              }} />
+            )}
+          </div>
+
+          <div className="hidden min-h-0 lg:block">
+            <RingkasanPanel
               ringkasan={ringkasan} makan={makan} olahraga={olahraga}
-              namaPengguna={nama} onTutupHari={tutupHari} sibuk={sibuk}
+              riwayat={riwayat} onTutupHari={tutupHari} sibuk={sibuk}
             />
           </div>
-        )}
+        </div>
       </main>
     </div>
   );

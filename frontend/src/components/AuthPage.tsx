@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ILUSTRASI } from "@/components/IlustrasiKemampuan";
 import { SOSIAL } from "@/components/IkonSosial";
+import Captcha, { captchaAktif } from "@/components/Captcha";
 import { api, token } from "@/lib/api";
 
 const JEDA_SLIDE = 6000;
@@ -25,6 +26,32 @@ function IkonSurel() {
   );
 }
 
+function TombolMata({ aktif, onToggle }: { aktif: boolean; onToggle: () => void }) {
+  return (
+    <button
+      type="button" onClick={onToggle}
+      aria-label={aktif ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
+      className="absolute right-4 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-black"
+    >
+      {aktif ? (
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none"
+             stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+          <path d="M3 3l18 18" />
+          <path d="M10.6 10.6a2 2 0 002.8 2.8" />
+          <path d="M9.4 5.3A9.6 9.6 0 0112 5c5 0 9 4.5 9 7 0 .9-.6 2.1-1.6 3.3
+                   M6.3 6.8C4 8.3 3 10.3 3 12c0 2.5 4 7 9 7 1.4 0 2.6-.3 3.7-.8" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none"
+             stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+          <path d="M3 12s3.6-7 9-7 9 7 9 7-3.6 7-9 7-9-7-9-7Z" />
+          <circle cx="12" cy="12" r="2.6" />
+        </svg>
+      )}
+    </button>
+  );
+}
+
 function IkonGembok() {
   return (
     <svg viewBox="0 0 24 24" className={KELAS_IKON} fill="none"
@@ -35,7 +62,7 @@ function IkonGembok() {
   );
 }
 
-type Props = { onMasuk: (punyaProfil: boolean) => void };
+type Props = { onMasuk: (punyaProfil: boolean, pesan: string) => void };
 
 const KEMAMPUAN = [
   { judul: "Cukup cerita, tanpa formulir", isi: "Tulis seperti ngobrol biasa." },
@@ -61,7 +88,11 @@ export default function AuthPage({ onMasuk }: Props) {
   const [mode, setMode] = useState<"masuk" | "daftar">("masuk");
   const [email, setEmail] = useState("");
   const [sandi, setSandi] = useState("");
+  const [ulangSandi, setUlangSandi] = useState("");
+  const [captcha, setCaptcha] = useState("");
+  const [resetCaptcha, setResetCaptcha] = useState(0);
   const [lihatSandi, setLihatSandi] = useState(false);
+  const [lihatUlang, setLihatUlang] = useState(false);
   const [sibuk, setSibuk] = useState(false);
   const [galat, setGalat] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
@@ -93,27 +124,43 @@ export default function AuthPage({ onMasuk }: Props) {
     e.preventDefault();
     setGalat(null);
     setInfo(null);
+    if (daftarMode && sandi !== ulangSandi) {
+      setGalat("Konfirmasi kata sandi tidak cocok.");
+      return;
+    }
+    if (captchaAktif && !captcha) {
+      setGalat("Selesaikan verifikasi CAPTCHA dulu.");
+      return;
+    }
     setSibuk(true);
     try {
       if (daftarMode) {
-        const h = await api.daftar(email, sandi);
+        const h = await api.daftar(email, sandi, captcha);
         if (!h.token) {
           setInfo(h.pesan);
           setMode("masuk");
           return;
         }
         token.simpan(h.token);
-        onMasuk(h.punya_profil);
+        onMasuk(h.punya_profil, "Akun berhasil dibuat!");
       } else {
-        const h = await api.masuk(email, sandi);
+        const h = await api.masuk(email, sandi, captcha);
         token.simpan(h.token);
-        onMasuk(h.punya_profil);
+        onMasuk(h.punya_profil, "Selamat datang kembali!");
       }
     } catch (err) {
       setGalat(err instanceof Error ? err.message : "Terjadi kesalahan.");
+      setResetCaptcha((n) => n + 1);
     } finally {
       setSibuk(false);
     }
+  }
+
+  function gantiMode() {
+    setMode(daftarMode ? "masuk" : "daftar");
+    setGalat(null);
+    setInfo(null);
+    setUlangSandi("");
   }
 
   return (
@@ -150,32 +197,34 @@ export default function AuthPage({ onMasuk }: Props) {
                 onChange={(e) => setSandi(e.target.value)}
                 className={`${KELAS_INPUT} pr-12`}
               />
-              <button
-                type="button" onClick={() => setLihatSandi((v) => !v)}
-                aria-label={lihatSandi ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
-                className="absolute right-4 top-1/2 -translate-y-1/2
-                           text-neutral-400 hover:text-black"
-              >
-                {lihatSandi ? (
-                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none"
-                       stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
-                    <path d="M3 3l18 18" />
-                    <path d="M10.6 10.6a2 2 0 002.8 2.8" />
-                    <path d="M9.4 5.3A9.6 9.6 0 0112 5c5 0 9 4.5 9 7 0 .9-.6 2.1-1.6 3.3
-                             M6.3 6.8C4 8.3 3 10.3 3 12c0 2.5 4 7 9 7 1.4 0 2.6-.3 3.7-.8" />
-                  </svg>
-                ) : (
-                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none"
-                       stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
-                    <path d="M3 12s3.6-7 9-7 9 7 9 7-3.6 7-9 7-9-7-9-7Z" />
-                    <circle cx="12" cy="12" r="2.6" />
-                  </svg>
-                )}
-              </button>
+              <TombolMata aktif={lihatSandi}
+                          onToggle={() => setLihatSandi((v) => !v)} />
             </div>
 
+            {daftarMode && (
+              <div className="relative">
+                <IkonGembok />
+                <input
+                  type={lihatUlang ? "text" : "password"} required minLength={6}
+                  value={ulangSandi} placeholder="Konfirmasi kata sandi"
+                  onChange={(e) => setUlangSandi(e.target.value)}
+                  aria-invalid={Boolean(ulangSandi) && ulangSandi !== sandi}
+                  className={`${KELAS_INPUT} pr-12 ${
+                    ulangSandi && ulangSandi !== sandi
+                      ? "border-neutral-900 bg-white ring-4 ring-black/5"
+                      : ""}`}
+                />
+                <TombolMata aktif={lihatUlang}
+                            onToggle={() => setLihatUlang((v) => !v)} />
+              </div>
+            )}
+
             {daftarMode ? (
-              <p className="px-2 text-xs text-neutral-400">Minimal 6 karakter.</p>
+              <p className="px-2 text-xs text-neutral-400">
+                {ulangSandi && ulangSandi !== sandi
+                  ? "Konfirmasi kata sandi belum cocok."
+                  : "Minimal 6 karakter."}
+              </p>
             ) : (
               <div className="flex justify-end pt-0.5">
                 <button type="button" onClick={lupaSandi}
@@ -195,6 +244,12 @@ export default function AuthPage({ onMasuk }: Props) {
               <p className="rounded-xl border border-neutral-300 px-4 py-2.5 text-xs text-neutral-700">
                 {info}
               </p>
+            )}
+
+            {captchaAktif && (
+              <div className="pt-1">
+                <Captcha onToken={setCaptcha} reset={resetCaptcha} />
+              </div>
             )}
 
             <button
@@ -236,7 +291,7 @@ export default function AuthPage({ onMasuk }: Props) {
           <p className="mt-9 text-center text-sm text-neutral-500">
             {daftarMode ? "Sudah punya akun? " : "Belum punya akun? "}
             <button
-              onClick={() => { setMode(daftarMode ? "masuk" : "daftar"); setGalat(null); setInfo(null); }}
+              onClick={gantiMode}
               className="font-semibold text-black underline underline-offset-4"
             >
               {daftarMode ? "Masuk" : "Daftar sekarang"}

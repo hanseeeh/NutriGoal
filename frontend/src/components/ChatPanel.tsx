@@ -51,22 +51,22 @@ export default function ChatPanel({ pesanAwal, onRingkasan }: Props) {
   }
 
   return (
-    <section className="flex h-full flex-col rounded-xl border border-neutral-200 bg-white">
-      <header className="border-b border-neutral-200 px-4 py-3">
-        <h2 className="text-sm font-bold text-neutral-900">Percakapan</h2>
-        <p className="text-xs text-neutral-500">
-          Lapor makan / olahraga, cek progres, atau minta menu — pakai bahasa sehari-hari.
+    <section className="flex h-full flex-col rounded-3xl border border-neutral-200 bg-white">
+      <header className="border-b border-neutral-100 px-6 py-5">
+        <h2 className="text-lg font-bold tracking-tight text-black">Percakapan</h2>
+        <p className="mt-0.5 text-sm text-neutral-500">
+          Lapor makan atau olahraga, cek progres, minta menu — pakai bahasa sehari-hari.
         </p>
       </header>
 
-      <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+      <div className="flex-1 space-y-3 overflow-y-auto px-6 py-5">
         {pesan.map((p, i) => (
           <div key={i} className={p.peran === "pengguna" ? "flex justify-end" : "flex justify-start"}>
             <div
               className={
-                "max-w-[80%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-sm leading-relaxed " +
+                "max-w-[78%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-relaxed " +
                 (p.peran === "pengguna"
-                  ? "bg-red-700 text-white"
+                  ? "bg-black text-white"
                   : "bg-neutral-100 text-neutral-800")
               }
             >
@@ -92,11 +92,12 @@ export default function ChatPanel({ pesanAwal, onRingkasan }: Props) {
       </div>
 
       {pesan.length <= 3 && (
-        <div className="flex flex-wrap gap-2 px-4 pb-2">
+        <div className="flex flex-wrap gap-2 px-6 pb-3">
           {CONTOH.map((c) => (
             <button key={c} onClick={() => kirim(c)} disabled={memuat}
-              className="rounded-full border border-neutral-300 px-3 py-1 text-xs text-neutral-600
-                         hover:border-red-400 hover:text-red-700 disabled:opacity-50">
+              className="rounded-full border border-neutral-200 px-3.5 py-1.5 text-xs
+                         text-neutral-600 transition hover:border-black hover:text-black
+                         disabled:opacity-50">
               {c}
             </button>
           ))}
@@ -105,19 +106,21 @@ export default function ChatPanel({ pesanAwal, onRingkasan }: Props) {
 
       <form
         onSubmit={(e) => { e.preventDefault(); kirim(teks); }}
-        className="flex gap-2 border-t border-neutral-200 p-3"
+        className="flex gap-2 border-t border-neutral-100 p-4"
       >
         <input
           value={teks}
           onChange={(e) => setTeks(e.target.value)}
           placeholder="Tulis pesan…"
           maxLength={500}
-          className="flex-1 rounded-lg border border-neutral-300 px-3 py-2 text-sm text-neutral-900
-                     outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500"
+          className="flex-1 rounded-full border border-neutral-200 bg-neutral-50 px-5 py-3
+                     text-sm text-black placeholder-neutral-400 outline-none transition
+                     focus:border-neutral-900 focus:bg-white focus:ring-4 focus:ring-black/5"
         />
         <button type="submit" disabled={memuat || !teks.trim()}
-          className="rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white
-                     hover:bg-red-800 disabled:cursor-not-allowed disabled:bg-neutral-300">
+          className="rounded-full bg-black px-6 py-3 text-sm font-semibold text-white
+                     transition hover:bg-neutral-800 active:scale-[0.99]
+                     disabled:cursor-not-allowed disabled:bg-neutral-300">
           Kirim
         </button>
       </form>

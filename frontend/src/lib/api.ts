@@ -33,6 +33,17 @@ export type ProfilMasuk = {
   alergi: string[];
 };
 
+export type Profil = ProfilMasuk & { email: string | null };
+
+export type HariRiwayat = {
+  tanggal: string;
+  total_makan: number;
+  total_olahraga: number;
+  net_kalori: number;
+  target_kalori: number | null;
+  selisih: number | null;
+};
+
 export type CatatanMakan = { nama: string; kalori: number; porsi: number };
 export type CatatanOlahraga = { nama: string; durasi_jam: number; kalori: number };
 export type Pesan = { peran: "pengguna" | "asisten"; teks: string };
@@ -69,13 +80,15 @@ async function minta<T>(jalur: string, init?: RequestInit): Promise<T> {
 export const api = {
   health: () => minta<{ status: string; db: boolean; model: boolean }>("/api/health"),
 
-  daftar: (email: string, sandi: string) =>
+  daftar: (email: string, sandi: string, captcha_token?: string) =>
     minta<{ token: string | null; punya_profil: boolean; pesan: string }>(
-      "/api/auth/daftar", { method: "POST", body: JSON.stringify({ email, sandi }) }),
+      "/api/auth/daftar",
+      { method: "POST", body: JSON.stringify({ email, sandi, captcha_token }) }),
 
-  masuk: (email: string, sandi: string) =>
+  masuk: (email: string, sandi: string, captcha_token?: string) =>
     minta<{ token: string; punya_profil: boolean }>(
-      "/api/auth/masuk", { method: "POST", body: JSON.stringify({ email, sandi }) }),
+      "/api/auth/masuk",
+      { method: "POST", body: JSON.stringify({ email, sandi, captcha_token }) }),
 
   lupaSandi: (email: string) =>
     minta<{ pesan: string }>("/api/auth/lupa-sandi", {
@@ -87,6 +100,10 @@ export const api = {
       email: string | null; nama: string | null; punya_profil: boolean;
       ringkasan: Ringkasan | null; layak: boolean;
     }>("/api/saya"),
+
+  profil: () => minta<Profil>("/api/profil"),
+
+  riwayat: () => minta<{ riwayat: HariRiwayat[] }>("/api/riwayat"),
 
   simpanProfil: (p: ProfilMasuk) =>
     minta<{ layak: boolean; sambutan: string[]; ringkasan: Ringkasan }>(
