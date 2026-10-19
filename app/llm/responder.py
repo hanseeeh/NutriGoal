@@ -70,10 +70,10 @@ def balas_onboarding(nama, target: NutritionTarget, est: EstimasiWaktu) -> Balas
     return _jalankan(P.prompt_onboarding(nama, target, est))
 
 def balas_rekomendasi(rekomendasi: list[Rekomendasi], goal: Goal) -> BalasanLLM:
-    return _jalankan(P.prompt_rekomendasi(rekomendasi, goal))
+    return _jalankan(P.prompt_rekomendasi(rekomendasi, goal), MAKS_TOKEN_PANJANG)
 
 def balas_progress(progress: Progress, goal: Goal) -> BalasanLLM:
     return _jalankan(P.prompt_progress(progress, goal))
 
 def balas_mealplan(mp) -> BalasanLLM:
-    return _jalankan(P.prompt_mealplan(mp))
+    return _jalankan(P.prompt_mealplan(mp), MAKS_TOKEN_PANJANG)

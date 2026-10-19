@@ -100,6 +100,16 @@ class Sesi:
             T.ajakan_mulai(),
         ]
 
+    def sambutan_cepat(self) -> list[str]:
+        if self.perlu_dokter:
+            return [self._pesan_rujuk_dokter()]
+        if not self.target:
+            return [T.butuh_data()]
+        return [self._pesan_onboarding(None), T.ajakan_mulai()]
+
+    def saran_makanan(self) -> str:
+        return self._pesan_rekomendasi()
+
     # Klarifikasi Ambiguitas
     def pesan(self, teks: str) -> str:
         low = teks.lower().strip()
