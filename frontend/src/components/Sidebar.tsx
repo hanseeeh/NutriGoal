@@ -1,5 +1,7 @@
 "use client";
 
+import Logo from "@/components/Logo";
+
 export type Halaman = "percakapan" | "profil";
 
 type Props = {
@@ -51,12 +53,9 @@ export default function Sidebar({ aktif, onPindah, nama, email, onKeluar }: Prop
     <aside className="flex h-full flex-col justify-between border-r border-neutral-200
                       bg-white px-4 py-6 lg:px-5">
       <div>
-        <div className="flex items-center gap-2.5 px-1">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-black
-                           text-sm font-bold text-white">N</span>
-          <span className="hidden text-base font-bold tracking-tight text-black lg:block">
-            NutriGoal
-          </span>
+        <div className="px-1">
+          <span className="lg:hidden"><Logo tulisan={false} /></span>
+          <span className="hidden lg:block"><Logo /></span>
         </div>
 
         <nav className="mt-8 space-y-1.5">
