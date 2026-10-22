@@ -14,7 +14,11 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
   ]),
   {
-    files: ["src/components/AuthPage.tsx"],
+    files: [
+      "src/components/AuthPage.tsx",
+      "src/components/Beranda.tsx",
+      "src/components/Logo.tsx",
+    ],
     rules: { "@next/next/no-img-element": "off" },
   },
 ]);
