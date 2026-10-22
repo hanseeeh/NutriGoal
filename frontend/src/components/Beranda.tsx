@@ -5,9 +5,9 @@ import Angka from "@/components/Angka";
 import DemoLapor from "@/components/DemoLapor";
 import { ILUSTRASI } from "@/components/IlustrasiKemampuan";
 import { IlustrasiTujuan, IlustrasiUkuran } from "@/components/IlustrasiOnboarding";
-import Logo from "@/components/Logo";
 import Muncul from "@/components/Muncul";
 import Footer from "@/components/layout/Footer";
+import Navbar from "@/components/layout/Navbar";
 
 type Props = { onMasuk: () => void; onDaftar: () => void };
 
@@ -177,28 +177,7 @@ export default function Beranda({ onMasuk, onDaftar }: Props) {
           style={{ width: `${maju}%` }} />
       </div>
 
-      <header className="sticky top-0 z-30 border-b border-neutral-200/80 bg-white/80
-                         backdrop-blur-xl">
-        <div className={`mx-auto flex w-full items-center justify-between py-4 ${LEBAR}`}>
-          <Logo />
-
-          <nav className="hidden items-center gap-8 md:flex">
-            {[["Fitur", "#fitur"], ["Cara kerja", "#cara-kerja"],
-              ["Kenapa Kita", "#kenapa"], ["FAQ", "#faq"]].map(([label, tautan]) => (
-              <a key={tautan} href={tautan}
-                className="text-sm text-neutral-600 transition hover:text-black">
-                {label}
-              </a>
-            ))}
-          </nav>
-
-          <button onClick={onDaftar}
-            className="rounded-full bg-black px-5 py-2.5 text-sm font-semibold text-white
-                       transition hover:bg-neutral-800 active:scale-[0.98]">
-            Coba Sekarang!
-          </button>
-        </div>
-      </header>
+      <Navbar onDaftar={onDaftar} />
 
       <div className="latar-titik relative overflow-hidden">
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40
