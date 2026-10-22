@@ -43,6 +43,7 @@ export default function Halaman() {
   const [halaman, setHalaman] = useState<HalamanAktif>("percakapan");
   const [modeAuth, setModeAuth] = useState<"masuk" | "daftar">("masuk");
   const [sibuk, setSibuk] = useState(false);
+  const [memuatData, setMemuatData] = useState(true);
   const [notifikasi, setNotifikasi] = useState<string | null>(null);
 
   const tutupNotifikasi = useCallback(() => setNotifikasi(null), []);
@@ -68,9 +69,7 @@ export default function Halaman() {
       try {
         const s = await api.saya();
         bersihkanHash();
-        if (!s.punya_profil) return "onboarding";
-        await muatData();
-        return "aplikasi";
+        return s.punya_profil ? "aplikasi" : "onboarding";
       } catch {
         token.hapus();
         return "beranda";
@@ -82,6 +81,10 @@ export default function Halaman() {
       const m = modeDariHash();
       if (m) setModeAuth(m);
       setTahap(t);
+      if (t !== "aplikasi") return;
+      muatData()
+        .catch(() => {})
+        .finally(() => { if (aktif) setMemuatData(false); });
     });
 
     return () => { aktif = false; };
@@ -102,12 +105,16 @@ export default function Halaman() {
     setNotifikasi(pesanSukses);
     bersihkanHash();
     if (!punyaProfil) { setTahap("onboarding"); return; }
-    muatData().then(() => setTahap("aplikasi")).catch(() => setTahap("onboarding"));
+    setTahap("aplikasi");
+    muatData()
+      .catch(() => {})
+      .finally(() => setMemuatData(false));
   }
 
   function selesaiOnboarding(sambutan: string[]) {
     setPesan(sambutan.map((t) => ({ peran: "asisten" as const, teks: t })));
     setTahap("aplikasi");
+    setMemuatData(false);
     muatData().catch(() => {});
     api.saran()
       .then((h) => {
@@ -131,6 +138,7 @@ export default function Halaman() {
     token.hapus();
     setPesan([]); setRingkasan(null); setMakan([]); setOlahraga([]); setNama(null);
     setEmail(null); setRiwayat([]); setHalaman("percakapan");
+    setMemuatData(true);
     setTahap("beranda");
     setNotifikasi(null);
   }
@@ -193,6 +201,7 @@ export default function Halaman() {
             {halaman === "percakapan" ? (
               <ChatPanel
                 pesanAwal={pesan}
+                memuatAwal={memuatData}
                 onRingkasan={(r) => {
                   setRingkasan(r);
                   api.dashboard()

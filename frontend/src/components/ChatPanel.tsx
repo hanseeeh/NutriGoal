@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import KerangkaChat, { KerangkaBalasan } from "@/components/KerangkaChat";
 import { api, type Pesan, type Ringkasan } from "@/lib/api";
 
 type Props = {
   pesanAwal: Pesan[];
   onRingkasan: (r: Ringkasan) => void;
+  memuatAwal?: boolean;
 };
 
 const CONTOH = [
@@ -15,7 +17,7 @@ const CONTOH = [
   "enaknya makan apa ya?",
 ];
 
-export default function ChatPanel({ pesanAwal, onRingkasan }: Props) {
+export default function ChatPanel({ pesanAwal, onRingkasan, memuatAwal = false }: Props) {
   const [pesan, setPesan] = useState<Pesan[]>(pesanAwal);
   const [teks, setTeks] = useState("");
   const [memuat, setMemuat] = useState(false);
@@ -60,6 +62,8 @@ export default function ChatPanel({ pesanAwal, onRingkasan }: Props) {
       </header>
 
       <div className="flex-1 space-y-3 overflow-y-auto px-6 py-5">
+        {memuatAwal && pesan.length === 0 && <KerangkaChat />}
+
         {pesan.map((p, i) => (
           <div key={i} className={p.peran === "pengguna" ? "flex justify-end" : "flex justify-start"}>
             <div
@@ -76,16 +80,11 @@ export default function ChatPanel({ pesanAwal, onRingkasan }: Props) {
         ))}
 
         {memuat && (
-          <div className="flex justify-start">
-            <div className="rounded-2xl bg-neutral-100 px-4 py-3">
-              <span className="flex gap-1">
-                {[0, 150, 300].map((d) => (
-                  <span key={d}
-                    className="h-2 w-2 animate-bounce rounded-full bg-neutral-400"
-                    style={{ animationDelay: `${d}ms` }} />
-                ))}
-              </span>
-            </div>
+          <div className="space-y-2">
+            <KerangkaBalasan />
+            <p className="pl-1 text-xs text-neutral-400" role="status">
+              NutriGoal sedang menyiapkan jawaban…
+            </p>
           </div>
         )}
         <div ref={bawah} />

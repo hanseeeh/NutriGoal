@@ -56,14 +56,21 @@ export class ApiError extends Error {
 
 async function minta<T>(jalur: string, init?: RequestInit): Promise<T> {
   const t = token.ambil();
-  const res = await fetch(`${BASE}${jalur}`, {
-    ...init,
-    headers: {
-      "Content-Type": "application/json",
-      ...(t ? { Authorization: `Bearer ${t}` } : {}),
-      ...(init?.headers ?? {}),
-    },
-  });
+  let res: Response;
+  try {
+    res = await fetch(`${BASE}${jalur}`, {
+      ...init,
+      headers: {
+        "Content-Type": "application/json",
+        ...(t ? { Authorization: `Bearer ${t}` } : {}),
+        ...(init?.headers ?? {}),
+      },
+    });
+  } catch {
+    throw new ApiError(
+      "Tidak bisa menghubungi server NutriGoal. Pastikan server backend " +
+      "sedang berjalan, lalu coba lagi.", 0);
+  }
   if (!res.ok) {
     let pesan = `${res.status} ${res.statusText}`;
     try {
