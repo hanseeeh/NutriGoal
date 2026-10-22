@@ -1,8 +1,9 @@
-type Props = { ukuran?: "kecil" | "sedang"; tulisan?: boolean };
+type Props = { ukuran?: "kecil" | "sedang" | "besar"; tulisan?: boolean };
 
 const UKURAN = {
   kecil: { gambar: "h-7 w-7", teks: "text-sm" },
   sedang: { gambar: "h-9 w-9", teks: "text-base" },
+  besar: { gambar: "h-14 w-14", teks: "text-xl" },
 };
 
 export default function Logo({ ukuran = "sedang", tulisan = true }: Props) {
