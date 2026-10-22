@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import AuthPage from "@/components/AuthPage";
+import Beranda from "@/components/Beranda";
 import ChatPanel from "@/components/ChatPanel";
 import Notifikasi from "@/components/Notifikasi";
 import OnboardingForm from "@/components/OnboardingForm";
@@ -13,7 +14,22 @@ import {
   type Pesan, type Ringkasan,
 } from "@/lib/api";
 
-type Tahap = "memuat" | "auth" | "onboarding" | "aplikasi";
+type Tahap = "memuat" | "beranda" | "auth" | "onboarding" | "aplikasi";
+type ModeAuth = "masuk" | "daftar";
+
+function modeDariHash(): ModeAuth | null {
+  if (typeof window === "undefined") return null;
+  const h = window.location.hash;
+  if (h === "#masuk") return "masuk";
+  if (h === "#daftar") return "daftar";
+  return null;
+}
+
+function bersihkanHash() {
+  if (modeDariHash()) {
+    window.history.replaceState(null, "", window.location.pathname);
+  }
+}
 
 export default function Halaman() {
   const [tahap, setTahap] = useState<Tahap>("memuat");
@@ -25,6 +41,7 @@ export default function Halaman() {
   const [email, setEmail] = useState<string | null>(null);
   const [riwayat, setRiwayat] = useState<HariRiwayat[]>([]);
   const [halaman, setHalaman] = useState<HalamanAktif>("percakapan");
+  const [modeAuth, setModeAuth] = useState<"masuk" | "daftar">("masuk");
   const [sibuk, setSibuk] = useState(false);
   const [notifikasi, setNotifikasi] = useState<string | null>(null);
 
@@ -47,27 +64,43 @@ export default function Halaman() {
     let aktif = true;
 
     async function pulihkanSesi(): Promise<Tahap> {
-      if (!token.ambil()) return "auth";
+      if (!token.ambil()) return modeDariHash() ? "auth" : "beranda";
       try {
         const s = await api.saya();
+        bersihkanHash();
         if (!s.punya_profil) return "onboarding";
         await muatData();
         return "aplikasi";
       } catch {
         token.hapus();
-        return "auth";
+        return "beranda";
       }
     }
 
     pulihkanSesi().then((t) => {
-      if (aktif) setTahap(t);
+      if (!aktif) return;
+      const m = modeDariHash();
+      if (m) setModeAuth(m);
+      setTahap(t);
     });
 
     return () => { aktif = false; };
   }, [muatData]);
 
+  useEffect(() => {
+    function ikutiRiwayat() {
+      if (token.ambil()) return;
+      const m = modeDariHash();
+      setModeAuth(m ?? "masuk");
+      setTahap(m ? "auth" : "beranda");
+    }
+    window.addEventListener("popstate", ikutiRiwayat);
+    return () => window.removeEventListener("popstate", ikutiRiwayat);
+  }, []);
+
   function sesudahMasuk(punyaProfil: boolean, pesanSukses: string) {
     setNotifikasi(pesanSukses);
+    bersihkanHash();
     if (!punyaProfil) { setTahap("onboarding"); return; }
     muatData().then(() => setTahap("aplikasi")).catch(() => setTahap("onboarding"));
   }
@@ -98,8 +131,19 @@ export default function Halaman() {
     token.hapus();
     setPesan([]); setRingkasan(null); setMakan([]); setOlahraga([]); setNama(null);
     setEmail(null); setRiwayat([]); setHalaman("percakapan");
-    setTahap("auth");
+    setTahap("beranda");
     setNotifikasi(null);
+  }
+
+  function bukaAuth(mode: ModeAuth) {
+    setModeAuth(mode);
+    setTahap("auth");
+    window.history.pushState(null, "", `#${mode}`);
+  }
+
+  function kembaliKeBeranda() {
+    bersihkanHash();
+    setTahap("beranda");
   }
 
   const notif = notifikasi && (
@@ -109,8 +153,23 @@ export default function Halaman() {
   if (tahap === "memuat") {
     return <p className="py-32 text-center text-sm text-neutral-500">Memuat…</p>;
   }
+  if (tahap === "beranda") {
+    return (
+      <Beranda onMasuk={() => bukaAuth("masuk")} onDaftar={() => bukaAuth("daftar")} />
+    );
+  }
   if (tahap === "auth") {
-    return <><AuthPage onMasuk={sesudahMasuk} />{notif}</>;
+    return (
+      <>
+        <AuthPage onMasuk={sesudahMasuk} modeAwal={modeAuth}
+          onKembali={kembaliKeBeranda}
+          onGantiMode={(m) => {
+            setModeAuth(m);
+            window.history.replaceState(null, "", `#${m}`);
+          }} />
+        {notif}
+      </>
+    );
   }
   if (tahap === "onboarding") {
     return (
