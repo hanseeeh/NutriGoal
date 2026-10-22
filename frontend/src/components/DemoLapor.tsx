@@ -16,7 +16,7 @@ const CONTOH = [
   {
     teks: "tadi jogging 30 menit",
     label: "Jogging",
-    rinci: "30 menit · −203 kkal",
+    rinci: "30 menit · -203 kkal",
     tanda: "olahraga",
   },
   {
@@ -62,7 +62,7 @@ export default function DemoLapor() {
           <span className="h-2.5 w-2.5 rounded-full bg-neutral-200" />
           <span className="h-2.5 w-2.5 rounded-full bg-neutral-200" />
           <span className="h-2.5 w-2.5 rounded-full bg-neutral-200" />
-          <span className="ml-2 text-xs font-medium text-neutral-400">Percakapan</span>
+          <span className="ml-2 text-xs font-medium text-neutral-400">NutriGoal</span>
         </div>
 
         <div className="flex min-h-[244px] flex-col justify-end gap-3 px-5 py-5">
@@ -104,14 +104,6 @@ export default function DemoLapor() {
             </svg>
           </span>
         </div>
-      </div>
-
-      <div className="mengambang absolute -right-5 -top-5 rounded-2xl border
-                      border-neutral-200 bg-white px-4 py-3 shadow-xl shadow-black/5">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-400">
-          Sisa hari ini
-        </p>
-        <p className="text-lg font-bold text-black">1.049 kkal</p>
       </div>
     </div>
   );

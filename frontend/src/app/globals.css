@@ -31,11 +31,6 @@ body {
   100% { opacity: 1; }
 }
 
-@keyframes mengambang {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
 .muncul {
   opacity: 0;
   transform: translateY(26px);
@@ -49,7 +44,6 @@ body {
 }
 
 .kursor-ketik { animation: kedip-kursor 1s steps(1) infinite; }
-.mengambang { animation: mengambang 6s ease-in-out infinite; }
 
 .latar-titik {
   background-image: radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.08) 1px, transparent 0);
@@ -58,5 +52,5 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .muncul { opacity: 1; transform: none; transition: none; }
-  .kursor-ketik, .mengambang { animation: none; }
+  .kursor-ketik { animation: none; }
 }

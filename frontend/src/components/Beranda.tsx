@@ -39,7 +39,7 @@ const FITUR = [
       "Kalori yang terbakar dihitung memakai nilai MET dari Compendium of " +
       "Physical Activities, dikalikan berat badan dan lama latihanmu — bukan " +
       "angka kira-kira.",
-    poin: ["Ratusan jenis aktivitas", "Rumus MET × berat × jam",
+    poin: ["Ratusan jenis aktivitas", "Rumus MET * berat * jam",
            "Langsung mengurangi kalori bersih harian"],
   },
   {
@@ -187,43 +187,33 @@ export default function Beranda({ onMasuk, onDaftar }: Props) {
                           lg:gap-20 lg:py-24">
             <Muncul anak={
               <div>
-                <span className="inline-flex items-center gap-2 rounded-full border
-                                 border-neutral-300 bg-white/80 px-3.5 py-1.5 text-xs
-                                 font-semibold uppercase tracking-[0.14em] text-neutral-500">
-                  <span className="h-1.5 w-1.5 rounded-full bg-black" />
-                  AI Meal Planner &amp; Diet Coach
-                </span>
-                <h1 className="mt-6 text-[2.9rem] font-bold leading-[1.04] tracking-tight
-                               text-black sm:text-6xl xl:text-7xl">
-                  Catat makanmu<br />
-                  <span className="bg-gradient-to-r from-black via-neutral-700
-                                   to-neutral-400 bg-clip-text text-transparent">
-                    dengan ngobrol saja.
-                  </span>
+                <h1 className="text-[1.95rem] font-bold leading-[1.06] tracking-tight
+                               text-black sm:text-[2.7rem] lg:text-[2.5rem]
+                               xl:text-[3.3rem]">
+                  Catat makanmu<br />dengan ngobrol saja.
                 </h1>
                 <p className="mt-7 max-w-xl text-lg leading-relaxed text-neutral-600">
                   NutriGoal menghitung kalori, menyusun menu seimbang, dan memantau
-                  target beratmu — semuanya dari kalimat biasa yang kamu tulis
+                  target beratmu. Semuanya dari kalimat biasa yang kamu tulis
                   sehari-hari.
                 </p>
                 <div className="mt-9 flex flex-wrap gap-3">
                   <button onClick={onDaftar}
-                    className="group flex items-center gap-2 rounded-full bg-black px-8
-                               py-4 text-sm font-semibold text-white shadow-lg
-                               shadow-black/15 transition hover:bg-neutral-800
-                               hover:shadow-xl active:scale-[0.99]">
+                    className="flex items-center gap-2 rounded-full border border-black
+                               bg-black px-8 py-4 text-sm font-semibold text-white
+                               transition-colors duration-300 hover:bg-white
+                               hover:text-black">
                     Daftar Sekarang
-                    <svg viewBox="0 0 24 24" aria-hidden
-                         className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                    <svg viewBox="0 0 24 24" aria-hidden className="h-4 w-4"
                          fill="none" stroke="currentColor" strokeWidth="2.2"
                          strokeLinecap="round" strokeLinejoin="round">
                       <path d="M5 12h13M12 5l7 7-7 7" />
                     </svg>
                   </button>
                   <button onClick={onMasuk}
-                    className="rounded-full border border-neutral-300 bg-white/70 px-8 py-4
-                               text-sm font-semibold text-neutral-700 transition
-                               hover:border-black hover:text-black">
+                    className="rounded-full border border-black bg-white px-8 py-4 text-sm
+                               font-semibold text-black transition-colors duration-300
+                               hover:bg-black hover:text-white">
                     Sudah punya akun
                   </button>
                 </div>

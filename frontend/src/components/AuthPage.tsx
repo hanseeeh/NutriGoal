@@ -8,6 +8,7 @@ import Logo from "@/components/Logo";
 import { api, token } from "@/lib/api";
 
 const JEDA_SLIDE = 6000;
+const DURASI_TUKAR = 200;
 
 const KELAS_INPUT =
   "w-full rounded-full border border-neutral-200 bg-neutral-50 py-3.5 pl-12 pr-5 " +
@@ -99,6 +100,7 @@ export default function AuthPage({
   const [ulangSandi, setUlangSandi] = useState("");
   const [captcha, setCaptcha] = useState("");
   const [resetCaptcha, setResetCaptcha] = useState(0);
+  const [bertukar, setBertukar] = useState(false);
   const [lihatSandi, setLihatSandi] = useState(false);
   const [lihatUlang, setLihatUlang] = useState(false);
   const [sibuk, setSibuk] = useState(false);
@@ -165,12 +167,17 @@ export default function AuthPage({
   }
 
   function gantiMode() {
+    if (bertukar) return;
     const baru = daftarMode ? "masuk" : "daftar";
-    setMode(baru);
-    onGantiMode(baru);
-    setGalat(null);
-    setInfo(null);
-    setUlangSandi("");
+    setBertukar(true);
+    window.setTimeout(() => {
+      setMode(baru);
+      onGantiMode(baru);
+      setGalat(null);
+      setInfo(null);
+      setUlangSandi("");
+      setBertukar(false);
+    }, DURASI_TUKAR);
   }
 
   return (
@@ -195,6 +202,8 @@ export default function AuthPage({
               NutriGoal
             </span>
           </div>
+          <div className={`transition-all duration-200 ease-out ${
+            bertukar ? "translate-y-1 opacity-0" : "translate-y-0 opacity-100"}`}>
           <h1 className="mt-5 text-center text-[2.6rem] font-bold leading-[1.1] tracking-tight text-black">
             {daftarMode ? "Buat Akun" : "Selamat Datang!"}
           </h1>
@@ -322,6 +331,7 @@ export default function AuthPage({
               {daftarMode ? "Masuk" : "Daftar sekarang"}
             </button>
           </p>
+          </div>
         </div>
       </div>
 
