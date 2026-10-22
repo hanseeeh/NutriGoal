@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ILUSTRASI } from "@/components/IlustrasiKemampuan";
 import { SOSIAL } from "@/components/IkonSosial";
 import Captcha, { captchaAktif } from "@/components/Captcha";
+import Logo from "@/components/Logo";
 import { api, token } from "@/lib/api";
 
 const JEDA_SLIDE = 6000;
@@ -62,7 +63,12 @@ function IkonGembok() {
   );
 }
 
-type Props = { onMasuk: (punyaProfil: boolean, pesan: string) => void };
+type Props = {
+  onMasuk: (punyaProfil: boolean, pesan: string) => void;
+  modeAwal?: "masuk" | "daftar";
+  onKembali: () => void;
+  onGantiMode: (mode: "masuk" | "daftar") => void;
+};
 
 const KEMAMPUAN = [
   { judul: "Cukup cerita, tanpa formulir", isi: "Tulis seperti ngobrol biasa." },
@@ -84,8 +90,10 @@ function GambarSlide({ indeks, Cadangan }: { indeks: number; Cadangan: () => Rea
   );
 }
 
-export default function AuthPage({ onMasuk }: Props) {
-  const [mode, setMode] = useState<"masuk" | "daftar">("masuk");
+export default function AuthPage({
+  onMasuk, modeAwal = "masuk", onKembali, onGantiMode,
+}: Props) {
+  const [mode, setMode] = useState<"masuk" | "daftar">(modeAwal);
   const [email, setEmail] = useState("");
   const [sandi, setSandi] = useState("");
   const [ulangSandi, setUlangSandi] = useState("");
@@ -157,7 +165,9 @@ export default function AuthPage({ onMasuk }: Props) {
   }
 
   function gantiMode() {
-    setMode(daftarMode ? "masuk" : "daftar");
+    const baru = daftarMode ? "masuk" : "daftar";
+    setMode(baru);
+    onGantiMode(baru);
     setGalat(null);
     setInfo(null);
     setUlangSandi("");
@@ -165,12 +175,27 @@ export default function AuthPage({ onMasuk }: Props) {
 
   return (
     <div className="grid min-h-screen grid-cols-1 bg-white lg:grid-cols-2">
-            <div className="flex items-center justify-center px-6 py-14 lg:order-2">
+            <div className="relative flex items-center justify-center px-6 py-20 lg:order-2">
+        <button onClick={onKembali}
+          className="absolute left-6 top-7 flex items-center gap-1.5 text-sm
+                     text-neutral-500 transition hover:text-black lg:left-10 lg:top-9">
+          <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden fill="none"
+               stroke="currentColor" strokeWidth="2" strokeLinecap="round"
+               strokeLinejoin="round">
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
+          Kembali ke beranda
+        </button>
+
         <div className="w-full max-w-[380px]">
-          <p className="text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-neutral-400">
-            NutriGoal
-          </p>
-          <h1 className="mt-4 text-center text-[2.6rem] font-bold leading-[1.1] tracking-tight text-black">
+          <div className="flex flex-col items-center gap-2.5">
+            <Logo ukuran="besar" tulisan={false} />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.22em]
+                             text-neutral-400">
+              NutriGoal
+            </span>
+          </div>
+          <h1 className="mt-5 text-center text-[2.6rem] font-bold leading-[1.1] tracking-tight text-black">
             {daftarMode ? "Buat Akun" : "Selamat Datang!"}
           </h1>
           <p className="mx-auto mt-3.5 max-w-[20rem] text-center text-sm leading-relaxed text-neutral-500">
@@ -301,7 +326,8 @@ export default function AuthPage({ onMasuk }: Props) {
       </div>
 
             <div className="hidden lg:order-1 lg:block">
-                <div className="flex h-full flex-col rounded-r-[3.5rem] bg-neutral-100 px-12 pb-14 pt-12">
+              <div className="h-full p-5 xl:p-7">
+                <div className="flex h-full flex-col rounded-[2.5rem] bg-neutral-100 px-10 pb-12 pt-10">
                     <div className="relative min-h-0 flex-1">
             {ILUSTRASI.map((Gambar, i) => (
               <div key={i}
@@ -335,6 +361,7 @@ export default function AuthPage({ onMasuk }: Props) {
               </button>
             ))}
           </div>
+        </div>
         </div>
       </div>
     </div>
