@@ -36,19 +36,21 @@ export default function Navbar({ onDaftar }: Props) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 px-4 pb-3 pt-4 sm:px-6 sm:pb-4 sm:pt-5">
+    <header className="sticky top-0 z-50 md:px-6 md:pb-4 md:pt-5">
       <div
-        className={`${HALUS} mx-auto flex w-full items-center justify-between border py-3 ${
+        className={`${HALUS} mx-auto flex w-full max-w-none items-center justify-between
+                    border-0 border-b border-neutral-200 bg-white px-4 py-3 shadow-none
+                    md:border ${
           menyusut
-            ? "max-w-[920px] rounded-full border-neutral-200 bg-white/75 px-6 shadow-xl shadow-black/[0.07] backdrop-blur-xl"
-            : "max-w-[1240px] rounded-2xl border-transparent bg-transparent px-2 shadow-none backdrop-blur-0"
+            ? "md:max-w-[920px] md:rounded-full md:border-neutral-200 md:bg-white/75 md:px-6 md:shadow-xl md:shadow-black/[0.07] md:backdrop-blur-xl"
+            : "md:max-w-[1240px] md:rounded-2xl md:border-transparent md:bg-transparent md:px-2 md:shadow-none md:backdrop-blur-0"
         }`}
       >
         <a href="#" className="flex shrink-0 items-center gap-2.5">
           <Logo tulisan={false} />
           <span
-            className={`${HALUS} overflow-hidden whitespace-nowrap text-base font-bold tracking-tight text-black ${
-              menyusut ? "max-w-0 opacity-0" : "max-w-[140px] opacity-100"
+            className={`${HALUS} max-w-[140px] overflow-hidden whitespace-nowrap text-base font-bold tracking-tight text-black opacity-100 ${
+              menyusut ? "md:max-w-0 md:opacity-0" : "md:max-w-[140px] md:opacity-100"
             }`}
           >
             NutriGoal
@@ -86,9 +88,9 @@ export default function Navbar({ onDaftar }: Props) {
         </button>
       </div>
 
-      <div className={`mx-auto max-w-[1240px] overflow-hidden transition-all duration-500
+      <div className={`overflow-hidden px-4 transition-all duration-500
                        ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
-        buka ? "mt-2 max-h-80 opacity-100" : "mt-0 max-h-0 opacity-0"}`}>
+        buka ? "mt-2 max-h-96 opacity-100" : "mt-0 max-h-0 opacity-0"}`}>
         <nav className="flex flex-col gap-1 rounded-2xl border border-neutral-200
                         bg-white p-3 shadow-xl shadow-black/5">
           {TAUTAN.map(({ label, href }) => (
