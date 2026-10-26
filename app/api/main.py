@@ -14,7 +14,7 @@ Jalankan: uvicorn app.api.main:app --reload --port 8000
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
-from datetime import date
+from datetime import date, timedelta
 
 from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -32,6 +32,9 @@ from app.rule_engine.exercise import OlahragaMatcher
 _matcher: FoodMatcher | None = None
 _matcher_olahraga: OlahragaMatcher | None = None
 _cache: dict[str, Sesi] = {}
+_tanggal_sesi: dict[str, date] = {}
+
+BATAS_SUSUL_HARI = 60
 
 
 @asynccontextmanager
@@ -43,6 +46,7 @@ async def lifespan(app: FastAPI):
     _panaskan_llm()
     yield
     _cache.clear()
+    _tanggal_sesi.clear()
 
 
 def _panaskan_llm() -> None:
@@ -58,7 +62,7 @@ def _panaskan_llm() -> None:
 app = FastAPI(title="NutriGoal API", version="1.1", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origin_regex=r"http://(localhost|127\.0\.0\.1):\d+",
     allow_methods=["*"], allow_headers=["*"],
 )
 
@@ -123,9 +127,45 @@ def _profil_dari_row(row: dict) -> ProfilPengguna:
     )
 
 
-def _sesi(row: dict) -> Sesi:
-    """Ambil sesi dari cache; bila kosong, bangun ulang dari Supabase."""
+def _tutup_hari_tertinggal(row: dict) -> None:
+    """Simpan ringkasan hari-hari lampau yang punya catatan tapi belum pernah
+    ditutup. Dipanggil saat pengguna kembali aktif di hari yang baru, sehingga
+    pergantian hari terjadi sendiri tanpa menekan tombol apa pun."""
     pengguna_id = row["id"]
+    hari_ini = date.today()
+    sejak = hari_ini - timedelta(days=BATAS_SUSUL_HARI)
+    target = float(row["target_kalori"]) if row.get("target_kalori") else None
+
+    try:
+        bercatatan = repo.tanggal_bercatatan(pengguna_id, sejak)
+        sudah = repo.tanggal_riwayat(pengguna_id, sejak)
+    except SupabaseError:
+        return
+
+    for teks in bercatatan:
+        if teks >= str(hari_ini) or teks in sudah:
+            continue
+        hari = date.fromisoformat(teks)
+        makan, olahraga = repo.catatan_hari(pengguna_id, hari)
+        repo.simpan_riwayat(
+            pengguna_id, hari,
+            round(sum(float(m["kalori"]) for m in makan), 1),
+            round(sum(float(o["kalori"]) for o in olahraga), 1),
+            target)
+
+
+def _sesi(row: dict) -> Sesi:
+    """Ambil sesi dari cache; bila kosong, bangun ulang dari Supabase.
+    Cache ikut dibuang begitu tanggal berganti, supaya hitungan harian
+    mulai dari nol tanpa perlu restart server."""
+    pengguna_id = row["id"]
+    hari_ini = date.today()
+
+    if _tanggal_sesi.get(pengguna_id) != hari_ini:
+        _cache.pop(pengguna_id, None)
+        _tanggal_sesi[pengguna_id] = hari_ini
+        _tutup_hari_tertinggal(row)
+
     if pengguna_id in _cache:
         return _cache[pengguna_id]
 
@@ -275,6 +315,7 @@ def simpan_profil(p: ProfilMasuk, row: dict = Depends(pengguna_saat_ini)) -> dic
         raise HTTPException(503, str(e))
 
     _cache[row["id"]] = s
+    _tanggal_sesi[row["id"]] = date.today()
     sambutan = [] if perbarui else s.sambutan_cepat()
     for teks in sambutan:
         repo.simpan_percakapan(row["id"], "asisten", teks)
@@ -335,12 +376,40 @@ def dashboard(row: dict = Depends(pengguna_saat_ini)) -> dict:
 
 @app.get("/api/percakapan")
 def percakapan(batas: int = 50, row: dict = Depends(pengguna_saat_ini)) -> dict:
-    return {"pesan": repo.ambil_percakapan(row["id"], batas)}
+    """Hanya percakapan hari ini — ruang chat ikut bersih saat hari berganti."""
+    _sesi(row)
+    return {"pesan": repo.ambil_percakapan(row["id"], batas, date.today())}
 
 
 @app.get("/api/riwayat")
 def riwayat(batas: int = 30, row: dict = Depends(pengguna_saat_ini)) -> dict:
     return {"riwayat": repo.ambil_riwayat(row["id"], batas)}
+
+
+@app.get("/api/riwayat/{tanggal}")
+def riwayat_satu_hari(tanggal: str, row: dict = Depends(pengguna_saat_ini)) -> dict:
+    """Rincian satu hari untuk tampilan kalender."""
+    try:
+        hari = date.fromisoformat(tanggal)
+    except ValueError:
+        raise HTTPException(400, "Format tanggal harus YYYY-MM-DD.")
+
+    makan, olahraga = repo.catatan_hari(row["id"], hari)
+    tersimpan = repo.ambil_riwayat_tanggal(row["id"], hari)
+    total_makan = round(sum(float(m["kalori"]) for m in makan), 1)
+    total_olahraga = round(sum(float(o["kalori"]) for o in olahraga), 1)
+    target = tersimpan.get("target_kalori") if tersimpan else row.get("target_kalori")
+
+    return {
+        "tanggal": tanggal,
+        "catatan_makan": makan,
+        "catatan_olahraga": olahraga,
+        "total_makan": total_makan,
+        "total_olahraga": total_olahraga,
+        "net_kalori": round(total_makan - total_olahraga, 1),
+        "target_kalori": float(target) if target else None,
+        "ditutup": tersimpan is not None,
+    }
 
 
 @app.post("/api/tutup-hari")

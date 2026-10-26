@@ -6,7 +6,7 @@ backend tetap bisa dites dengan mengganti lapisan ini.
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime, time
 from typing import Any
 
 from app.db.supabase_client import get_supabase
@@ -89,10 +89,17 @@ def simpan_percakapan(pengguna_id: str, peran: str, teks: str) -> None:
     }).execute()
 
 
-def ambil_percakapan(pengguna_id: str, batas: int = 50) -> list[dict]:
-    hasil = (get_supabase().table("percakapan").select("peran, teks, waktu")
-             .eq("pengguna_id", pengguna_id).order("waktu").limit(batas).execute())
-    return hasil.data
+def ambil_percakapan(pengguna_id: str, batas: int = 50,
+                     sejak: date | None = None) -> list[dict]:
+    """Percakapan pengguna. Bila `sejak` diisi, hanya pesan sejak tengah malam
+    tanggal itu menurut waktu lokal server — supaya ruang chat ikut berganti
+    saat hari berganti dan tidak menampilkan sisa percakapan kemarin."""
+    kueri = (get_supabase().table("percakapan").select("peran, teks, waktu")
+             .eq("pengguna_id", pengguna_id))
+    if sejak:
+        awal = datetime.combine(sejak, time.min).astimezone().isoformat()
+        kueri = kueri.gte("waktu", awal)
+    return kueri.order("waktu").limit(batas).execute().data
 
 
 def simpan_riwayat(pengguna_id: str, tanggal: date, total_makan: float,
@@ -111,3 +118,30 @@ def ambil_riwayat(pengguna_id: str, batas: int = 30) -> list[dict]:
              .eq("pengguna_id", pengguna_id)
              .order("tanggal", desc=True).limit(batas).execute())
     return list(reversed(hasil.data))
+
+
+def ambil_riwayat_tanggal(pengguna_id: str, tanggal: date) -> dict | None:
+    hasil = (get_supabase().table("riwayat_harian").select("*")
+             .eq("pengguna_id", pengguna_id).eq("tanggal", str(tanggal))
+             .limit(1).execute())
+    return hasil.data[0] if hasil.data else None
+
+
+def tanggal_bercatatan(pengguna_id: str, sejak: date) -> list[str]:
+    """Tanggal yang punya catatan makan atau olahraga, sejak tanggal tertentu.
+    Dipakai mencari hari lampau yang belum sempat ditutup."""
+    sb = get_supabase()
+    kumpulan: set[str] = set()
+    for tabel in ("catatan_makan", "catatan_olahraga"):
+        baris = (sb.table(tabel).select("tanggal")
+                 .eq("pengguna_id", pengguna_id)
+                 .gte("tanggal", str(sejak)).execute().data)
+        kumpulan.update(b["tanggal"] for b in baris if b.get("tanggal"))
+    return sorted(kumpulan)
+
+
+def tanggal_riwayat(pengguna_id: str, sejak: date) -> set[str]:
+    baris = (get_supabase().table("riwayat_harian").select("tanggal")
+             .eq("pengguna_id", pengguna_id)
+             .gte("tanggal", str(sejak)).execute().data)
+    return {b["tanggal"] for b in baris if b.get("tanggal")}
