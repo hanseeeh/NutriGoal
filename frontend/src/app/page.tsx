@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import AuthPage from "@/components/AuthPage";
 import Beranda from "@/components/Beranda";
 import ChatPanel from "@/components/ChatPanel";
@@ -8,11 +8,12 @@ import Notifikasi from "@/components/Notifikasi";
 import OnboardingForm from "@/components/OnboardingForm";
 import ProfilPanel from "@/components/ProfilPanel";
 import RingkasanPanel from "@/components/RingkasanPanel";
+import RingkasanRingkas from "@/components/RingkasanRingkas";
 import RiwayatPanel from "@/components/RiwayatPanel";
 import Sidebar, { type Halaman as HalamanAktif } from "@/components/Sidebar";
 import {
-  api, token, type CatatanMakan, type CatatanOlahraga, type HariRiwayat,
-  type Pesan, type Ringkasan,
+  api, daftarkanSesiHabis, token, type CatatanMakan, type CatatanOlahraga,
+  type HariPercakapan, type HariRiwayat, type Pesan, type Ringkasan,
 } from "@/lib/api";
 
 type Tahap = "memuat" | "beranda" | "auth" | "onboarding" | "aplikasi";
@@ -24,6 +25,13 @@ function modeDariHash(): ModeAuth | null {
   if (h === "#masuk") return "masuk";
   if (h === "#daftar") return "daftar";
   return null;
+}
+
+function tanggalLokal() {
+  const t = new Date();
+  const b = String(t.getMonth() + 1).padStart(2, "0");
+  const h = String(t.getDate()).padStart(2, "0");
+  return `${t.getFullYear()}-${b}-${h}`;
 }
 
 function bersihkanHash() {
@@ -41,6 +49,9 @@ export default function Halaman() {
   const [nama, setNama] = useState<string | null>(null);
   const [email, setEmail] = useState<string | null>(null);
   const [riwayat, setRiwayat] = useState<HariRiwayat[]>([]);
+  const [hariChat, setHariChat] = useState<HariPercakapan[]>([]);
+  const [tanggalChat, setTanggalChat] = useState<string | null>(null);
+  const [hariIni, setHariIni] = useState("");
   const [halaman, setHalaman] = useState<HalamanAktif>("percakapan");
   const [modeAuth, setModeAuth] = useState<"masuk" | "daftar">("masuk");
   const [sibuk, setSibuk] = useState(false);
@@ -58,8 +69,44 @@ export default function Halaman() {
     setOlahraga(d.catatan_olahraga);
     setNama(d.profil.nama);
     setPesan(p.pesan);
+    setHariIni(p.tanggal ?? tanggalLokal());
+    setTanggalChat(null);
     setRiwayat(r.riwayat);
     setEmail(s.email);
+
+    api.percakapanRiwayat()
+      .then((rc) => setHariChat(rc.hari))
+      .catch(() => {});
+  }, []);
+
+  const daftarHariChat = useMemo(() => {
+    if (!hariIni) return hariChat;
+    const pesanHariIni = tanggalChat ? null : pesan;
+    const cuplikan = pesanHariIni?.find((p) => p.peran === "pengguna")?.teks ?? "";
+
+    if (!hariChat.some((h) => h.tanggal === hariIni)) {
+      return [
+        { tanggal: hariIni, jumlah: pesanHariIni?.length ?? 0, cuplikan },
+        ...hariChat,
+      ];
+    }
+    if (!pesanHariIni) return hariChat;
+    return hariChat.map((h) => h.tanggal === hariIni
+      ? { ...h, jumlah: pesanHariIni.length, cuplikan: cuplikan || h.cuplikan }
+      : h);
+  }, [hariChat, hariIni, pesan, tanggalChat]);
+
+  const bukaHariChat = useCallback((tanggal: string | null) => {
+    setHalaman("percakapan");
+    if (!tanggal) {
+      api.percakapan()
+        .then((p) => { setPesan(p.pesan); setTanggalChat(null); })
+        .catch(() => {});
+      return;
+    }
+    api.percakapan(tanggal)
+      .then((p) => { setPesan(p.pesan); setTanggalChat(tanggal); })
+      .catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -90,6 +137,16 @@ export default function Halaman() {
 
     return () => { aktif = false; };
   }, [muatData]);
+
+  useEffect(() => {
+    const lebar = window.matchMedia("(min-width: 1024px)");
+    function sesuaikanHalaman() {
+      if (!lebar.matches) return;
+      setHalaman((h) => (h === "ringkasan" ? "percakapan" : h));
+    }
+    lebar.addEventListener("change", sesuaikanHalaman);
+    return () => lebar.removeEventListener("change", sesuaikanHalaman);
+  }, []);
 
   useEffect(() => {
     function ikutiRiwayat() {
@@ -135,14 +192,28 @@ export default function Halaman() {
     }
   }
 
-  function keluar() {
+  const bersihkanSesi = useCallback(() => {
     token.hapus();
     setPesan([]); setRingkasan(null); setMakan([]); setOlahraga([]); setNama(null);
     setEmail(null); setRiwayat([]); setHalaman("percakapan");
+    setHariChat([]); setTanggalChat(null); setHariIni("");
     setMemuatData(true);
     setTahap("beranda");
+  }, []);
+
+  function keluar() {
+    bersihkanSesi();
     setNotifikasi(null);
   }
+
+  useEffect(() => {
+    daftarkanSesiHabis(() => {
+      bersihkanSesi();
+      bersihkanHash();
+      setNotifikasi("Sesi kamu sudah berakhir. Silakan masuk lagi.");
+    });
+    return () => daftarkanSesiHabis(null);
+  }, [bersihkanSesi]);
 
   function bukaAuth(mode: ModeAuth) {
     setModeAuth(mode);
@@ -164,7 +235,10 @@ export default function Halaman() {
   }
   if (tahap === "beranda") {
     return (
-      <Beranda onMasuk={() => bukaAuth("masuk")} onDaftar={() => bukaAuth("daftar")} />
+      <>
+        <Beranda onMasuk={() => bukaAuth("masuk")} onDaftar={() => bukaAuth("daftar")} />
+        {notif}
+      </>
     );
   }
   if (tahap === "auth") {
@@ -193,32 +267,50 @@ export default function Halaman() {
     <div className="grid h-screen grid-cols-[76px_1fr] bg-neutral-50 lg:grid-cols-[248px_1fr]">
       {notif}
       <Sidebar aktif={halaman} onPindah={setHalaman} nama={nama} email={email}
-        onKeluar={keluar} />
+        onKeluar={keluar} hariChat={daftarHariChat} tanggalChat={tanggalChat}
+        hariIni={hariIni} onPilihHari={bukaHariChat} />
 
       <main className="min-w-0 overflow-hidden p-4 lg:p-6">
         <div className="grid h-full min-h-0 grid-cols-1 gap-5 lg:grid-cols-[1fr_340px]
                         xl:grid-cols-[1fr_380px]">
-          <div className="min-h-0">
-            {halaman === "percakapan" ? (
-              <ChatPanel
-                pesanAwal={pesan}
-                memuatAwal={memuatData}
-                onRingkasan={(r) => {
-                  setRingkasan(r);
-                  api.dashboard()
-                    .then((d) => { setMakan(d.catatan_makan); setOlahraga(d.catatan_olahraga); })
-                    .catch(() => {});
-                }}
-              />
-            ) : halaman === "riwayat" ? (
-              <RiwayatPanel riwayat={riwayat} />
-            ) : (
-              <ProfilPanel onSimpan={(r) => {
-                setRingkasan(r);
-                setNotifikasi("Profil tersimpan!");
-                muatData().catch(() => {});
-              }} />
+          <div className="flex min-h-0 flex-col gap-3">
+            {halaman === "percakapan" && !tanggalChat && (
+              <RingkasanRingkas ringkasan={ringkasan}
+                onBuka={() => setHalaman("ringkasan")} />
             )}
+
+            <div className="min-h-0 flex-1">
+              {halaman === "percakapan" ? (
+                <ChatPanel
+                  pesanAwal={pesan}
+                  memuatAwal={memuatData}
+                  tanggalLampau={tanggalChat}
+                  onKembaliHariIni={() => bukaHariChat(null)}
+                  onRingkasan={(r) => {
+                    setRingkasan(r);
+                    api.dashboard()
+                      .then((d) => { setMakan(d.catatan_makan); setOlahraga(d.catatan_olahraga); })
+                      .catch(() => {});
+                    api.percakapanRiwayat()
+                      .then((h) => setHariChat(h.hari))
+                      .catch(() => {});
+                  }}
+                />
+              ) : halaman === "ringkasan" ? (
+                <RingkasanPanel
+                  ringkasan={ringkasan} makan={makan} olahraga={olahraga}
+                  riwayat={riwayat} onTutupHari={tutupHari} sibuk={sibuk}
+                />
+              ) : halaman === "riwayat" ? (
+                <RiwayatPanel riwayat={riwayat} />
+              ) : (
+                <ProfilPanel onSimpan={(r) => {
+                  setRingkasan(r);
+                  setNotifikasi("Profil tersimpan!");
+                  muatData().catch(() => {});
+                }} />
+              )}
+            </div>
           </div>
 
           <div className="hidden min-h-0 lg:block">

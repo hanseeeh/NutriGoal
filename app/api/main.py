@@ -375,10 +375,27 @@ def dashboard(row: dict = Depends(pengguna_saat_ini)) -> dict:
 
 
 @app.get("/api/percakapan")
-def percakapan(batas: int = 50, row: dict = Depends(pengguna_saat_ini)) -> dict:
-    """Hanya percakapan hari ini — ruang chat ikut bersih saat hari berganti."""
+def percakapan(batas: int = 50, tanggal: str | None = None,
+               row: dict = Depends(pengguna_saat_ini)) -> dict:
+    """Percakapan satu hari. Tanpa `tanggal`, yang diambil hari ini — ruang
+    chat ikut bersih saat hari berganti."""
     _sesi(row)
-    return {"pesan": repo.ambil_percakapan(row["id"], batas, date.today())}
+    if tanggal:
+        try:
+            hari = date.fromisoformat(tanggal)
+        except ValueError:
+            raise HTTPException(400, "Format tanggal harus YYYY-MM-DD.")
+    else:
+        hari = date.today()
+    return {"tanggal": hari.isoformat(),
+            "pesan": repo.ambil_percakapan(row["id"], batas, hari)}
+
+
+@app.get("/api/percakapan-riwayat")
+def percakapan_riwayat(batas_hari: int = 14,
+                       row: dict = Depends(pengguna_saat_ini)) -> dict:
+    """Daftar hari yang punya percakapan, untuk panel riwayat di sidebar."""
+    return {"hari": repo.riwayat_percakapan(row["id"], batas_hari)}
 
 
 @app.get("/api/riwayat")

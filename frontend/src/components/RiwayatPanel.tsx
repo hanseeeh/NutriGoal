@@ -84,7 +84,8 @@ export default function RiwayatPanel({ riwayat }: Props) {
 
   return (
     <div className="h-full overflow-y-auto rounded-3xl border border-neutral-200 bg-white">
-      <div className="mx-auto max-w-4xl px-6 py-10 sm:px-10">
+      <div className="flex min-h-full items-center justify-center px-6 py-10 sm:px-10">
+      <div className="w-full max-w-4xl">
         <h1 className="text-3xl font-bold tracking-tight text-black">Riwayat</h1>
         <p className="mt-2 text-sm text-neutral-500">
           Pilih tanggal untuk melihat catatan makan dan olahraga hari itu.
@@ -191,7 +192,7 @@ export default function RiwayatPanel({ riwayat }: Props) {
                 <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                   {[
                     ["Masuk", `${n(rincian.total_makan)} kkal`],
-                    ["Keluar", `−${n(rincian.total_olahraga)} kkal`],
+                    ["Keluar", `${n(rincian.total_olahraga)} kkal`],
                     ["Bersih", `${n(rincian.net_kalori)} kkal`],
                     ["Target", `${n(rincian.target_kalori)} kkal`],
                   ].map(([label, nilai]) => (
@@ -237,7 +238,7 @@ export default function RiwayatPanel({ riwayat }: Props) {
                               {o.nama} · {Math.round(Number(o.durasi_jam) * 60)} mnt
                             </span>
                             <span className="shrink-0 font-semibold text-neutral-500">
-                              −{n(Number(o.kalori))} kkal
+                              {n(Number(o.kalori))} kkal
                             </span>
                           </li>
                         ))}
@@ -255,6 +256,7 @@ export default function RiwayatPanel({ riwayat }: Props) {
             )}
           </section>
         </div>
+      </div>
       </div>
     </div>
   );

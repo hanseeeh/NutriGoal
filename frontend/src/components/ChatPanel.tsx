@@ -8,6 +8,8 @@ type Props = {
   pesanAwal: Pesan[];
   onRingkasan: (r: Ringkasan) => void;
   memuatAwal?: boolean;
+  tanggalLampau?: string | null;
+  onKembaliHariIni?: () => void;
 };
 
 const CONTOH = [
@@ -17,7 +19,10 @@ const CONTOH = [
   "enaknya makan apa ya?",
 ];
 
-export default function ChatPanel({ pesanAwal, onRingkasan, memuatAwal = false }: Props) {
+export default function ChatPanel({
+  pesanAwal, onRingkasan, memuatAwal = false,
+  tanggalLampau = null, onKembaliHariIni,
+}: Props) {
   const [pesan, setPesan] = useState<Pesan[]>(pesanAwal);
   const [teks, setTeks] = useState("");
   const [memuat, setMemuat] = useState(false);
@@ -54,11 +59,30 @@ export default function ChatPanel({ pesanAwal, onRingkasan, memuatAwal = false }
 
   return (
     <section className="flex h-full flex-col rounded-3xl border border-neutral-200 bg-white">
-      <header className="border-b border-neutral-100 px-6 py-5">
-        <h2 className="text-lg font-bold tracking-tight text-black">Percakapan</h2>
-        <p className="mt-0.5 text-sm text-neutral-500">
-          Lapor makan atau olahraga, cek progres, minta menu — pakai bahasa sehari-hari.
-        </p>
+      <header className="flex items-start justify-between gap-4 border-b
+                         border-neutral-100 px-6 py-5">
+        <div className="min-w-0">
+          <h2 className="text-lg font-bold tracking-tight text-black">
+            {tanggalLampau
+              ? new Date(`${tanggalLampau}T00:00:00`).toLocaleDateString("id-ID", {
+                  weekday: "long", day: "numeric", month: "long", year: "numeric" })
+              : "Percakapan"}
+          </h2>
+          <p className="mt-0.5 text-sm text-neutral-500">
+            {tanggalLampau
+              ? "Percakapan hari lampau — hanya bisa dibaca."
+              : "Lapor makan atau olahraga, cek progres, minta menu. Pakai bahasa sehari-hari."}
+          </p>
+        </div>
+
+        {tanggalLampau && (
+          <button onClick={onKembaliHariIni}
+            className="shrink-0 rounded-full border border-neutral-300 px-4 py-2
+                       text-xs font-semibold text-neutral-700 transition
+                       hover:border-black hover:text-black">
+            Hari ini
+          </button>
+        )}
       </header>
 
       <div className="flex-1 space-y-3 overflow-y-auto px-6 py-5">
@@ -90,19 +114,31 @@ export default function ChatPanel({ pesanAwal, onRingkasan, memuatAwal = false }
         <div ref={bawah} />
       </div>
 
-      {pesan.length <= 3 && (
-        <div className="flex flex-wrap gap-2 px-6 pb-3">
+      {!tanggalLampau && (
+        <div className="flex gap-2 overflow-x-auto px-6 pb-3">
           {CONTOH.map((c) => (
             <button key={c} onClick={() => kirim(c)} disabled={memuat}
-              className="rounded-full border border-neutral-200 px-3.5 py-1.5 text-xs
-                         text-neutral-600 transition hover:border-black hover:text-black
-                         disabled:opacity-50">
+              className="shrink-0 whitespace-nowrap rounded-full border border-neutral-200
+                         px-3.5 py-1.5 text-xs text-neutral-600 transition
+                         hover:border-black hover:text-black disabled:opacity-50">
               {c}
             </button>
           ))}
         </div>
       )}
 
+      {tanggalLampau ? (
+        <div className="border-t border-neutral-100 px-6 py-5 text-center">
+          <p className="text-sm text-neutral-500">
+            Kamu sedang melihat percakapan hari lampau.
+          </p>
+          <button onClick={onKembaliHariIni}
+            className="mt-3 rounded-full bg-black px-6 py-3 text-sm font-semibold
+                       text-white transition hover:bg-neutral-800">
+            Lanjut mencatat hari ini
+          </button>
+        </div>
+      ) : (
       <form
         onSubmit={(e) => { e.preventDefault(); kirim(teks); }}
         className="flex gap-2 border-t border-neutral-100 p-4"
@@ -123,6 +159,7 @@ export default function ChatPanel({ pesanAwal, onRingkasan, memuatAwal = false }
           Kirim
         </button>
       </form>
+      )}
     </section>
   );
 }

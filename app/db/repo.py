@@ -6,7 +6,7 @@ backend tetap bisa dites dengan mengganti lapisan ini.
 
 from __future__ import annotations
 
-from datetime import date, datetime, time
+from datetime import date, datetime, time, timedelta
 from typing import Any
 
 from app.db.supabase_client import get_supabase
@@ -89,17 +89,48 @@ def simpan_percakapan(pengguna_id: str, peran: str, teks: str) -> None:
     }).execute()
 
 
+def _awal_hari(hari: date) -> str:
+    """Tengah malam tanggal itu menurut waktu lokal server, dalam ISO berzona —
+    supaya perbandingan dengan kolom `waktu` (UTC) tidak bergeser sehari."""
+    return datetime.combine(hari, time.min).astimezone().isoformat()
+
+
+def _tanggal_lokal(waktu: str) -> str:
+    return (datetime.fromisoformat(waktu.replace("Z", "+00:00"))
+            .astimezone().date().isoformat())
+
+
 def ambil_percakapan(pengguna_id: str, batas: int = 50,
-                     sejak: date | None = None) -> list[dict]:
-    """Percakapan pengguna. Bila `sejak` diisi, hanya pesan sejak tengah malam
-    tanggal itu menurut waktu lokal server — supaya ruang chat ikut berganti
-    saat hari berganti dan tidak menampilkan sisa percakapan kemarin."""
+                     pada: date | None = None) -> list[dict]:
+    """Percakapan pengguna. Bila `pada` diisi, hanya pesan pada tanggal itu
+    menurut waktu lokal — supaya ruang chat ikut berganti saat hari berganti
+    dan riwayat per hari bisa dibuka kembali."""
     kueri = (get_supabase().table("percakapan").select("peran, teks, waktu")
              .eq("pengguna_id", pengguna_id))
-    if sejak:
-        awal = datetime.combine(sejak, time.min).astimezone().isoformat()
-        kueri = kueri.gte("waktu", awal)
+    if pada:
+        kueri = (kueri.gte("waktu", _awal_hari(pada))
+                      .lt("waktu", _awal_hari(pada + timedelta(days=1))))
     return kueri.order("waktu").limit(batas).execute().data
+
+
+def riwayat_percakapan(pengguna_id: str, batas_hari: int = 14) -> list[dict]:
+    """Daftar hari yang punya percakapan, terbaru dulu, dengan cuplikan pesan
+    pertama dari pengguna pada hari itu."""
+    baris = (get_supabase().table("percakapan").select("peran, teks, waktu")
+             .eq("pengguna_id", pengguna_id)
+             .order("waktu", desc=True).limit(500).execute().data)
+
+    per_hari: dict[str, dict] = {}
+    for b in baris:
+        hari = _tanggal_lokal(b["waktu"])
+        isi = per_hari.setdefault(
+            hari, {"tanggal": hari, "jumlah": 0, "cuplikan": ""})
+        isi["jumlah"] += 1
+        if b["peran"] == "pengguna":
+            isi["cuplikan"] = b["teks"][:90]
+
+    urut = sorted(per_hari.values(), key=lambda d: d["tanggal"], reverse=True)
+    return urut[:batas_hari]
 
 
 def simpan_riwayat(pengguna_id: str, tanggal: date, total_makan: float,

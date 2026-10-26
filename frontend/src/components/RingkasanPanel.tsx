@@ -94,7 +94,7 @@ export default function RingkasanPanel({
           </div>
           <div>
             <p className="text-[11px] text-white/50">Keluar</p>
-            <p className="text-sm font-semibold">−{n(ringkasan?.total_olahraga)}</p>
+            <p className="text-sm font-semibold">{n(ringkasan?.total_olahraga)}</p>
           </div>
           <div>
             <p className="text-[11px] text-white/50">Bersih</p>
@@ -146,7 +146,7 @@ export default function RingkasanPanel({
                       {o.nama} · {Math.round(Number(o.durasi_jam) * 60)} mnt
                     </span>
                     <span className="shrink-0 font-semibold text-neutral-500">
-                      −{n(Number(o.kalori))} kkal
+                      {n(Number(o.kalori))} kkal
                     </span>
                   </li>
                 ))}

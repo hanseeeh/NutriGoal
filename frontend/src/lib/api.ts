@@ -59,10 +59,24 @@ export type CatatanMakan = { nama: string; kalori: number; porsi: number };
 export type CatatanOlahraga = { nama: string; durasi_jam: number; kalori: number };
 export type Pesan = { peran: "pengguna" | "asisten"; teks: string };
 
+export type HariPercakapan = {
+  tanggal: string;
+  jumlah: number;
+  cuplikan: string;
+};
+
 export class ApiError extends Error {
   constructor(message: string, readonly status: number) {
     super(message);
   }
+}
+
+const PESAN_SESI_HABIS = "Sesi kamu sudah berakhir. Silakan masuk lagi.";
+
+let saatSesiHabis: (() => void) | null = null;
+
+export function daftarkanSesiHabis(penangan: (() => void) | null) {
+  saatSesiHabis = penangan;
 }
 
 async function minta<T>(jalur: string, init?: RequestInit): Promise<T> {
@@ -81,6 +95,11 @@ async function minta<T>(jalur: string, init?: RequestInit): Promise<T> {
     throw new ApiError(
       "Tidak bisa menghubungi server NutriGoal. Pastikan server backend " +
       "sedang berjalan, lalu coba lagi.", 0);
+  }
+  if (res.status === 401 && t) {
+    token.hapus();
+    saatSesiHabis?.();
+    throw new ApiError(PESAN_SESI_HABIS, 401);
   }
   if (!res.ok) {
     let pesan = `${res.status} ${res.statusText}`;
@@ -145,7 +164,12 @@ export const api = {
 
   saran: () => minta<{ saran: string | null }>("/api/saran"),
 
-  percakapan: () => minta<{ pesan: Pesan[] }>("/api/percakapan"),
+  percakapan: (tanggal?: string) =>
+    minta<{ tanggal: string; pesan: Pesan[] }>(
+      tanggal ? `/api/percakapan?tanggal=${tanggal}` : "/api/percakapan"),
+
+  percakapanRiwayat: () =>
+    minta<{ hari: HariPercakapan[] }>("/api/percakapan-riwayat"),
 
   tutupHari: () =>
     minta<{ pesan: string; ringkasan: Ringkasan }>("/api/tutup-hari", { method: "POST" }),
