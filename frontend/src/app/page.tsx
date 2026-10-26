@@ -8,6 +8,7 @@ import Notifikasi from "@/components/Notifikasi";
 import OnboardingForm from "@/components/OnboardingForm";
 import ProfilPanel from "@/components/ProfilPanel";
 import RingkasanPanel from "@/components/RingkasanPanel";
+import RiwayatPanel from "@/components/RiwayatPanel";
 import Sidebar, { type Halaman as HalamanAktif } from "@/components/Sidebar";
 import {
   api, token, type CatatanMakan, type CatatanOlahraga, type HariRiwayat,
@@ -209,6 +210,8 @@ export default function Halaman() {
                     .catch(() => {});
                 }}
               />
+            ) : halaman === "riwayat" ? (
+              <RiwayatPanel riwayat={riwayat} />
             ) : (
               <ProfilPanel onSimpan={(r) => {
                 setRingkasan(r);

@@ -44,6 +44,17 @@ export type HariRiwayat = {
   selisih: number | null;
 };
 
+export type RincianHari = {
+  tanggal: string;
+  catatan_makan: CatatanMakan[];
+  catatan_olahraga: CatatanOlahraga[];
+  total_makan: number;
+  total_olahraga: number;
+  net_kalori: number;
+  target_kalori: number | null;
+  ditutup: boolean;
+};
+
 export type CatatanMakan = { nama: string; kalori: number; porsi: number };
 export type CatatanOlahraga = { nama: string; durasi_jam: number; kalori: number };
 export type Pesan = { peran: "pengguna" | "asisten"; teks: string };
@@ -111,6 +122,9 @@ export const api = {
   profil: () => minta<Profil>("/api/profil"),
 
   riwayat: () => minta<{ riwayat: HariRiwayat[] }>("/api/riwayat"),
+
+  rincianHari: (tanggal: string) =>
+    minta<RincianHari>(`/api/riwayat/${tanggal}`),
 
   simpanProfil: (p: ProfilMasuk) =>
     minta<{ layak: boolean; sambutan: string[]; ringkasan: Ringkasan }>(

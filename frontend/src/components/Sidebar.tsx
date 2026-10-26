@@ -2,7 +2,7 @@
 
 import Logo from "@/components/Logo";
 
-export type Halaman = "percakapan" | "profil";
+export type Halaman = "percakapan" | "riwayat" | "profil";
 
 type Props = {
   aktif: Halaman;
@@ -41,8 +41,18 @@ function IkonKeluar() {
   );
 }
 
+function IkonKalender() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" aria-hidden {...S}>
+      <rect x="3.5" y="5.5" width="17" height="15" rx="3" />
+      <path d="M3.5 10h17M8 3.5v4M16 3.5v4" />
+    </svg>
+  );
+}
+
 const MENU = [
   { id: "percakapan" as const, label: "Percakapan", Ikon: IkonChat },
+  { id: "riwayat" as const, label: "Riwayat", Ikon: IkonKalender },
   { id: "profil" as const, label: "Profil", Ikon: IkonProfil },
 ];
 
