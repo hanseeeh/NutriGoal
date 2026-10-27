@@ -1,6 +1,7 @@
 
 from __future__ import annotations
 
+import random
 import re
 
 from app.core.models import ItemMakan, Makanan, MealPlan, NutritionTarget, SlotMakan
@@ -52,6 +53,46 @@ def _bersih(nama: str) -> str:
 def _bentuk(m: Makanan) -> int:
     return 0 if getattr(m, "bentuk", "") == "bahan" else 1
 
+PILIHAN_UMUM = {
+    "pokok": ("nasi", "nasi tim", "kentang", "jagung muda", "ubi jalar manis",
+              "roti putih"),
+    "protein_hewani": ("ayam", "telur ayam ras", "telur ayam kampung", "ikan mas",
+                       "ikan kakap", "ikan bandeng", "ikan nila", "ikan lele",
+                       "ikan tongkol", "ikan kembung", "udang", "daging sapi"),
+    "protein_nabati": ("tempe pasar", "tempe kedelai murni", "tahu", "tahu telur",
+                       "kacang hijau", "kacang merah", "kacang tanah rebus dg kulit"),
+    "sayur": ("bayam", "kangkung", "wortel", "buncis", "sawi", "kacang panjang",
+              "labu siam", "terong", "brokoli", "tauge"),
+    "buah": ("apel", "semangka", "melon", "nanas", "mangga", "alpukat", "jambu air",
+             "jambu biji", "pisang mas", "pisang ambon", "jeruk manis", "pepaya"),
+}
+
+UKURAN_KOLAM = 8
+
+
+def _kolam(kand: list[Makanan], kel: str) -> list[Makanan]:
+    """Pilihan harian diambil dari bahan sehari-hari yang dikurasi. Peringkat
+    teratas hasil sortir masih memuat bahan tak lazim (mis. telur penyu) karena
+    kategorisasi otomatis belum divalidasi ahli gizi, jadi tidak dipakai mentah."""
+    umum = PILIHAN_UMUM.get(kel, ())
+    terkurasi = [m for m in kand if _bersih(m.nama) in umum]
+    return terkurasi or kand[:UKURAN_KOLAM]
+
+
+def _pokok_pas(acak: random.Random, kolam: list[Makanan], sisa: float) -> Makanan:
+    """Makanan pokok dipilih per waktu makan, hanya dari yang sanggup menutup
+    sisa jatah kalori dalam batas porsi wajar. Tanpa saringan ini, pokok
+    berkalori rendah seperti kentang membuat total harian jauh di bawah target."""
+    cukup = [m for m in kolam if m.kalori and m.kalori * GRAM_MAX / 100.0 >= sisa]
+    return acak.choice(cukup) if cukup else max(kolam, key=lambda m: m.kalori)
+
+
+def _ambil(acak: random.Random, kolam: list[Makanan], jumlah: int) -> list[Makanan]:
+    if len(kolam) >= jumlah:
+        return acak.sample(kolam, jumlah)
+    return [acak.choice(kolam) for _ in range(jumlah)]
+
+
 def _kandidat(daftar: list[Makanan], kel: str, alergi: set[str]) -> list[Makanan]:
     kand = [m for m in daftar if m.kategori == kel and layak(m.nama)
             and not any(a in m.nama for a in alergi)]
@@ -65,7 +106,9 @@ def _item(m: Makanan, gram: float, kategori: str) -> ItemMakan:
                      kalori=round(m.kalori * gram / 100.0))
 
 def susun_mealplan(daftar: list[Makanan], target: NutritionTarget,
-                   alergi: list[str] | None = None) -> MealPlan | None:
+                   alergi: list[str] | None = None,
+                   benih: int | None = None) -> MealPlan | None:
+    acak = random.Random(benih)
     alergi_set = {a.strip().lower() for a in (alergi or [])}
     src = [m for m in daftar if m.sumber == "tkpi"] or daftar
 
@@ -77,26 +120,36 @@ def susun_mealplan(daftar: list[Makanan], target: NutritionTarget,
     if not (pokok and (hewani or nabati) and sayur and buah):
         return None
 
-    protein_hari = [hewani or nabati, nabati or hewani, hewani or nabati]
-    slots, i_utama = [], 0
+    kolam_hewani = _kolam(hewani or nabati, "protein_hewani")
+    kolam_nabati = _kolam(nabati or hewani, "protein_nabati")
+    kolam_pokok = _kolam(pokok, "pokok")
+    protein_hari = [
+        _ambil(acak, kolam_hewani, 2),
+        _ambil(acak, kolam_nabati, 1),
+    ]
+    urut_protein = [protein_hari[0][0], protein_hari[1][0], protein_hari[0][1]]
+    urut_sayur = _ambil(acak, _kolam(sayur, "sayur"), 3)
+    urut_buah = _ambil(acak, _kolam(buah, "buah"), 2)
+
+    slots, i_utama, i_snack = [], 0, 0
     for nama, persen, jenis in SLOT:
         budget = target.target_kalori * persen
         if jenis == "utama":
-            pkk = pokok[0]
-            plist = protein_hari[i_utama]
-            prot = plist[i_utama % len(plist)]
-            syr = sayur[i_utama % len(sayur)]
+            prot = urut_protein[i_utama]
+            syr = urut_sayur[i_utama]
             kat_prot = "protein_hewani" if prot in hewani else "protein_nabati"
             sisa = budget - prot.kalori - syr.kalori
+            pkk = _pokok_pas(acak, kolam_pokok, sisa)
             g_pokok = sisa / (pkk.kalori / 100.0) if pkk.kalori else 100.0
             items = [_item(pkk, g_pokok, "pokok"),
                      _item(prot, 100.0, kat_prot),
                      _item(syr, 100.0, "sayur")]
             i_utama += 1
         else:
-            b = buah[len(slots) % len(buah)]
+            b = urut_buah[i_snack]
             g = budget / (b.kalori / 100.0) if b.kalori else 100.0
             items = [_item(b, g, "buah")]
+            i_snack += 1
         slots.append(SlotMakan(nama=nama, target_kalori=round(budget),
                                items=items, total_kalori=sum(it.kalori for it in items)))
 
