@@ -53,6 +53,7 @@ export default function Halaman() {
   const [hariChat, setHariChat] = useState<HariPercakapan[]>([]);
   const [tanggalChat, setTanggalChat] = useState<string | null>(null);
   const [rincianLampau, setRincianLampau] = useState<RincianHari | null>(null);
+  const [memuatHari, setMemuatHari] = useState(false);
   const [hariIni, setHariIni] = useState("");
   const [halaman, setHalaman] = useState<HalamanAktif>("percakapan");
   const [modeAuth, setModeAuth] = useState<"masuk" | "daftar">("masuk");
@@ -126,6 +127,7 @@ export default function Halaman() {
 
     if (!tanggal) {
       setRincianLampau(null);
+      setMemuatHari(false);
       api.percakapan().then((p) => setPesan(p.pesan)).catch(() => {});
       api.dashboard()
         .then((d) => {
@@ -137,8 +139,12 @@ export default function Halaman() {
       return;
     }
 
+    setMemuatHari(true);
     api.percakapan(tanggal).then((p) => setPesan(p.pesan)).catch(() => {});
-    api.rincianHari(tanggal).then(setRincianLampau).catch(() => {});
+    api.rincianHari(tanggal)
+      .then(setRincianLampau)
+      .catch(() => {})
+      .finally(() => setMemuatHari(false));
   }, []);
 
   useEffect(() => {
@@ -322,7 +328,7 @@ export default function Halaman() {
               ) : halaman === "ringkasan" ? (
                 <RingkasanPanel
                   ringkasan={ringkasanTampil} makan={makanTampil}
-                  olahraga={olahragaTampil}
+                  olahraga={olahragaTampil} memuat={memuatHari}
                   tanggal={tanggalChat}
                 />
               ) : halaman === "riwayat" ? (
@@ -340,7 +346,7 @@ export default function Halaman() {
           <div className="hidden min-h-0 lg:block">
             <RingkasanPanel
               ringkasan={ringkasanTampil} makan={makanTampil}
-              olahraga={olahragaTampil}
+              olahraga={olahragaTampil} memuat={memuatHari}
               tanggal={tanggalChat}
             />
           </div>

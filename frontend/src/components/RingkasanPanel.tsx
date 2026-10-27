@@ -9,7 +9,52 @@ type Props = {
   makan: CatatanMakan[];
   olahraga: CatatanOlahraga[];
   tanggal?: string | null;
+  memuat?: boolean;
 };
+
+const Bar = ({ lebar, gelap = false }: { lebar: string; gelap?: boolean }) => (
+  <span className={`kerangka block h-3 rounded-full ${gelap ? "kerangka-gelap" : ""}`}
+    style={{ width: lebar }} />
+);
+
+function KerangkaRingkasan() {
+  return (
+    <aside className="flex h-full flex-col gap-4 overflow-y-auto pb-1" aria-hidden>
+      <section className="space-y-4 rounded-3xl bg-black p-6">
+        <Bar lebar="35%" gelap />
+        <div className="flex items-center gap-5">
+          <span className="kerangka kerangka-gelap h-32 w-32 shrink-0 rounded-full" />
+          <span className="flex-1 space-y-2.5">
+            <Bar lebar="60%" gelap />
+            <Bar lebar="80%" gelap />
+            <Bar lebar="50%" gelap />
+          </span>
+        </div>
+        <div className="grid grid-cols-3 gap-3 border-t border-white/15 pt-4">
+          {[0, 1, 2].map((i) => (
+            <span key={i} className="space-y-2">
+              <Bar lebar="70%" gelap />
+              <Bar lebar="50%" gelap />
+            </span>
+          ))}
+        </div>
+      </section>
+
+      {[6, 2].map((baris, i) => (
+        <section key={i}
+          className="space-y-3 rounded-3xl border border-neutral-200 bg-white p-5">
+          <Bar lebar="40%" />
+          {Array.from({ length: baris }, (_, j) => (
+            <div key={j} className="flex items-center justify-between gap-6">
+              <Bar lebar="45%" />
+              <Bar lebar="25%" />
+            </div>
+          ))}
+        </section>
+      ))}
+    </aside>
+  );
+}
 
 const n = (v: number | null | undefined) =>
   v == null ? "—" : Math.round(v).toLocaleString("id-ID");
@@ -51,7 +96,7 @@ function Cincin({ persen, lewat }: { persen: number; lewat: boolean }) {
 }
 
 export default function RingkasanPanel({
-  ringkasan, makan, olahraga, tanggal = null,
+  ringkasan, makan, olahraga, tanggal = null, memuat = false,
 }: Props) {
   const target = ringkasan?.target_kalori ?? 0;
   const net = ringkasan?.net_kalori ?? 0;
@@ -62,6 +107,8 @@ export default function RingkasanPanel({
     ? new Date(`${tanggal}T00:00:00`).toLocaleDateString("id-ID",
         { day: "numeric", month: "long", year: "numeric" })
     : "Hari ini";
+
+  if (memuat) return <KerangkaRingkasan />;
 
   return (
     <aside className="flex h-full flex-col gap-4 overflow-y-auto pb-1">
