@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import AuthPage from "@/components/AuthPage";
 import Beranda from "@/components/Beranda";
 import ChatPanel from "@/components/ChatPanel";
+import MasukanDialog from "@/components/MasukanDialog";
 import Notifikasi from "@/components/Notifikasi";
 import OnboardingForm from "@/components/OnboardingForm";
 import ProfilPanel from "@/components/ProfilPanel";
@@ -59,6 +60,7 @@ export default function Halaman() {
   const [modeAuth, setModeAuth] = useState<"masuk" | "daftar">("masuk");
   const [memuatData, setMemuatData] = useState(true);
   const [notifikasi, setNotifikasi] = useState<string | null>(null);
+  const [masukanTampil, setMasukanTampil] = useState(false);
 
   const tutupNotifikasi = useCallback(() => setNotifikasi(null), []);
 
@@ -295,7 +297,14 @@ export default function Halaman() {
       {notif}
       <Sidebar aktif={halaman} onPindah={setHalaman} nama={nama} email={email}
         onKeluar={keluar} hariChat={daftarHariChat} tanggalChat={tanggalChat}
-        hariIni={hariIni} onPilihHari={bukaHariChat} />
+        hariIni={hariIni} onPilihHari={bukaHariChat}
+        onBeriMasukan={() => setMasukanTampil(true)} />
+
+      {masukanTampil && (
+        <MasukanDialog halaman={halaman}
+          onTutup={() => setMasukanTampil(false)}
+          onTerkirim={setNotifikasi} />
+      )}
 
       <main className="min-w-0 overflow-hidden p-4 lg:p-6">
         <div className="grid h-full min-h-0 grid-cols-1 gap-5 lg:grid-cols-[1fr_340px]

@@ -76,14 +76,14 @@ PILIHAN_UMUM = {
     "pokok": ("nasi", "nasi tim", "kentang", "jagung muda", "ubi jalar manis",
               "roti putih"),
     "protein_hewani": ("ayam", "telur ayam ras", "telur ayam kampung", "ikan mas",
-                       "ikan kakap", "ikan bandeng", "ikan nila", "ikan lele",
-                       "ikan tongkol", "ikan kembung", "udang", "daging sapi"),
+                       "ikan kakap", "ikan bandeng", "ikan tongkol", "ikan oci",
+                       "udang"),
     "protein_nabati": ("tempe pasar", "tempe kedelai murni", "tahu", "tahu telur",
                        "kacang hijau", "kacang merah", "kacang tanah rebus dg kulit"),
     "sayur": ("bayam", "kangkung", "wortel", "buncis", "sawi", "kacang panjang",
-              "labu siam", "terong", "brokoli", "tauge"),
+              "labu siam", "terong"),
     "buah": ("apel", "semangka", "melon", "nanas", "mangga", "alpukat", "jambu air",
-             "jambu biji", "pisang mas", "pisang ambon", "jeruk manis", "pepaya"),
+             "jambu biji", "pisang mas", "pisang ambon", "jeruk manis"),
 }
 
 UKURAN_KOLAM = 8
@@ -93,6 +93,7 @@ _SEMUA_KURASI = frozenset(n for grup in PILIHAN_UMUM.values() for n in grup)
 _BAGIAN_TAK_LAZIM = re.compile(r"\b(?:%s)\b" % "|".join((
     "darah", "dideh", "otak", "limpa", "pankreas", "ginjal", "paru", "usus",
     "babat", "empedu", "sumsum", "torpedo", "jeroan", "iso", "ceker",
+    "liver", "daleman",
 )))
 
 _DERAU_OCR = re.compile(r"\d")

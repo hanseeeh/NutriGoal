@@ -4,6 +4,7 @@ import pytest
 
 from app.core.models import Goal, Makanan
 from app.food_matcher.loader import PATH_CSV_DUMMY, muat_makanan
+from app.planner.mealplan import PILIHAN_UMUM, _bersih
 from app.planner.recommender import rekomendasikan
 
 
@@ -65,6 +66,15 @@ def test_rekomendasi_tolak_bahan_tak_pantas(goal):
     # sisa OCR dari ekstraksi PDF TKPI
     assert not any(any(c.isdigit() for c in n) for n in nama)
     assert nama, "daftar kurasi tidak boleh habis tersaring"
+
+
+def test_kurasi_tidak_memuat_nama_yang_tak_ada_di_basis_data():
+    # daftar kurasi pernah memuat nama yang tak pernah cocok (mis. "daging sapi"
+    # sedangkan TKPI menamainya lain), sehingga kolam pilihan menyempit diam-diam
+    tkpi = [m for m in muat_makanan() if m.sumber == "tkpi"]
+    ada = {_bersih(m.nama) for m in tkpi}
+    mati = [n for grup in PILIHAN_UMUM.values() for n in grup if n not in ada]
+    assert mati == []
 
 
 def test_rekomendasi_kosong_kalau_semua_teralergi():

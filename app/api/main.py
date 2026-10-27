@@ -67,6 +67,10 @@ class EmailSaja(BaseModel):
 class PesanMasuk(BaseModel):
     teks: str = Field(min_length=1, max_length=500)
 
+class MasukanMasuk(BaseModel):
+    teks: str = Field(min_length=3, max_length=2000)
+    halaman: str | None = Field(default=None, max_length=40)
+
 def _cek_db() -> None:
     if not terkonfigurasi():
         raise HTTPException(503, "Supabase belum dikonfigurasi. Lihat supabase/README.md")
@@ -335,6 +339,15 @@ def percakapan(batas: int = 50, tanggal: str | None = None,
 def percakapan_riwayat(batas_hari: int = 14,
                        row: dict = Depends(pengguna_saat_ini)) -> dict:
     return {"hari": repo.riwayat_percakapan(row["id"], batas_hari)}
+
+@app.post("/api/masukan", status_code=201)
+def kirim_masukan(m: MasukanMasuk,
+                  row: dict = Depends(pengguna_saat_ini)) -> dict:
+    teks = m.teks.strip()
+    if not teks:
+        raise HTTPException(400, "Masukan tidak boleh kosong.")
+    repo.simpan_masukan(row["id"], teks, m.halaman)
+    return {"pesan": "Masukan terkirim. Terima kasih!"}
 
 @app.get("/api/riwayat")
 def riwayat(batas: int = 30, row: dict = Depends(pengguna_saat_ini)) -> dict:

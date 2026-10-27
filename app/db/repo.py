@@ -96,6 +96,14 @@ def simpan_percakapan(pengguna_id: str, peran: str, teks: str) -> None:
     }))
 
 
+def simpan_masukan(pengguna_id: str, teks: str, halaman: str | None) -> None:
+    """Umpan balik pengguna dari dalam aplikasi. Disimpan terpisah dari
+    percakapan supaya mudah dibaca saat evaluasi."""
+    _jalankan(get_supabase().table("masukan").insert({
+        "pengguna_id": pengguna_id, "teks": teks, "halaman": halaman,
+    }))
+
+
 def _awal_hari(hari: date) -> str:
     """Tengah malam tanggal itu menurut waktu lokal server, dalam ISO berzona —
     supaya perbandingan dengan kolom `waktu` (UTC) tidak bergeser sehari."""

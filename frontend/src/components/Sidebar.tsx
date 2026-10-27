@@ -15,6 +15,7 @@ type Props = {
   tanggalChat: string | null;
   hariIni: string;
   onPilihHari: (tanggal: string | null) => void;
+  onBeriMasukan: () => void;
 };
 
 function labelHari(tanggal: string) {
@@ -52,6 +53,14 @@ function IkonKalender() {
   );
 }
 
+function IkonMasukan() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" aria-hidden {...S}>
+      <path d="M12 3.5 14.6 9l6 .9-4.3 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.4 9.9l6-.9Z" />
+    </svg>
+  );
+}
+
 function IkonRingkasan() {
   return (
     <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" aria-hidden {...S}>
@@ -70,7 +79,7 @@ const MENU = [
 
 export default function Sidebar({
   aktif, onPindah, nama, email, onKeluar,
-  hariChat, tanggalChat, hariIni, onPilihHari,
+  hariChat, tanggalChat, hariIni, onPilihHari, onBeriMasukan,
 }: Props) {
   const inisial = (nama ?? email ?? "?").trim().charAt(0).toUpperCase();
 
@@ -129,6 +138,14 @@ export default function Sidebar({
       </div>
 
       <div className="mt-4 shrink-0 space-y-1.5 border-t border-neutral-200 pt-4">
+        <button onClick={onBeriMasukan} title="Beri masukan"
+          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm
+                     font-medium text-neutral-600 transition hover:bg-neutral-100
+                     hover:text-black">
+          <IkonMasukan />
+          <span className="hidden lg:block">Beri masukan</span>
+        </button>
+
         <button onClick={() => onPindah("profil")} aria-current={aktif === "profil"}
           className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5
                       text-left transition ${
