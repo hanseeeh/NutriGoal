@@ -4,6 +4,7 @@ Test set = split sama seperti training (seed 42, stratified) -> held-out untuk
 IndoBERT, adil untuk baseline. Metrik: akurasi + macro-F1 + classification report.
 Jalankan: python scripts\\eval_nlu.py   (butuh model di models/intent_indobert/)"""
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -21,14 +22,42 @@ DATA = ROOT / "data/nlu/dataset.jsonl"
 SEED, TEST_SIZE = 42, 0.2
 
 
+def _muat_uji_luar(jalur: Path) -> list[dict]:
+    """Test set dari luar dipakai UTUH, tanpa split: berkasnya memang sudah
+    berisi ujaran nyata peserta yang tak pernah ikut melatih model."""
+    with open(jalur, encoding="utf-8") as f:
+        baris = [json.loads(b) for b in f if b.strip()]
+    terlabel = [r for r in baris if r.get("intent")]
+    if not terlabel:
+        raise SystemExit(
+            f"{jalur} belum punya label. Isi kolom \"intent\" tiap baris dulu "
+            f"(lihat scripts/ekspor_ujaran.py).")
+    kosong = len(baris) - len(terlabel)
+    if kosong:
+        print(f"CATATAN: {kosong} baris belum berlabel, dilewati.\n")
+    return terlabel
+
+
 def main() -> None:
+    p = argparse.ArgumentParser(description="Evaluasi klasifikasi intent.")
+    p.add_argument("--uji", help="test set dari luar (mis. ujaran nyata "
+                                 "peserta); dipakai utuh tanpa split")
+    a = p.parse_args()
+
     rows = muat_baris(DATA)
     labels = sorted({r["intent"] for r in rows})
 
-    tr, te = split_group_aware(rows, SEED, TEST_SIZE)
-    x_te, y_te = [r["text"] for r in te], [r["intent"] for r in te]
-    print(f"Test set: {len(x_te)} kalimat asli held-out ({len(labels)} intent) "
-          f"| train: {len(tr)} baris\n")
+    if a.uji:
+        te = _muat_uji_luar(Path(a.uji))
+        x_te, y_te = [r["text"] for r in te], [r["intent"] for r in te]
+        labels = sorted(set(labels) | set(y_te))
+        print(f"Test set LUAR: {len(x_te)} ujaran dari {a.uji}")
+        print("Dipakai utuh; tak satu pun ikut melatih model.\n")
+    else:
+        tr, te = split_group_aware(rows, SEED, TEST_SIZE)
+        x_te, y_te = [r["text"] for r in te], [r["intent"] for r in te]
+        print(f"Test set: {len(x_te)} kalimat asli held-out ({len(labels)} intent) "
+              f"| train: {len(tr)} baris\n")
 
     pred_base = [klasifikasi_intent(t).value for t in x_te]
     acc_b = accuracy_score(y_te, pred_base)

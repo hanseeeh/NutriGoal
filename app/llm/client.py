@@ -72,11 +72,40 @@ def _generate_ollama(system, user, temperature, max_output_tokens) -> str:
     return teks
 
 
+_TERAKHIR: dict[str, object] = {"hidup": None, "pesan": "belum pernah dipanggil"}
+
+
 def generate(system_instruction: str, user_prompt: str,
              temperature: float = 0.7, max_output_tokens: int = 1500) -> str:
     """Panggil LLM aktif (sesuai LLM_PROVIDER)."""
-    if PROVIDER == "ollama":
-        return _generate_ollama(system_instruction, user_prompt, temperature, max_output_tokens)
-    if PROVIDER == "gemini":
-        return _generate_gemini(system_instruction, user_prompt, temperature, max_output_tokens)
-    raise LLMError(f"LLM_PROVIDER tidak dikenali: '{PROVIDER}' (pakai 'gemini' atau 'ollama').")
+    try:
+        if PROVIDER == "ollama":
+            teks = _generate_ollama(system_instruction, user_prompt,
+                                    temperature, max_output_tokens)
+        elif PROVIDER == "gemini":
+            teks = _generate_gemini(system_instruction, user_prompt,
+                                    temperature, max_output_tokens)
+        else:
+            raise LLMError(f"LLM_PROVIDER tidak dikenali: '{PROVIDER}' "
+                           f"(pakai 'gemini' atau 'ollama').")
+    except LLMError as e:
+        _TERAKHIR.update(hidup=False, pesan=str(e)[:200])
+        raise
+    _TERAKHIR.update(hidup=True, pesan="ok")
+    return teks
+
+
+def status() -> dict:
+    """Keadaan LLM menurut panggilan terakhir.
+
+    Saat LLM mati, sistem diam-diam jatuh ke template — aman, tapi berarti
+    sesi evaluasi bisa berjalan penuh tanpa LLM sama sekali dan datanya
+    terlanjur dipakai untuk menilai jalur yang tak pernah hidup. Status ini
+    dilaporkan di /api/health supaya kondisi itu terlihat sebelum sesi mulai.
+
+    Tidak memanggil LLM sendiri: hanya melaporkan hasil panggilan terakhir,
+    supaya pemeriksaan kesehatan tetap murah.
+    """
+    return {"provider": PROVIDER,
+            "model": MODEL_OLLAMA if PROVIDER == "ollama" else MODEL_GEMINI,
+            "hidup": _TERAKHIR["hidup"], "pesan": _TERAKHIR["pesan"]}

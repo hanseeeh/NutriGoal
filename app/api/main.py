@@ -5,6 +5,7 @@ from datetime import date, timedelta
 from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
+from app.api.ratelimit import PembatasLaju, periksa_sandi
 from app.core.models import Aktivitas, Gender, Goal, ProfilPengguna
 from app.db import repo
 from app.db.auth import (AuthError, auth_id_dari_token, daftar, kirim_reset_sandi, masuk)
@@ -39,6 +40,7 @@ def _panaskan_llm() -> None:
         pass
 
 app = FastAPI(title="NutriGoal API", version="1.1", lifespan=lifespan)
+app.add_middleware(PembatasLaju)
 app.add_middleware(
     CORSMiddleware,
     allow_origin_regex=r"http://(localhost|127\.0\.0\.1):\d+",
@@ -173,7 +175,10 @@ def _ringkasan(s: Sesi) -> dict:
 
 @app.get("/api/health")
 def health() -> dict:
-    return {"status": "ok", "db": terkonfigurasi(), "model": _matcher is not None}
+    from app.llm.client import status as status_llm
+    return {"status": "ok", "db": terkonfigurasi(),
+            "matcher": _matcher is not None, "llm": status_llm(),
+            "model": _matcher is not None}
 
 @app.post("/api/auth/daftar", status_code=201)
 def auth_daftar(a: AkunMasuk) -> dict:
@@ -194,6 +199,7 @@ def auth_daftar(a: AkunMasuk) -> dict:
 @app.post("/api/auth/masuk")
 def auth_masuk(a: AkunMasuk) -> dict:
     _cek_db()
+    periksa_sandi(a.email)
     try:
         auth_id, token = masuk(a.email, a.sandi, a.captcha_token)
     except AuthError as e:
