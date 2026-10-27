@@ -171,6 +171,4 @@ export const api = {
   percakapanRiwayat: () =>
     minta<{ hari: HariPercakapan[] }>("/api/percakapan-riwayat"),
 
-  tutupHari: () =>
-    minta<{ pesan: string; ringkasan: Ringkasan }>("/api/tutup-hari", { method: "POST" }),
 };

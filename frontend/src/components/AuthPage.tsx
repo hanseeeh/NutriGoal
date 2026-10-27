@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { ILUSTRASI } from "@/components/IlustrasiKemampuan";
-import { SOSIAL } from "@/components/IkonSosial";
 import Captcha, { captchaAktif } from "@/components/Captcha";
 import Logo from "@/components/Logo";
 import { api, token } from "@/lib/api";
@@ -298,29 +297,6 @@ export default function AuthPage({
             </button>
           </form>
 
-                    <div className="mt-9 flex items-center gap-4">
-            <span className="h-px flex-1 bg-neutral-200" />
-            <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-400">
-              atau lanjut dengan
-            </span>
-            <span className="h-px flex-1 bg-neutral-200" />
-          </div>
-
-                    <div className="mt-6 flex justify-center gap-3.5">
-            {SOSIAL.map(({ nama, Ikon }) => (
-              <button key={nama} type="button"
-                onClick={() => {
-                  setGalat(null);
-                  setInfo(`Masuk dengan ${nama} belum tersedia. Gunakan email & kata sandi dulu ya.`);
-                }}
-                aria-label={`Masuk dengan ${nama}`}
-                className="flex h-[46px] w-[46px] items-center justify-center rounded-full
-                           bg-black text-white shadow-sm shadow-black/15 transition
-                           hover:-translate-y-0.5 hover:bg-neutral-800 active:translate-y-0">
-                <Ikon />
-              </button>
-            ))}
-          </div>
 
           <p className="mt-9 text-center text-sm text-neutral-500">
             {daftarMode ? "Sudah punya akun? " : "Belum punya akun? "}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import KerangkaChat, { KerangkaBalasan } from "@/components/KerangkaChat";
+import KerangkaChat from "@/components/KerangkaChat";
 import { api, type Pesan, type Ringkasan } from "@/lib/api";
 
 type Props = {
@@ -10,7 +10,11 @@ type Props = {
   memuatAwal?: boolean;
   tanggalLampau?: string | null;
   onKembaliHariIni?: () => void;
+  nama?: string | null;
+  targetKalori?: number | null;
 };
+
+const JEDA_PETUNJUK = 5;
 
 const CONTOH = [
   "gua abis makan nasgor 1 porsi",
@@ -21,12 +25,22 @@ const CONTOH = [
 
 export default function ChatPanel({
   pesanAwal, onRingkasan, memuatAwal = false,
-  tanggalLampau = null, onKembaliHariIni,
+  tanggalLampau = null, onKembaliHariIni, nama, targetKalori,
 }: Props) {
   const [pesan, setPesan] = useState<Pesan[]>(pesanAwal);
   const [teks, setTeks] = useState("");
   const [memuat, setMemuat] = useState(false);
+  const [detik, setDetik] = useState(0);
   const bawah = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!memuat) return;
+    const jam = window.setInterval(() => setDetik((d) => d + 1), 1000);
+    return () => {
+      clearInterval(jam);
+      setDetik(0);
+    };
+  }, [memuat]);
 
   useEffect(() => {
     setPesan(pesanAwal);
@@ -70,7 +84,7 @@ export default function ChatPanel({
           </h2>
           <p className="mt-0.5 text-sm text-neutral-500">
             {tanggalLampau
-              ? "Percakapan hari lampau — hanya bisa dibaca."
+              ? "Percakapan hari lampau. Hanya bisa dibaca."
               : "Lapor makan atau olahraga, cek progres, minta menu. Pakai bahasa sehari-hari."}
           </p>
         </div>
@@ -88,6 +102,27 @@ export default function ChatPanel({
       <div className="flex-1 space-y-3 overflow-y-auto px-6 py-5">
         {memuatAwal && pesan.length === 0 && <KerangkaChat />}
 
+        {!memuatAwal && !tanggalLampau && pesan.length === 0 && (
+          <div className="flex h-full flex-col items-center justify-center px-4
+                          text-center">
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl
+                             bg-neutral-100 text-2xl" aria-hidden>👋</span>
+            <p className="mt-4 text-lg font-bold text-black">
+              {nama ? `Halo ${nama}, hari baru!` : "Hari baru dimulai"}
+            </p>
+            <p className="mt-2 max-w-sm text-sm leading-relaxed text-neutral-500">
+              {targetKalori
+                ? `Jatah kalorimu hari ini ${Math.round(targetKalori)
+                    .toLocaleString("id-ID")} kkal. Ceritakan apa yang sudah kamu
+                   makan, atau olahraga apa yang tadi kamu lakukan.`
+                : "Ceritakan apa yang sudah kamu makan, atau olahraga apa yang tadi kamu lakukan."}
+            </p>
+            <p className="mt-3 text-xs text-neutral-400">
+              Catatan kemarin tersimpan di Riwayat.
+            </p>
+          </div>
+        )}
+
         {pesan.map((p, i) => (
           <div key={i} className={p.peran === "pengguna" ? "flex justify-end" : "flex justify-start"}>
             <div
@@ -104,10 +139,22 @@ export default function ChatPanel({
         ))}
 
         {memuat && (
-          <div className="space-y-2">
-            <KerangkaBalasan />
-            <p className="pl-1 text-xs text-neutral-400" role="status">
-              NutriGoal sedang menyiapkan jawaban…
+          <div className="flex justify-start">
+            <p className="flex items-center gap-2 py-1 pl-1 text-xs text-neutral-500"
+               role="status">
+              <span className="flex items-center gap-1" aria-hidden>
+                {[0, 180, 360].map((jeda) => (
+                  <span key={jeda}
+                    className="titik-pikir h-1.5 w-1.5 rounded-full bg-neutral-500"
+                    style={{ animationDelay: `${jeda}ms` }} />
+                ))}
+              </span>
+              <span className="tabular-nums">{detik}s</span>
+              <span className="text-neutral-300">·</span>
+              <span>Menyiapkan jawaban</span>
+              {detik >= JEDA_PETUNJUK && (
+                <span className="text-neutral-400">· biasanya 10–20 detik</span>
+              )}
             </p>
           </div>
         )}

@@ -22,10 +22,6 @@ function Gelembung({ dari, baris }:
   );
 }
 
-export function KerangkaBalasan() {
-  return <Gelembung dari="asisten" baris={["90%", "76%", "52%"]} />;
-}
-
 export default function KerangkaChat() {
   return (
     <div className="space-y-3" aria-hidden>

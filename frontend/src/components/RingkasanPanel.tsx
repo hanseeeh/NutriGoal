@@ -9,8 +9,7 @@ type Props = {
   makan: CatatanMakan[];
   olahraga: CatatanOlahraga[];
   riwayat: HariRiwayat[];
-  onTutupHari: () => void;
-  sibuk: boolean;
+  tanggal?: string | null;
 };
 
 const n = (v: number | null | undefined) =>
@@ -55,7 +54,7 @@ function Cincin({ persen, lewat }: { persen: number; lewat: boolean }) {
 }
 
 export default function RingkasanPanel({
-  ringkasan, makan, olahraga, riwayat, onTutupHari, sibuk,
+  ringkasan, makan, olahraga, riwayat, tanggal = null,
 }: Props) {
   const target = ringkasan?.target_kalori ?? 0;
   const net = ringkasan?.net_kalori ?? 0;
@@ -63,12 +62,16 @@ export default function RingkasanPanel({
   const persen = target > 0 ? Math.min(100, Math.max(0, (net / target) * 100)) : 0;
   const lewat = sisa < 0;
   const tertinggi = Math.max(1, ...riwayat.map((h) => h.net_kalori));
+  const label = tanggal
+    ? new Date(`${tanggal}T00:00:00`).toLocaleDateString("id-ID",
+        { day: "numeric", month: "long", year: "numeric" })
+    : "Hari ini";
 
   return (
     <aside className="flex h-full flex-col gap-4 overflow-y-auto pb-1">
       <section className="rounded-3xl bg-black p-6 text-white">
         <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-white/50">
-          Hari ini
+          {label}
         </h2>
         <div className="mt-4 flex items-center gap-5">
           <div className="relative shrink-0">
@@ -114,7 +117,7 @@ export default function RingkasanPanel({
         </div>
       } />
 
-      <Kartu judul="Catatan hari ini" anak={
+      <Kartu judul={`Catatan ${label.toLowerCase()}`} anak={
         <div className="mt-3 space-y-4">
           <div>
             <p className="text-xs font-semibold text-neutral-500">Makanan</p>
@@ -159,7 +162,8 @@ export default function RingkasanPanel({
       <Kartu judul="Riwayat hari" anak={
         riwayat.length === 0 ? (
           <p className="mt-3 text-sm text-neutral-400">
-            Belum ada hari yang ditutup. Tekan tombol di bawah untuk menyimpan hari ini.
+            Belum ada hari yang tercatat. Ringkasan harian tersimpan sendiri saat
+            tanggal berganti.
           </p>
         ) : (
           <>
@@ -201,13 +205,6 @@ export default function RingkasanPanel({
           </>
         )
       } />
-
-      <button onClick={onTutupHari} disabled={sibuk}
-        className="rounded-full border border-neutral-300 px-4 py-3 text-sm font-semibold
-                   text-neutral-700 transition hover:border-black hover:text-black
-                   disabled:cursor-not-allowed disabled:opacity-50">
-        {sibuk ? "Menyimpan…" : "Tutup hari & lihat progres"}
-      </button>
     </aside>
   );
 }

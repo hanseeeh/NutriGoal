@@ -78,7 +78,7 @@ const LANGKAH = [
   { no: "01", judul: "Buat akun", isi: "Cukup email dan kata sandi." },
   { no: "02", judul: "Isi data diri", isi: "Tiga langkah singkat: identitas, ukuran tubuh, tujuan." },
   { no: "03", judul: "Lapor tiap hari", isi: "Ceritakan apa yang kamu makan dan olahraga apa saja." },
-  { no: "04", judul: "Tutup hari", isi: "Ringkasan disimpan jadi riwayat, progresmu terlihat." },
+  { no: "04", judul: "Biarkan hari berganti", isi: "Ringkasan harian tersimpan sendiri jadi riwayat." },
 ];
 
 const KEUNGGULAN = [

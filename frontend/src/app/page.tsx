@@ -13,7 +13,8 @@ import RiwayatPanel from "@/components/RiwayatPanel";
 import Sidebar, { type Halaman as HalamanAktif } from "@/components/Sidebar";
 import {
   api, daftarkanSesiHabis, token, type CatatanMakan, type CatatanOlahraga,
-  type HariPercakapan, type HariRiwayat, type Pesan, type Ringkasan,
+  type HariPercakapan, type HariRiwayat, type Pesan, type RincianHari,
+  type Ringkasan,
 } from "@/lib/api";
 
 type Tahap = "memuat" | "beranda" | "auth" | "onboarding" | "aplikasi";
@@ -51,10 +52,10 @@ export default function Halaman() {
   const [riwayat, setRiwayat] = useState<HariRiwayat[]>([]);
   const [hariChat, setHariChat] = useState<HariPercakapan[]>([]);
   const [tanggalChat, setTanggalChat] = useState<string | null>(null);
+  const [rincianLampau, setRincianLampau] = useState<RincianHari | null>(null);
   const [hariIni, setHariIni] = useState("");
   const [halaman, setHalaman] = useState<HalamanAktif>("percakapan");
   const [modeAuth, setModeAuth] = useState<"masuk" | "daftar">("masuk");
-  const [sibuk, setSibuk] = useState(false);
   const [memuatData, setMemuatData] = useState(true);
   const [notifikasi, setNotifikasi] = useState<string | null>(null);
 
@@ -71,6 +72,7 @@ export default function Halaman() {
     setPesan(p.pesan);
     setHariIni(p.tanggal ?? tanggalLokal());
     setTanggalChat(null);
+    setRincianLampau(null);
     setRiwayat(r.riwayat);
     setEmail(s.email);
 
@@ -78,6 +80,28 @@ export default function Halaman() {
       .then((rc) => setHariChat(rc.hari))
       .catch(() => {});
   }, []);
+
+  const ringkasanTampil = useMemo<Ringkasan | null>(() => {
+    if (!rincianLampau) return ringkasan;
+    const sisa = rincianLampau.target_kalori == null
+      ? null : rincianLampau.target_kalori - rincianLampau.net_kalori;
+    return {
+      bmr: ringkasan?.bmr ?? null,
+      tdee: ringkasan?.tdee ?? null,
+      protein_g: ringkasan?.protein_g ?? null,
+      lemak_g: ringkasan?.lemak_g ?? null,
+      karbo_g: ringkasan?.karbo_g ?? null,
+      goal: ringkasan?.goal ?? null,
+      total_makan: rincianLampau.total_makan,
+      total_olahraga: rincianLampau.total_olahraga,
+      net_kalori: rincianLampau.net_kalori,
+      target_kalori: rincianLampau.target_kalori,
+      sisa_kalori: sisa,
+    };
+  }, [ringkasan, rincianLampau]);
+
+  const makanTampil = rincianLampau?.catatan_makan ?? makan;
+  const olahragaTampil = rincianLampau?.catatan_olahraga ?? olahraga;
 
   const daftarHariChat = useMemo(() => {
     if (!hariIni) return hariChat;
@@ -98,15 +122,23 @@ export default function Halaman() {
 
   const bukaHariChat = useCallback((tanggal: string | null) => {
     setHalaman("percakapan");
+    setTanggalChat(tanggal);
+
     if (!tanggal) {
-      api.percakapan()
-        .then((p) => { setPesan(p.pesan); setTanggalChat(null); })
+      setRincianLampau(null);
+      api.percakapan().then((p) => setPesan(p.pesan)).catch(() => {});
+      api.dashboard()
+        .then((d) => {
+          setRingkasan(d.ringkasan);
+          setMakan(d.catatan_makan);
+          setOlahraga(d.catatan_olahraga);
+        })
         .catch(() => {});
       return;
     }
-    api.percakapan(tanggal)
-      .then((p) => { setPesan(p.pesan); setTanggalChat(tanggal); })
-      .catch(() => {});
+
+    api.percakapan(tanggal).then((p) => setPesan(p.pesan)).catch(() => {});
+    api.rincianHari(tanggal).then(setRincianLampau).catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -181,22 +213,11 @@ export default function Halaman() {
       .catch(() => {});
   }
 
-  async function tutupHari() {
-    setSibuk(true);
-    try {
-      const h = await api.tutupHari();
-      setPesan((p) => [...p, { peran: "asisten", teks: h.pesan }]);
-      await muatData();
-    } finally {
-      setSibuk(false);
-    }
-  }
-
   const bersihkanSesi = useCallback(() => {
     token.hapus();
     setPesan([]); setRingkasan(null); setMakan([]); setOlahraga([]); setNama(null);
     setEmail(null); setRiwayat([]); setHalaman("percakapan");
-    setHariChat([]); setTanggalChat(null); setHariIni("");
+    setHariChat([]); setTanggalChat(null); setHariIni(""); setRincianLampau(null);
     setMemuatData(true);
     setTahap("beranda");
   }, []);
@@ -286,6 +307,8 @@ export default function Halaman() {
                   memuatAwal={memuatData}
                   tanggalLampau={tanggalChat}
                   onKembaliHariIni={() => bukaHariChat(null)}
+                  nama={nama}
+                  targetKalori={ringkasan?.target_kalori ?? null}
                   onRingkasan={(r) => {
                     setRingkasan(r);
                     api.dashboard()
@@ -298,8 +321,9 @@ export default function Halaman() {
                 />
               ) : halaman === "ringkasan" ? (
                 <RingkasanPanel
-                  ringkasan={ringkasan} makan={makan} olahraga={olahraga}
-                  riwayat={riwayat} onTutupHari={tutupHari} sibuk={sibuk}
+                  ringkasan={ringkasanTampil} makan={makanTampil}
+                  olahraga={olahragaTampil} riwayat={riwayat}
+                  tanggal={tanggalChat}
                 />
               ) : halaman === "riwayat" ? (
                 <RiwayatPanel riwayat={riwayat} />
@@ -315,8 +339,9 @@ export default function Halaman() {
 
           <div className="hidden min-h-0 lg:block">
             <RingkasanPanel
-              ringkasan={ringkasan} makan={makan} olahraga={olahraga}
-              riwayat={riwayat} onTutupHari={tutupHari} sibuk={sibuk}
+              ringkasan={ringkasanTampil} makan={makanTampil}
+              olahraga={olahragaTampil} riwayat={riwayat}
+              tanggal={tanggalChat}
             />
           </div>
         </div>

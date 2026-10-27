@@ -6,6 +6,7 @@ backend tetap bisa dites dengan mengganti lapisan ini.
 
 from __future__ import annotations
 
+import re
 from datetime import date, datetime, time, timedelta
 from typing import Any
 
@@ -95,9 +96,21 @@ def _awal_hari(hari: date) -> str:
     return datetime.combine(hari, time.min).astimezone().isoformat()
 
 
+_PECAHAN_DETIK = re.compile(r"\.(\d+)")
+
+
+def _ke_waktu(teks: str) -> datetime:
+    """Supabase mengirim pecahan detik dengan jumlah digit yang berubah-ubah,
+    sedangkan datetime.fromisoformat pada Python 3.10 hanya menerima 3 atau 6
+    digit. Pecahannya disamakan dulu jadi 6 digit."""
+    rapi = _PECAHAN_DETIK.sub(
+        lambda m: "." + m.group(1)[:6].ljust(6, "0"),
+        teks.replace("Z", "+00:00"), count=1)
+    return datetime.fromisoformat(rapi)
+
+
 def _tanggal_lokal(waktu: str) -> str:
-    return (datetime.fromisoformat(waktu.replace("Z", "+00:00"))
-            .astimezone().date().isoformat())
+    return _ke_waktu(waktu).astimezone().date().isoformat()
 
 
 def ambil_percakapan(pengguna_id: str, batas: int = 50,
