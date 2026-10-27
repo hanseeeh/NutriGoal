@@ -195,14 +195,15 @@ export default function ChatPanel({
           onChange={(e) => setTeks(e.target.value)}
           placeholder="Tulis pesan…"
           maxLength={500}
-          className="flex-1 rounded-full border border-neutral-200 bg-neutral-50 px-5 py-3
-                     text-sm text-black placeholder-neutral-400 outline-none transition
-                     focus:border-neutral-900 focus:bg-white focus:ring-4 focus:ring-black/5"
+          className="min-w-0 flex-1 rounded-full border border-neutral-200 bg-neutral-50
+                     px-5 py-3 text-sm text-black placeholder-neutral-400 outline-none
+                     transition focus:border-neutral-900 focus:bg-white
+                     focus:ring-4 focus:ring-black/5"
         />
         <button type="submit" disabled={memuat || !teks.trim()}
-          className="rounded-full bg-black px-6 py-3 text-sm font-semibold text-white
-                     transition hover:bg-neutral-800 active:scale-[0.99]
-                     disabled:cursor-not-allowed disabled:bg-neutral-300">
+          className="shrink-0 rounded-full bg-black px-5 py-3 text-sm font-semibold
+                     text-white transition hover:bg-neutral-800 active:scale-[0.99]
+                     disabled:cursor-not-allowed disabled:bg-neutral-300 sm:px-6">
           Kirim
         </button>
       </form>

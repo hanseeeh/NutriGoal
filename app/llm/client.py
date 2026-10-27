@@ -1,8 +1,13 @@
 """
 Koneksi LLM dengan 2 provider yang bisa ditukar via .env (LLM_PROVIDER):
+  ollama -> LLaMA lokal via Ollama (BAWAAN, gratis, tanpa kuota)
   gemini -> Google Gemini API (butuh GEMINI_API_KEY)
-  ollama -> LLaMA lokal via Ollama (gratis, tanpa kuota)
 Lapisan lain cukup memanggil generate().
+
+Bawaannya sengaja `ollama`: aplikasi menjanjikan ke pengguna bahwa isi
+percakapan tidak dikirim ke penyedia model pihak ketiga. Karena .env tidak
+ikut repo, bawaan `gemini` akan diam-diam melanggar janji itu pada pemasangan
+baru. Mengirim percakapan keluar harus jadi pilihan sadar, bukan bawaan.
 """
 
 from __future__ import annotations
@@ -14,7 +19,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-PROVIDER = os.getenv("LLM_PROVIDER", "gemini").strip().lower()
+PROVIDER = os.getenv("LLM_PROVIDER", "ollama").strip().lower()
 MODEL_GEMINI = "gemini-flash-lite-latest"
 MODEL_OLLAMA = os.getenv("OLLAMA_MODEL", "llama3.1:8b")
 

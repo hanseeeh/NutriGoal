@@ -163,3 +163,44 @@ def test_pisah_makanan_multi():
 def test_pisah_makanan_tunggal():
     from app.nlu.entity import pisah_makanan
     assert len(pisah_makanan("nasi goreng")) == 1        # tanpa penghubung -> 1 item
+
+
+# ==================================================================
+# Lapisan cadangan menambal celah kosakata model
+# ==================================================================
+
+@pytest.mark.parametrize("teks", [
+    "mealplan", "meal plan", "minta mealplan", "minta meal plan",
+    "rencana makan", "jadwal makan", "atur makan hari ini",
+])
+def test_mealplan_dikenali_regex(teks):
+    # kata "mealplan" sempat tak dikenali kedua lapisan, sehingga pengguna yang
+    # mengetik nama fiturnya sendiri justru dapat balasan basa-basi
+    assert klasifikasi_intent(teks) == Intent.MINTA_MEALPLAN
+
+
+@pytest.mark.parametrize("teks", [
+    "mealplan", "minta mealplan", "meal plan",
+])
+def test_mealplan_dikenali_jalur_penuh(teks):
+    # FALLBACK dari model harus diserahkan ke regex, bukan dipakai apa adanya
+    assert analisis(teks).intent == Intent.MINTA_MEALPLAN
+
+
+def test_model_fallback_diserahkan_ke_regex(monkeypatch):
+    import app.nlu.nlu as nlu
+
+    class ModelPalsu:
+        def klasifikasi(self, teks):
+            return Intent.FALLBACK
+
+    monkeypatch.setattr(nlu, "_pakai_model", lambda env: True)
+    monkeypatch.setitem(
+        __import__("sys").modules, "app.nlu.intent_model",
+        type("M", (), {"get_intent_model": staticmethod(lambda: ModelPalsu()),
+                       "tersedia": staticmethod(lambda: True)})())
+    assert nlu._klasifikasi("gua abis makan nasgor") == Intent.LAPOR_MAKANAN
+
+
+def test_omong_kosong_tetap_fallback():
+    assert analisis("asdkjhasd qweqwe").intent == Intent.FALLBACK

@@ -83,7 +83,8 @@ export default function RiwayatPanel({ riwayat }: Props) {
   }
 
   return (
-    <div className="h-full overflow-y-auto rounded-3xl border border-neutral-200 bg-white">
+    <div className="@container h-full overflow-y-auto rounded-3xl border
+                    border-neutral-200 bg-white">
       <div className="flex min-h-full items-center justify-center px-6 py-10 sm:px-10">
       <div className="w-full max-w-4xl">
         <h1 className="text-3xl font-bold tracking-tight text-black">Riwayat</h1>
@@ -91,7 +92,7 @@ export default function RiwayatPanel({ riwayat }: Props) {
           Pilih tanggal untuk melihat catatan makan dan olahraga hari itu.
         </p>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,340px)_1fr]">
+        <div className="mt-8 grid gap-6 @3xl:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
           <section className="rounded-3xl border border-neutral-200 p-5">
             <div className="flex items-center justify-between">
               <button onClick={() => geserBulan(-1)} aria-label="Bulan sebelumnya"

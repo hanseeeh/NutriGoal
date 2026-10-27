@@ -19,6 +19,7 @@ PENANDA_CEK_PROGRESS = [
 PENANDA_MEALPLAN = [
     "enaknya makan", "makan apa", "rekomendasi", "saran makan", "saranin",
     "menu", "sebaiknya makan", "bagusnya makan", "mau makan apa", "usul",
+    "mealplan", "meal plan", "rencana makan", "jadwal makan", "atur makan",
 ]
 
 PENANDA_TANYA_KALORI = [

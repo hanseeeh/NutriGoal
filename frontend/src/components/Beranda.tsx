@@ -139,10 +139,12 @@ const FAQ = [
   },
 ];
 
+const JUMLAH_ILUSTRASI = 4;
+
 function GambarFitur({ nomor, Cadangan }:
   { nomor: number; Cadangan: () => React.ReactElement }) {
   const [gagal, setGagal] = useState(false);
-  if (gagal) return <Cadangan />;
+  if (gagal || nomor > JUMLAH_ILUSTRASI) return <Cadangan />;
   return (
     <img src={`/ilustrasi/${nomor}.svg`} alt="" onError={() => setGagal(true)}
       className="h-full w-full object-contain grayscale" />

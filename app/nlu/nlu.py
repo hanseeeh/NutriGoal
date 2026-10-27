@@ -8,19 +8,25 @@ from app.nlu.intent import klasifikasi_intent
 INTENT_BUTUH_MAKANAN = {Intent.LAPOR_MAKANAN, Intent.TANYA_KALORI}
 
 def _pakai_model(env: str) -> bool:
-    """Model IndoBERT dipakai sebagai jalur UTAMA (default aktif); regex hanya
-    lapisan cadangan bila model tak tersedia atau gagal. Set NLU_MODEL=0 /
-    NLU_NER=0 untuk memaksa jalur regex (dipakai saat pengujian & sebagai
-    baseline pembanding)."""
+    """Model IndoBERT dipakai sebagai jalur UTAMA (default aktif); regex jadi
+    lapisan cadangan bila model tak tersedia, gagal, atau tak mengenali maksud.
+    Set NLU_MODEL=0 / NLU_NER=0 untuk memaksa jalur regex (dipakai saat
+    pengujian & sebagai baseline pembanding)."""
     return os.getenv(env, "1") != "0"
 
 
 def _klasifikasi(teks: str) -> Intent:
+    """FALLBACK dari model berarti "tidak tahu", bukan jawaban. Kalau hasil itu
+    dipakai langsung, lapisan aturan tak pernah bisa menambal kosakata yang
+    tidak ada di data latih model (mis. kata "mealplan"), padahal justru itu
+    gunanya lapisan cadangan."""
     if _pakai_model("NLU_MODEL"):
         from app.nlu.intent_model import get_intent_model, tersedia
         if tersedia():
             try:
-                return get_intent_model().klasifikasi(teks)
+                hasil = get_intent_model().klasifikasi(teks)
+                if hasil is not Intent.FALLBACK:
+                    return hasil
             except Exception:
                 pass
     return klasifikasi_intent(teks)
