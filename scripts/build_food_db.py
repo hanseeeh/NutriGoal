@@ -155,13 +155,27 @@ def ekstrak_nilaigizi() -> list[dict]:
     return hasil
 
 
+KOREKSI_NAMA = {
+    "telur aayam ras, bagian putih, segar": "telur ayam ras, bagian putih, segar",
+}
+
+
+def _koreksi(nama: str) -> str:
+    """Salah ketik yang terbawa dari ekstraksi PDF TKPI. Dibetulkan sebelum
+    penggabungan supaya dedup memakai nama yang benar."""
+    return KOREKSI_NAMA.get(nama, nama)
+
+
 def main() -> None:
     for _f in (PDF, JSON_RESEP):
         if not _f.exists():
             raise SystemExit(f"File mentah tak ada: {_f}. Unduh dulu (lihat scripts/README.md).")
     tkpi, masakan, umum = ekstrak_tkpi(), ekstrak_resep(), ekstrak_umum()
     nilaigizi = ekstrak_nilaigizi()
-    gabung = {r["nama"]: r for r in nilaigizi + tkpi + masakan + umum}
+    semua = nilaigizi + tkpi + masakan + umum
+    for r in semua:
+        r["nama"] = _koreksi(r["nama"])
+    gabung = {r["nama"]: r for r in semua}
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT, "w", newline="", encoding="utf-8") as f:

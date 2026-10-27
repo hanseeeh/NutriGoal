@@ -7,7 +7,7 @@ Supabase Auth (tabel `auth.users`). Tabel `pengguna` hanya menyimpan rujukan
 
 from __future__ import annotations
 
-from app.db.supabase_client import buat_klien_auth
+from app.db.supabase_client import buat_klien_auth, coba_ulang
 
 
 class AuthError(RuntimeError):
@@ -26,8 +26,8 @@ def daftar(email: str, sandi: str,
     pengguna harus mengeklik tautan di emailnya dulu sebelum bisa masuk.
     """
     try:
-        hasil = buat_klien_auth().auth.sign_up(
-            {"email": email, "password": sandi, **_opsi(captcha_token)})
+        hasil = coba_ulang(lambda: buat_klien_auth().auth.sign_up(
+            {"email": email, "password": sandi, **_opsi(captcha_token)}))
     except Exception as e:
         raise AuthError(_pesan(e)) from e
     if not hasil.user:
@@ -39,8 +39,8 @@ def masuk(email: str, sandi: str,
           captcha_token: str | None = None) -> tuple[str, str]:
     """Login. -> (auth_id, access_token)."""
     try:
-        hasil = buat_klien_auth().auth.sign_in_with_password(
-            {"email": email, "password": sandi, **_opsi(captcha_token)})
+        hasil = coba_ulang(lambda: buat_klien_auth().auth.sign_in_with_password(
+            {"email": email, "password": sandi, **_opsi(captcha_token)}))
     except Exception as e:
         raise AuthError(_pesan(e)) from e
     if not (hasil.user and hasil.session):
@@ -52,7 +52,7 @@ def kirim_reset_sandi(email: str) -> None:
     """Kirim email pemulihan sandi. Sengaja tidak membedakan email terdaftar
     atau tidak, supaya tak bisa dipakai menebak akun yang ada."""
     try:
-        buat_klien_auth().auth.reset_password_for_email(email)
+        coba_ulang(lambda: buat_klien_auth().auth.reset_password_for_email(email))
     except Exception:
         pass
 
@@ -60,7 +60,7 @@ def kirim_reset_sandi(email: str) -> None:
 def auth_id_dari_token(token: str) -> str:
     """Verifikasi token bearer ke Supabase; -> auth_id."""
     try:
-        hasil = buat_klien_auth().auth.get_user(token)
+        hasil = coba_ulang(lambda: buat_klien_auth().auth.get_user(token))
     except Exception as e:
         raise AuthError("Sesi tidak sah atau sudah kedaluwarsa.") from e
     if not (hasil and hasil.user):

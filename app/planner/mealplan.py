@@ -26,8 +26,27 @@ _TAK_LAYAK = re.compile(r"\b(?:%s)\b" % "|".join((
     "bakso", "sosis", "nugget", "abon", "dendeng", "kornet", "ampas",
 )))
 
+_DILINDUNGI = ("penyu", "maleo", "trenggiling", "duyung", "babirusa", "anoa",
+               "banteng", "kuskus", "cendrawasih")
+
+_BUKAN_PANGAN_LAZIM = ("anjing", "kucing", "tikus", "paniki", "kelelawar",
+                       "biawak", "bekicot", "keong", "kodok", "katak", "ular",
+                       "babi", "lard", "bacon", "kuda")
+
+_TERLARANG = re.compile(r"\b(?:%s)\b" % "|".join(_DILINDUNGI + _BUKAN_PANGAN_LAZIM))
+
+_PENGECUALIAN = ("kacang babi", "pepare ular")
+
+
 def layak(nama: str) -> bool:
-    return not _TAK_LAYAK.search(nama)
+    """Saringan untuk menu yang DIREKOMENDASIKAN sistem. Tidak dipakai saat
+    mencocokkan input pengguna, jadi pengguna tetap bisa melaporkan apa pun
+    yang ia makan — lihat pemisahan pelaporan dan rekomendasi."""
+    if _TAK_LAYAK.search(nama):
+        return False
+    if any(p in nama for p in _PENGECUALIAN):
+        return True
+    return not _TERLARANG.search(nama)
 
 UMUM = ("nasi", "kentang", "jagung", "ubi", "singkong", "roti", "mie", "bihun",
         "ayam", "telur", "ikan tongkol", "ikan kembung", "ikan bandeng", "ikan lele",
@@ -68,6 +87,25 @@ PILIHAN_UMUM = {
 }
 
 UKURAN_KOLAM = 8
+
+_SEMUA_KURASI = frozenset(n for grup in PILIHAN_UMUM.values() for n in grup)
+
+_BAGIAN_TAK_LAZIM = re.compile(r"\b(?:%s)\b" % "|".join((
+    "darah", "dideh", "otak", "limpa", "pankreas", "ginjal", "paru", "usus",
+    "babat", "empedu", "sumsum", "torpedo", "jeroan", "iso", "ceker",
+)))
+
+_DERAU_OCR = re.compile(r"\d")
+
+
+def dikurasi(nama: str) -> bool:
+    """True bila bahan termasuk daftar kurasi. Kategorisasi otomatis masih
+    memuat nama merek, sisa OCR, dan bagian hewan yang tak lazim jadi menu,
+    jadi yang ditawarkan sistem dibatasi ke daftar ini sampai ahli gizi
+    memvalidasi kategorinya."""
+    if _DERAU_OCR.search(nama) or _BAGIAN_TAK_LAZIM.search(nama):
+        return False
+    return _bersih(nama) in _SEMUA_KURASI
 
 
 def _kolam(kand: list[Makanan], kel: str) -> list[Makanan]:

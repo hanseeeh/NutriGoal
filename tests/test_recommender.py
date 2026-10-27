@@ -17,19 +17,54 @@ def test_rekomendasi_hindari_alergen():
     assert "nasi goreng" not in nama  # mengandung telur
 
 
+def _bahan(nama, kalori, protein, kategori):
+    return Makanan(nama, kalori, protein, 5.0, 10.0, alergen=[],
+                   sumber="tkpi", kategori=kategori)
+
+
+# meniru isi food_db asli: bahan sehari-hari bercampur satwa dilindungi,
+# daging tak lazim, dan sisa OCR -- ketiganya tak boleh ikut direkomendasikan
+DATA_CAMPUR = [
+    _bahan("udang, segar", 91, 21, "protein_hewani"),
+    _bahan("ikan kakap, segar", 92, 20, "protein_hewani"),
+    _bahan("daging sapi, segar", 207, 18, "protein_hewani"),
+    _bahan("kacang tanah rebus dg kulit", 360, 14, "protein_nabati"),
+    _bahan("kangkung", 28, 3, "sayur"),
+    _bahan("apel", 52, 0.3, "buah"),
+    _bahan("telur penyu, segar", 144, 13, "protein_hewani"),
+    _bahan("telur burung maleo, segar", 185, 13, "protein_hewani"),
+    _bahan("babi, daging, kurus, segar", 376, 14, "protein_hewani"),
+    _bahan("kuda, daging, segar", 118, 18, "protein_hewani"),
+    _bahan("ayam, dideh/darah, segar", 75, 14, "protein_hewani"),
+    _bahan("kacang tanah sangan kzgpi- l990", 525, 23, "protein_nabati"),
+]
+
+
 def test_rekomendasi_cutting_utamakan_protein():
-    makanan = muat_makanan(PATH_CSV_DUMMY)
-    rek = rekomendasikan(makanan, Goal.CUTTING, alergi=[], jumlah=3)
+    rek = rekomendasikan(DATA_CAMPUR, Goal.CUTTING, alergi=[], jumlah=3)
     assert len(rek) == 3
     # yang teratas harus makanan berprotein tinggi (mis. ayam/ikan)
     assert rek[0].makanan.protein_g >= 15
 
 
 def test_rekomendasi_bulking_utamakan_kalori():
-    makanan = muat_makanan(PATH_CSV_DUMMY)
-    rek = rekomendasikan(makanan, Goal.BULKING, alergi=[], jumlah=3)
+    rek = rekomendasikan(DATA_CAMPUR, Goal.BULKING, alergi=[], jumlah=3)
     # bulking -> item teratas berkalori tinggi
     assert rek[0].makanan.kalori >= 190
+
+
+@pytest.mark.parametrize("goal", [Goal.CUTTING, Goal.BULKING])
+def test_rekomendasi_tolak_bahan_tak_pantas(goal):
+    nama = [r.makanan.nama for r in rekomendasikan(DATA_CAMPUR, goal, jumlah=12)]
+    # satwa dilindungi undang-undang
+    assert not any("penyu" in n or "maleo" in n for n in nama)
+    # daging yang tak lazim jadi menu umum di Indonesia
+    assert not any("babi" in n or "kuda" in n for n in nama)
+    # bagian hewan yang tak pantas ditawarkan sebagai menu
+    assert not any("dideh" in n or "darah" in n for n in nama)
+    # sisa OCR dari ekstraksi PDF TKPI
+    assert not any(any(c.isdigit() for c in n) for n in nama)
+    assert nama, "daftar kurasi tidak boleh habis tersaring"
 
 
 def test_rekomendasi_kosong_kalau_semua_teralergi():

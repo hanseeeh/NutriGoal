@@ -1,7 +1,7 @@
 
 from __future__ import annotations
 from app.core.models import Goal, Makanan, Rekomendasi
-from app.planner.mealplan import _olahan, _umum, layak
+from app.planner.mealplan import _olahan, _umum, dikurasi, layak
 
 BUKAN_MENU_UTAMA = {"sambal", "kopi hitam", "teh manis", "kerupuk", "nasi putih"}
 _KELOMPOK_SEHAT = {"pokok", "protein_hewani", "protein_nabati", "sayur", "buah"}
@@ -33,5 +33,6 @@ def rekomendasikan(daftar_makanan: list[Makanan], goal: Goal,
         m for m in sehat
         if m.nama not in BUKAN_MENU_UTAMA and not _mengandung_alergen(m, alergi_set)
     ]
-    kandidat.sort(key=lambda m: (_umum(m.nama), _olahan(m.nama), -_skor(m, goal)))
-    return [Rekomendasi(makanan=m, alasan=_alasan(m, goal)) for m in kandidat[:jumlah]]
+    pilihan = [m for m in kandidat if dikurasi(m.nama)] or kandidat
+    pilihan.sort(key=lambda m: (_umum(m.nama), _olahan(m.nama), -_skor(m, goal)))
+    return [Rekomendasi(makanan=m, alasan=_alasan(m, goal)) for m in pilihan[:jumlah]]
