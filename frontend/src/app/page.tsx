@@ -322,7 +322,7 @@ export default function Halaman() {
               ) : halaman === "ringkasan" ? (
                 <RingkasanPanel
                   ringkasan={ringkasanTampil} makan={makanTampil}
-                  olahraga={olahragaTampil} riwayat={riwayat}
+                  olahraga={olahragaTampil}
                   tanggal={tanggalChat}
                 />
               ) : halaman === "riwayat" ? (
@@ -340,7 +340,7 @@ export default function Halaman() {
           <div className="hidden min-h-0 lg:block">
             <RingkasanPanel
               ringkasan={ringkasanTampil} makan={makanTampil}
-              olahraga={olahragaTampil} riwayat={riwayat}
+              olahraga={olahragaTampil}
               tanggal={tanggalChat}
             />
           </div>

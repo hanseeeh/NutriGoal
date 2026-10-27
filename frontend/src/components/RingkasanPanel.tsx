@@ -1,21 +1,18 @@
 "use client";
 
 import type {
-  CatatanMakan, CatatanOlahraga, HariRiwayat, Ringkasan,
+  CatatanMakan, CatatanOlahraga, Ringkasan,
 } from "@/lib/api";
 
 type Props = {
   ringkasan: Ringkasan | null;
   makan: CatatanMakan[];
   olahraga: CatatanOlahraga[];
-  riwayat: HariRiwayat[];
   tanggal?: string | null;
 };
 
 const n = (v: number | null | undefined) =>
   v == null ? "—" : Math.round(v).toLocaleString("id-ID");
-
-const HARI = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
 
 function Kartu({ judul, anak }: { judul: string; anak: React.ReactNode }) {
   return (
@@ -54,14 +51,13 @@ function Cincin({ persen, lewat }: { persen: number; lewat: boolean }) {
 }
 
 export default function RingkasanPanel({
-  ringkasan, makan, olahraga, riwayat, tanggal = null,
+  ringkasan, makan, olahraga, tanggal = null,
 }: Props) {
   const target = ringkasan?.target_kalori ?? 0;
   const net = ringkasan?.net_kalori ?? 0;
   const sisa = ringkasan?.sisa_kalori ?? 0;
   const persen = target > 0 ? Math.min(100, Math.max(0, (net / target) * 100)) : 0;
   const lewat = sisa < 0;
-  const tertinggi = Math.max(1, ...riwayat.map((h) => h.net_kalori));
   const label = tanggal
     ? new Date(`${tanggal}T00:00:00`).toLocaleDateString("id-ID",
         { day: "numeric", month: "long", year: "numeric" })
@@ -159,52 +155,6 @@ export default function RingkasanPanel({
         </div>
       } />
 
-      <Kartu judul="Riwayat hari" anak={
-        riwayat.length === 0 ? (
-          <p className="mt-3 text-sm text-neutral-400">
-            Belum ada hari yang tercatat. Ringkasan harian tersimpan sendiri saat
-            tanggal berganti.
-          </p>
-        ) : (
-          <>
-            <div className="mt-4 flex h-24 items-end gap-1.5">
-              {riwayat.slice(-14).map((h) => (
-                <div key={h.tanggal} className="flex flex-1 flex-col items-center gap-1.5">
-                  <div className="flex w-full flex-1 items-end">
-                    <div
-                      className={`w-full rounded-t-md ${
-                        h.selisih != null && h.selisih < 0 ? "bg-neutral-300" : "bg-black"}`}
-                      style={{ height: `${Math.max(4, (h.net_kalori / tertinggi) * 100)}%` }}
-                      title={`${h.tanggal}: ${n(h.net_kalori)} kkal`} />
-                  </div>
-                  <span className="text-[10px] text-neutral-400">
-                    {HARI[new Date(h.tanggal).getDay()]}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            <ul className="mt-4 divide-y divide-neutral-100">
-              {riwayat.slice(-5).reverse().map((h) => (
-                <li key={h.tanggal} className="flex items-baseline justify-between py-2">
-                  <span className="text-sm text-neutral-500">
-                    {new Date(h.tanggal).toLocaleDateString("id-ID",
-                      { day: "numeric", month: "short" })}
-                  </span>
-                  <span className="text-sm font-semibold text-black">
-                    {n(h.net_kalori)} kkal
-                    {h.selisih != null && (
-                      <span className="ml-2 font-normal text-neutral-400">
-                        {h.selisih >= 0 ? `sisa ${n(h.selisih)}` : `lewat ${n(-h.selisih)}`}
-                      </span>
-                    )}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </>
-        )
-      } />
     </aside>
   );
 }
