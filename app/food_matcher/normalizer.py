@@ -36,12 +36,22 @@ def _muat_slang_umum(path: Path = PATH_KAMUS_SLANG) -> dict[str, str]:
 SLANG_UMUM = _muat_slang_umum()
 
 
+PEMISAH = re.compile(r"[-‐-―_/]+")
+
+
 def normalisasi(teks: str) -> str:
-    """Lowercase -> rapikan spasi -> ganti slang makanan (frasa) lalu slang umum
-    (per kata) -> buang kata pembuka."""
+    """Lowercase -> samakan tanda hubung jadi spasi -> rapikan spasi -> ganti
+    slang makanan (frasa) lalu slang umum (per kata) -> buang kata pembuka.
+
+    Tanda hubung disamakan karena nama berulang lazim dalam bahasa Indonesia
+    (gado-gado, cumi-cumi, onde-onde) dan pengguna menulisnya dengan atau
+    tanpa tanda hubung. Tanpa penyamaan ini, "gado-gado" dan "gado gado"
+    dianggap dua makanan berbeda, padahal ejaan bertanda hubung itu justru
+    yang baku.
+    """
     if not teks:
         return ""
-    hasil = re.sub(r"\s+", " ", teks.lower().strip())
+    hasil = re.sub(r"\s+", " ", PEMISAH.sub(" ", teks.lower()).strip())
     for slang, baku in sorted(SLANG_MAKANAN.items(), key=lambda x: -len(x[0])):
         hasil = re.sub(rf"\b{re.escape(slang)}\b", baku, hasil)
     kata = [SLANG_UMUM.get(w, w) for w in hasil.split()]

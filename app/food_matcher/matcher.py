@@ -8,6 +8,23 @@ from app.food_matcher.vector_store import VectorStore
 
 THRESHOLD_DEFAULT = 0.88
 
+PRIORITAS_SUMBER = ("umum", "tkpi", "nilaigizi", "masakan")
+
+
+def _peringkat(m: Makanan) -> int:
+    """Makin kecil makin dipercaya saat dua entri bernama sama.
+
+    `umum` adalah daftar kurasi dengan takaran porsi nyata, `tkpi` tabel resmi,
+    sedangkan `masakan` berasal dari kumpulan resep yang angkanya paling
+    sering meleset — gado-gado di sana tercatat 42 kkal/100g, seperenam dari
+    entri kurasinya.
+    """
+    try:
+        return PRIORITAS_SUMBER.index(m.sumber)
+    except ValueError:
+        return len(PRIORITAS_SUMBER)
+
+
 class FoodMatcher:
     def __init__(self, path_csv: Path | str | None = None,
                  embedder: Embedder | None = None,
@@ -15,8 +32,23 @@ class FoodMatcher:
         self.threshold = threshold
         self._makanan = muat_makanan(path_csv) if path_csv else muat_makanan()
         self._by_nama = {m.nama: m for m in self._makanan}
+        self._by_normal = self._indeks_normal()
         self._embedder = embedder or get_embedder()
         self._store = VectorStore(self._makanan, self._embedder)
+
+    def _indeks_normal(self) -> dict[str, Makanan]:
+        """Indeks kedua memakai nama yang sudah dinormalisasi, supaya entri
+        yang ditulis bertanda hubung tetap terjangkau. Bila dua entri jatuh ke
+        nama yang sama, yang sumbernya lebih tepercaya yang dipakai."""
+        indeks: dict[str, Makanan] = {}
+        for m in self._makanan:
+            kunci = normalisasi(m.nama)
+            if not kunci:
+                continue
+            lama = indeks.get(kunci)
+            if lama is None or _peringkat(m) < _peringkat(lama):
+                indeks[kunci] = m
+        return indeks
 
     @property
     def daftar_makanan(self) -> list[Makanan]:
@@ -27,9 +59,10 @@ class FoodMatcher:
         if not query:
             return HasilMatch(status=StatusMatch.TIDAK_KETEMU, query=query)
 
-        if query in self._by_nama:
+        tepat = self._by_nama.get(query) or self._by_normal.get(query)
+        if tepat is not None:
             return HasilMatch(status=StatusMatch.KETEMU, query=query,
-                              makanan=self._by_nama[query], skor=1.0)
+                              makanan=tepat, skor=1.0)
 
         varian = cari_varian(self._makanan, query)
         if len(varian) >= 2:
@@ -46,8 +79,8 @@ def cari_varian(makanan_list: list[Makanan], query: str, maks: int = 5) -> list[
     if len(query.split()) > 2:
         return []
     pre = query + " "
-    kand = [m for m in makanan_list if m.nama.startswith(pre)]
-    kand.sort(key=lambda m: (m.sumber != "umum", len(m.nama)))
+    kand = [m for m in makanan_list if normalisasi(m.nama).startswith(pre)]
+    kand.sort(key=lambda m: (_peringkat(m), len(m.nama)))
     out, seen = [], set()
     for m in kand:
         if m.nama not in seen:

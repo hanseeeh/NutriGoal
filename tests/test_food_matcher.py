@@ -129,3 +129,49 @@ def test_hitung_gizi_porsi_setengah():
     gizi = hitung_gizi_porsi(nasi, 200)  # 2x porsi 100g
     assert gizi["kalori"] == pytest.approx(260.0, abs=0.1)
     assert gizi["karbo_g"] == pytest.approx(56.0, abs=0.1)
+
+
+
+# ================================================================== Pemisah
+# Nama berulang lazim dalam bahasa Indonesia (gado-gado, cumi-cumi). Blok ini
+# memakai basis data ASLI karena tabrakan namanya hanya ada di sana, tapi
+# tetap dengan embedder palsu supaya cepat: yang diuji jalur cocok-tepat.
+
+@pytest.fixture(scope="module")
+def matcher_asli():
+    from tests.conftest import FakeEmbedder
+    from app.food_matcher.matcher import FoodMatcher
+    return FoodMatcher(embedder=FakeEmbedder(), threshold=0.99)
+
+
+@pytest.mark.parametrize("bertanda,tanpa", [
+    ("gado-gado", "gado gado"),
+    ("mie-goreng", "mie goreng"),
+    ("soto-ayam", "soto ayam"),
+    ("cumi-cumi", "cumi cumi"),
+])
+def test_tanda_hubung_dan_spasi_makanan_yang_sama(matcher_asli, bertanda, tanpa):
+    # "gado-gado" bertanda hubung justru ejaan baku; sebelumnya ia dianggap
+    # makanan lain dan menghasilkan 42 kkal, bukan 260 kkal
+    a, b = matcher_asli.cari(bertanda), matcher_asli.cari(tanpa)
+    assert a.status == StatusMatch.KETEMU
+    assert b.status == StatusMatch.KETEMU
+    assert a.makanan.nama == b.makanan.nama
+    assert a.makanan.kalori == b.makanan.kalori
+
+
+def test_entri_kurasi_menang_saat_nama_bertabrakan(matcher_asli):
+    # gado-gado ada dua: kurasi 130 kkal/100g dan resep 42 kkal/100g
+    h = matcher_asli.cari("gado-gado")
+    assert h.makanan.sumber == "umum"
+    assert h.makanan.kalori > 100
+
+
+def test_normalisasi_menyamakan_pemisah():
+    assert normalisasi("Gado-Gado") == normalisasi("gado gado")
+    assert normalisasi("cumi–cumi") == "cumi cumi"
+    assert normalisasi("mie_goreng") == "mie goreng"
+
+
+def test_bukan_makanan_tetap_ditolak(matcher_asli):
+    assert matcher_asli.cari("meja-kayu-jati").status == StatusMatch.TIDAK_KETEMU

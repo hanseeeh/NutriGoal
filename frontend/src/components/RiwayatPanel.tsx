@@ -190,7 +190,7 @@ export default function RiwayatPanel({ riwayat }: Props) {
               </p>
             ) : rincian && (
               <>
-                <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div className="mt-4 grid grid-cols-2 gap-3 @2xl:grid-cols-4">
                   {[
                     ["Masuk", `${n(rincian.total_makan)} kkal`],
                     ["Keluar", `${n(rincian.total_olahraga)} kkal`],
