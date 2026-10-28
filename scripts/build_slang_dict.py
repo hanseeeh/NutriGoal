@@ -1,6 +1,6 @@
 """Bangun kamus_slang.csv dari Kamus Alay (Salsabila et al. 2018).
 Dedup slang->formal (formal tersering), buang key rawan. Jalankan:
-python scripts\\build_kamus_slang.py
+python scripts\\build_slang_dict.py
 Sumber: github.com/nasalsabila/kamus-alay (colloquial-indonesian-lexicon)."""
 
 import collections

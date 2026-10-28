@@ -3,7 +3,7 @@
 import pytest
 
 from app.core.models import Aktivitas, Gender, Goal, Profile
-from app.planner.kategori import kategori_makanan
+from app.planner.categorizer import kategori_makanan
 from app.food_matcher.loader import muat_makanan
 from app.planner.mealplan import susun_mealplan
 from app.rule_engine.calculator import hitung_target

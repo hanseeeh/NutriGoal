@@ -1,17 +1,7 @@
-"""Evaluasi NER (IndoBERT token classification) pada test set bebas leakage.
+"""Evaluasi NER pada test set group-aware (F1 tingkat span, via seqeval).
 
-Memakai split GROUP-AWARE yang sama persis dengan eval_nlu.py / train_intent.py:
-test = kalimat ASLI yang di-hold out; varian augmentasinya dibuang dari train.
-Metrik: precision/recall/F1 tingkat SPAN (standar NER, via seqeval).
-
-PENTING — batas keabsahan:
-  Label acuan pada ner_dataset.jsonl dibuat secara WEAK SUPERVISION oleh
-  ekstraktor regex (scripts/build_ner_dataset.py), bukan anotasi manusia.
-  Karena itu angka di bawah mengukur "seberapa baik IndoBERT menirukan
-  ekstraktor regex", BUKAN ketepatan NER terhadap kebenaran sesungguhnya.
-  Evaluasi NER yang sahih memerlukan test set beranotasi manual.
-
-Jalankan: python scripts\\eval_ner.py
+Batas keabsahan: label acuan dibuat weak supervision oleh ekstraktor regex,
+jadi angka ini mengukur kemiripan dengan regex, bukan ketepatan sebenarnya.
 """
 
 from __future__ import annotations
@@ -24,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from seqeval.metrics import classification_report, f1_score, precision_score, recall_score
 
-from _split_nlu import muat_baris, split_group_aware
+from _split_dataset import muat_baris, split_group_aware
 from app.nlu.ner_model import get_ner_model, tersedia
 
 ROOT = Path(__file__).resolve().parents[1]

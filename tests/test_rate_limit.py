@@ -3,7 +3,7 @@ dan pemisahan hitungan antar pengguna."""
 
 import pytest
 
-from app.api.ratelimit import BATAS, _grup, _identitas, _lewat_batas, bersihkan
+from app.api.rate_limit import BATAS, _grup, _identitas, _lewat_batas, bersihkan
 
 
 class PermintaanPalsu:
@@ -45,7 +45,7 @@ def test_menolak_setelah_batas_tercapai():
 
 
 def test_pulih_setelah_jendela_lewat(monkeypatch):
-    import app.api.ratelimit as rl
+    import app.api.rate_limit as rl
 
     jam = {"t": 1000.0}
     monkeypatch.setattr(rl.time, "monotonic", lambda: jam["t"])
@@ -60,7 +60,7 @@ def test_pulih_setelah_jendela_lewat(monkeypatch):
 
 
 def test_lama_tunggu_masuk_akal(monkeypatch):
-    import app.api.ratelimit as rl
+    import app.api.rate_limit as rl
 
     jam = {"t": 500.0}
     monkeypatch.setattr(rl.time, "monotonic", lambda: jam["t"])
@@ -123,7 +123,7 @@ def test_banyak_peserta_satu_wifi_tetap_bisa_mendaftar():
 
 
 def test_tebak_sandi_satu_akun_diblokir():
-    from app.api.ratelimit import periksa_sandi
+    from app.api.rate_limit import periksa_sandi
     from fastapi import HTTPException
 
     maks, _ = BATAS["sandi"]
@@ -135,7 +135,7 @@ def test_tebak_sandi_satu_akun_diblokir():
 
 
 def test_blokir_sandi_tidak_menular_ke_akun_lain():
-    from app.api.ratelimit import periksa_sandi
+    from app.api.rate_limit import periksa_sandi
 
     maks, _ = BATAS["sandi"]
     for _ in range(maks + 1):
@@ -148,7 +148,7 @@ def test_blokir_sandi_tidak_menular_ke_akun_lain():
 
 
 def test_email_disamakan_huruf_besar_kecil():
-    from app.api.ratelimit import periksa_sandi
+    from app.api.rate_limit import periksa_sandi
     from fastapi import HTTPException
 
     maks, _ = BATAS["sandi"]

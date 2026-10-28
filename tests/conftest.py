@@ -2,7 +2,7 @@
 
 FakeEmbedder = embedder palsu deterministik supaya tes cepat & tanpa mengunduh
 model / akses internet. Kualitas semantic search MODEL ASLI diuji terpisah di
-test_semantic_asli.py (hanya jalan bila diminta)."""
+test_semantic_real.py (hanya jalan bila diminta)."""
 
 import math
 import os

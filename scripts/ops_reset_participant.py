@@ -1,17 +1,6 @@
-"""Daftar & reset data peserta uji — dipakai antar sesi evaluasi.
+"""Daftar & reset data peserta uji. Tanpa --hapus hanya menampilkan pratinjau.
 
-Tanpa ini, peserta kedua membuka aplikasi dan melihat catatan peserta pertama.
-
-Akun Supabase Auth TIDAK dihapus, jadi peserta tetap bisa masuk dengan email
-dan sandi yang sama. Yang dibersihkan hanya data aplikasinya.
-
-Contoh:
-    python scripts\\reset_peserta.py --daftar
-    python scripts\\reset_peserta.py --email peserta1@mail.com
-    python scripts\\reset_peserta.py --email peserta1@mail.com --hapus
-    python scripts\\reset_peserta.py --email peserta1@mail.com --profil --hapus
-
-Tanpa --hapus skrip hanya menampilkan apa yang AKAN dihapus (pratinjau).
+Akun Supabase Auth tidak ikut dihapus; hanya data aplikasinya.
 """
 
 from __future__ import annotations
@@ -37,7 +26,7 @@ def _sb():
     if not terkonfigurasi():
         raise SystemExit(
             "SUPABASE_URL / SUPABASE_SERVICE_KEY belum diisi di .env.\n"
-            "Lihat panduan di supabase/README.md"
+            "Lihat bagian Supabase di README.md"
         )
     return get_supabase()
 

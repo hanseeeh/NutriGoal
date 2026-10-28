@@ -1,24 +1,7 @@
-"""Ekspor ujaran NYATA peserta jadi bakal test set NLU.
+"""Ekspor ujaran nyata peserta dari tabel percakapan jadi bakal test set NLU.
 
-Kenapa perlu. Data latih di data/nlu/dataset.jsonl ditulis tangan, dan test
-set evaluasi adalah pecahan dari berkas yang sama. Jadi angka akurasi yang
-keluar mengukur "seberapa baik model menirukan cara penulisnya menulis",
-bukan "seberapa baik sistem memahami pengguna". Celah kosakata yang tidak
-terbayangkan penulisnya tidak akan pernah muncul di angka itu — persis yang
-terjadi pada kata "mealplan": nol kemunculan di data latih, dan tak satu pun
-skrip evaluasi bisa menangkapnya.
-
-Skrip ini mengambil kalimat yang benar-benar diketik peserta dari tabel
-`percakapan`, membuang duplikat dan kalimat yang sudah ada di data latih,
-lalu menulisnya dengan kolom `intent` KOSONG untuk kamu label manual.
-
-Setelah dilabel:
-    python scripts\\eval_nlu.py --uji data/nlu/ujaran_nyata.jsonl
-
-Laporkan dua angka berdampingan di skripsi: akurasi pada test set sintetis
-dan pada ujaran nyata. Selisihnya adalah temuan, bukan kegagalan.
-
-Jalankan: python scripts\\ekspor_ujaran.py
+Kolom `intent` ditulis kosong untuk dilabel manual, lalu dipakai lewat
+`python scripts\eval_nlu.py --uji <berkas>`.
 """
 
 from __future__ import annotations
@@ -88,7 +71,7 @@ def main() -> None:
     if not terkonfigurasi():
         raise SystemExit(
             "SUPABASE_URL / SUPABASE_SERVICE_KEY belum diisi di .env.\n"
-            "Lihat panduan di supabase/README.md")
+            "Lihat bagian Supabase di README.md")
 
     tujuan = Path(a.keluar)
     lama = _sudah_dilabel(tujuan)

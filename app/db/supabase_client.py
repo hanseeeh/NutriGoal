@@ -1,8 +1,4 @@
-"""Klien Supabase bersama (singleton).
-
-Seluruh akses basis data berjalan dari backend memakai SERVICE ROLE KEY yang
-melewati RLS. Kunci ini rahasia dan tidak boleh sampai ke frontend.
-"""
+"""Klien Supabase bersama. Memakai service role key: rahasia, backend saja."""
 
 from __future__ import annotations
 
@@ -30,13 +26,7 @@ class SupabaseError(RuntimeError):
 
 
 def coba_ulang(aksi: Callable[[], T]) -> T:
-    """Ulangi panggilan Supabase yang gagal di lapisan transport.
-
-    Socket keep-alive yang sudah ditutup di sisi server membuat permintaan
-    berikutnya gagal dengan "Server disconnected" tanpa pernah sampai ke basis
-    data, jadi aman diulang. Hanya galat transport yang diulang; respons HTTP
-    yang menolak (mis. pelanggaran constraint) langsung dilempar.
-    """
+    """Ulangi panggilan yang gagal di lapisan transport; galat HTTP tidak diulang."""
     for percobaan in range(1, PERCOBAAN + 1):
         try:
             return aksi()
@@ -58,7 +48,7 @@ def _buat_klien():
     if not (url and key):
         raise SupabaseError(
             "SUPABASE_URL / SUPABASE_SERVICE_KEY belum diisi di .env "
-            "(lihat supabase/README.md)."
+            "(lihat bagian Supabase di README.md)."
         )
     from supabase import create_client
     return create_client(url, key)
@@ -66,19 +56,10 @@ def _buat_klien():
 
 @lru_cache(maxsize=1)
 def get_supabase():
-    """Klien untuk akses TABEL. Dipakai ulang, selalu konteks service role.
-
-    JANGAN memakai klien ini untuk sign_in/sign_up: metode auth menyimpan sesi
-    pengguna pada klien, sehingga query tabel berikutnya berjalan sebagai
-    pengguna itu (RLS aktif) dan bisa bocor antar-permintaan.
-    """
+    """Klien bersama untuk akses tabel. Jangan dipakai untuk sign_in/sign_up."""
     return _buat_klien()
 
 
 def buat_klien_auth():
-    """Klien SEKALI PAKAI khusus operasi auth.
-
-    Dibuat baru tiap panggilan supaya sesi satu pengguna tidak pernah menempel
-    di klien bersama — penting di server yang melayani banyak pengguna.
-    """
+    """Klien sekali pakai khusus auth, supaya sesi tak menempel antar permintaan."""
     return _buat_klien()

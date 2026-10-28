@@ -5,7 +5,7 @@ from datetime import date, timedelta
 from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
-from app.api.ratelimit import PembatasLaju, periksa_sandi
+from app.api.rate_limit import PembatasLaju, periksa_sandi
 from app.core.models import Aktivitas, Gender, Goal, ProfilPengguna
 from app.db import repo
 from app.db.auth import (AuthError, auth_id_dari_token, daftar, kirim_reset_sandi, masuk)
@@ -47,6 +47,7 @@ app.add_middleware(
     allow_methods=["*"], allow_headers=["*"],
 )
 
+# Skema permintaan
 class AkunMasuk(BaseModel):
     email: str = Field(pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$", max_length=254)
     sandi: str = Field(min_length=6, max_length=72)
@@ -73,9 +74,10 @@ class MasukanMasuk(BaseModel):
     teks: str = Field(min_length=3, max_length=2000)
     halaman: str | None = Field(default=None, max_length=40)
 
+# Pembantu internal
 def _cek_db() -> None:
     if not terkonfigurasi():
-        raise HTTPException(503, "Supabase belum dikonfigurasi. Lihat supabase/README.md")
+        raise HTTPException(503, "Supabase belum dikonfigurasi. Lihat bagian Supabase di README.md")
 
 def pengguna_saat_ini(authorization: str = Header(default="")) -> dict:
     _cek_db()
@@ -173,6 +175,7 @@ def _ringkasan(s: Sesi) -> dict:
         "goal": t.goal.value if t else None,
     }
 
+# Endpoint: kesehatan & autentikasi
 @app.get("/api/health")
 def health() -> dict:
     from app.llm.client import status as status_llm
@@ -219,6 +222,7 @@ def auth_lupa_sandi(a: EmailSaja) -> dict:
     return {"pesan": "Kalau email itu terdaftar, tautan pemulihan sudah dikirim."}
 
 
+# Endpoint: profil pengguna
 @app.get("/api/saya")
 def saya(row: dict = Depends(pengguna_saat_ini)) -> dict:
     ada = _punya_profil(row)
@@ -283,6 +287,7 @@ def simpan_profil(p: ProfilMasuk, row: dict = Depends(pengguna_saat_ini)) -> dic
     return {"layak": not s.perlu_dokter, "sambutan": sambutan,
             "ringkasan": _ringkasan(s)}
 
+# Endpoint: percakapan
 @app.get("/api/saran")
 def saran(row: dict = Depends(pengguna_saat_ini)) -> dict:
     s = _sesi(row)
@@ -355,6 +360,7 @@ def kirim_masukan(m: MasukanMasuk,
     repo.simpan_masukan(row["id"], teks, m.halaman)
     return {"pesan": "Masukan terkirim. Terima kasih!"}
 
+# Endpoint: riwayat harian
 @app.get("/api/riwayat")
 def riwayat(batas: int = 30, row: dict = Depends(pengguna_saat_ini)) -> dict:
     return {"riwayat": repo.ambil_riwayat(row["id"], batas)}

@@ -1,18 +1,7 @@
-"""Evaluasi LLM (butuh Ollama/Gemini hidup):
+"""Evaluasi LLM: grounding rate dan deviasi kalori hybrid vs LLM murni.
 
- 1. GROUNDING RATE -> % balasan yang SEMUA angkanya bersumber dari blok [DATA]
-    (0 halusinasi angka). Skenario dibangkitkan dari database (seed tetap),
-    bukan diketik tangan, supaya jumlahnya mudah diskalakan dan angkanya
-    dijamin sesuai isi food_db.csv.
-
- 2. HYBRID vs LLM MURNI -> deviasi kalori terhadap nilai database
-    (menjawab Kirkpatrick dkk.: LLM murni menyimpang >20%).
-
-Skenario mencakup seluruh jalur balasan, termasuk kasus TANPA ANGKA
-(motivasi, rujuk dokter, makanan tak ketemu) yang justru paling rawan:
-di situ [DATA] kosong, sehingga angka apa pun yang muncul = halusinasi.
-
-Jalankan: python scripts\\eval_llm.py
+Butuh Ollama/Gemini hidup. Skenario dibangkitkan dari food_db.csv dengan seed
+tetap, termasuk kasus tanpa angka di mana angka apa pun = halusinasi.
 """
 
 import math

@@ -2,7 +2,7 @@
 
 Matcher diuji lewat fixture `matcher` (embedder palsu, lihat conftest.py) -> cepat
 & tanpa unduh model. Kualitas semantic search model asli diuji terpisah di
-test_semantic_asli.py."""
+test_semantic_real.py."""
 
 import pytest
 

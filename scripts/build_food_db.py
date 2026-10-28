@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from pypdf import PdfReader
 
-from app.planner.kategori import kategori_makanan
+from app.planner.categorizer import kategori_makanan
 
 ROOT = Path(__file__).resolve().parents[1]
 PDF = ROOT / "data/raw/TKPI_2017.pdf"

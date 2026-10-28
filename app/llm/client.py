@@ -1,13 +1,7 @@
-"""
-Koneksi LLM dengan 2 provider yang bisa ditukar via .env (LLM_PROVIDER):
-  ollama -> LLaMA lokal via Ollama (BAWAAN, gratis, tanpa kuota)
-  gemini -> Google Gemini API (butuh GEMINI_API_KEY)
-Lapisan lain cukup memanggil generate().
+"""Koneksi LLM dua provider, dipilih lewat LLM_PROVIDER di .env.
 
-Bawaannya sengaja `ollama`: aplikasi menjanjikan ke pengguna bahwa isi
-percakapan tidak dikirim ke penyedia model pihak ketiga. Karena .env tidak
-ikut repo, bawaan `gemini` akan diam-diam melanggar janji itu pada pemasangan
-baru. Mengirim percakapan keluar harus jadi pilihan sadar, bukan bawaan.
+Bawaannya ollama supaya percakapan tetap lokal pada pemasangan baru; memakai
+gemini berarti mengirim isi percakapan ke pihak ketiga.
 """
 
 from __future__ import annotations
@@ -96,16 +90,7 @@ def generate(system_instruction: str, user_prompt: str,
 
 
 def status() -> dict:
-    """Keadaan LLM menurut panggilan terakhir.
-
-    Saat LLM mati, sistem diam-diam jatuh ke template — aman, tapi berarti
-    sesi evaluasi bisa berjalan penuh tanpa LLM sama sekali dan datanya
-    terlanjur dipakai untuk menilai jalur yang tak pernah hidup. Status ini
-    dilaporkan di /api/health supaya kondisi itu terlihat sebelum sesi mulai.
-
-    Tidak memanggil LLM sendiri: hanya melaporkan hasil panggilan terakhir,
-    supaya pemeriksaan kesehatan tetap murah.
-    """
+    """Keadaan LLM menurut panggilan terakhir; tidak memanggil LLM sendiri."""
     return {"provider": PROVIDER,
             "model": MODEL_OLLAMA if PROVIDER == "ollama" else MODEL_GEMINI,
             "hidup": _TERAKHIR["hidup"], "pesan": _TERAKHIR["pesan"]}

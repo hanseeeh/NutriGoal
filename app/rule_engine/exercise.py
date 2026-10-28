@@ -50,11 +50,7 @@ class OlahragaMatcher:
         return self._by_kode[kode] if kode else None
 
     def _fuzzy(self, q: str) -> str | None:
-        """Cocokkan mendekati bila pencocokan persis gagal ("joggning" -> "jogging").
-
-        Dicoba dua tahap: seluruh frasa dulu (menangkap typo pada alias multi-kata
-        seperti "angkat bebam"), lalu per kata terhadap alias satu kata.
-        """
+        """Cocokkan nama olahraga secara longgar bila tidak ada padanan persis."""
         cocok = difflib.get_close_matches(q, self._alias_keys, n=1, cutoff=AMBANG_FUZZY)
         if cocok:
             return self._alias[cocok[0]]

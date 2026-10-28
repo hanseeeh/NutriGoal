@@ -20,11 +20,7 @@ def _opsi(captcha_token: str | None) -> dict:
 
 def daftar(email: str, sandi: str,
            captcha_token: str | None = None) -> tuple[str, str | None]:
-    """Buat akun baru. -> (auth_id, access_token|None).
-
-    Token bernilai None bila proyek Supabase mewajibkan konfirmasi email;
-    pengguna harus mengeklik tautan di emailnya dulu sebelum bisa masuk.
-    """
+    """Buat akun baru -> (auth_id, access_token|None bila perlu konfirmasi email)."""
     try:
         hasil = coba_ulang(lambda: buat_klien_auth().auth.sign_up(
             {"email": email, "password": sandi, **_opsi(captcha_token)}))

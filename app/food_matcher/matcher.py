@@ -12,19 +12,14 @@ PRIORITAS_SUMBER = ("umum", "tkpi", "nilaigizi", "masakan")
 
 
 def _peringkat(m: Makanan) -> int:
-    """Makin kecil makin dipercaya saat dua entri bernama sama.
-
-    `umum` adalah daftar kurasi dengan takaran porsi nyata, `tkpi` tabel resmi,
-    sedangkan `masakan` berasal dari kumpulan resep yang angkanya paling
-    sering meleset — gado-gado di sana tercatat 42 kkal/100g, seperenam dari
-    entri kurasinya.
-    """
+    """Makin kecil makin dipercaya saat dua entri bernama sama."""
     try:
         return PRIORITAS_SUMBER.index(m.sumber)
     except ValueError:
         return len(PRIORITAS_SUMBER)
 
 
+# Pencocok makanan
 class FoodMatcher:
     def __init__(self, path_csv: Path | str | None = None,
                  embedder: Embedder | None = None,
@@ -75,6 +70,7 @@ class FoodMatcher:
         return HasilMatch(status=StatusMatch.KETEMU, query=query,
                           makanan=hasil.makanan, skor=round(hasil.skor, 3))
 
+# Pembantu
 def cari_varian(makanan_list: list[Makanan], query: str, maks: int = 5) -> list[str]:
     if len(query.split()) > 2:
         return []

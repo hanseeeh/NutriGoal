@@ -1,17 +1,6 @@
-"""Cadangkan seluruh data penelitian ke berkas lokal bertanggal.
+"""Cadangkan seluruh data penelitian ke storage/cadangan/<tanggal-jam>/.
 
-Jalankan SETIAP SELESAI SESI UJI. Tanpa ini, satu kesalahan di dashboard
-Supabase atau satu jalan keliru pada scripts/reset_peserta.py menghapus data
-penelitian tanpa jejak, dan tidak ada cara memulihkannya.
-
-Keluaran ke storage/cadangan/<tanggal-jam>/ — folder storage/ sudah
-di-gitignore, jadi data kesehatan peserta tidak akan ikut masuk repo.
-
-Email DIBUANG secara bawaan supaya berkas cadangan tidak memuat identitas
-langsung; peserta tetap bisa dirunut lewat kolom pengguna_id. Pakai
---dengan-email kalau kamu memang perlu memulihkan akunnya.
-
-Jalankan: python scripts\\cadangkan_data.py
+Email dan auth_id dibuang kecuali dipanggil dengan --dengan-email.
 """
 
 from __future__ import annotations
@@ -77,7 +66,7 @@ def main() -> None:
     if not terkonfigurasi():
         raise SystemExit(
             "SUPABASE_URL / SUPABASE_SERVICE_KEY belum diisi di .env.\n"
-            "Lihat panduan di supabase/README.md"
+            "Lihat bagian Supabase di README.md"
         )
 
     cap = datetime.now().strftime("%Y-%m-%d_%H%M")

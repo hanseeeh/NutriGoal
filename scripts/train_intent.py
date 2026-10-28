@@ -17,7 +17,7 @@ from sklearn.metrics import accuracy_score, classification_report
 from torch.utils.data import DataLoader, Dataset
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-from _split_nlu import muat_baris, split_group_aware
+from _split_dataset import muat_baris, split_group_aware
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/nlu/dataset.jsonl"

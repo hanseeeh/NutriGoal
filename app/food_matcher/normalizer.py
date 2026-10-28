@@ -1,8 +1,4 @@
-"""Normalisasi teks makanan: slang -> baku, buang kata pembuka.
-
-Slang umum dimuat dari Kamus Alay (data/processed/kamus_slang.csv, ~3800 kata,
-Salsabila et al. 2018). Slang khusus makanan ada di SLANG_MAKANAN (prioritas,
-boleh multi-kata) karena bentuk baku umum kadang tak pas untuk konteks makanan."""
+"""Normalisasi teks makanan: samakan pemisah, slang jadi baku, buang kata pembuka."""
 
 from __future__ import annotations
 
@@ -40,15 +36,7 @@ PEMISAH = re.compile(r"[-‐-―_/]+")
 
 
 def normalisasi(teks: str) -> str:
-    """Lowercase -> samakan tanda hubung jadi spasi -> rapikan spasi -> ganti
-    slang makanan (frasa) lalu slang umum (per kata) -> buang kata pembuka.
-
-    Tanda hubung disamakan karena nama berulang lazim dalam bahasa Indonesia
-    (gado-gado, cumi-cumi, onde-onde) dan pengguna menulisnya dengan atau
-    tanpa tanda hubung. Tanpa penyamaan ini, "gado-gado" dan "gado gado"
-    dianggap dua makanan berbeda, padahal ejaan bertanda hubung itu justru
-    yang baku.
-    """
+    """Samakan pemisah jadi spasi, ganti slang, buang kata pembuka."""
     if not teks:
         return ""
     hasil = re.sub(r"\s+", " ", PEMISAH.sub(" ", teks.lower()).strip())

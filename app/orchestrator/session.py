@@ -12,7 +12,7 @@ from app.nlu.nlu import analisis
 from app.rule_engine.calculator import hitung_target
 from app.rule_engine.exercise import OlahragaMatcher, hitung_kalori_olahraga
 from app.rule_engine.guardrail import HasilGuardrail, periksa_asupan
-from app.rule_engine.kelayakan import HasilKelayakan, periksa_kelayakan
+from app.rule_engine.eligibility import HasilKelayakan, periksa_kelayakan
 from app.rule_engine.progress import estimasi_waktu, hitung_progress
 
 import re

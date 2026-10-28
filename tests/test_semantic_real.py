@@ -5,7 +5,7 @@ Berat & butuh internet saat pertama (unduh model ±470MB), jadi di-SKIP secara
 default. Untuk menjalankan:
 
     set RUN_MODEL_TESTS=1        (Windows PowerShell: $env:RUN_MODEL_TESTS=1)
-    pytest tests/test_semantic_asli.py -v
+    pytest tests/test_semantic_real.py -v
 
 Tujuan: membuktikan pencocokan makna benar-benar jalan, bukan sekadar cocok
 kata persis.

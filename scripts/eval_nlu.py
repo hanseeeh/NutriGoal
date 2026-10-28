@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from sklearn.metrics import accuracy_score, classification_report, f1_score
 
-from _split_nlu import muat_baris, split_group_aware
+from _split_dataset import muat_baris, split_group_aware
 from app.nlu.intent import klasifikasi_intent
 from app.nlu.intent_model import get_intent_model, tersedia
 
@@ -31,7 +31,7 @@ def _muat_uji_luar(jalur: Path) -> list[dict]:
     if not terlabel:
         raise SystemExit(
             f"{jalur} belum punya label. Isi kolom \"intent\" tiap baris dulu "
-            f"(lihat scripts/ekspor_ujaran.py).")
+            f"(lihat scripts/ops_export_utterances.py).")
     kosong = len(baris) - len(terlabel)
     if kosong:
         print(f"CATATAN: {kosong} baris belum berlabel, dilewati.\n")

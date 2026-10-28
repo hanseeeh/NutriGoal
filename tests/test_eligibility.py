@@ -3,7 +3,7 @@
 import pytest
 
 from app.core.models import Aktivitas, Gender, ProfilPengguna
-from app.rule_engine.kelayakan import hitung_bmi, periksa_kelayakan
+from app.rule_engine.eligibility import hitung_bmi, periksa_kelayakan
 
 
 def test_hitung_bmi():

@@ -1,16 +1,4 @@
-"""Pembatas laju permintaan.
-
-Dibutuhkan karena tiap panggilan /api/chat membangunkan LLM lokal. Tanpa
-pembatas, satu pengguna yang menahan tombol kirim bisa membuat antrean Ollama
-penuh sehingga sesi peserta lain ikut macet — nyata saat uji beramai-ramai.
-
-Penghitungan per TOKEN bila ada, baru per alamat IP. Peserta yang menguji
-bersama biasanya berbagi satu wifi, jadi membatasi per IP saja akan
-menghukum mereka sebagai satu orang.
-
-Penyimpanan di memori: backend berjalan sebagai satu proses, dan hitungan
-yang hilang saat restart tidak merugikan siapa pun.
-"""
+"""Pembatas laju permintaan: per token bila ada, baru per alamat IP."""
 
 from __future__ import annotations
 
@@ -40,6 +28,7 @@ PESAN = {
 _jejak: dict[tuple[str, str], deque[float]] = defaultdict(deque)
 
 
+# Pemetaan jalur & identitas
 def _grup(jalur: str) -> str:
     if jalur.startswith("/api/auth"):
         return "auth"
@@ -56,6 +45,7 @@ def _identitas(request: Request) -> str:
     return "ip:" + (klien.host if klien else "?")
 
 
+# Penghitungan jendela geser
 def _lewat_batas(kunci: tuple[str, str], maks: int, jendela: int) -> int:
     """Kembalikan 0 bila masih boleh, atau detik tunggu bila sudah lewat batas."""
     sekarang = time.monotonic()
@@ -73,14 +63,7 @@ def bersihkan() -> None:
 
 
 def periksa_sandi(email: str) -> None:
-    """Batasi percobaan sandi PER EMAIL, bukan per alamat IP.
-
-    Ancamannya adalah menebak sandi satu akun, dan di situlah batas ini
-    menggigit. Membatasi per IP justru salah sasaran: peserta uji duduk di
-    satu ruangan dengan satu wifi, sehingga satu alamat IP dipakai banyak
-    orang dan peserta yang datang belakangan akan tertolak gara-gara
-    temannya sudah mendaftar lebih dulu.
-    """
+    """Batasi percobaan sandi per email, bukan per IP yang dipakai bersama."""
     from fastapi import HTTPException
 
     maks, jendela = BATAS["sandi"]
@@ -89,6 +72,7 @@ def periksa_sandi(email: str) -> None:
         raise HTTPException(429, PESAN["sandi"], headers={"Retry-After": str(tunggu)})
 
 
+# Middleware
 class PembatasLaju(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next):
         jalur = request.url.path

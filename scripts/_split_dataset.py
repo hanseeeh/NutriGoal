@@ -1,15 +1,7 @@
-"""Split train/test GROUP-AWARE untuk data NLU (mencegah data leakage).
+"""Split train/test group-aware untuk data NLU, mencegah data leakage.
 
-Dataset berisi kalimat asli (aug=False) dan varian augmentasi slang (aug=True);
-setiap baris menyimpan `grp` = indeks kalimat asli asalnya.
-
-Aturan split:
-  - TEST  : hanya kalimat ASLI dari grup yang di-hold out (tanpa varian).
-  - TRAIN : seluruh baris (asli + varian) dari grup sisanya.
-  - Varian milik grup test DIBUANG, supaya model tak pernah melihat
-    kalimat test dalam bentuk apa pun.
-
-Dipakai bersama oleh train_intent.py dan eval_nlu.py agar split identik.
+Test hanya memuat kalimat asli dari grup yang di-hold out; varian augmentasi
+milik grup itu dibuang. Dipakai bersama oleh train_intent.py dan eval_nlu.py.
 """
 
 from __future__ import annotations

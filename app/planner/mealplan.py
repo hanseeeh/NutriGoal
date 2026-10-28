@@ -38,6 +38,7 @@ _TERLARANG = re.compile(r"\b(?:%s)\b" % "|".join(_DILINDUNGI + _BUKAN_PANGAN_LAZ
 _PENGECUALIAN = ("kacang babi", "pepare ular")
 
 
+# Saringan kelayakan menu
 def layak(nama: str) -> bool:
     """Saringan untuk menu yang DIREKOMENDASIKAN sistem. Tidak dipakai saat
     mencocokkan input pengguna, jadi pengguna tetap bisa melaporkan apa pun
@@ -72,6 +73,7 @@ def _bersih(nama: str) -> str:
 def _bentuk(m: Makanan) -> int:
     return 0 if getattr(m, "bentuk", "") == "bahan" else 1
 
+# Daftar kurasi bahan sehari-hari
 PILIHAN_UMUM = {
     "pokok": ("nasi", "nasi tim", "kentang", "jagung muda", "ubi jalar manis",
               "roti putih"),
@@ -100,10 +102,7 @@ _DERAU_OCR = re.compile(r"\d")
 
 
 def dikurasi(nama: str) -> bool:
-    """True bila bahan termasuk daftar kurasi. Kategorisasi otomatis masih
-    memuat nama merek, sisa OCR, dan bagian hewan yang tak lazim jadi menu,
-    jadi yang ditawarkan sistem dibatasi ke daftar ini sampai ahli gizi
-    memvalidasi kategorinya."""
+    """True bila bahan ada di daftar kurasi dan bebas derau OCR serta jeroan."""
     if _DERAU_OCR.search(nama) or _BAGIAN_TAK_LAZIM.search(nama):
         return False
     return _bersih(nama) in _SEMUA_KURASI
@@ -132,6 +131,7 @@ def _ambil(acak: random.Random, kolam: list[Makanan], jumlah: int) -> list[Makan
     return [acak.choice(kolam) for _ in range(jumlah)]
 
 
+# Penyusunan menu
 def _kandidat(daftar: list[Makanan], kel: str, alergi: set[str]) -> list[Makanan]:
     kand = [m for m in daftar if m.kategori == kel and layak(m.nama)
             and not any(a in m.nama for a in alergi)]
@@ -144,6 +144,7 @@ def _item(m: Makanan, gram: float, kategori: str) -> ItemMakan:
     return ItemMakan(nama=_bersih(m.nama), kategori=kategori, gram=round(gram),
                      kalori=round(m.kalori * gram / 100.0))
 
+# Titik masuk
 def susun_mealplan(daftar: list[Makanan], target: NutritionTarget,
                    alergi: list[str] | None = None,
                    benih: int | None = None) -> MealPlan | None:
