@@ -2,12 +2,23 @@
 from __future__ import annotations
 import csv
 import difflib
+import re
 from pathlib import Path
 from app.core.models import Olahraga
 from app.food_matcher.loader import muat_olahraga
 
 AMBANG_FUZZY = 0.85
 PANJANG_MIN_FUZZY = 4
+
+SELISIH_MET_TANYA = 3.0
+
+# diurutkan dari yang paling lugas menjelaskan usaha; dipakai juga untuk memilih
+# label ketika satu kode MET punya beberapa alias
+KATA_INTENSITAS: tuple[str, ...] = (
+    "santai", "pelan", "lambat", "ringan", "biasa", "sedang", "cepat", "kencang",
+    "berat", "kompetitif", "pantai", "gunung", "statis", "indoor", "bebas",
+)
+_PERINGKAT_INTENSITAS = {k: i for i, k in enumerate(KATA_INTENSITAS)}
 
 PATH_ALIAS = Path(__file__).resolve().parents[2] / "data" / "processed" / "olahraga_alias.csv"
 
@@ -23,6 +34,21 @@ INDEKS_ID = _muat_alias()
 
 def hitung_kalori_olahraga(berat_kg: float, met: float, jam: float) -> float:
     return met * berat_kg * jam
+
+
+def _label_varian(dasar: str, alias: list[str]) -> str:
+    """Nama yang paling menjelaskan intensitas di antara alias satu kode.
+
+    Satu kode bisa punya beberapa alias, mis. 15720 dipanggil "voli", "voli
+    indoor", dan "voli santai". Yang dipilih adalah yang menyebut intensitas,
+    karena itu yang sedang ditanyakan; kalau tak ada, pakai nama dasarnya.
+    """
+    def peringkat(a: str) -> int:
+        return min((_PERINGKAT_INTENSITAS[k] for k in a.split()
+                    if k in _PERINGKAT_INTENSITAS), default=len(KATA_INTENSITAS))
+
+    terbaik = min(alias, key=lambda a: (peringkat(a), len(a)))
+    return terbaik if peringkat(terbaik) < len(KATA_INTENSITAS) else f"{dasar} biasa"
 
 class OlahragaMatcher:
     def __init__(self, path_csv: Path | str | None = None) -> None:
@@ -43,11 +69,40 @@ class OlahragaMatcher:
         for kata in self._alias_keys:
             if kata in q:
                 return self._by_kode[self._alias[kata]]
+        # batas kata wajib: tanpa itu "nasi" cocok di tengah "gymnasium" dan
+        # dibaca sebagai voli kompetitif
+        pola = re.compile(rf"\b{re.escape(q)}\b")
         for o in sorted(self._daftar, key=lambda o: len(o.deskripsi)):
-            if o.deskripsi and o.deskripsi in q or (len(q) > 3 and q in o.deskripsi):
+            if not o.deskripsi:
+                continue
+            if o.deskripsi in q or (len(q) > 3 and pola.search(o.deskripsi)):
                 return o
         kode = self._fuzzy(q)
         return self._by_kode[kode] if kode else None
+
+    def varian(self, nama_mentah: str, maks: int = 5) -> list[str]:
+        """Pilihan intensitas untuk olahraga yang MET-nya berbeda jauh.
+
+        Satu kata seperti "sepeda" menutupi MET 4,0 sampai 14,0 di Compendium,
+        jadi menebak sendiri berarti selisih ratusan kalori per jam. Kembalikan
+        daftar pilihan supaya intensitasnya ditanyakan, dan kosong bila
+        pengguna sudah menyebut intensitasnya atau rentangnya memang sempit.
+        """
+        kata = str(nama_mentah).lower().split()
+        if not kata or any(k in _PERINGKAT_INTENSITAS for k in kata):
+            return []
+        dasar = kata[0]
+        per_kode: dict[str, list[str]] = {}
+        for alias, kode in self._alias.items():
+            if alias.split()[0] == dasar:
+                per_kode.setdefault(kode, []).append(alias)
+        if len(per_kode) < 2:
+            return []
+        mets = [self._by_kode[k].met for k in per_kode]
+        if max(mets) - min(mets) < SELISIH_MET_TANYA:
+            return []
+        urut = sorted(per_kode.items(), key=lambda kv: self._by_kode[kv[0]].met)
+        return [_label_varian(dasar, alias) for _, alias in urut][:maks]
 
     def _fuzzy(self, q: str) -> str | None:
         """Cocokkan nama olahraga secara longgar bila tidak ada padanan persis."""

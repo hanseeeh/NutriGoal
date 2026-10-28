@@ -107,14 +107,16 @@ def test_tutup_hari_pakai_net(sesi):
 def test_peringatan_net_di_bawah_bmr(sesi):
     sesi.set_profil(_profil())
     sesi.catat_makanan("ayam bakar")
-    balasan = sesi.pesan("gua abis lari 30 menit")
+    sesi.pesan("gua abis lari 30 menit")       # intensitas ditanya dulu
+    balasan = sesi.pesan("lari biasa")
     assert "berlebihan" in balasan.lower()
 
 
 def test_lapor_olahraga_normal_end_to_end(sesi):
     sesi.set_profil(_profil())
     sesi.total_kalori_hari_ini = 2500.0
-    balasan = sesi.pesan("gua abis lari 1 jam")
+    sesi.pesan("gua abis lari 1 jam")          # intensitas ditanya dulu
+    balasan = sesi.pesan("lari biasa")
     assert "581" in balasan
 
 
@@ -136,3 +138,164 @@ def test_fuzzy_memperbaiki_typo(typo, kode_benar):
 def test_fuzzy_tidak_asal_cocok(bukan_olahraga):
     """Ambang 0.85 menjaga kata mirip tapi bukan olahraga tetap ditolak."""
     assert OlahragaMatcher().cari(bukan_olahraga) is None
+
+
+# ---------------------------------------------------------------- Varian olahraga
+def test_voli_pantai_tidak_dihitung_sebagai_voli_indoor():
+    """Aliasnya dulu menunjuk 15720 (non-competitive indoor, MET 3,0) padahal
+    Compendium punya 15725 beach in sand MET 8,0. Selisihnya 2,7 kali."""
+    from app.rule_engine.exercise import OlahragaMatcher
+    om = OlahragaMatcher()
+    assert om.cari("voli pantai").met == 8.0
+    assert om.cari("voli kompetitif").met == 6.0
+    assert om.cari("voli").met == 3.0
+
+
+def test_alias_olahraga_semua_menunjuk_kode_yang_ada():
+    import csv
+    from app.rule_engine.exercise import PATH_ALIAS
+    from app.food_matcher.loader import muat_makanan  # noqa: F401
+    from pathlib import Path
+    met_path = Path(PATH_ALIAS).parent / "met.csv"
+    kode = {r["kode"] for r in csv.DictReader(open(met_path, encoding="utf-8"))}
+    with open(PATH_ALIAS, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            assert r["kode"] in kode, f"alias {r['alias']!r} menunjuk kode hilang"
+
+
+# ---------------------------------------------------------------- Tanya intensitas
+@pytest.mark.parametrize("query,ditanya", [
+    ("lari", True), ("sepeda", True), ("voli", True), ("renang", True),
+    ("lari pagi", True),
+    ("jalan", False), ("basket", False), ("yoga", False), ("gym", False),
+    ("lari cepat", False), ("voli pantai", False), ("sepeda santai", False),
+])
+def test_varian_ditanya_hanya_saat_rentang_met_lebar(query, ditanya):
+    """Satu kata seperti 'sepeda' menutupi MET 4,0 sampai 14,0, jadi menebak
+    sendiri berarti selisih ratusan kalori per jam. Tapi kalau pengguna sudah
+    menyebut intensitasnya, jangan bertanya lagi."""
+    from app.rule_engine.exercise import OlahragaMatcher
+    assert bool(OlahragaMatcher().varian(query)) is ditanya
+
+
+def test_pilihan_varian_semuanya_bisa_dipilih_balik():
+    from app.rule_engine.exercise import OlahragaMatcher
+    om = OlahragaMatcher()
+    for dasar in ("lari", "sepeda", "voli", "renang"):
+        opsi = om.varian(dasar)
+        assert len(opsi) >= 2
+        met = [om.cari(o).met for o in opsi]
+        assert all(m is not None for m in met)
+        assert met == sorted(met), f"pilihan {dasar} tidak urut dari ringan ke berat"
+        assert len(set(met)) == len(met), f"pilihan {dasar} ada yang MET-nya kembar"
+
+
+def test_durasi_tidak_lagi_buntu(sesi):
+    """Pertanyaan durasi dulu tidak menyimpan apa pun, jadi dijawab '30 menit'
+    pun jenis olahraganya hilang dan bot bertanya lagi dari awal."""
+    sesi.set_profil(_profil())
+    sesi.total_kalori_hari_ini = 2500.0
+    sesi.pesan("abis yoga")
+    sesi.pesan("30 menit")
+    assert [n for n, _, _ in sesi._olahraga_hari] == ["yoga"]
+
+
+def test_jawaban_varian_dan_durasi_sekaligus(sesi):
+    sesi.set_profil(_profil())
+    sesi.total_kalori_hari_ini = 2500.0
+    sesi.pesan("olahraga sepeda")
+    sesi.pesan("sepeda santai 45 menit")
+    nama, jam, kalori = sesi._olahraga_hari[0]
+    assert nama == "sepeda santai"
+    assert jam == pytest.approx(0.75, abs=0.01)
+    assert kalori == pytest.approx(4.0 * 70 * 0.75, abs=1)
+
+
+def test_abaikan_pertanyaan_varian_pakai_nilai_dasar(sesi):
+    sesi.set_profil(_profil())
+    sesi.total_kalori_hari_ini = 2500.0
+    sesi.pesan("abis renang")
+    sesi.pesan("40 menit")
+    nama, _, _ = sesi._olahraga_hari[0]
+    assert nama == "renang"
+
+
+@pytest.mark.parametrize("pesan,nama,met", [
+    ("abis sepeda cepat 30 menit", "sepeda cepat", 14.0),
+    ("abis lari cepat 1 jam", "lari cepat", 11.0),
+    ("abis voli pantai 1 jam", "voli pantai", 8.0),
+    ("abis sepeda santai 1 jam", "sepeda santai", 4.0),
+])
+def test_intensitas_yang_ditulis_pengguna_tidak_hilang(sesi, pesan, nama, met):
+    """Pengenal entitas memotong nama olahraga di kata pertama, sehingga
+    'sepeda cepat' masuk sebagai 'sepeda' dan dihitung MET 7,5 alih-alih 14,0."""
+    sesi.set_profil(_profil())
+    sesi.total_kalori_hari_ini = 2500.0
+    sesi.pesan(pesan)
+    tercatat, jam, kalori = sesi._olahraga_hari[0]
+    assert tercatat == nama
+    assert kalori == pytest.approx(met * 70 * jam, abs=1)
+
+
+def test_ganti_topik_saat_ditanya_tidak_jadi_nama_olahraga(sesi):
+    """Pencocokan olahraga memakai substring, jadi 'sepeda' apa pun selalu
+    ketemu dan jawaban ngawur sempat jadi 'sepeda makan nasi goreng'."""
+    sesi.set_profil(_profil())
+    sesi.total_kalori_hari_ini = 2500.0
+    sesi.pesan("abis sepeda")
+    balasan = sesi.pesan("makan nasi goreng")
+    assert sesi._olahraga_hari == []
+    assert "nasi goreng" in balasan
+    assert "sepeda" not in balasan.lower()
+
+
+def test_jawaban_satu_kata_diterima(sesi):
+    sesi.set_profil(_profil())
+    sesi.total_kalori_hari_ini = 2500.0
+    sesi.pesan("abis voli 1 jam")
+    sesi.pesan("pantai")
+    assert sesi._olahraga_hari[0][0] == "voli pantai"
+
+
+# ---------------------------------------------------------------- Ganti topik
+def _jawab(sesi, *pesan):
+    sesi.set_profil(_profil())
+    sesi.total_kalori_hari_ini = 2500.0
+    for p in pesan:
+        sesi.pesan(p)
+    return sesi._olahraga_hari
+
+
+def test_ganti_olahraga_tidak_disambung(sesi):
+    """'abis voli' lalu 'gua abis lari nih' sempat jadi olahraga khayalan
+    'voli lari', karena pencocokan substring membuat gabungan itu tetap
+    ketemu kode MET."""
+    assert _jawab(sesi, "abis voli nih", "gua abis lari nih") == []
+    assert sesi._olahraga_menunggu is not None       # kini bertanya soal lari
+
+
+def test_ganti_olahraga_berdurasi_tidak_memakai_nama_lama(sesi):
+    # durasinya sempat terbaca untuk olahraga yang lama: voli 1 jam
+    tercatat = _jawab(sesi, "abis voli nih", "gua abis lari cepat 1 jam")
+    assert [n for n, _, _ in tercatat] == ["lari cepat"]
+    assert tercatat[0][2] == pytest.approx(11.0 * 70 * 1.0, abs=1)
+
+
+@pytest.mark.parametrize("jawaban,harap", [
+    ("pantai", "voli pantai"),
+    ("voli pantai", "voli pantai"),
+    ("kompetitif", "voli kompetitif"),
+])
+def test_kata_intensitas_tetap_dibaca_sebagai_jawaban(sesi, jawaban, harap):
+    # kata intensitas tidak pernah menamai olahraga sendirian, jadi harus
+    # dibedakan dari pergantian topik
+    tercatat = _jawab(sesi, "abis voli 1 jam", jawaban)
+    assert [n for n, _, _ in tercatat] == [harap]
+
+
+@pytest.mark.parametrize("pangan", ["nasi", "ayam", "tahu", "tempe", "roti", "bakso"])
+def test_kata_pangan_bukan_olahraga(pangan):
+    # pencocokan dulu memakai substring mentah, sehingga "nasi" cocok di
+    # tengah "gymnasium" dan dibaca sebagai voli kompetitif MET 6,0
+    from app.rule_engine.exercise import OlahragaMatcher
+    assert OlahragaMatcher().cari(pangan) is None

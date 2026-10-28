@@ -7,10 +7,11 @@ from app.planner.recommender import rekomendasikan
 from app.llm import responder
 from app.llm import templates as T
 from app.llm.client import LLMError
-from app.nlu.entity import _cari_porsi, ekstrak_makanan, pisah_makanan
+from app.nlu.entity import (_cari_porsi, cari_durasi_jam, ekstrak_makanan,
+                            ekstrak_olahraga, pisah_makanan)
 from app.nlu.nlu import analisis
 from app.rule_engine.calculator import hitung_target
-from app.rule_engine.exercise import OlahragaMatcher, hitung_kalori_olahraga
+from app.rule_engine.exercise import KATA_INTENSITAS, OlahragaMatcher, hitung_kalori_olahraga
 from app.rule_engine.guardrail import HasilGuardrail, periksa_asupan
 from app.rule_engine.eligibility import HasilKelayakan, periksa_kelayakan
 from app.rule_engine.progress import estimasi_waktu, hitung_progress
@@ -48,6 +49,7 @@ class Sesi:
         self.target_tak_aman: bool = False
         self._klarifikasi_makanan: bool | None = None
         self._konfirmasi_makanan: tuple | None = None
+        self._olahraga_menunggu: tuple | None = None
         self._catatan_hari: list[tuple[str, float]] = []
         self._olahraga_hari: list[tuple[str, float, float]] = []
         self.total_kalori_hari_ini = 0.0
@@ -128,6 +130,11 @@ class Sesi:
             return self._proses_makanan_nama(
                 ekstrak_makanan(teks) or teks.strip(),
                 _cari_porsi(low) or porsi_ingat, lapor)
+
+        if self._olahraga_menunggu is not None:
+            balasan = self._lanjut_olahraga(teks)
+            if balasan is not None:
+                return balasan
 
         if self._konfirmasi_makanan is not None:
             nama, porsi = self._konfirmasi_makanan
@@ -310,7 +317,85 @@ class Sesi:
         jam = hasil.entities.durasi_jam
         if not nama:
             return T.olahraga_minta_jenis()
+        nama = self._lengkapi_intensitas(nama, hasil.teks_asli)
+        opsi = self.matcher_olahraga.varian(nama)
+        if opsi:
+            self._olahraga_menunggu = (nama, jam)
+            return T.olahraga_minta_varian(nama, opsi)
+        return self._olahraga_lanjutkan(nama, jam)
+
+    def _lanjut_olahraga(self, teks: str) -> str | None:
+        """Jawaban atas pertanyaan intensitas atau durasi olahraga.
+
+        Dulu pertanyaan durasi tidak menyimpan apa pun, jadi dijawab '30 menit'
+        pun jenis olahraganya sudah hilang dan bot bertanya lagi dari awal.
+
+        Kembalikan None bila pesannya ternyata bukan jawaban sama sekali,
+        supaya pengguna yang ganti topik tidak dipaksa menjawab dulu.
+        """
+        nama, jam = self._olahraga_menunggu
+        self._olahraga_menunggu = None
+        sisa = ekstrak_olahraga(teks)
+        if self._olahraga_lain(nama, sisa):
+            return None
+        jam_baru = cari_durasi_jam(teks)
+        pilihan = self._varian_dijawab(nama, sisa)
+        if jam_baru is None and pilihan is None:
+            return None
+        return self._olahraga_lanjutkan(pilihan or nama, jam_baru or jam)
+
+    def _olahraga_lain(self, nama: str, sisa: str | None) -> bool:
+        """Jawaban yang dibuka nama olahraga lain berarti ganti topik.
+
+        Diperiksa sebelum durasi, karena "abis voli" lalu "gua abis lari cepat
+        1 jam" sempat mencatat voli selama 1 jam: durasinya terbaca sementara
+        nama olahraganya masih yang lama. Kata intensitas tidak pernah menamai
+        olahraga sendirian, jadi "pantai" atau "cepat" tetap dibaca sebagai
+        jawaban.
+        """
+        if not sisa:
+            return False
+        awal = sisa.split()[0]
+        return awal != nama.split()[0] and self.matcher_olahraga.cari(awal) is not None
+
+    def _lengkapi_intensitas(self, nama: str, teks: str) -> str:
+        """Kembalikan kata intensitas yang ditulis pengguna tapi dibuang NLU.
+
+        Pengenal entitas memotong nama olahraga di kata pertama, sehingga
+        "sepeda cepat 30 menit" masuk sebagai "sepeda" dan dihitung MET 7,5
+        alih-alih 14,0. Diperbaiki di sini supaya lapisan NLU tidak berubah.
+        """
+        lengkap = ekstrak_olahraga(teks) or ""
+        if not lengkap.startswith(nama + " "):
+            return nama
+        tambahan = lengkap[len(nama):].split()
+        return lengkap if any(k in KATA_INTENSITAS for k in tambahan) else nama
+
+    def _varian_dijawab(self, nama: str, sisa: str | None) -> str | None:
+        """Nama olahraga hasil menggabung pertanyaan dengan jawabannya.
+
+        Pencocokan olahraga memakai substring, jadi 'sepeda' apa pun selalu
+        ketemu dan jawaban ngawur seperti 'makan nasi goreng' sempat jadi nama
+        olahraga 'sepeda makan nasi goreng'. Jawaban hanya diterima kalau
+        menyebut intensitas, atau memang menunjuk kode MET yang berbeda.
+        """
+        if not sisa:
+            return None
+        kata = sisa.split()
+        dasar = nama.split()[0]
+        punya_intensitas = any(k in KATA_INTENSITAS for k in kata)
+        gabung = sisa if kata[0] == dasar else f"{dasar} {sisa}"
+        baru = self.matcher_olahraga.cari(gabung)
+        if baru is None:
+            return None
+        if punya_intensitas:
+            return gabung
+        asal = self.matcher_olahraga.cari(nama)
+        return gabung if asal is None or baru.kode != asal.kode else None
+
+    def _olahraga_lanjutkan(self, nama: str, jam: float | None) -> str:
         if not jam:
+            self._olahraga_menunggu = (nama, None)
             return T.olahraga_minta_durasi(nama)
         info = self.catat_olahraga(nama, jam)
         if info["status"] == "tidak_ketemu":
@@ -379,7 +464,12 @@ class Sesi:
         mp = susun_mealplan(self.matcher.daftar_makanan, self.target, self.profil.alergi)
         if mp is None:
             return T.mealplan_gagal()
-        return self._balas_llm(lambda: responder.balas_mealplan(mp), T.mealplan(mp))
+        # Menu SELALU memakai template, tidak lewat LLM. Penjagaan grounding
+        # hanya menolak angka yang dikarang, bukan data yang dibuang, sehingga
+        # model pernah menyajikan menu dengan makan siang dan malam hilang
+        # sama sekali. Urutan dan kelengkapan slot tidak boleh bergantung
+        # pada model.
+        return T.mealplan(mp)
 
     def _balas_llm(self, fn, cadangan: str) -> str:
         if not self.pakai_llm:

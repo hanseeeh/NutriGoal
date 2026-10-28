@@ -88,6 +88,10 @@ def olahraga_minta_jenis() -> str:
 def olahraga_minta_durasi(nama: str) -> str:
     return f"Oke, {nama}! Berapa lama olahraganya? Contoh: '{nama} 30 menit'."
 
+def olahraga_minta_varian(nama: str, opsi: list[str]) -> str:
+    return (f"{nama.capitalize()} yang seperti apa nih? Pilihannya: {', '.join(opsi)}. "
+            "Soalnya kalorinya beda jauh.")
+
 def olahraga_tidak_ketemu(query: str) -> str:
     return f"Waduh, aku belum punya data MET buat '{query}'. Coba sebut olahraga lain ya."
 
@@ -155,8 +159,10 @@ def mealplan(mp) -> str:
     baris = [f"{EMOJI_MAKAN} Menu seimbang harianmu (±{mp.total_kalori:.0f} kkal dari target "
              f"{mp.target_kalori:.0f} kkal):"]
     for s in mp.slots:
-        isi = ", ".join(f"{it.nama} {it.gram:.0f}g" for it in s.items)
-        baris.append(f"• {s.nama} (±{s.total_kalori:.0f} kkal): {isi}")
+        baris.append("")
+        baris.append(f"{s.nama} (±{s.total_kalori:.0f} kkal)")
+        baris.extend(f"- {it.nama} {it.gram:.0f} g ({it.kalori:.0f} kkal)" for it in s.items)
+    baris.append("")
     baris.append(f"Jangan lupa minum air minimal 8 gelas ya! {EMOJI_AIR} "
                  "Boleh makan yang ini atau menu lain—nanti tinggal lapor aja.")
     return "\n".join(baris)

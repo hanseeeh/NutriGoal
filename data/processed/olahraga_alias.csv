@@ -2,12 +2,12 @@ alias,kode
 aerobic,03015
 aerobik,03015
 angkat beban,02050
-badminton,15030
 badminton kompetitif,15020
-basket,15055
+badminton,15030
 basket kompetitif,15040
-beladiri,15430
+basket,15055
 beladiri ringan,15425
+beladiri,15430
 berenang,18310
 beres beres,05010
 berkebun,08245
@@ -26,22 +26,22 @@ elliptical,02048
 fitness,02050
 futsal,15610
 golf,15255
-gowes,01015
 gowes pagi,01015
 gowes santai,01010
+gowes,01015
 gulat,15430
 gym,02050
 hiit,02040
 hiking,17080
-jalan,17200
 jalan cepat,17220
 jalan kaki,17200
 jalan pagi,17200
 jalan pelan,17190
 jalan santai,17190
 jalan sore,17200
-jogging,12020
+jalan,17200
 jogging pagi,12020
+jogging,12020
 joging,12020
 judo,15430
 jujitsu,15430
@@ -50,7 +50,6 @@ karate,15430
 kickboxing,15110
 kung fu,15430
 kungfu,15430
-lari,12030
 lari cepat,12070
 lari lambat,12029
 lari pagi,12030
@@ -58,11 +57,12 @@ lari pelan,12029
 lari santai,12020
 lari sedang,12040
 lari sore,12030
+lari,12030
 latihan beban,02050
 lompat tali,02068
 loncat tali,02068
-mendaki,17080
 mendaki gunung,17080
+mendaki,17080
 mengepel,05010
 menyapu,05010
 mma,15110
@@ -86,22 +86,22 @@ pull up,02020
 push up,02020
 push-up,02020
 pushup,02020
-renang,18310
 renang cepat,18230
 renang gaya bebas,18240
 renang santai,18240
+renang,18310
 rock climbing,15533
-senam,03015
 senam lantai,03015
 senam pagi,03015
-sepak bola,15610
+senam,03015
 sepak bola kompetitif,15605
+sepak bola,15610
 sepakbola,15610
-sepeda,01015
 sepeda cepat,01003
 sepeda gunung,01009
 sepeda santai,01010
 sepeda statis,02010
+sepeda,01015
 silat,15430
 sit up,02020
 situp,02020
@@ -112,13 +112,16 @@ squat,02052
 stair master,02065
 stairmaster,02065
 taekwondo,15430
-tenis,15675
 tenis lapangan,15675
 tenis meja,15660
+tenis,15675
 tinju,15110
 treadmill,12030
+voli indoor,15720
+voli kompetitif,15711
+voli pantai,15725
+voli santai,15720
 voli,15720
-voli pantai,15720
 wall climbing,15535
 work out,02050
 workout,02050
