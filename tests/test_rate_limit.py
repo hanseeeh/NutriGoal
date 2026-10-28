@@ -156,3 +156,26 @@ def test_email_disamakan_huruf_besar_kecil():
         periksa_sandi("Orang@Contoh.com")
     with pytest.raises(HTTPException):
         periksa_sandi("  orang@contoh.COM  ")
+
+
+def test_tanpa_mode_publik_header_proxy_diabaikan(monkeypatch):
+    import app.api.rate_limit as rl
+    monkeypatch.setattr(rl, "MODE_PUBLIK", False)
+    r = PermintaanPalsu(ip="10.0.0.1")
+    r.headers = {"x-forwarded-for": "203.0.113.9"}
+    # tanpa proxy di depan, header ini bisa dipalsukan siapa saja
+    assert rl._alamat(r) == "10.0.0.1"
+
+
+def test_mode_publik_memisahkan_peserta_di_balik_tunnel(monkeypatch):
+    import app.api.rate_limit as rl
+    monkeypatch.setattr(rl, "MODE_PUBLIK", True)
+
+    def lewat_tunnel(ip_asli):
+        r = PermintaanPalsu(ip="127.0.0.1")
+        r.headers = {"x-forwarded-for": f"{ip_asli}, 127.0.0.1"}
+        return rl._alamat(r)
+
+    # tanpa ini, semua peserta terhitung sebagai satu alamat yang sama
+    assert lewat_tunnel("203.0.113.9") != lewat_tunnel("203.0.113.10")
+    assert lewat_tunnel("203.0.113.9") == "203.0.113.9"

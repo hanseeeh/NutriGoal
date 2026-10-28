@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import time
 from collections import defaultdict, deque
 
@@ -27,6 +28,11 @@ PESAN = {
 
 _jejak: dict[tuple[str, str], deque[float]] = defaultdict(deque)
 
+# Dinyalakan hanya saat aplikasi diakses lewat tunnel/proxy. Mempercayai
+# X-Forwarded-For tanpa proxy di depan membuat siapa pun bisa memalsukan
+# alamatnya, jadi bawaannya mati.
+MODE_PUBLIK = os.getenv("MODE_PUBLIK", "0") == "1"
+
 
 # Pemetaan jalur & identitas
 def _grup(jalur: str) -> str:
@@ -37,12 +43,22 @@ def _grup(jalur: str) -> str:
     return "umum"
 
 
+def _alamat(request: Request) -> str:
+    """Di belakang tunnel, request.client selalu alamat proses tunnel itu
+    sendiri, sehingga semua peserta terhitung sebagai satu orang."""
+    if MODE_PUBLIK:
+        maju = request.headers.get("x-forwarded-for", "")
+        if maju:
+            return maju.split(",")[0].strip()
+    klien = request.client
+    return klien.host if klien else "?"
+
+
 def _identitas(request: Request) -> str:
     kepala = request.headers.get("authorization", "")
     if kepala:
         return "t:" + hashlib.sha256(kepala.encode()).hexdigest()[:16]
-    klien = request.client
-    return "ip:" + (klien.host if klien else "?")
+    return "ip:" + _alamat(request)
 
 
 # Penghitungan jendela geser

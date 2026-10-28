@@ -137,6 +137,26 @@ http://127.0.0.1:8000/api/health — harus memuat
 `"llm":{"provider":"ollama","hidup":true}`. Bila `hidup` bernilai `false`,
 Ollama mati dan seluruh balasan akan jatuh ke template.
 
+### Akses dari perangkat lain (tunnel)
+
+Untuk sesi uji di mana peserta memakai perangkatnya sendiri, aplikasi tetap
+berjalan di komputer peneliti dan dijangkau lewat satu tunnel. Backend tidak
+ikut diekspos: permintaan `/api` diteruskan Next.js ke `127.0.0.1:8000`,
+sehingga frontend dan API berada pada satu asal dan CORS tidak diperlukan.
+
+1. Pada `.env`, isi `MODE_PUBLIK=1`. Pembatas laju akan membaca
+   `X-Forwarded-For` supaya tiap peserta dihitung sendiri, dan detail galat
+   internal disembunyikan.
+2. Pada `frontend/.env.local`, kosongkan alamat API supaya memakai asal yang
+   sama: `NEXT_PUBLIC_API_URL=`
+3. Jalankan ketiga layanan seperti biasa, lalu arahkan tunnel ke port **3000
+   saja**.
+4. Pertimbangkan menyalakan CAPTCHA (`NEXT_PUBLIC_TURNSTILE_SITE_KEY`), karena
+   tautan tunnel dapat diakses siapa pun yang memilikinya.
+
+Komputer peneliti harus menyala dan terhubung internet selama sesi
+berlangsung. Setelah selesai, kembalikan `MODE_PUBLIK=0`.
+
 ## Perintah
 
 ```bash

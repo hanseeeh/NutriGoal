@@ -1,9 +1,11 @@
 
 from __future__ import annotations
+import logging
 from contextlib import asynccontextmanager
 from datetime import date, timedelta
-from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from app.api.rate_limit import PembatasLaju, periksa_sandi
 from app.core.models import Aktivitas, Gender, Goal, ProfilPengguna
@@ -39,7 +41,21 @@ def _panaskan_llm() -> None:
     except Exception:
         pass
 
+log = logging.getLogger("nutrigoal")
+
 app = FastAPI(title="NutriGoal API", version="1.1", lifespan=lifespan)
+
+
+# Jaring pengaman galat
+@app.exception_handler(Exception)
+async def _galat_tak_terduga(request: Request, exc: Exception) -> JSONResponse:
+    """Tanpa ini, galat tak tertangani lewat tanpa jejak sama sekali, sehingga
+    keluhan peserta tidak bisa ditelusuri setelah sesi selesai."""
+    log.exception("galat tak tertangani: %s %s", request.method, request.url.path)
+    return JSONResponse(
+        {"detail": "Terjadi kesalahan di server. Coba lagi sebentar lagi."},
+        status_code=500,
+    )
 app.add_middleware(PembatasLaju)
 app.add_middleware(
     CORSMiddleware,

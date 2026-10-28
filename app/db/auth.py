@@ -7,7 +7,13 @@ Supabase Auth (tabel `auth.users`). Tabel `pengguna` hanya menyimpan rujukan
 
 from __future__ import annotations
 
+import os
+
 from app.db.supabase_client import buat_klien_auth, coba_ulang
+
+# Saat diakses dari luar, galat Supabase yang tak dikenali tidak ditampilkan
+# apa adanya karena bisa memuat detail internal.
+MODE_PUBLIK = os.getenv("MODE_PUBLIK", "0") == "1"
 
 
 class AuthError(RuntimeError):
@@ -84,4 +90,6 @@ def _pesan(e: Exception) -> str:
         return "Verifikasi CAPTCHA gagal. Coba ulangi."
     if "confirm" in teks:
         return "Email belum dikonfirmasi. Cek kotak masukmu."
+    if MODE_PUBLIK:
+        return "Gagal memproses permintaan. Coba lagi sebentar lagi."
     return f"Gagal memproses: {e}"
