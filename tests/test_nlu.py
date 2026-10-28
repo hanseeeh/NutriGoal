@@ -204,3 +204,54 @@ def test_model_fallback_diserahkan_ke_regex(monkeypatch):
 
 def test_omong_kosong_tetap_fallback():
     assert analisis("asdkjhasd qweqwe").intent == Intent.FALLBACK
+
+
+# ==================================================================
+# Pembersihan nama makanan & jumlah porsi
+# ==================================================================
+
+def test_satuan_porsi_tidak_ada_yang_menyatu():
+    from app.nlu.entity import KATA_PORSI
+    # koma yang hilang pernah menyatukan "butir" + "sendok" jadi "butirsendok",
+    # sehingga keduanya tak pernah dikenali
+    assert "butir" in KATA_PORSI
+    assert "sendok" in KATA_PORSI
+    assert not [k for k in KATA_PORSI if k not in {"bungkusnya"} and len(k) > 8]
+
+
+@pytest.mark.parametrize("kalimat,nama,porsi", [
+    ("telur 2 butir", "telur", 2.0),
+    ("nasi 2 sendok", "nasi", 2.0),
+    ("roti putih 2 lembar", "roti putih", 2.0),
+    ("apel 2", "apel", 2.0),
+    ("sate 10 tusuk", "sate", 10.0),
+])
+def test_jumlah_porsi_terbaca(kalimat, nama, porsi):
+    from app.nlu.entity import pisah_makanan
+    assert dict(pisah_makanan(kalimat)) == {nama: porsi}
+
+
+def test_takaran_gram_bukan_jumlah_porsi():
+    # "nasi 250" artinya 250 gram, bukan 250 porsi
+    from app.nlu.entity import _cari_porsi
+    assert _cari_porsi("nasi 250") is None
+    assert _cari_porsi("nasi 100 gram") is None
+
+
+@pytest.mark.parametrize("kalimat", [
+    "hari ini makan nasi",
+    "kemarin makan nasi",
+    "tadi pagi makan nasi",
+    "barusan makan nasi",
+])
+def test_kata_waktu_tidak_menempel_ke_nama_makanan(kalimat):
+    # "hari ini makan nasi" pernah jadi "hari ini nasi", lalu dicocokkan ke
+    # emping beras 403 kkal
+    from app.nlu.entity import pisah_makanan
+    assert dict(pisah_makanan(kalimat)) == {"nasi": 1.0}
+
+
+def test_banyak_makanan_dalam_satu_kalimat():
+    from app.nlu.entity import pisah_makanan
+    d = dict(pisah_makanan("hari ini makan nasi, ayam kecap 1, tempe orek"))
+    assert set(d) == {"nasi", "ayam kecap", "tempe orek"}

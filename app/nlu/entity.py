@@ -23,7 +23,8 @@ KATA_GOAL: dict[str, Goal] = {
 KATA_BUANG_MAKANAN = [
     "gua", "gue", "gw", "aku", "saya", "ku", "abis", "habis", "tadi", "td", "barusan",
     "baru", "udah", "sudah", "makan", "makanan", "minum", "minuman", "nyemil", "ngemil",
-    "sarapan", "siang", "malem", "malam", "pagi", "nih", "dong", "sih", "kok",
+    "sarapan", "siang", "sore", "malem", "malam", "pagi", "nih", "dong", "sih", "kok",
+    "hari", "ini", "kemarin", "semalam", "tdi", "lagi", "lg",
     "berapa", "kalori", "kalorinya", "kandungan", "gizi", "di", "ada", "itu", "dgn",
 ]
 
@@ -31,8 +32,10 @@ PENGHUBUNG_MAKANAN = re.compile(
     r"\s+(?:dengan|sama|dan|serta|plus|ama|trus|terus)\s+|\s*[,+&]\s*")
 
 KATA_PORSI = [
-    "porsi", "piring", "mangkok", "mangkuk", "potong", "tusuk", "gelas", "buah", "butir"
-    "sendok", "sdt", "sdm", "scoop", "cup", "gelas", "botol", "bungkus", "bungkusnya"
+    "porsi", "piring", "mangkok", "mangkuk", "potong", "tusuk", "gelas", "buah", "butir",
+    "sendok", "sdt", "sdm", "scoop", "cup", "botol", "bungkus", "bungkusnya",
+    "lembar", "lbr", "iris", "keping", "batang", "ikat", "siung", "kotak",
+    "kaleng", "sachet", "centong", "biji",
 ]
 
 KATA_BUANG_OLAHRAGA = [
@@ -111,7 +114,10 @@ def _cari_porsi(t: str) -> float | None:
         return float(tok) if tok.isdigit() else float(ANGKA_KATA[tok])
     if re.search(rf"\bse(?:{satuan})\b", t):
         return 1.0
-    return None
+    # Angka kecil yang berdiri sendiri, mis. "apel 2". Dibatasi 1-20 supaya
+    # takaran gram seperti "nasi 250" tidak salah dibaca sebagai jumlah porsi.
+    m = re.search(r"(?<![\d,.])([1-9]|1\d|20)(?![\d,.])", t)
+    return float(m.group(1)) if m else None
 
 def cari_durasi_jam(teks: str) -> float | None:
     t = teks.lower()

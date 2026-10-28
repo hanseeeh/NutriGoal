@@ -64,15 +64,23 @@ def multi_kosong() -> str:
     return "Hmm, aku belum nemu makanannya. Coba sebut satu-satu ya."
 
 def multi_makanan(rincian: str, total: float, sisa: float | None,
-                  target: float | None, gagal: list[str]) -> str:
-    if sisa is not None and target is not None:
-        pesan = (f"Dicatat: {rincian}. Total {total:.0f} kkal. Sisa jatah "
-                 f"{sisa:.0f} kkal dari target {target:.0f}.")
-    else:
-        pesan = f"{rincian}. Total sekitar {total:.0f} kkal."
+                  target: float | None, gagal: list[str],
+                  perlu_pastikan: list[tuple[str, list[str]]] | None = None) -> str:
+    bagian = []
+    if rincian:
+        if sisa is not None and target is not None:
+            bagian.append(f"Dicatat: {rincian}. Total {total:.0f} kkal. Sisa jatah "
+                          f"{sisa:.0f} kkal dari target {target:.0f}.")
+        else:
+            bagian.append(f"{rincian}. Total sekitar {total:.0f} kkal.")
+    if perlu_pastikan:
+        rinci = "; ".join(f"{nama} (maksudmu {' / '.join(opsi)}?)"
+                          for nama, opsi in perlu_pastikan)
+        bagian.append(f"Belum aku catat karena perlu dipastikan dulu: {rinci}. "
+                      "Sebutin satu-satu ya.")
     if gagal:
-        pesan += f" (Belum nemu: {', '.join(gagal)}.)"
-    return pesan
+        bagian.append(f"(Belum nemu: {', '.join(gagal)}.)")
+    return " ".join(bagian)
 
 def olahraga_minta_jenis() -> str:
     return f"Olahraga apa nih? Sebutin jenis dan durasinya ya, contoh: 'lari 30 menit'. {EMOJI_LARI}"
@@ -123,6 +131,12 @@ def onboarding(nama: str | None, t: NutritionTarget, est) -> str:
         dasar += (f" Perkiraan {est.minggu:.0f} minggu untuk {est.selisih_kg:.1f} kg "
                   f"({est.laju_kg_per_minggu:.2f} kg/minggu).")
     return dasar
+
+def target_tak_aman() -> str:
+    return ("Catatan: target beratmu masuk kategori kurang sehat, jadi aku tidak "
+            "menyusun rencana ke angka itu. Target kalorimu dihitung dari berat "
+            "sekarang saja. Kalau memang ingin ke sana, bicarakan dulu dengan "
+            "dokter atau ahli gizi ya.")
 
 def rekomendasi_kosong() -> str:
     return "Maaf, aku belum nemu menu yang cocok & aman dari alergimu."

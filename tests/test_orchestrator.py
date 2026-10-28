@@ -126,10 +126,26 @@ def test_multi_makanan(sesi):
 def test_klarifikasi_makanan_dijawab(sesi):
     # setelah pertanyaan varian (mis. "sate mana?"), pesan berikut = jawaban makanan
     sesi.set_profil(_profil_cutting())
-    sesi._klarifikasi_makanan = True             # simulasi menunggu jawaban (mode lapor)
+    sesi._klarifikasi_makanan = (True, 1.0)      # simulasi menunggu jawaban (mode lapor)
     balasan = sesi.pesan("ayam bakar")           # bukan kalimat 'makan ...', tetap diproses
     assert "220" in balasan                      # tercatat
     assert sesi._klarifikasi_makanan is None     # flag sudah bersih
+
+
+def test_porsi_tidak_hilang_saat_klarifikasi(sesi):
+    # "telur 2 butir" lalu dijawab "telur rebus" dulu tercatat satu porsi,
+    # karena angkanya tidak ikut diingat saat bertanya
+    sesi.set_profil(_profil_cutting())
+    sesi._klarifikasi_makanan = (True, 3.0)
+    sesi.pesan("ayam bakar")
+    assert sesi.total_kalori_hari_ini == pytest.approx(220 * 3, rel=0.01)
+
+
+def test_porsi_di_jawaban_menang_atas_yang_diingat(sesi):
+    sesi.set_profil(_profil_cutting())
+    sesi._klarifikasi_makanan = (True, 3.0)
+    sesi.pesan("ayam bakar 2")
+    assert sesi.total_kalori_hari_ini == pytest.approx(220 * 2, rel=0.01)
 
 
 # ---------------------------------------------------------------- Guardrail terintegrasi
@@ -159,3 +175,63 @@ def test_guardrail_aman_tanpa_peringatan(sesi):
     sesi.total_kalori_hari_ini = 2000.0          # net 2000, di atas BMR ~1674
     pesan = sesi.tutup_hari()
     assert "⚠️" not in pesan
+
+
+# ---------------------------------------------------------------- Target tak aman
+def _profil_target_underweight() -> ProfilPengguna:
+    # wanita 22, 150, 43 (BMI 19,1 sehat) -> target 40 (BMI 17,8 kurus)
+    return ProfilPengguna(
+        nama="Uji", gender=Gender.WANITA, umur=22, tinggi=150, berat=43,
+        target_berat=40, aktivitas=Aktivitas.RINGAN,
+    )
+
+
+def test_target_underweight_dibatalkan(sesi):
+    # gerbang kelayakan hanya memeriksa berat SEKARANG, sehingga pengguna
+    # berberat layak bisa menyusun rencana menuju berat yang justru kurus
+    sesi.set_profil(_profil_target_underweight())
+    assert sesi.target_tak_aman is True
+    assert sesi.profil.target_berat is None
+    assert sesi.target is not None
+
+
+def test_target_underweight_diberi_peringatan(sesi):
+    sesi.set_profil(_profil_target_underweight())
+    teks = sesi._pesan_onboarding(None)
+    assert "dokter" in teks.lower() or "ahli gizi" in teks.lower()
+
+
+def test_target_sehat_tidak_diganggu(sesi):
+    sesi.set_profil(_profil_cutting())
+    assert sesi.target_tak_aman is False
+    assert sesi.profil.target_berat == 65
+
+
+# ---------------------------------------------------------------- Multi makanan jujur
+def test_multi_makanan_menahan_yang_belum_pasti(sesi):
+    """Jalur multi dulu memanggil catat_makanan langsung, sehingga hasil yang
+    belum pasti ikut tercatat tanpa ditanya: 'ayam kecap' masuk sebagai
+    'semur ayam kecap'."""
+    from app.food_matcher.matcher import SKOR_PERLU_KONFIRMASI
+    from app.core.models import HasilMatch, StatusMatch
+
+    asli = sesi.matcher.cari
+
+    def palsu(nama: str):
+        h = asli(nama)
+        if "bakar" in nama:
+            return HasilMatch(status=StatusMatch.KETEMU, query=nama,
+                              makanan=h.makanan, skor=SKOR_PERLU_KONFIRMASI)
+        return h
+
+    sesi.set_profil(_profil_cutting())
+    sesi.matcher.cari = palsu
+    try:
+        balasan = sesi.pesan("makan nasi goreng dan ayam bakar")
+    finally:
+        sesi.matcher.cari = asli
+
+    tercatat = [n for n, _ in sesi._catatan_hari]
+    assert "ayam bakar" not in tercatat
+    assert "perlu dipastikan" in balasan.lower()
+    assert sesi._klarifikasi_makanan is not None

@@ -1,4 +1,5 @@
 from __future__ import annotations
+import re
 from pathlib import Path
 from app.core.models import HasilMatch, Makanan, StatusMatch
 from app.food_matcher.embedder import Embedder, get_embedder
@@ -19,6 +20,26 @@ def _peringkat(m: Makanan) -> int:
         return len(PRIORITAS_SUMBER)
 
 
+GIZI_MINIMUM = 1.0
+
+MAKS_KATA_TAMBAHAN = 1
+
+SKOR_PERLU_KONFIRMASI = 0.90
+
+_TOKEN = re.compile(r"[a-z0-9]+")
+
+
+def _bergizi(m: Makanan) -> bool:
+    """Baris yang nol di ketiga makronya bukan data makanan melainkan impor
+    gagal, mis. `rendang simple` tercatat 0 kkal. Dikeluarkan dari pencarian
+    supaya tidak pernah jadi jawaban, tanpa dibuang dari berkasnya."""
+    return (m.protein_g + m.lemak_g + m.karbo_g) >= GIZI_MINIMUM
+
+
+def _token(teks: str) -> list[str]:
+    return _TOKEN.findall(normalisasi(teks))
+
+
 # Pencocok makanan
 class FoodMatcher:
     def __init__(self, path_csv: Path | str | None = None,
@@ -26,17 +47,19 @@ class FoodMatcher:
                  threshold: float = THRESHOLD_DEFAULT) -> None:
         self.threshold = threshold
         self._makanan = muat_makanan(path_csv) if path_csv else muat_makanan()
-        self._by_nama = {m.nama: m for m in self._makanan}
+        self._pool = [m for m in self._makanan if _bergizi(m)]
+        self._by_nama = {m.nama: m for m in self._pool}
         self._by_normal = self._indeks_normal()
+        self._token_pool = [(m, set(_token(m.nama))) for m in self._pool]
         self._embedder = embedder or get_embedder()
-        self._store = VectorStore(self._makanan, self._embedder)
+        self._store = VectorStore(self._pool, self._embedder)
 
     def _indeks_normal(self) -> dict[str, Makanan]:
         """Indeks kedua memakai nama yang sudah dinormalisasi, supaya entri
         yang ditulis bertanda hubung tetap terjangkau. Bila dua entri jatuh ke
         nama yang sama, yang sumbernya lebih tepercaya yang dipakai."""
         indeks: dict[str, Makanan] = {}
-        for m in self._makanan:
+        for m in self._pool:
             kunci = normalisasi(m.nama)
             if not kunci:
                 continue
@@ -44,6 +67,32 @@ class FoodMatcher:
             if lama is None or _peringkat(m) < _peringkat(lama):
                 indeks[kunci] = m
         return indeks
+
+    def _cocok_kata(self, query: str) -> list[Makanan]:
+        """Cari entri yang memuat SELURUH kata pada query.
+
+        Pencarian semantik gagal untuk nama berformat TKPI: "buah durian"
+        malah mengembalikan "buah kelor" karena terpaku pada kata "buah",
+        padahal "durian, segar" ada di basis data. Pencocokan per kata
+        menemukannya karena katanya memang ada di sana.
+
+        Kembalikan satu entri bila ada pemenang tunggal, atau beberapa bila
+        seri supaya pengguna yang memilih — bukan sistem yang menebak.
+        """
+        kata = set(_token(query))
+        if not kata:
+            return []
+        kand = [m for m, tok in self._token_pool
+                if kata <= tok and len(tok - kata) <= MAKS_KATA_TAMBAHAN]
+        if not kand:
+            return []
+        kand.sort(key=lambda m: (_peringkat(m),
+                                 len(set(_token(m.nama)) - kata),
+                                 len(m.nama)))
+        kunci = lambda m: (_peringkat(m), len(set(_token(m.nama)) - kata))
+        teratas = kunci(kand[0])
+        seri = [m for m in kand if kunci(m) == teratas]
+        return [kand[0]] if len(seri) == 1 else seri
 
     @property
     def daftar_makanan(self) -> list[Makanan]:
@@ -59,16 +108,56 @@ class FoodMatcher:
             return HasilMatch(status=StatusMatch.KETEMU, query=query,
                               makanan=tepat, skor=1.0)
 
-        varian = cari_varian(self._makanan, query)
+        kand = self._cocok_kata(query)
+        if kand:
+            return self._tawarkan(query, [m.nama for m in kand], kand[0])
+
+        varian = cari_varian(self._pool, query)
         if len(varian) >= 2:
             return HasilMatch(status=StatusMatch.AMBIGU, query=query,
                               klarifikasi=f"'{query}' yang mana ya?", opsi=varian)
 
-        hasil = self._store.cari_terdekat(query)
-        if hasil.skor < self.threshold:
-            return HasilMatch(status=StatusMatch.TIDAK_KETEMU, query=query, skor=round(hasil.skor, 3))
-        return HasilMatch(status=StatusMatch.KETEMU, query=query,
-                          makanan=hasil.makanan, skor=round(hasil.skor, 3))
+        return self._tawarkan_semantik(query)
+
+    def _tawarkan(self, query: str, nama_opsi: list[str],
+                  tunggal: Makanan) -> HasilMatch:
+        """Hasil yang bukan cocok persis selalu dikonfirmasi dulu.
+
+        Nama di basis data sering menambah satu kata di luar yang ditulis
+        pengguna, dan kata itu bisa mengubah makanannya: `ayam kecap` menjadi
+        `semur ayam kecap`, `alpukat` menjadi `jus alpukat`, `bakso sapi`
+        menjadi `sop bakso sapi`. Semuanya dulu dicatat begitu saja.
+
+        Satu kandidat dikembalikan dengan skor di bawah ambang konfirmasi,
+        sehingga orkestrator menanyakannya lebih dulu; lebih dari satu
+        dikembalikan sebagai pilihan.
+        """
+        if len(nama_opsi) == 1:
+            return HasilMatch(status=StatusMatch.KETEMU, query=query,
+                              makanan=tunggal, skor=SKOR_PERLU_KONFIRMASI)
+        return HasilMatch(status=StatusMatch.AMBIGU, query=query,
+                          klarifikasi=f"'{query}' yang mana ya?",
+                          opsi=nama_opsi[:5])
+
+    def _tawarkan_semantik(self, query: str) -> HasilMatch:
+        """Pencarian semantik MENAWARKAN kandidat, tidak memutuskan sendiri.
+
+        Skor cosine memisahkan makanan dari bukan-makanan dengan baik (bukan
+        pangan jatuh di 0,35-0,78) tetapi tidak memisahkan makanan yang benar
+        dari yang keliru: `ayam kecap` -> `ayam bacem` justru menempel di
+        0,985, sedangkan cocok persis pun hanya 1,000. Tidak ada nilai ambang
+        yang bisa menerima yang satu dan menolak yang lain.
+
+        Maka lapisan ini tidak lagi menjawab seolah yakin. Kandidatnya
+        disodorkan untuk dipilih pengguna, sehingga penggantian yang keliru
+        tidak pernah masuk catatan tanpa sepengetahuannya.
+        """
+        teratas = self._store.cari_teratas(query, n=3)
+        layak = [h for h in teratas if h.skor >= self.threshold]
+        if not layak:
+            skor = round(teratas[0].skor, 3) if teratas else 0.0
+            return HasilMatch(status=StatusMatch.TIDAK_KETEMU, query=query, skor=skor)
+        return self._tawarkan(query, [h.makanan.nama for h in layak], layak[0].makanan)
 
 # Pembantu
 def cari_varian(makanan_list: list[Makanan], query: str, maks: int = 5) -> list[str]:

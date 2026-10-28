@@ -63,8 +63,21 @@ class VectorStore:
             ids=nama_list, embeddings=self._embedder.embed(nama_list), documents=nama_list
         )
 
-    def cari_terdekat(self, query: str) -> HasilPencarian:
+    def cari_teratas(self, query: str, n: int = 3) -> list[HasilPencarian]:
+        """Beberapa kandidat terdekat, bukan cuma satu.
+
+        Dipakai saat pencarian semantik perlu MENAWARKAN pilihan alih-alih
+        memutuskan sendiri: skor cosine ternyata tidak bisa memisahkan
+        makanan yang benar dari makanan yang keliru, hanya makanan dari
+        bukan-makanan.
+        """
         qvec = self._embedder.embed_satu(query)
-        res = self._collection.query(query_embeddings=[qvec], n_results=1)
-        skor = max(0.0, min(1.0, 1.0 - res["distances"][0][0]))
-        return HasilPencarian(makanan=self._makanan_by_nama[res["ids"][0][0]], skor=skor)
+        res = self._collection.query(query_embeddings=[qvec], n_results=n)
+        out = []
+        for nama, jarak in zip(res["ids"][0], res["distances"][0]):
+            skor = max(0.0, min(1.0, 1.0 - jarak))
+            out.append(HasilPencarian(makanan=self._makanan_by_nama[nama], skor=skor))
+        return out
+
+    def cari_terdekat(self, query: str) -> HasilPencarian:
+        return self.cari_teratas(query, n=1)[0]

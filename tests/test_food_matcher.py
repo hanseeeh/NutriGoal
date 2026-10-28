@@ -175,3 +175,96 @@ def test_normalisasi_menyamakan_pemisah():
 
 def test_bukan_makanan_tetap_ditolak(matcher_asli):
     assert matcher_asli.cari("meja-kayu-jati").status == StatusMatch.TIDAK_KETEMU
+
+
+# ==================================================================
+# Baris tanpa gizi & pencocokan per kata
+# ==================================================================
+
+def test_baris_nol_gizi_tidak_pernah_jadi_jawaban(matcher_asli):
+    # `rendang simple` tercatat 0 kkal 0 gram di semua makro: itu impor gagal,
+    # bukan makanan. Masih ada di berkas, tapi tak boleh keluar sebagai hasil.
+    from app.food_matcher.matcher import _bergizi
+    assert any(not _bergizi(m) for m in matcher_asli.daftar_makanan)
+    for m in matcher_asli._pool:
+        assert _bergizi(m)
+    for nama in ("rendang simple", "rendang"):
+        h = matcher_asli.cari(nama)
+        if h.status == StatusMatch.KETEMU:
+            assert h.makanan.kalori > 0
+
+
+@pytest.mark.parametrize("query,harus_ada", [
+    ("buah durian", "durian"),
+    ("durian", "durian"),
+    ("daging sapi", "sapi"),
+])
+def test_cocok_kata_menemukan_nama_format_tkpi(matcher_asli, query, harus_ada):
+    # "buah durian" pernah dijawab "buah kelor" 38 kkal karena pencarian
+    # semantik terpaku pada kata "buah"; padahal "durian, segar" ada di DB
+    h = matcher_asli.cari(query)
+    assert h.status in (StatusMatch.KETEMU, StatusMatch.AMBIGU)
+    teks = h.makanan.nama if h.makanan else " ".join(h.opsi)
+    assert harus_ada in normalisasi(teks)
+
+
+def test_cocok_kata_tidak_mengarang_saat_kata_tak_ada(matcher_asli):
+    assert matcher_asli._cocok_kata("batu bata semen") == []
+
+
+def test_cocok_kata_hasil_seri_ditanyakan_bukan_ditebak(matcher_asli):
+    h = matcher_asli.cari("daging sapi")
+    if h.status == StatusMatch.AMBIGU:
+        assert len(h.opsi) >= 2
+        assert h.klarifikasi
+
+
+# ==================================================================
+# Tidak ada pencatatan diam-diam
+# ==================================================================
+
+def test_hanya_cocok_persis_yang_langsung_dipercaya(matcher_asli):
+    # satu-satunya jalan ke skor penuh adalah nama yang ditulis persis
+    h = matcher_asli.cari("nasi goreng")
+    assert h.status == StatusMatch.KETEMU
+    assert h.skor == 1.0
+
+
+@pytest.mark.parametrize("query", [
+    "ayam kecap",
+    "alpukat",
+    "bakso sapi",
+    "tempe orek",
+])
+def test_nama_tak_persis_tidak_pernah_dicatat_tanpa_bertanya(matcher_asli, query):
+    """Nama di basis data sering menambah kata yang mengubah makanannya:
+    `ayam kecap` jadi `semur ayam kecap`, `alpukat` jadi `jus alpukat` 300 kkal,
+    `bakso sapi` jadi `sop bakso sapi`. Dulu semuanya dicatat begitu saja."""
+    from app.orchestrator.session import KONFIRMASI_SKOR
+    h = matcher_asli.cari(query)
+    if h.status == StatusMatch.KETEMU:
+        assert h.skor < KONFIRMASI_SKOR, "mestinya dikonfirmasi dulu, bukan dicatat"
+    else:
+        assert h.status in (StatusMatch.AMBIGU, StatusMatch.TIDAK_KETEMU)
+
+
+def test_pencarian_semantik_menawarkan_bukan_memutuskan(matcher_asli):
+    # skor cosine tak bisa memisahkan makanan benar dari makanan keliru:
+    # `ayam kecap` -> `ayam bacem` justru 0,985, cocok persis pun cuma 1,000
+    h = matcher_asli._tawarkan_semantik("pecel lele")
+    assert h.status != StatusMatch.KETEMU or h.skor < 1.0
+
+
+def test_kata_tambahan_dibatasi(matcher_asli):
+    # produk bermerek lolos lewat pencocokan token: 'suki rasa ayam kecap',
+    # 'es krim diamond durian', 'bakso sapi homemade ||frozen food'
+    from app.food_matcher.matcher import MAKS_KATA_TAMBAHAN, _token
+    for query in ("ayam kecap", "durian", "bakso sapi"):
+        kata = set(_token(query))
+        for m in matcher_asli._cocok_kata(query):
+            assert len(set(_token(m.nama)) - kata) <= MAKS_KATA_TAMBAHAN
+
+
+def test_bukan_pangan_tetap_ditolak_bukan_ditawarkan(matcher_asli):
+    for query in ("meja kayu jati", "sepeda motor"):
+        assert matcher_asli.cari(query).status == StatusMatch.TIDAK_KETEMU

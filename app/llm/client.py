@@ -30,7 +30,7 @@ def _get_gemini_client():
     return genai.Client(api_key=api_key)
 
 
-def _generate_gemini(system, user, temperature, max_output_tokens) -> str:
+def _generate_gemini(system, user, temperature, max_output_tokens) -> tuple[str, bool]:
     from google.genai import types
     try:
         resp = _get_gemini_client().models.generate_content(
@@ -45,10 +45,17 @@ def _generate_gemini(system, user, temperature, max_output_tokens) -> str:
     teks = (resp.text or "").strip()
     if not teks:
         raise LLMError("Gemini mengembalikan balasan kosong.")
-    return teks
+    return teks, _kena_batas_gemini(resp)
 
 
-def _generate_ollama(system, user, temperature, max_output_tokens) -> str:
+def _kena_batas_gemini(resp) -> bool:
+    try:
+        return str(resp.candidates[0].finish_reason).endswith("MAX_TOKENS")
+    except (AttributeError, IndexError, TypeError):
+        return False
+
+
+def _generate_ollama(system, user, temperature, max_output_tokens) -> tuple[str, bool]:
     import ollama
     try:
         resp = ollama.chat(
@@ -63,22 +70,28 @@ def _generate_ollama(system, user, temperature, max_output_tokens) -> str:
     teks = (resp.get("message", {}).get("content") or "").strip()
     if not teks:
         raise LLMError("Ollama mengembalikan balasan kosong.")
-    return teks
+    return teks, resp.get("done_reason") == "length"
 
 
 _TERAKHIR: dict[str, object] = {"hidup": None, "pesan": "belum pernah dipanggil"}
 
 
-def generate(system_instruction: str, user_prompt: str,
-             temperature: float = 0.7, max_output_tokens: int = 1500) -> str:
-    """Panggil LLM aktif (sesuai LLM_PROVIDER)."""
+def generate_rinci(system_instruction: str, user_prompt: str,
+                   temperature: float = 0.7,
+                   max_output_tokens: int = 1500) -> tuple[str, bool]:
+    """Panggil LLM aktif, sekalian laporkan apakah balasannya kena batas token.
+
+    Kedua provider menyebutkan alasan berhentinya (`done_reason` pada Ollama,
+    `finish_reason` pada Gemini), jadi pemotongan bisa diketahui pasti dan
+    tidak perlu ditebak dari bentuk teksnya.
+    """
     try:
         if PROVIDER == "ollama":
-            teks = _generate_ollama(system_instruction, user_prompt,
-                                    temperature, max_output_tokens)
+            teks, terpotong = _generate_ollama(system_instruction, user_prompt,
+                                               temperature, max_output_tokens)
         elif PROVIDER == "gemini":
-            teks = _generate_gemini(system_instruction, user_prompt,
-                                    temperature, max_output_tokens)
+            teks, terpotong = _generate_gemini(system_instruction, user_prompt,
+                                               temperature, max_output_tokens)
         else:
             raise LLMError(f"LLM_PROVIDER tidak dikenali: '{PROVIDER}' "
                            f"(pakai 'gemini' atau 'ollama').")
@@ -86,7 +99,14 @@ def generate(system_instruction: str, user_prompt: str,
         _TERAKHIR.update(hidup=False, pesan=str(e)[:200])
         raise
     _TERAKHIR.update(hidup=True, pesan="ok")
-    return teks
+    return teks, terpotong
+
+
+def generate(system_instruction: str, user_prompt: str,
+             temperature: float = 0.7, max_output_tokens: int = 1500) -> str:
+    """Panggil LLM aktif (sesuai LLM_PROVIDER)."""
+    return generate_rinci(system_instruction, user_prompt,
+                          temperature, max_output_tokens)[0]
 
 
 def status() -> dict:

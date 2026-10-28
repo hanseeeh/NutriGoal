@@ -101,3 +101,101 @@ def test_api_target_grounded():
     assert len(hasil.teks) > 0
     # angka yang muncul harus berasal dari data yang diberikan
     assert hasil.terverifikasi, f"LLM mengarang angka: {hasil.angka_mengarang}"
+
+
+# ==================================================================
+# Perapian bentuk balasan (tidak butuh API)
+# ==================================================================
+
+from app.llm.responder import _rapikan
+from app.llm.prompt import SYSTEM_PROMPT
+
+
+@pytest.mark.parametrize("mentah,bersih", [
+    ('"Halo! Nasi goreng dicatat."', "Halo! Nasi goreng dicatat."),
+    ("**Halo Budi!** Target *2094 kkal*.", "Halo Budi! Target 2094 kkal."),
+    ("NutriGoal: Sip, dicatat ya!", "Sip, dicatat ya!"),
+    ("Balasan: mantap!", "mantap!"),
+    ("Pakai `nasi goreng` ya.", "Pakai nasi goreng ya."),
+    ("__Semangat__ terus!", "Semangat terus!"),
+    ("### Menu\n* nasi\n* ayam", "Menu\n- nasi\n- ayam"),
+    ("  Sisa 1465 kkal.  ", "Sisa 1465 kkal."),
+    ("", ""),
+])
+def test_rapikan_membuang_penanda_markdown(mentah, bersih):
+    # ChatPanel.tsx merender {p.teks} sebagai teks biasa, tanpa pustaka
+    # markdown apa pun, jadi '**tebal**' sampai ke pengguna sebagai bintang
+    assert _rapikan(mentah) == bersih
+
+
+def test_rapikan_tidak_menyentuh_kutip_di_tengah():
+    teks = 'Dia bilang "mantap" tadi.'
+    assert _rapikan(teks) == teks
+
+
+def test_rapikan_menyisakan_blok_kode_sebagai_teks():
+    assert _rapikan("```\nSarapan: nasi 180 kkal\n```") == "Sarapan: nasi 180 kkal"
+
+
+def test_rapikan_tidak_merusak_angka():
+    import re
+    mentah = "**Total 1676 kkal**, sisa *465 kkal* dari 2094."
+    assert re.findall(r"\d+", _rapikan(mentah)) == ["1676", "465", "2094"]
+
+
+def test_prompt_melarang_markdown_dan_sapaan_pengguna():
+    s = SYSTEM_PROMPT.lower()
+    assert "markdown" in s
+    assert "tanda kutip" in s
+    assert '"pengguna"' in s
+
+
+@pytest.mark.parametrize("mentah,bersih", [
+    ("Target 2094 kkal. Laju penurunan berat badan 0",
+     "Target 2094 kkal."),
+    ("Mantap! Sisa jatah 1629 kkal. Jangan lupa minum air dan",
+     "Mantap! Sisa jatah 1629 kkal."),
+    ("Oke. Sisa 1629 kkal.", "Oke. Sisa 1629 kkal."),
+    ("Tanpa titik sama sekali", "Tanpa titik sama sekali"),
+])
+def test_kalimat_gantung_dipangkas(mentah, bersih):
+    # pemotongan di tengah angka paling berbahaya: satu sambutan pernah
+    # berhenti pada "laju penurunan berat badan 0"
+    from app.llm.responder import _buang_kalimat_gantung
+    assert _buang_kalimat_gantung(mentah) == bersih
+
+
+def test_pemotongan_dilaporkan_provider(monkeypatch):
+    # hanya dipangkas bila provider memang bilang balasannya kena batas token,
+    # supaya teks yang utuh tidak ikut terbuang
+    import app.llm.responder as R
+    panggil = {}
+
+    def palsu(system, user, temperature=0.7, max_output_tokens=1500):
+        panggil["maks"] = max_output_tokens
+        return "Halo. Sisa 1629 kkal dan", panggil["terpotong"]
+
+    monkeypatch.setattr(R, "generate_rinci", palsu)
+
+    panggil["terpotong"] = True
+    assert R._jalankan("[DATA]\n- Sisa: 1629 kkal").teks == "Halo."
+
+    panggil["terpotong"] = False
+    assert R._jalankan("[DATA]\n- Sisa: 1629 kkal").teks == "Halo. Sisa 1629 kkal dan"
+
+
+def test_sambutan_dapat_jatah_token_panjang(monkeypatch):
+    import app.llm.responder as R
+    dipakai = {}
+
+    def palsu(system, user, temperature=0.7, max_output_tokens=1500):
+        dipakai["maks"] = max_output_tokens
+        return "Halo Budi.", False
+
+    monkeypatch.setattr(R, "generate_rinci", palsu)
+    from app.rule_engine.calculator import hitung_target
+    from app.rule_engine.progress import estimasi_waktu
+    p = Profile(Gender.PRIA, 25, 175, 70, Aktivitas.SEDANG)
+    R.balas_onboarding("Budi", hitung_target(p, Goal.CUTTING),
+                       estimasi_waktu(70, 65, Goal.CUTTING))
+    assert dipakai["maks"] == R.MAKS_TOKEN_PANJANG

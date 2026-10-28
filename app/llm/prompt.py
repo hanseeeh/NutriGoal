@@ -15,6 +15,16 @@ ATURAN KERAS (WAJIB dipatuhi):
 5. Balas singkat (1-3 kalimat), natural, Bahasa Indonesia informal.
    Boleh pakai emoji secukupnya.
 6. Jangan memberi klaim medis berlebihan; kamu pendamping, bukan dokter.
+
+ATURAN BENTUK (balasanmu tampil sebagai teks biasa, bukan markdown):
+7. DILARANG memakai penanda markdown: tanpa **tebal**, *miring*, `kode`,
+   judul #, maupun blok ```. Tulis polos saja.
+8. Jangan membungkus balasanmu dalam tanda kutip, dan jangan mengawalinya
+   dengan label seperti "NutriGoal:" atau "Balasan:". Langsung isinya.
+9. Sapa dia dengan "kamu", atau dengan nama panggilannya bila ada di [DATA].
+   DILARANG menyapa dengan kata "pengguna" atau "user".
+10. Pakai satuan "kkal", bukan "kalori" atau "cal", dan tulis angkanya persis
+    seperti di [DATA] tanpa dibulatkan.
 """
 
 TANPA_ANGKA = "(tidak ada angka)"
@@ -36,7 +46,7 @@ def prompt_lapor_makanan(
 - Target harian: {target_kalori:.0f} kkal
 - Sisa jatah kalori: {sisa_kalori:.0f} kkal"""
     situasi = (
-        "Pengguna lapor habis makan. Konfirmasi makanannya, sebut kalori "
+        "Dia lapor habis makan. Konfirmasi makanannya, sebut kalori "
         "dan sisa jatah harian, lalu beri komentar coach singkat."
     )
     return _susun(data, situasi)
@@ -56,7 +66,7 @@ def prompt_lapor_olahraga(
 - Target harian: {target_kalori:.0f} kkal
 - Sisa jatah kalori: {sisa_kalori:.0f} kkal"""
     situasi = (
-        "Pengguna lapor habis olahraga. Apresiasi usahanya, sebut kalori terbakar "
+        "Dia lapor habis olahraga. Apresiasi usahanya, sebut kalori terbakar "
         "dan sisa jatah harian, lalu beri komentar coach singkat."
     )
     return _susun(data, situasi)
@@ -86,7 +96,7 @@ def prompt_peringatan_olahraga(
 
 def prompt_tidak_ketemu(nama_dicari: str) -> str:
     situasi = (
-        f'Pengguna menyebut "{nama_dicari}" tapi tidak ada di database. '
+        f'Dia menyebut "{nama_dicari}" tapi tidak ada di database. '
         "Katakan jujur belum punya datanya, minta nama lain atau lebih "
         "spesifik. JANGAN mengarang kalori."
     )
@@ -102,7 +112,7 @@ def prompt_target(target: NutritionTarget) -> str:
 - Karbohidrat: {target.karbo_g:.0f} g
 - Tujuan: {target.goal.value}"""
     situasi = (
-        "Pengguna baru mengatur target. Sampaikan target kalori dan makronya "
+        "Dia baru mengatur target. Sampaikan target kalori dan makronya "
         "dengan semangat, ajak dia mulai."
     )
     return _susun(data, situasi)
@@ -122,7 +132,8 @@ def prompt_onboarding(nama: str | None, target: NutritionTarget, est: EstimasiWa
     situasi = (
         f"Sambut {sapaan} dengan hangat. Jelaskan kebutuhan normalnya (TDEE) "
         f"sekian, dan untuk {arah} berat targetnya jadi sekian kkal. Sebutkan "
-        "perkiraan waktu, lalu semangati untuk mulai."
+        "perkiraan waktu, lalu semangati untuk mulai. MAKSIMAL 4 kalimat dalam "
+        "satu paragraf. JANGAN menghitung selisih antar angka di DATA."
     )
     return _susun(data, situasi)
 
@@ -175,7 +186,7 @@ _KONDISI_RUJUK = {
 def prompt_rujuk_dokter(kategori: str) -> str:
     kondisi = _KONDISI_RUJUK.get(kategori, "kondisinya khusus")
     situasi = (
-        f"Pengguna {kondisi}, sehingga kebutuhan gizinya TIDAK dihitung otomatis "
+        f"Dia {kondisi}, sehingga kebutuhan gizinya TIDAK dihitung otomatis "
         "oleh sistem demi keamanan. Sampaikan dengan lembut dan empatik bahwa untuk "
         "kondisi ini sebaiknya perencanaan gizi dilakukan bersama dokter atau ahli "
         "gizi, bukan lewat aplikasi. Tetap suportif. JANGAN menyebut angka, JANGAN "
@@ -186,7 +197,7 @@ def prompt_rujuk_dokter(kategori: str) -> str:
 
 def prompt_motivasi(pesan_pengguna: str) -> str:
     situasi = (
-        f'Pengguna berkata: "{pesan_pengguna}". Ini obrolan dukungan, bukan '
+        f'Dia berkata: "{pesan_pengguna}". Ini obrolan dukungan, bukan '
         "soal angka. Balas empatik dan memotivasi. JANGAN menyebut angka."
     )
     return _susun(TANPA_ANGKA, situasi)
@@ -199,7 +210,7 @@ def prompt_mealplan(mp) -> str:
         baris.append(f"- {s.nama} (target {s.target_kalori:.0f} kkal): {isi}")
     data = (f"Total menu: {mp.total_kalori:.0f} kkal dari target {mp.target_kalori:.0f} kkal\n"
             + "\n".join(baris))
-    situasi = ("Pengguna minta rencana menu harian seimbang. Sampaikan menu di DATA dengan "
+    situasi = ("Dia minta rencana menu harian seimbang. Sampaikan menu di DATA dengan "
                "hangat sebagai coach: sebutkan tiap waktu makan beserta isinya dan kalorinya. "
                "JANGAN mengubah, membulatkan, atau menambah angka/makanan di luar DATA. "
                "Boleh tambahkan ajakan minum air dan semangat singkat.")

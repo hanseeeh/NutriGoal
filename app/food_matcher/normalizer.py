@@ -18,7 +18,8 @@ SLANG_MAKANAN: dict[str, str] = {
     "geprek": "ayam goreng",
 }
 
-STOPWORD_AWALAN = {"makan", "makanan", "menu", "porsi", "seporsi", "sepiring"}
+STOPWORD_AWALAN = {"makan", "makanan", "menu", "porsi", "seporsi", "sepiring",
+                   "buah", "butir", "batang", "lembar", "potong"}
 
 
 def _muat_slang_umum(path: Path = PATH_KAMUS_SLANG) -> dict[str, str]:
