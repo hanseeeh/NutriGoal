@@ -3,6 +3,7 @@
 import type {
   CatatanMakan, CatatanOlahraga, Ringkasan,
 } from "@/lib/api";
+import { durasiSingkat } from "@/lib/format";
 
 type Props = {
   ringkasan: Ringkasan | null;
@@ -10,6 +11,7 @@ type Props = {
   olahraga: CatatanOlahraga[];
   tanggal?: string | null;
   memuat?: boolean;
+  onHapusMakan?: (id: string) => void;
 };
 
 const Bar = ({ lebar, gelap = false }: { lebar: string; gelap?: boolean }) => (
@@ -96,7 +98,7 @@ function Cincin({ persen, lewat }: { persen: number; lewat: boolean }) {
 }
 
 export default function RingkasanPanel({
-  ringkasan, makan, olahraga, tanggal = null, memuat = false,
+  ringkasan, makan, olahraga, tanggal = null, memuat = false, onHapusMakan,
 }: Props) {
   const target = ringkasan?.target_kalori ?? 0;
   const net = ringkasan?.net_kalori ?? 0;
@@ -169,10 +171,24 @@ export default function RingkasanPanel({
             ) : (
               <ul className="mt-1.5 space-y-1.5">
                 {makan.map((m, i) => (
-                  <li key={i} className="flex justify-between gap-3 text-sm">
+                  <li key={m.id ?? i} className="group flex items-center justify-between gap-2 text-sm">
                     <span className="truncate text-neutral-700">{m.nama}</span>
-                    <span className="shrink-0 font-semibold text-black">
-                      {n(Number(m.kalori))} kkal
+                    <span className="flex shrink-0 items-center gap-1.5">
+                      <span className="font-semibold text-black">
+                        {n(Number(m.kalori))} kkal
+                      </span>
+                      {onHapusMakan && m.id ? (
+                        <button type="button" aria-label={`Hapus ${m.nama}`}
+                          title={`Hapus ${m.nama}`}
+                          onClick={() => onHapusMakan(m.id as string)}
+                          className="rounded-full px-1.5 text-neutral-300 transition
+                                     hover:bg-neutral-100 hover:text-neutral-700
+                                     focus:text-neutral-700 focus:outline-none
+                                     lg:opacity-0 lg:group-hover:opacity-100
+                                     lg:focus-visible:opacity-100">
+                          &times;
+                        </button>
+                      ) : null}
                     </span>
                   </li>
                 ))}
@@ -189,7 +205,7 @@ export default function RingkasanPanel({
                 {olahraga.map((o, i) => (
                   <li key={i} className="flex justify-between gap-3 text-sm">
                     <span className="truncate text-neutral-700">
-                      {o.nama} · {Math.round(Number(o.durasi_jam) * 60)} mnt
+                      {o.nama} · {durasiSingkat(o.durasi_jam)}
                     </span>
                     <span className="shrink-0 font-semibold text-neutral-500">
                       {n(Number(o.kalori))} kkal

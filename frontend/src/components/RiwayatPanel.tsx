@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { api, type HariRiwayat, type RincianHari } from "@/lib/api";
+import { durasiSingkat } from "@/lib/format";
 
 const HARI = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
 const BULAN = [
@@ -236,7 +237,7 @@ export default function RiwayatPanel({ riwayat }: Props) {
                         {rincian.catatan_olahraga.map((o, i) => (
                           <li key={i} className="flex justify-between gap-3 py-2.5 text-sm">
                             <span className="truncate text-neutral-700">
-                              {o.nama} · {Math.round(Number(o.durasi_jam) * 60)} mnt
+                              {o.nama} · {durasiSingkat(o.durasi_jam)}
                             </span>
                             <span className="shrink-0 font-semibold text-neutral-500">
                               {n(Number(o.kalori))} kkal
