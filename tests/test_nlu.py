@@ -232,10 +232,27 @@ def test_jumlah_porsi_terbaca(kalimat, nama, porsi):
 
 
 def test_takaran_gram_bukan_jumlah_porsi():
-    # "nasi 250" artinya 250 gram, bukan 250 porsi
-    from app.nlu.entity import _cari_porsi
+    # "nasi 250" tanpa satuan tidak dianggap jumlah porsi
+    from app.nlu.entity import _cari_porsi, cari_takaran
     assert _cari_porsi("nasi 250") is None
-    assert _cari_porsi("nasi 100 gram") is None
+    # "100 gram" terbaca sebagai berat, bukan 100 porsi
+    assert cari_takaran("nasi 100 gram") == (100.0, "gram")
+
+
+def test_satuan_rumah_tangga_terbaca():
+    from app.nlu.entity import cari_takaran
+    assert cari_takaran("roti putih 2 lembar") == (2.0, "lembar")
+    assert cari_takaran("telur 2 butir") == (2.0, "butir")
+    assert cari_takaran("sate ayam 10 tusuk") == (10.0, "tusuk")
+    assert cari_takaran("sepiring nasi") == (1.0, "piring")
+    assert cari_takaran("nasi 250 g") == (250.0, "gram")
+    assert cari_takaran("apel 2") == (2.0, None)
+
+
+def test_pisah_takaran_bawa_satuan():
+    from app.nlu.entity import pisah_takaran
+    assert pisah_takaran("roti 2 lembar dan telur 1 butir") == [
+        ("roti", 2.0, "lembar"), ("telur", 1.0, "butir")]
 
 
 @pytest.mark.parametrize("kalimat", [

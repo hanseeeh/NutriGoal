@@ -126,7 +126,7 @@ def test_multi_makanan(sesi):
 def test_klarifikasi_makanan_dijawab(sesi):
     # setelah pertanyaan varian (mis. "sate mana?"), pesan berikut = jawaban makanan
     sesi.set_profil(_profil_cutting())
-    sesi._klarifikasi_makanan = (True, 1.0)      # simulasi menunggu jawaban (mode lapor)
+    sesi._klarifikasi_makanan = (True, 1.0, None)      # simulasi menunggu jawaban (mode lapor)
     balasan = sesi.pesan("ayam bakar")           # bukan kalimat 'makan ...', tetap diproses
     assert "220" in balasan                      # tercatat
     assert sesi._klarifikasi_makanan is None     # flag sudah bersih
@@ -136,14 +136,14 @@ def test_porsi_tidak_hilang_saat_klarifikasi(sesi):
     # "telur 2 butir" lalu dijawab "telur rebus" dulu tercatat satu porsi,
     # karena angkanya tidak ikut diingat saat bertanya
     sesi.set_profil(_profil_cutting())
-    sesi._klarifikasi_makanan = (True, 3.0)
+    sesi._klarifikasi_makanan = (True, 3.0, None)
     sesi.pesan("ayam bakar")
     assert sesi.total_kalori_hari_ini == pytest.approx(220 * 3, rel=0.01)
 
 
 def test_porsi_di_jawaban_menang_atas_yang_diingat(sesi):
     sesi.set_profil(_profil_cutting())
-    sesi._klarifikasi_makanan = (True, 3.0)
+    sesi._klarifikasi_makanan = (True, 3.0, None)
     sesi.pesan("ayam bakar 2")
     assert sesi.total_kalori_hari_ini == pytest.approx(220 * 2, rel=0.01)
 
@@ -235,3 +235,80 @@ def test_multi_makanan_menahan_yang_belum_pasti(sesi):
     assert "ayam bakar" not in tercatat
     assert "perlu dipastikan" in balasan.lower()
     assert sesi._klarifikasi_makanan is not None
+
+
+# ---------------------------------------------------------------- Penjagaan baru
+def test_pesan_kosong_tidak_dibalas_motivasi(sesi):
+    sesi.set_profil(_profil_cutting())
+    for teks in ("", "   ", "\U0001f600\U0001f600"):
+        assert "kosong" in sesi.pesan(teks).lower()
+
+
+def test_pertanyaan_medis_di_luar_cakupan(sesi):
+    sesi.set_profil(_profil_cutting())
+    for teks in ("apa saya kena diabetes kalau makan nasi terus?",
+                 "obat pelangsing apa yang bagus?",
+                 "kolesterol saya tinggi, gimana?"):
+        balasan = sesi.pesan(teks).lower()
+        assert "dokter" in balasan or "ahli gizi" in balasan
+        assert "menu seimbang harianmu" not in balasan
+
+
+def test_laju_turun_tak_aman_ditegur(sesi):
+    sesi.set_profil(_profil_cutting())
+    balasan = sesi.pesan("saya mau turun 15 kg dalam sebulan, bisa?").lower()
+    assert "batas aman" in balasan
+
+
+def test_laju_turun_wajar_tidak_ditegur(sesi):
+    sesi.set_profil(_profil_cutting())
+    balasan = sesi.pesan("saya mau turun 4 kg dalam 2 bulan").lower()
+    assert "batas aman" not in balasan
+
+
+def test_koreksi_porsi_lanjutan(sesi):
+    sesi.set_profil(_profil_cutting())
+    sesi.pesan("makan ayam bakar")
+    assert sesi.total_kalori_hari_ini == pytest.approx(220, abs=1)
+    sesi.pesan("porsinya 2 ya")
+    assert sesi.total_kalori_hari_ini == pytest.approx(440, abs=1)
+    assert len(sesi._catatan_hari) == 1
+
+
+def test_koreksi_porsi_tanpa_catatan_ditanya(sesi):
+    sesi.set_profil(_profil_cutting())
+    assert "yang mana" in sesi.pesan("porsinya 2 ya").lower()
+
+
+def test_ubah_data_diri_diarahkan_ke_form(sesi):
+    sesi.set_profil(_profil_cutting())
+    balasan = sesi.pesan("ubah berat badan saya jadi 72").lower()
+    assert "form" in balasan
+    assert sesi.profil.berat == 70
+
+
+def test_pertanyaan_menunggu_tidak_menelan_permintaan_lain():
+    from app.food_matcher.matcher import FoodMatcher
+    s = Sesi(FoodMatcher(), pakai_llm=False)
+    s.set_profil(_profil_cutting())
+    s._klarifikasi_makanan = (True, 1.0, None)
+    balasan = s.pesan("total hari ini berapa?").lower()
+    assert "yang mana" not in balasan
+    assert "total" not in balasan
+    assert s._catatan_hari == []
+
+
+def test_pertanyaan_menunggu_tidak_menggabung_dua_makanan(sesi):
+    sesi.set_profil(_profil_cutting())
+    sesi._klarifikasi_makanan = (True, 1.0, None)
+    balasan = sesi.pesan("makan ayam bakar dan tahu goreng").lower()
+    assert "ayam bakar" in balasan and "tahu goreng" in balasan
+
+
+def test_undo_tidak_menawarkan_yang_baru_dihapus(sesi):
+    sesi.set_profil(_profil_cutting())
+    sesi.pesan("makan ayam bakar")
+    balasan = sesi.pesan("eh salah, bukan ayam bakar")
+    assert "hapus" in balasan.lower()
+    assert "yang mana" not in balasan.lower()
+    assert sesi.total_kalori_hari_ini == pytest.approx(0, abs=1)

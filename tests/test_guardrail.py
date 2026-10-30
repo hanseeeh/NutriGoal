@@ -76,3 +76,15 @@ def test_alasan_selalu_terisi(pria_sedang):
     ditolak = periksa_asupan(pria_sedang, Goal.CUTTING, 1000)
     assert aman.alasan.strip() != ""
     assert ditolak.alasan.strip() != ""
+
+
+def test_cutting_surplus_ekstrem_juga_ditegur(pria_sedang):
+    hasil = periksa_asupan(pria_sedang, Goal.CUTTING, 4346)
+    assert hasil.aman is False
+    assert "ekstrem" in hasil.alasan.lower()
+
+
+def test_bulking_di_bawah_bmr_juga_ditegur(wanita_ringan):
+    hasil = periksa_asupan(wanita_ringan, Goal.BULKING, 900)
+    assert hasil.aman is False
+    assert "bmr" in hasil.alasan.lower()

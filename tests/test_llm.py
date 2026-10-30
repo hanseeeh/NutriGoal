@@ -54,24 +54,25 @@ def test_prompt_motivasi_tanpa_angka():
 def test_grounding_lolos_kalau_angka_sesuai():
     data = "[DATA]\n- Target kalori harian: 2094 kkal\n- Protein: 140 g\n"
     balasan = "Target kamu 2094 kkal ya, protein 140 g. Semangat!"
-    diberikan, mengarang = _periksa_grounding(balasan, data)
+    diberikan, mengarang, hilang = _periksa_grounding(balasan, data)
     assert mengarang == []          # tidak ada yang mengarang
-    assert 2094 in diberikan
+    assert hilang == []
+    assert "2094" in diberikan
 
 
 def test_grounding_tangkap_angka_mengarang():
     data = "[DATA]\n- Target kalori harian: 2094 kkal\n"
     # LLM 'mengarang' 350 yang tidak ada di data
     balasan = "Target kamu 2094 kkal, defisitnya 350 kkal."
-    diberikan, mengarang = _periksa_grounding(balasan, data)
-    assert 350 in mengarang
+    _, mengarang, _ = _periksa_grounding(balasan, data)
+    assert "350" in mengarang
 
 
-def test_grounding_abaikan_angka_kecil():
-    # angka kecil (porsi/kali) tidak dianggap mengarang
+def test_grounding_abaikan_angka_kecil_tanpa_satuan():
+    # angka kecil tanpa satuan gizi (porsi/kali/gelas) bukan klaim atas data
     data = "[DATA]\n- Kalori: 500 kkal\n"
     balasan = "Makan 3 kali sehari ya, ini 500 kkal."
-    _, mengarang = _periksa_grounding(balasan, data)
+    _, mengarang, _ = _periksa_grounding(balasan, data)
     assert mengarang == []
 
 
@@ -199,3 +200,78 @@ def test_sambutan_dapat_jatah_token_panjang(monkeypatch):
     R.balas_onboarding("Budi", hitung_target(p, Goal.CUTTING),
                        estimasi_waktu(70, 65, Goal.CUTTING))
     assert dipakai["maks"] == R.MAKS_TOKEN_PANJANG
+
+
+def test_grounding_desimal_koma_tidak_lolos():
+    """Aturan lama hanya memeriksa bilangan bulat di atas 12, sehingga '2,3 kg'
+    terbaca sebagai angka 2 dan 3 lalu lolos: penguji diberi tahu turun 2,3 kg
+    padahal mesin aturan mengestimasi 0,3 kg."""
+    data = "[DATA]\n- Berat awal: 88.0 kg\n- Estimasi sekarang: 87.7 kg\n"
+    _, mengarang, _ = _periksa_grounding("kamu udah turun 2,3 kg!", data)
+    assert "2.3" in mengarang
+
+
+def test_grounding_angka_kecil_bersatuan_tidak_lolos():
+    data = "[DATA]\n- Berat awal: 88.0 kg\n- Target: 78.0 kg\n"
+    _, mengarang, _ = _periksa_grounding("kamu sudah turun 5 kg", data)
+    assert "5" in mengarang
+
+
+def test_grounding_persen_desimal_tidak_lolos():
+    data = "[DATA]\n- Persen: 0\n- Sisa: 5.0 kg\n"
+    _, mengarang, _ = _periksa_grounding("kamu mencapai 71,4% dari tujuanmu", data)
+    assert "71.4" in mengarang
+
+
+def test_grounding_ribuan_gaya_indonesia_lolos():
+    """Model menulis 1.987 untuk 1987; kalau dibaca sebagai desimal, angka yang
+    justru benar malah dianggap mengarang."""
+    data = "[DATA]\n- Target kalori: 1987 kkal\n"
+    _, mengarang, _ = _periksa_grounding("targetmu 1.987 kkal per hari", data)
+    assert mengarang == []
+
+
+def test_grounding_desimal_yang_memang_ada_lolos():
+    data = "[DATA]\n- Laju aman: 0.45 kg/minggu\n- Estimasi: 87.7 kg\n"
+    _, mengarang, _ = _periksa_grounding(
+        "lajunya 0,45 kg per minggu, estimasi 87,7 kg", data)
+    assert mengarang == []
+
+
+def test_grounding_angka_kunci_wajib_muncul():
+    """Penjagaan lama hanya melarang angka karangan, bukan angka yang dibuang,
+    sehingga peringatan defisit ekstrem pernah sampai tanpa satu angka pun."""
+    data = "[DATA]\n- Kalori terbakar: 273 kkal\n- Net: 192 kkal\n- BMR: 1742 kkal\n"
+    kosong = "Kalau kalorimu sudah di bawah BMR, jangan lupa makan seimbang ya!"
+    _, mengarang, hilang = _periksa_grounding(kosong, data, wajib=(273.0, 192.0, 1742.0))
+    assert mengarang == []
+    assert set(hilang) == {"273", "192", "1742"}
+
+
+def test_grounding_angka_kunci_lengkap_lolos():
+    data = "[DATA]\n- Kalori terbakar: 273 kkal\n- Net: 192 kkal\n- BMR: 1742 kkal\n"
+    penuh = "lari bakar 273 kkal, asupan bersihmu 192 kkal di bawah BMR 1742 kkal"
+    _, mengarang, hilang = _periksa_grounding(penuh, data, wajib=(273.0, 192.0, 1742.0))
+    assert mengarang == [] and hilang == []
+
+
+def test_balasan_tak_terverifikasi_kalau_angka_hilang():
+    from app.llm.responder import BalasanLLM
+    assert BalasanLLM("x", [], [], []).terverifikasi is True
+    assert BalasanLLM("x", [], ["500"], []).terverifikasi is False
+    assert BalasanLLM("x", [], [], ["1742"]).terverifikasi is False
+
+
+def test_benih_dan_suhu_bisa_dipaku(monkeypatch):
+    """Tanpa benih, dua jalan UAT atas naskah yang sama memberi temuan berbeda,
+    sehingga hasilnya tidak bisa dilampirkan sebagai bukti."""
+    from app.llm import client as C
+    monkeypatch.delenv("LLM_SEED", raising=False)
+    monkeypatch.delenv("LLM_TEMPERATURE", raising=False)
+    assert C._benih() is None
+    assert "seed" not in C._opsi_ollama(0.7, 220)
+    assert C._suhu(0.7) == 0.7
+    monkeypatch.setenv("LLM_SEED", "7")
+    monkeypatch.setenv("LLM_TEMPERATURE", "0")
+    assert C._opsi_ollama(C._suhu(0.7), 220) == {
+        "temperature": 0.0, "num_predict": 220, "seed": 7}
