@@ -312,3 +312,121 @@ def test_undo_tidak_menawarkan_yang_baru_dihapus(sesi):
     assert "hapus" in balasan.lower()
     assert "yang mana" not in balasan.lower()
     assert sesi.total_kalori_hari_ini == pytest.approx(0, abs=1)
+
+
+def test_perkiraan_dicatat_tanpa_bertanya_dan_disebut_apa_adanya():
+    """Peserta UAT kebanyakan ditanya ulang untuk nama yang maksudnya jelas.
+    Hasil perkiraan sekarang dicatat langsung, tapi tidak diakui sebagai
+    kecocokan persis."""
+    from app.food_matcher.matcher import FoodMatcher
+    s = Sesi(FoodMatcher(), pakai_llm=False)
+    s.set_profil(_profil_cutting())
+    balasan = s.pesan("makan ayam goreng bawang putih").lower()
+    assert "aku catat sebagai ayam goreng" in balasan
+    assert "maksudmu" not in balasan
+    assert s._catatan_hari[-1][0] == "ayam goreng"
+
+
+def test_rantai_makanan_panjang_kebanyakan_langsung_tercatat():
+    from app.food_matcher.matcher import FoodMatcher
+    s = Sesi(FoodMatcher(), pakai_llm=False)
+    s.set_profil(_profil_cutting())
+    s.pesan("Saya makan nasi putih, tempe balok, tahu potong, dendeng, dan rendang")
+    tercatat = [n for n, _ in s._catatan_hari]
+    assert "nasi putih" in tercatat and "tempe" in tercatat
+    assert "tahu" in tercatat and "rendang" in tercatat
+
+
+def test_makanan_tak_dikenal_ditawarkan_untuk_ditambahkan():
+    """Peserta melaporkan 'kebab' yang tidak ada di basis data dan hanya
+    diberi tahu tidak ditemukan, tanpa jalan keluar."""
+    from app.food_matcher.matcher import FoodMatcher
+    s = Sesi(FoodMatcher(), pakai_llm=False)
+    s.set_profil(_profil_cutting())
+    assert "tambahkan" in s.pesan("aku makan kebab").lower()
+    balasan = s.pesan("450").lower()
+    assert "aku simpan" in balasan
+    assert s._catatan_hari[-1] == ("kebab", 450.0)
+    assert s._makanan_baru == [("kebab", 450.0)]
+    assert "kebab" in s.pesan("makan kebab lagi").lower()
+
+
+def test_kalori_tak_wajar_ditolak():
+    from app.food_matcher.matcher import FoodMatcher
+    s = Sesi(FoodMatcher(), pakai_llm=False)
+    s.set_profil(_profil_cutting())
+    s.pesan("aku makan zxqwertyfood")
+    assert "tidak masuk akal" in s.pesan("9999").lower()
+    assert s._makanan_baru == []
+    assert "tidak jadi" in s.pesan("batal").lower()
+
+
+def test_tanya_kalori_tak_dikenal_tidak_menawarkan_tambah():
+    from app.food_matcher.matcher import FoodMatcher
+    s = Sesi(FoodMatcher(), pakai_llm=False)
+    s.set_profil(_profil_cutting())
+    assert "tambahkan" not in s.pesan("berapa kalori zxqwertyfood?").lower()
+
+
+def test_minta_saran_olahraga_bukan_menu_makanan(sesi):
+    sesi.set_profil(_profil_cutting())
+    for teks in ("olahraga apa yang bagus buat aku?", "rekomendasi olahraga dong",
+                 "saran olahraga apa ya"):
+        balasan = sesi.pesan(teks).lower()
+        assert "kkal/jam" in balasan
+        assert "menu seimbang harianmu" not in balasan
+
+
+def test_lapor_olahraga_tidak_dibajak_saran(sesi):
+    sesi.set_profil(_profil_cutting())
+    assert "kkal/jam" not in sesi.pesan("abis jogging 30 menit").lower()
+
+
+def test_pertanyaan_identitas_dijawab(sesi):
+    sesi.set_profil(_profil_cutting())
+    for teks in ("siapa kamu?", "kamu bisa apa", "apa fungsi kamu"):
+        assert "nutrigoal" in sesi.pesan(teks).lower()
+
+
+def test_pertanyaan_siapa_saya_dari_profil(sesi):
+    sesi.set_profil(_profil_cutting())
+    balasan = sesi.pesan("siapa saya?")
+    assert "Budi" in balasan and "175" in balasan and "70" in balasan
+
+
+def test_nama_panggilan_masuk_ke_prompt():
+    from app.llm.prompt import prompt_lapor_makanan
+    assert "Rizky" in prompt_lapor_makanan("roti", 124, 124, 2249, 2125, "Rizky")
+    assert "Nama panggilan" not in prompt_lapor_makanan("roti", 124, 124, 2249, 2125)
+
+
+def _profil_obesitas() -> ProfilPengguna:
+    # pria 30, 170, 95 -> BMI 32.9
+    return ProfilPengguna(nama="Uji", gender=Gender.PRIA, umur=30, tinggi=170,
+                          berat=95, aktivitas=Aktivitas.RINGAN)
+
+
+def test_tidak_layak_tidak_bisa_apa_apa(sesi):
+    """Peserta tidak layak dulu tetap bisa membuka aplikasi dan melihat-lihat,
+    dengan target kalori 0."""
+    sesi.set_profil(_profil_obesitas())
+    assert sesi.perlu_dokter is True
+    assert sesi.target is None
+    for teks in ("makan nasi goreng", "minta menu", "siapa kamu?",
+                 "olahraga apa yang bagus", "sisa kaloriku berapa?",
+                 "abis jogging 30 menit"):
+        balasan = sesi.pesan(teks).lower()
+        assert "dokter" in balasan or "ahli gizi" in balasan, teks
+    assert sesi._catatan_hari == []
+    assert sesi._olahraga_hari == []
+
+
+def test_overweight_tetap_dilayani(sesi):
+    """BMI 25-30 sengaja tetap dihitung; hanya underweight dan obesitas
+    yang dirujuk ke dokter."""
+    sesi.set_profil(ProfilPengguna(nama="Dedi", gender=Gender.PRIA, umur=34,
+                                   tinggi=175, berat=88, target_berat=78,
+                                   aktivitas=Aktivitas.RINGAN))
+    assert sesi.perlu_dokter is False
+    assert sesi.target is not None
+    assert "220" in sesi.pesan("makan ayam bakar")
