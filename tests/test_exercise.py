@@ -299,3 +299,25 @@ def test_kata_pangan_bukan_olahraga(pangan):
     # tengah "gymnasium" dan dibaca sebagai voli kompetitif MET 6,0
     from app.rule_engine.exercise import OlahragaMatcher
     assert OlahragaMatcher().cari(pangan) is None
+
+
+# ---------------------------------------------------------------- Saran olahraga
+def test_saran_olahraga_terisi_dan_beragam(matcher_olahraga):
+    """Peserta minta saran olahraga dan dibalas menu makanan."""
+    from app.rule_engine.exercise import MET_BERAT, MET_RINGAN, saran_olahraga
+    saran = saran_olahraga(matcher_olahraga, 80.0)
+    assert len(saran) >= 4
+    met = [m for _, m, _ in saran]
+    assert min(met) < MET_RINGAN and max(met) >= MET_BERAT
+
+
+def test_saran_olahraga_kalori_dari_rumus_met(matcher_olahraga):
+    from app.rule_engine.exercise import hitung_kalori_olahraga, saran_olahraga
+    for nama, met, kkal in saran_olahraga(matcher_olahraga, 80.0):
+        assert kkal == round(hitung_kalori_olahraga(80.0, met, 1.0), 0)
+
+
+def test_saran_olahraga_tanpa_pengulangan(matcher_olahraga):
+    from app.rule_engine.exercise import saran_olahraga
+    nama = [n for n, _, _ in saran_olahraga(matcher_olahraga, 80.0)]
+    assert len(nama) == len(set(nama))

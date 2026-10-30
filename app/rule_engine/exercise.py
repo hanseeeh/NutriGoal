@@ -18,6 +18,15 @@ KATA_INTENSITAS: tuple[str, ...] = (
 )
 _PERINGKAT_INTENSITAS = {k: i for i, k in enumerate(KATA_INTENSITAS)}
 
+PILIHAN_SARAN = (
+    "jalan kaki", "jalan cepat", "sepeda santai", "yoga", "renang",
+    "badminton", "jogging", "basket", "futsal", "senam", "naik tangga",
+    "skipping",
+)
+
+JUMLAH_SARAN = 5
+MET_RINGAN, MET_BERAT = 4.5, 7.5
+
 PATH_ALIAS = Path(__file__).resolve().parents[2] / "data" / "processed" / "olahraga_alias.csv"
 
 def _muat_alias(path: Path | str = PATH_ALIAS) -> dict[str, str]:
@@ -113,3 +122,24 @@ class OlahragaMatcher:
             if cocok:
                 return self._alias[cocok[0]]
         return None
+
+
+def saran_olahraga(matcher: "OlahragaMatcher", berat_kg: float,
+                   jam: float = 1.0, maks: int = JUMLAH_SARAN) -> list[tuple[str, float, float]]:
+    hasil = []
+    dipakai = set()
+    for nama in PILIHAN_SARAN:
+        o = matcher.cari(nama)
+        if o is None or o.kode in dipakai:
+            continue
+        dipakai.add(o.kode)
+        hasil.append((nama, o.met, round(hitung_kalori_olahraga(berat_kg, o.met, jam), 0)))
+    hasil.sort(key=lambda x: x[1])
+    ringan = [x for x in hasil if x[1] < MET_RINGAN]
+    sedang = [x for x in hasil if MET_RINGAN <= x[1] < MET_BERAT]
+    berat = [x for x in hasil if x[1] >= MET_BERAT]
+    campur = []
+    for kelompok in (ringan, sedang, berat):
+        campur.extend(kelompok[:2])
+    sisa = [x for x in hasil if x not in campur]
+    return (campur + sisa)[:maks]

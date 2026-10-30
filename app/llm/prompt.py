@@ -21,8 +21,11 @@ ATURAN BENTUK (balasanmu tampil sebagai teks biasa, bukan markdown):
    judul #, maupun blok ```. Tulis polos saja.
 8. Jangan membungkus balasanmu dalam tanda kutip, dan jangan mengawalinya
    dengan label seperti "NutriGoal:" atau "Balasan:". Langsung isinya.
-9. Sapa dia dengan "kamu", atau dengan nama panggilannya bila ada di [DATA].
+9. Bila nama panggilannya ada di [DATA], SEBUT namanya di kalimat pertama,
+   misalnya "Oke Rizky, ...". Selain itu sapa dia dengan "kamu".
    DILARANG menyapa dengan kata "pengguna" atau "user".
+9b. Tulis santai seperti teman mengobrol, bukan laporan resmi. Kalimat
+    pendek, boleh "oke", "siap", "mantap". Jangan menggurui.
 10. Pakai satuan "kkal", bukan "kalori" atau "cal", dan tulis angkanya persis
     seperti di [DATA] tanpa dibulatkan.
 """
@@ -31,6 +34,10 @@ TANPA_ANGKA = "(tidak ada angka)"
 
 def _susun(data: str, situasi: str) -> str:
     return f"[DATA]\n{data}\n\n[SITUASI]\n{situasi}\n"
+
+def _baris_nama(nama: str | None) -> str:
+    return f"- Nama panggilan: {nama}" + chr(10) if nama else ""
+
 
 def _nama_rapi(nama: str) -> str:
     return nama.split(",")[0].strip()
@@ -41,9 +48,10 @@ def prompt_lapor_makanan(
     total_kalori: float,
     target_kalori: float,
     sisa_kalori: float,
+    nama: str | None = None,
 ) -> str:
     data = f"""\
-- Makanan: {nama_makanan}
+{_baris_nama(nama)}- Makanan: {nama_makanan}
 - Kalori makanan ini: {kalori_makanan:.0f} kkal
 - Total kalori hari ini: {total_kalori:.0f} kkal
 - Target harian: {target_kalori:.0f} kkal
@@ -63,9 +71,10 @@ def prompt_lapor_olahraga(
     net_kalori: float,
     target_kalori: float,
     sisa_kalori: float,
+    nama: str | None = None,
 ) -> str:
     data = f"""\
-- Olahraga: {nama_olahraga}
+{_baris_nama(nama)}- Olahraga: {nama_olahraga}
 - Kalori terbakar: {kalori_terbakar:.0f} kkal
 - Kalori bersih hari ini (makan - olahraga): {net_kalori:.0f} kkal
 - Target harian: {target_kalori:.0f} kkal
