@@ -204,3 +204,25 @@ def tanggal_riwayat(pengguna_id: str, sejak: date) -> set[str]:
                       .eq("pengguna_id", pengguna_id)
                       .gte("tanggal", str(sejak))).data
     return {b["tanggal"] for b in baris if b.get("tanggal")}
+
+
+def ambil_makanan_pengguna() -> list[dict]:
+    return _jalankan(get_supabase().table("makanan_pengguna")
+                     .select("nama, kalori, protein_g, lemak_g, karbo_g, porsi_gram")).data
+
+
+def tambah_makanan_pengguna(nama: str, kalori: float,
+                            pengguna_id: str | None = None) -> None:
+    _jalankan(get_supabase().table("makanan_pengguna").insert({
+        "nama": nama, "kalori": kalori, "ditambah_oleh": pengguna_id,
+    }))
+
+
+def hapus_makan(pengguna_id: str, catatan_id: str) -> bool:
+    baris = _jalankan(get_supabase().table("catatan_makan").select("id")
+                      .eq("id", catatan_id).eq("pengguna_id", pengguna_id)).data
+    if not baris:
+        return False
+    _jalankan(get_supabase().table("catatan_makan").delete()
+              .eq("id", catatan_id).eq("pengguna_id", pengguna_id))
+    return True

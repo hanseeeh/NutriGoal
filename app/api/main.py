@@ -8,8 +8,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from app.api.rate_limit import PembatasLaju, periksa_sandi
-from app.core.models import Aktivitas, Gender, Goal, ProfilPengguna
+from app.core.models import (Aktivitas, Gender, Goal, Makanan,
+                             ProfilPengguna)
 from app.db import repo
+from app.llm import templates
 from app.db.auth import (AuthError, auth_id_dari_token, daftar, kirim_reset_sandi, masuk)
 from app.db.supabase_client import SupabaseError, terkonfigurasi
 from app.food_matcher.matcher import FoodMatcher
@@ -28,10 +30,27 @@ async def lifespan(app: FastAPI):
     global _matcher, _matcher_olahraga
     _matcher = FoodMatcher()
     _matcher_olahraga = OlahragaMatcher()
+    _muat_makanan_pengguna()
     _panaskan_llm()
     yield
     _cache.clear()
     _tanggal_sesi.clear()
+
+
+def _muat_makanan_pengguna() -> None:
+    if not terkonfigurasi():
+        return
+    try:
+        baris = repo.ambil_makanan_pengguna()
+    except Exception:
+        log.exception("gagal memuat makanan tambahan pengguna")
+        return
+    for b in baris:
+        _matcher.tambah(Makanan(
+            nama=str(b["nama"]).strip().lower(), kalori=float(b["kalori"]),
+            protein_g=float(b.get("protein_g") or 0), lemak_g=float(b.get("lemak_g") or 0),
+            karbo_g=float(b.get("karbo_g") or 0), sumber="pengguna",
+            porsi_gram=float(b.get("porsi_gram") or 100)))
 
 
 def _panaskan_llm() -> None:
@@ -242,10 +261,21 @@ def auth_lupa_sandi(a: EmailSaja) -> dict:
 @app.get("/api/saya")
 def saya(row: dict = Depends(pengguna_saat_ini)) -> dict:
     ada = _punya_profil(row)
+    s = _sesi(row) if ada else None
+    layak = not (s and s.perlu_dokter)
     return {"email": row.get("email"), "nama": row.get("nama"),
             "punya_profil": ada,
-            "ringkasan": _ringkasan(_sesi(row)) if ada else None,
-            "layak": row.get("layak", True)}
+            "ringkasan": _ringkasan(s) if ada else None,
+            "layak": layak,
+            "rujukan": _rujukan(s) if not layak else None}
+
+
+def _rujukan(s) -> dict | None:
+    if not s or not s.rujuk:
+        return None
+    return {"kategori": s.rujuk.kategori, "alasan": s.rujuk.alasan,
+            "bmi": round(s.rujuk.bmi, 1) if s.rujuk.bmi else None,
+            "pesan": templates.rujuk_dokter(s.rujuk.alasan)}
 
 
 @app.get("/api/profil")
@@ -301,7 +331,8 @@ def simpan_profil(p: ProfilMasuk, row: dict = Depends(pengguna_saat_ini)) -> dic
         repo.simpan_percakapan(row["id"], "asisten", teks)
 
     return {"layak": not s.perlu_dokter, "sambutan": sambutan,
-            "ringkasan": _ringkasan(s)}
+            "ringkasan": _ringkasan(s),
+            "rujukan": _rujukan(s) if s.perlu_dokter else None}
 
 # Endpoint: percakapan
 @app.get("/api/saran")
@@ -325,6 +356,12 @@ def chat(m: PesanMasuk, row: dict = Depends(pengguna_saat_ini)) -> dict:
         repo.simpan_makan(pengguna_id, nama, 1.0, kalori)
     for nama, jam, kalori in s._olahraga_hari[n_olahraga:]:
         repo.simpan_olahraga(pengguna_id, nama, jam, kalori)
+    for nama, kalori in s._makanan_baru:
+        try:
+            repo.tambah_makanan_pengguna(nama, kalori, pengguna_id)
+        except Exception:
+            log.exception("gagal menyimpan makanan pengguna: %s", nama)
+    s._makanan_baru.clear()
     if len(s._catatan_hari) < n_makan:
         repo.hapus_makan_terakhir(pengguna_id)
 
@@ -335,6 +372,21 @@ def chat(m: PesanMasuk, row: dict = Depends(pengguna_saat_ini)) -> dict:
                         s.target.target_kalori if s.target else None)
 
     return {"balasan": balasan, "ringkasan": _ringkasan(s)}
+
+@app.delete("/api/catatan/makan/{catatan_id}")
+def hapus_catatan_makan(catatan_id: str,
+                        row: dict = Depends(pengguna_saat_ini)) -> dict:
+    if not repo.hapus_makan(row["id"], catatan_id):
+        raise HTTPException(status_code=404, detail="Catatan tidak ditemukan.")
+    _cache.pop(row["id"], None)
+    s = _sesi(row)
+    makan, olahraga = repo.catatan_hari(row["id"])
+    repo.simpan_riwayat(row["id"], date.today(), s.total_kalori_hari_ini,
+                        s.total_olahraga_hari_ini,
+                        s.target.target_kalori if s.target else None)
+    return {"ringkasan": _ringkasan(s), "catatan_makan": makan,
+            "catatan_olahraga": olahraga}
+
 
 @app.get("/api/dashboard")
 def dashboard(row: dict = Depends(pengguna_saat_ini)) -> dict:
