@@ -268,3 +268,28 @@ def test_kata_tambahan_dibatasi(matcher_asli):
 def test_bukan_pangan_tetap_ditolak_bukan_ditawarkan(matcher_asli):
     for query in ("meja kayu jati", "sepeda motor"):
         assert matcher_asli.cari(query).status == StatusMatch.TIDAK_KETEMU
+
+
+# ---------------------------------------------------------------- Cocok sebagian
+def test_nama_lebih_panjang_dari_basis_data_jadi_perkiraan():
+    """Pengguna menulis lebih rinci daripada isi basis data: 'ayam goreng bawang
+    putih' dulu dijawab tidak ditemukan padahal 'ayam goreng' jelas ada."""
+    from app.food_matcher.matcher import FoodMatcher
+    fm = FoodMatcher()
+    h = fm.cari("ayam goreng bawang putih")
+    assert h.makanan is not None and h.makanan.nama == "ayam goreng"
+    assert h.perkiraan is True
+
+
+def test_perkiraan_pilih_frasa_terpanjang_dari_awal():
+    from app.food_matcher.matcher import FoodMatcher
+    fm = FoodMatcher()
+    assert fm.cari("nasi putih hangat").makanan.nama == "nasi putih"
+    assert fm.cari("nasi goreng spesial").makanan.nama == "nasi goreng"
+
+
+def test_cocok_persis_tidak_ditandai_perkiraan():
+    from app.food_matcher.matcher import FoodMatcher
+    fm = FoodMatcher()
+    h = fm.cari("nasi")
+    assert h.makanan.nama == "nasi" and h.perkiraan is False

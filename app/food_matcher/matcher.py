@@ -22,9 +22,15 @@ def _peringkat(m: Makanan) -> int:
 
 GIZI_MINIMUM = 1.0
 
+SUMBER_PENGGUNA = "pengguna"
+KALORI_MIN, KALORI_MAKS = 1.0, 1500.0
+
 MAKS_KATA_TAMBAHAN = 1
 
 SKOR_PERLU_KONFIRMASI = 0.90
+
+SKOR_PERKIRAAN = 0.80
+MIN_TOKEN_BAGIAN = 1
 
 _TOKEN = re.compile(r"[a-z0-9]+")
 
@@ -47,7 +53,8 @@ class FoodMatcher:
                  threshold: float = THRESHOLD_DEFAULT) -> None:
         self.threshold = threshold
         self._makanan = muat_makanan(path_csv) if path_csv else muat_makanan()
-        self._pool = [m for m in self._makanan if _bergizi(m)]
+        self._pool = [m for m in self._makanan
+                      if _bergizi(m) or m.sumber == SUMBER_PENGGUNA]
         self._by_nama = {m.nama: m for m in self._pool}
         self._by_normal = self._indeks_normal()
         self._token_pool = [(m, set(_token(m.nama))) for m in self._pool]
@@ -94,6 +101,33 @@ class FoodMatcher:
         seri = [m for m in kand if kunci(m) == teratas]
         return [kand[0]] if len(seri) == 1 else seri
 
+    def _cocok_bagian(self, query: str) -> Makanan | None:
+        kata = _token(query)
+        if len(kata) < 2:
+            return None
+        urut = {k: i for i, k in enumerate(kata)}
+        terbaik = None
+        nilai_terbaik = None
+        pakai = set(kata)
+        for m, tok_set in self._token_pool:
+            if len(tok_set) < MIN_TOKEN_BAGIAN or not tok_set <= pakai:
+                continue
+            tok = _token(m.nama)
+            posisi = [urut[t] for t in tok]
+            if sorted(posisi) != list(range(min(posisi), min(posisi) + len(tok))):
+                continue
+            nilai = (-len(tok), min(posisi), _peringkat(m), len(m.nama))
+            if nilai_terbaik is None or nilai < nilai_terbaik:
+                terbaik, nilai_terbaik = m, nilai
+        return terbaik
+
+    def tambah(self, makanan: Makanan) -> None:
+        self._makanan.append(makanan)
+        self._pool.append(makanan)
+        self._by_nama[makanan.nama] = makanan
+        self._by_normal = self._indeks_normal()
+        self._token_pool.append((makanan, set(_token(makanan.nama))))
+
     @property
     def daftar_makanan(self) -> list[Makanan]:
         return self._makanan
@@ -111,6 +145,11 @@ class FoodMatcher:
         kand = self._cocok_kata(query)
         if kand:
             return self._tawarkan(query, [m.nama for m in kand], kand[0])
+
+        bagian = self._cocok_bagian(query)
+        if bagian is not None:
+            return HasilMatch(status=StatusMatch.KETEMU, query=query,
+                              makanan=bagian, skor=SKOR_PERKIRAAN, perkiraan=True)
 
         varian = cari_varian(self._pool, query)
         if len(varian) >= 2:

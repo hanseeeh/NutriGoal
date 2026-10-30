@@ -81,6 +81,7 @@ class HasilMatch:
     skor: float | None = None
     klarifikasi: str | None = None
     opsi: list[str] | None = None
+    perkiraan: bool = False
 
 class Intent(str, Enum):
     SET_PROFILE = "set_profile"      
