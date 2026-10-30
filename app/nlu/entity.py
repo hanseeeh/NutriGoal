@@ -132,26 +132,116 @@ def _cari_porsi(t: str) -> float | None:
     takaran = cari_takaran(t)
     return takaran[0] if takaran else None
 
+ANGKA_UCAP = {
+    **ANGKA_KATA,
+    "sebelas": 11, "dua belas": 12, "tiga belas": 13, "empat belas": 14,
+    "lima belas": 15, "enam belas": 16, "tujuh belas": 17, "delapan belas": 18,
+    "sembilan belas": 19, "dua puluh": 20, "dua puluh satu": 21,
+    "dua puluh dua": 22, "dua puluh tiga": 23, "dua puluh empat": 24,
+}
+
+PECAHAN_JAM = {
+    "setengah": 0.5, "stengah": 0.5, "separuh": 0.5, "1/2": 0.5,
+    "seperempat": 0.25, "1/4": 0.25, "tiga perempat": 0.75, "3/4": 0.75,
+}
+
+JAM_SEHARI = 24.0
+
+_UCAP = "|".join(sorted(ANGKA_UCAP, key=len, reverse=True))
+_PECAHAN = "|".join(sorted(PECAHAN_JAM, key=len, reverse=True))
+_BILANGAN = rf"\d+(?:[.,]\d+)?|{_UCAP}"
+_JAM = r"jam|jm|hour"
+_MENIT = r"menit|mnt|min"
+
+WAKTU_HARI = {"pagi": 0, "subuh": 0, "siang": 12, "sore": 12, "malam": 12}
+
+_WAKTU = "|".join(WAKTU_HARI)
+
+POLA_RENTANG_JAM = re.compile(
+    rf"\bjam\s*(?P<j1>\d{{1,2}})(?:[.:](?P<m1>\d{{2}}))?\s*(?P<w1>{_WAKTU})?\s*"
+    rf"(?:sampai|sampe|s/d|sd|hingga|ke|-|–)\s*"
+    rf"(?:jam\s*)?(?P<j2>\d{{1,2}})(?:[.:](?P<m2>\d{{2}}))?\s*(?P<w2>{_WAKTU})?\b")
+
+POLA_DURASI = re.compile(
+    rf"(?P<tanda>kurang|lebih|plus|ditambah)?\s*(?:"
+    rf"(?P<a>{_BILANGAN})\s+(?P<ap>{_PECAHAN})\s*(?:{_JAM})\b"
+    rf"|(?P<b>{_BILANGAN})\s*(?:{_JAM})\w*\s+(?P<bp>{_PECAHAN})\b"
+    rf"|(?P<cp>{_PECAHAN})\s*(?:{_JAM})\b"
+    rf"|(?P<d>{_BILANGAN})\s*(?:{_JAM})\w*\b"
+    rf"|(?P<e>{_BILANGAN})\s*(?:{_MENIT})\w*\b"
+    rf"|(?P<f>sejam)\b"
+    rf"|(?P<gp>{_PECAHAN})\b)")
+
+
+def _nilai_angka(tok: str) -> float:
+    tok = tok.strip()
+    return float(tok.replace(",", ".")) if tok[0].isdigit() else float(ANGKA_UCAP[tok])
+
+
+def _ke_24jam(jam: int, waktu: str | None) -> float:
+    if waktu is None:
+        return float(jam)
+    geser = WAKTU_HARI[waktu]
+    if jam == 12:
+        return 0.0 if waktu in ("malam", "pagi", "subuh") else 12.0
+    return float(jam + geser if jam < 12 else jam)
+
+
+def _rentang_jam(t: str) -> float | None:
+    m = POLA_RENTANG_JAM.search(t)
+    if m is None:
+        return None
+    mulai = _ke_24jam(int(m.group("j1")), m.group("w1")) + int(m.group("m1") or 0) / 60.0
+    selesai = _ke_24jam(int(m.group("j2")), m.group("w2")) + int(m.group("m2") or 0) / 60.0
+    if max(mulai, selesai) > JAM_SEHARI:
+        return None
+    lama = selesai - mulai
+    if lama <= 0:
+        lama += JAM_SEHARI
+    return round(lama, 3)
+
+
+def _jam_dari(m: re.Match, sudah_ada: bool) -> float | None:
+    if m.group("a"):
+        return _nilai_angka(m.group("a")) + PECAHAN_JAM[m.group("ap")]
+    if m.group("b"):
+        return _nilai_angka(m.group("b")) + PECAHAN_JAM[m.group("bp")]
+    if m.group("cp"):
+        return PECAHAN_JAM[m.group("cp")]
+    if m.group("d"):
+        return _nilai_angka(m.group("d"))
+    if m.group("e"):
+        return _nilai_angka(m.group("e")) / 60.0
+    if m.group("f"):
+        return 1.0
+    if m.group("gp") and sudah_ada:
+        return PECAHAN_JAM[m.group("gp")]
+    return None
+
+
 def cari_durasi_jam(teks: str) -> float | None:
-    t = teks.lower()
-    jam = menit = 0.0
+    t = " ".join(teks.lower().split())
+    rentang = _rentang_jam(t)
+    if rentang is not None:
+        return rentang
+    total = 0.0
     ada = False
-    m = re.search(r"(\d+(?:[.,]\d+)?)\s*(?:jam|hour|jm)\b", t)
-    if m:
-        jam, ada = float(m.group(1).replace(",", ".")), True
-    m = re.search(r"(\d+(?:[.,]\d+)?)\s*(?:menit|mnt|min)\b", t)
-    if m:
-        menit, ada = float(m.group(1).replace(",", ".")), True
-    if re.search(r"\b(setengah jam|1/2 jam)\b", t):
-        jam, ada = jam + 0.5, True
-    elif re.search(r"\bsejam\b", t):
-        jam, ada = jam + 1.0, True
-    return round(jam + menit / 60.0, 3) if ada else None
+    for m in POLA_DURASI.finditer(t):
+        nilai = _jam_dari(m, ada)
+        if nilai is None:
+            continue
+        kurang = (m.group("tanda") or "") == "kurang"
+        total += -nilai if kurang else nilai
+        ada = True
+    if not ada or total <= 0:
+        return None
+    return round(total, 3)
 
 def ekstrak_olahraga(teks: str) -> str | None:
-    t = teks.lower()
-    t = re.sub(r"(\d+(?:[.,]\d+)?)\s*(?:jam|hour|jm|menit|mnt|min)\b", " ", t)
-    t = re.sub(r"\b(setengah jam|1/2 jam|sejam)\b", " ", t)
+    t = " ".join(teks.lower().split())
+    t = POLA_RENTANG_JAM.sub(" ", t)
+    t = POLA_DURASI.sub(" ", t)
+    t = re.sub(rf"\b(?:{_PECAHAN}|sejam|dari|sampai|sampe|hingga|{_WAKTU})\b", " ", t)
     t = re.sub(r"[\d?!.,]+", " ", t)
     frasa = " ".join(w for w in t.split() if w not in KATA_BUANG_OLAHRAGA).strip()
     return frasa or None

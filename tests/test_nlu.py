@@ -272,3 +272,80 @@ def test_banyak_makanan_dalam_satu_kalimat():
     from app.nlu.entity import pisah_makanan
     d = dict(pisah_makanan("hari ini makan nasi, ayam kecap 1, tempe orek"))
     assert set(d) == {"nasi", "ayam kecap", "tempe orek"}
+
+
+@pytest.mark.parametrize("kalimat, jam", [
+    ("3 setengah jam", 3.5),
+    ("4 setengah jam", 4.5),
+    ("10 setengah jam", 10.5),
+    ("empat setengah jam", 4.5),
+    ("sebelas setengah jam", 11.5),
+    ("dua belas setengah jam", 12.5),
+    ("dua puluh jam", 20.0),
+    ("satu jam setengah", 1.5),
+    ("sejam setengah", 1.5),
+    ("seperempat jam", 0.25),
+    ("tiga perempat jam", 0.75),
+    ("stengah jam", 0.5),
+    ("1,5 jam", 1.5),
+    ("90 menit", 1.5),
+    ("2 jaman", 2.0),
+    ("1 jam 25 menit", 1.4167),
+])
+def test_durasi_beragam_bentuk(kalimat, jam):
+    from app.nlu.entity import cari_durasi_jam
+    assert cari_durasi_jam(kalimat) == pytest.approx(jam, abs=0.01)
+
+
+@pytest.mark.parametrize("kalimat, jam", [
+    ("10 jam lebih 10 menit", 10.167),
+    ("10 jam kurang 20 menit", 9.667),
+    ("2 jam kurang seperempat", 1.75),
+])
+def test_durasi_lebih_dan_kurang(kalimat, jam):
+    """'kurang' dulu ditambahkan, bukan dikurangi: '10 jam kurang 20 menit'
+    tercatat 10,33 jam padahal 9,67 jam."""
+    from app.nlu.entity import cari_durasi_jam
+    assert cari_durasi_jam(kalimat) == pytest.approx(jam, abs=0.01)
+
+
+@pytest.mark.parametrize("kalimat, jam", [
+    ("jam 6 sampai jam 7", 1.0),
+    ("jam 6-7", 1.0),
+    ("dari jam 19.00 sampai 21.00", 2.0),
+    ("jam 19:30 sampai 21:00", 1.5),
+    ("jam 23.00 sampai 01.00", 2.0),
+    ("dari jam 7 pagi sampai jam 9 pagi", 2.0),
+    ("jam 11 malam sampai jam 1 pagi", 2.0),
+    ("jam 5 sore sampai jam 7 malam", 2.0),
+])
+def test_durasi_dari_rentang_jam(kalimat, jam):
+    """Peserta menulis jam mulai dan selesai, bukan lamanya."""
+    from app.nlu.entity import cari_durasi_jam
+    assert cari_durasi_jam(kalimat) == pytest.approx(jam, abs=0.01)
+
+
+@pytest.mark.parametrize("kalimat", ["voli", "jam 6", "makan nasi 2 porsi", "lari"])
+def test_bukan_durasi_tidak_dibaca(kalimat):
+    from app.nlu.entity import cari_durasi_jam
+    assert cari_durasi_jam(kalimat) is None
+
+
+def test_durasi_n_setengah_jam():
+    """'3 setengah jam' dulu terbaca 0,5 jam karena angkanya hilang: hanya
+    frasa 'setengah jam' yang tertangkap."""
+    from app.nlu.entity import cari_durasi_jam
+    assert cari_durasi_jam("3 setengah jam") == 3.5
+    assert cari_durasi_jam("voli 3 setengah jam") == 3.5
+    assert cari_durasi_jam("satu setengah jam") == 1.5
+    assert cari_durasi_jam("setengah jam") == 0.5
+    assert cari_durasi_jam("1 jam 25 menit") == pytest.approx(1.417, abs=0.002)
+
+
+def test_nama_olahraga_tanpa_sisa_durasi():
+    from app.nlu.entity import ekstrak_olahraga
+    assert ekstrak_olahraga("voli 3 setengah jam") == "voli"
+    assert ekstrak_olahraga("main voli 3 setengah jam") == "main voli"
+    assert ekstrak_olahraga("habis main voli jam 6 sampai jam 7") == "main voli"
+    assert ekstrak_olahraga("lari 10 jam kurang 20 menit") == "lari"
+    assert ekstrak_olahraga("gua abis lari cepat 1 jam") == "lari cepat"
