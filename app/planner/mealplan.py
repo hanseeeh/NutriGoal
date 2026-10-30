@@ -7,12 +7,14 @@ import re
 from app.core.models import ItemMakan, Makanan, MealPlan, NutritionTarget, SlotMakan
 
 SLOT = [
-    ("Sarapan", 0.25, "utama"),
-    ("Snack pagi", 0.10, "snack"),
-    ("Makan siang", 0.30, "utama"),
-    ("Snack sore", 0.10, "snack"),
-    ("Makan malam", 0.25, "utama"),
+    ("Sarapan", 0.30, "utama"),
+    ("Makan siang", 0.40, "utama"),
+    ("Snack", 0.10, "snack"),
+    ("Makan malam", 0.20, "utama"),
 ]
+
+JUMLAH_UTAMA = sum(1 for _, _, jenis in SLOT if jenis == "utama")
+JUMLAH_SNACK = len(SLOT) - JUMLAH_UTAMA
 
 GRAM_MIN, GRAM_MAX = 50.0, 300.0
 
@@ -168,13 +170,15 @@ def susun_mealplan(daftar: list[Makanan], target: NutritionTarget,
     kolam_hewani = _kolam(hewani or nabati, "protein_hewani")
     kolam_nabati = _kolam(nabati or hewani, "protein_nabati")
     kolam_pokok = _kolam(pokok, "pokok")
-    protein_hari = [
-        _ambil(acak, kolam_hewani, 2),
-        _ambil(acak, kolam_nabati, 1),
-    ]
-    urut_protein = [protein_hari[0][0], protein_hari[1][0], protein_hari[0][1]]
-    urut_sayur = _ambil(acak, _kolam(sayur, "sayur"), 3)
-    urut_buah = _ambil(acak, _kolam(buah, "buah"), 2)
+    pakai_hewani = _ambil(acak, kolam_hewani, (JUMLAH_UTAMA + 1) // 2)
+    pakai_nabati = _ambil(acak, kolam_nabati, JUMLAH_UTAMA // 2)
+    urut_protein = []
+    for i in range(JUMLAH_UTAMA):
+        sumber_protein = pakai_hewani if i % 2 == 0 else pakai_nabati
+        urut_protein.append(sumber_protein[i // 2])
+    urut_sayur = _ambil(acak, _kolam(sayur, "sayur"), JUMLAH_UTAMA)
+    kolam_buah = _kolam(buah, "buah")
+    urut_buah = _ambil(acak, kolam_buah, JUMLAH_SNACK)
 
     slots, i_utama, i_snack = [], 0, 0
     for nama, persen, jenis in SLOT:
@@ -192,6 +196,8 @@ def susun_mealplan(daftar: list[Makanan], target: NutritionTarget,
             i_utama += 1
         else:
             b = urut_buah[i_snack]
+            if not b.kalori or b.kalori * GRAM_MAX / 100.0 < budget:
+                b = _pokok_pas(acak, kolam_buah, budget)
             g = budget / (b.kalori / 100.0) if b.kalori else 100.0
             items = [_item(b, g, "buah")]
             i_snack += 1

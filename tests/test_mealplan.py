@@ -5,7 +5,8 @@ import pytest
 from app.core.models import Aktivitas, Gender, Goal, Profile
 from app.planner.categorizer import kategori_makanan
 from app.food_matcher.loader import muat_makanan
-from app.planner.mealplan import susun_mealplan
+from app.planner.mealplan import (JUMLAH_SNACK, JUMLAH_UTAMA, SLOT,
+                                  susun_mealplan)
 from app.rule_engine.calculator import hitung_target
 
 
@@ -35,10 +36,10 @@ def test_kategori(nama, kel):
 def test_mealplan_struktur(db):
     mp = susun_mealplan(db, _target())
     assert mp is not None
-    assert len(mp.slots) == 5
+    assert len(mp.slots) == len(SLOT)
     utama = [s for s in mp.slots if len(s.items) == 3]
     snack = [s for s in mp.slots if len(s.items) == 1]
-    assert len(utama) == 3 and len(snack) == 2
+    assert len(utama) == JUMLAH_UTAMA and len(snack) == JUMLAH_SNACK
     for s in utama:                                  # makan utama seimbang
         kats = {it.kategori for it in s.items}
         assert "pokok" in kats and "sayur" in kats
@@ -67,7 +68,7 @@ def test_mealplan_data_kurang_none():
 
 
 # ---------------------------------------------------------------- Selalu template
-URUTAN_SLOT = ["Sarapan", "Snack pagi", "Makan siang", "Snack sore", "Makan malam"]
+URUTAN_SLOT = [nama for nama, _, _ in SLOT]
 
 
 def test_templat_mealplan_menampilkan_semua_slot_berurutan(db):
@@ -123,3 +124,54 @@ def test_mealplan_tidak_pernah_lewat_llm(db):
 
     for nama in URUTAN_SLOT:
         assert nama in teks
+
+
+# ---------------------------------------------------------------- Per waktu makan
+def _sesi_dengan_menu():
+    from app.core.models import Aktivitas, Gender, ProfilPengguna
+    from app.food_matcher.matcher import FoodMatcher
+    from app.orchestrator.session import Sesi
+    s = Sesi(FoodMatcher(), pakai_llm=False)
+    s.set_profil(ProfilPengguna(nama="U", gender=Gender.PRIA, umur=25, tinggi=175,
+                                berat=80, target_berat=72, aktivitas=Aktivitas.SEDANG))
+    return s
+
+
+def test_minta_rekomendasi_satu_waktu_makan_saja():
+    """Peserta minta menu makan malam dan diberi menu sehari penuh."""
+    s = _sesi_dengan_menu()
+    balasan = s.pesan("berikan rekomendasi untuk makan malam")
+    assert "makan malam" in balasan.lower()
+    assert "sarapan" not in balasan.lower()
+
+
+def test_minta_menu_tanpa_sebut_waktu_tetap_penuh():
+    s = _sesi_dengan_menu()
+    balasan = s.pesan("minta menu").lower()
+    for nama, _, _ in SLOT:
+        assert nama.lower() in balasan
+
+
+def test_makan_sesuai_menu_dicatat_isinya():
+    s = _sesi_dengan_menu()
+    s.pesan("berikan rekomendasi untuk makan malam")
+    malam = next(sl for sl in s._mealplan.slots if sl.nama == "Makan malam")
+    s.pesan("oke aku makan malam sesuai dengan menu yang kamu berikan")
+    assert [n for n, _ in s._catatan_hari] == [it.nama for it in malam.items]
+    assert s.total_kalori_hari_ini == pytest.approx(malam.total_kalori, abs=1)
+
+
+def test_makan_sesuai_menu_tidak_dihitung_dua_kali():
+    s = _sesi_dengan_menu()
+    s.pesan("minta menu")
+    s.pesan("aku makan malam sesuai rekomendasimu")
+    jumlah = len(s._catatan_hari)
+    balasan = s.pesan("saya makan malam sesuai dengan rekomendasimu").lower()
+    assert "dua kali" in balasan
+    assert len(s._catatan_hari) == jumlah
+
+
+def test_sesuai_menu_tanpa_waktu_makan_ditanya():
+    s = _sesi_dengan_menu()
+    s.pesan("minta menu")
+    assert "yang mana" in s.pesan("aku makan sesuai rekomendasimu").lower()

@@ -25,6 +25,10 @@ def _sesi(matcher_asli, benih: int = 3) -> Sesi:
     return s
 
 
+def _slot(s, nama: str):
+    return next(sl for sl in s._mealplan.slots if sl.nama == nama)
+
+
 def _isi(mp) -> list[list[str]]:
     return [[it.nama for it in s.items] for s in mp.slots]
 
@@ -47,20 +51,22 @@ def _benih_nama_ganda(matcher_asli, target) -> tuple[int, str]:
 def test_ganti_hanya_komponen_yang_disebut(matcher_asli):
     s = _sesi(matcher_asli)
     sebelum = _isi(s._mealplan)
-    sayur = s._mealplan.slots[4].items[-1].nama
+    sayur = _slot(s, "Makan malam").items[-1].nama
     lain = "bayam" if sayur != "bayam" else "kangkung"
     s.pesan(f"ganti {sayur} di makan malam jadi {lain}")
     sesudah = _isi(s._mealplan)
-    assert sebelum[:4] == sesudah[:4]
-    assert sesudah[4][:-1] == sebelum[4][:-1]
-    assert sesudah[4][-1] != sebelum[4][-1]
+    i = next(k for k, sl in enumerate(s._mealplan.slots) if sl.nama == "Makan malam")
+    assert sebelum[:i] == sesudah[:i]
+    assert sebelum[i + 1:] == sesudah[i + 1:]
+    assert sesudah[i][:-1] == sebelum[i][:-1]
+    assert sesudah[i][-1] != sebelum[i][-1]
 
 
 def test_permintaan_ganti_tidak_tercatat_sebagai_makan(matcher_asli):
     """Permintaan ganti dulu dibaca sebagai lapor makanan, sehingga bahan yang
     justru ditolak malah memotong jatah kalori."""
     s = _sesi(matcher_asli)
-    sayur = s._mealplan.slots[4].items[-1].nama
+    sayur = _slot(s, "Makan malam").items[-1].nama
     s.pesan(f"ganti {sayur} di makan malam jadi bayam")
     assert s._catatan_hari == []
     assert s.total_kalori_hari_ini == 0.0
@@ -68,7 +74,8 @@ def test_permintaan_ganti_tidak_tercatat_sebagai_makan(matcher_asli):
 
 def test_total_dihitung_ulang_setelah_ganti(matcher_asli):
     s = _sesi(matcher_asli)
-    s.pesan(f"ganti {s._mealplan.slots[4].items[-1].nama} di makan malam jadi bayam")
+    malam = _slot(s, "Makan malam").items[-1].nama
+    s.pesan(f"ganti {malam} di makan malam jadi bayam")
     mp = s._mealplan
     for slot in mp.slots:
         assert slot.total_kalori == pytest.approx(sum(it.kalori for it in slot.items))
@@ -116,7 +123,7 @@ def test_jawaban_slot_menentukan_yang_diganti(matcher_asli):
 def test_lintas_kategori_ditolak(matcher_asli):
     s = _sesi(matcher_asli)
     sebelum = _isi(s._mealplan)
-    sayur = s._mealplan.slots[4].items[-1].nama
+    sayur = _slot(s, "Makan malam").items[-1].nama
     balasan = s.pesan(f"ganti {sayur} di makan malam jadi nasi").lower()
     assert "sayur" in balasan
     assert _isi(s._mealplan) == sebelum
@@ -140,7 +147,7 @@ def test_protein_hewani_boleh_ditukar_nabati(matcher_asli):
 def test_pengganti_di_luar_daftar_sehat_ditolak(matcher_asli):
     s = _sesi(matcher_asli)
     sebelum = _isi(s._mealplan)
-    sayur = s._mealplan.slots[4].items[-1].nama
+    sayur = _slot(s, "Makan malam").items[-1].nama
     balasan = s.pesan(f"ganti {sayur} di makan malam jadi rendang")
     assert "rendang" in balasan
     assert _isi(s._mealplan) == sebelum
