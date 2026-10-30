@@ -32,6 +32,18 @@ SKOR_PERLU_KONFIRMASI = 0.90
 SKOR_PERKIRAAN = 0.80
 MIN_TOKEN_BAGIAN = 1
 
+MIN_TOKEN_AWALAN = 4
+MAKS_SELISIH_AWALAN = 2
+MAKS_OPSI_AWALAN = 8
+
+
+def _serupa(kata: str, token: str) -> bool:
+    if kata == token:
+        return True
+    if abs(len(kata) - len(token)) > MAKS_SELISIH_AWALAN:
+        return False
+    return token.startswith(kata) or kata.startswith(token)
+
 _TOKEN = re.compile(r"[a-z0-9]+")
 
 
@@ -156,7 +168,20 @@ class FoodMatcher:
             return HasilMatch(status=StatusMatch.AMBIGU, query=query,
                               klarifikasi=f"'{query}' yang mana ya?", opsi=varian)
 
+        awalan = self._cocok_awalan(query)
+        if awalan:
+            return self._tawarkan(query, [m.nama for m in awalan], awalan[0])
+
         return self._tawarkan_semantik(query)
+
+    def _cocok_awalan(self, query: str) -> list[Makanan]:
+        kata = _token(query)
+        if not kata or any(len(k) < MIN_TOKEN_AWALAN for k in kata):
+            return []
+        kand = [m for m, tok in self._token_pool
+                if all(any(_serupa(k, t) for t in tok) for k in kata)]
+        kand.sort(key=lambda m: (_peringkat(m), len(m.nama)))
+        return kand[:MAKS_OPSI_AWALAN]
 
     def _tawarkan(self, query: str, nama_opsi: list[str],
                   tunggal: Makanan) -> HasilMatch:

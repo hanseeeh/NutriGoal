@@ -293,3 +293,30 @@ def test_cocok_persis_tidak_ditandai_perkiraan():
     fm = FoodMatcher()
     h = fm.cari("nasi")
     assert h.makanan.nama == "nasi" and h.perkiraan is False
+
+
+def test_kata_umum_banyak_padanan_ditawarkan_semua():
+    """'cookie' punya 8 padanan di basis data, tapi jalur semantik hanya
+    menyodorkan satu untuk dikonfirmasi."""
+    from app.core.models import StatusMatch
+    from app.food_matcher.matcher import FoodMatcher
+    h = FoodMatcher().cari("cookie")
+    assert h.status is StatusMatch.AMBIGU
+    assert len(h.opsi) >= 3
+    assert all("cookie" in n for n in h.opsi)
+
+
+def test_bentuk_jamak_dianggap_sama():
+    from app.food_matcher.matcher import FoodMatcher
+    fm = FoodMatcher()
+    assert set(fm.cari("cookie").opsi) == set(fm.cari("cookies").opsi)
+
+
+def test_nama_persis_tidak_jadi_ambigu():
+    """Pencocokan awalan tidak boleh mengganggu nama yang sudah pas."""
+    from app.core.models import StatusMatch
+    from app.food_matcher.matcher import FoodMatcher
+    fm = FoodMatcher()
+    for nama in ("nasi", "ayam bakar", "nasi goreng", "tempe", "rendang",
+                 "sate ayam", "roti putih", "telur dadar"):
+        assert fm.cari(nama).status is StatusMatch.KETEMU, nama
