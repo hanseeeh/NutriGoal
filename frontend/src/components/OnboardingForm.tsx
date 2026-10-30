@@ -5,7 +5,12 @@ import { ILUSTRASI_ONBOARDING } from "@/components/IlustrasiOnboarding";
 import Pilihan from "@/components/Pilihan";
 import { api, type ProfilMasuk } from "@/lib/api";
 
-type Props = { onSelesai: (sambutan: string[]) => void; onKeluar: () => void };
+import type { Rujukan } from "@/lib/api";
+
+type Props = {
+  onSelesai: (sambutan: string[], rujukan: Rujukan | null) => void;
+  onKeluar: () => void;
+};
 
 const inputKelas =
   "w-full rounded-2xl border border-neutral-200 bg-neutral-50 px-4 py-3.5 text-base " +
@@ -69,7 +74,7 @@ export default function OnboardingForm({ onSelesai, onKeluar }: Props) {
         alergi: form.alergi.split(",").map((a) => a.trim()).filter(Boolean),
       };
       const hasil = await api.simpanProfil(data);
-      onSelesai(hasil.sambutan);
+      onSelesai(hasil.sambutan, hasil.layak ? null : hasil.rujukan);
     } catch (err) {
       setGalat(err instanceof Error ? err.message : "Gagal menghubungi server");
     } finally {

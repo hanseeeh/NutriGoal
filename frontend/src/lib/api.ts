@@ -55,8 +55,12 @@ export type RincianHari = {
   ditutup: boolean;
 };
 
-export type CatatanMakan = { nama: string; kalori: number; porsi: number };
+export type CatatanMakan = { id?: string; nama: string; kalori: number; porsi: number };
 export type CatatanOlahraga = { nama: string; durasi_jam: number; kalori: number };
+export type Rujukan = {
+  kategori: string; alasan: string; bmi: number | null; pesan: string;
+};
+
 export type Pesan = { peran: "pengguna" | "asisten"; teks: string };
 
 export type HariPercakapan = {
@@ -135,7 +139,7 @@ export const api = {
   saya: () =>
     minta<{
       email: string | null; nama: string | null; punya_profil: boolean;
-      ringkasan: Ringkasan | null; layak: boolean;
+      ringkasan: Ringkasan | null; layak: boolean; rujukan: Rujukan | null;
     }>("/api/saya"),
 
   profil: () => minta<Profil>("/api/profil"),
@@ -146,13 +150,23 @@ export const api = {
     minta<RincianHari>(`/api/riwayat/${tanggal}`),
 
   simpanProfil: (p: ProfilMasuk) =>
-    minta<{ layak: boolean; sambutan: string[]; ringkasan: Ringkasan }>(
+    minta<{
+      layak: boolean; sambutan: string[]; ringkasan: Ringkasan;
+      rujukan: Rujukan | null;
+    }>(
       "/api/profil", { method: "POST", body: JSON.stringify(p) }),
 
   chat: (teks: string) =>
     minta<{ balasan: string; ringkasan: Ringkasan }>("/api/chat", {
       method: "POST", body: JSON.stringify({ teks }),
     }),
+
+  hapusCatatanMakan: (id: string) =>
+    minta<{
+      ringkasan: Ringkasan;
+      catatan_makan: CatatanMakan[];
+      catatan_olahraga: CatatanOlahraga[];
+    }>(`/api/catatan/makan/${id}`, { method: "DELETE" }),
 
   dashboard: () =>
     minta<{

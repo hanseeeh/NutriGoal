@@ -7,6 +7,7 @@ import ChatPanel from "@/components/ChatPanel";
 import MasukanDialog from "@/components/MasukanDialog";
 import Notifikasi from "@/components/Notifikasi";
 import OnboardingForm from "@/components/OnboardingForm";
+import TerkunciPanel from "@/components/TerkunciPanel";
 import ProfilPanel from "@/components/ProfilPanel";
 import RingkasanPanel from "@/components/RingkasanPanel";
 import RingkasanRingkas from "@/components/RingkasanRingkas";
@@ -16,9 +17,10 @@ import {
   api, daftarkanSesiHabis, token, type CatatanMakan, type CatatanOlahraga,
   type HariPercakapan, type HariRiwayat, type Pesan, type RincianHari,
   type Ringkasan,
+  type Rujukan,
 } from "@/lib/api";
 
-type Tahap = "memuat" | "beranda" | "auth" | "onboarding" | "aplikasi";
+type Tahap = "memuat" | "beranda" | "auth" | "onboarding" | "aplikasi" | "terkunci";
 type ModeAuth = "masuk" | "daftar";
 
 function modeDariHash(): ModeAuth | null {
@@ -46,6 +48,7 @@ export default function Halaman() {
   const [tahap, setTahap] = useState<Tahap>("memuat");
   const [pesan, setPesan] = useState<Pesan[]>([]);
   const [ringkasan, setRingkasan] = useState<Ringkasan | null>(null);
+  const [rujukan, setRujukan] = useState<Rujukan | null>(null);
   const [makan, setMakan] = useState<CatatanMakan[]>([]);
   const [olahraga, setOlahraga] = useState<CatatanOlahraga[]>([]);
   const [nama, setNama] = useState<string | null>(null);
@@ -63,6 +66,18 @@ export default function Halaman() {
   const [masukanTampil, setMasukanTampil] = useState(false);
 
   const tutupNotifikasi = useCallback(() => setNotifikasi(null), []);
+
+  const hapusMakan = useCallback(async (id: string) => {
+    try {
+      const d = await api.hapusCatatanMakan(id);
+      setRingkasan(d.ringkasan);
+      setMakan(d.catatan_makan);
+      setOlahraga(d.catatan_olahraga);
+      setNotifikasi("Catatan dihapus.");
+    } catch {
+      setNotifikasi("Gagal menghapus catatan.");
+    }
+  }, []);
 
   const muatData = useCallback(async () => {
     const [d, p, r, s] = await Promise.all([
@@ -157,7 +172,9 @@ export default function Halaman() {
       try {
         const s = await api.saya();
         bersihkanHash();
-        return s.punya_profil ? "aplikasi" : "onboarding";
+        if (!s.punya_profil) return "onboarding";
+        if (!s.layak) { setRujukan(s.rujukan); return "terkunci"; }
+        return "aplikasi";
       } catch {
         token.hapus();
         return "beranda";
@@ -209,8 +226,9 @@ export default function Halaman() {
       .finally(() => setMemuatData(false));
   }
 
-  function selesaiOnboarding(sambutan: string[]) {
+  function selesaiOnboarding(sambutan: string[], rujuk: Rujukan | null) {
     setPesan(sambutan.map((t) => ({ peran: "asisten" as const, teks: t })));
+    if (rujuk) { setRujukan(rujuk); setTahap("terkunci"); return; }
     setTahap("aplikasi");
     setMemuatData(false);
     muatData().catch(() => {});
@@ -283,6 +301,13 @@ export default function Halaman() {
       </>
     );
   }
+  if (tahap === "terkunci") {
+    return (
+      <TerkunciPanel pesan={rujukan?.pesan ?? ""} bmi={rujukan?.bmi}
+        onKeluar={keluar} />
+    );
+  }
+
   if (tahap === "onboarding") {
     return (
       <>
@@ -338,7 +363,7 @@ export default function Halaman() {
                 <RingkasanPanel
                   ringkasan={ringkasanTampil} makan={makanTampil}
                   olahraga={olahragaTampil} memuat={memuatHari}
-                  tanggal={tanggalChat}
+                  tanggal={tanggalChat} onHapusMakan={hapusMakan}
                 />
               ) : halaman === "riwayat" ? (
                 <RiwayatPanel riwayat={riwayat} />
@@ -356,7 +381,7 @@ export default function Halaman() {
             <RingkasanPanel
               ringkasan={ringkasanTampil} makan={makanTampil}
               olahraga={olahragaTampil} memuat={memuatHari}
-              tanggal={tanggalChat}
+              tanggal={tanggalChat} onHapusMakan={hapusMakan}
             />
           </div>
         </div>
