@@ -81,6 +81,35 @@ function Baris({ label, nilai }: { label: string; nilai: string }) {
   );
 }
 
+function BarisCatatan({ label, nilai, samar = false, onHapus }: {
+  label: string;
+  nilai: string;
+  samar?: boolean;
+  onHapus?: () => void;
+}) {
+  return (
+    <div className="flex items-center justify-between gap-2 py-2">
+      <span className="truncate text-sm text-neutral-500">{label}</span>
+      <span className="flex shrink-0 items-center gap-2">
+        <span className={`text-sm font-semibold ${samar ? "text-neutral-500" : "text-black"}`}>
+          {nilai}
+        </span>
+        {onHapus ? (
+          <button type="button" onClick={onHapus}
+            aria-label={`Hapus ${label}`} title={`Hapus ${label}`}
+            className="flex h-6 w-6 items-center justify-center rounded-full
+                       border border-neutral-200 text-base leading-none
+                       text-neutral-400 transition hover:border-neutral-300
+                       hover:bg-neutral-100 hover:text-black
+                       focus:outline-none focus:ring-2 focus:ring-black/10">
+            &times;
+          </button>
+        ) : null}
+      </span>
+    </div>
+  );
+}
+
 function Cincin({ persen, lewat }: { persen: number; lewat: boolean }) {
   const r = 52, keliling = 2 * Math.PI * r;
   return (
@@ -163,56 +192,41 @@ export default function RingkasanPanel({
       } />
 
       <Kartu judul={`Catatan ${label.toLowerCase()}`} anak={
-        <div className="mt-3 space-y-4">
+        <div className="mt-2 space-y-5">
           <div>
-            <p className="text-xs font-semibold text-neutral-500">Makanan</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.12em]
+                          text-neutral-400">
+              Makanan
+            </p>
             {makan.length === 0 ? (
-              <p className="mt-1 text-sm text-neutral-400">Belum ada.</p>
+              <p className="mt-2 text-sm text-neutral-400">Belum ada.</p>
             ) : (
-              <ul className="mt-1.5 space-y-1.5">
+              <div className="mt-1 divide-y divide-neutral-100">
                 {makan.map((m, i) => (
-                  <li key={m.id ?? i} className="group flex items-center justify-between gap-2 text-sm">
-                    <span className="truncate text-neutral-700">{m.nama}</span>
-                    <span className="flex shrink-0 items-center gap-1.5">
-                      <span className="font-semibold text-black">
-                        {n(Number(m.kalori))} kkal
-                      </span>
-                      {onHapusMakan && m.id ? (
-                        <button type="button" aria-label={`Hapus ${m.nama}`}
-                          title={`Hapus ${m.nama}`}
-                          onClick={() => onHapusMakan(m.id as string)}
-                          className="rounded-full px-1.5 text-neutral-300 transition
-                                     hover:bg-neutral-100 hover:text-neutral-700
-                                     focus:text-neutral-700 focus:outline-none
-                                     lg:opacity-0 lg:group-hover:opacity-100
-                                     lg:focus-visible:opacity-100">
-                          &times;
-                        </button>
-                      ) : null}
-                    </span>
-                  </li>
+                  <BarisCatatan key={m.id ?? i} label={m.nama}
+                    nilai={`${n(Number(m.kalori))} kkal`}
+                    onHapus={onHapusMakan && m.id
+                      ? () => onHapusMakan(m.id as string) : undefined} />
                 ))}
-              </ul>
+              </div>
             )}
           </div>
 
           <div>
-            <p className="text-xs font-semibold text-neutral-500">Olahraga</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.12em]
+                          text-neutral-400">
+              Olahraga
+            </p>
             {olahraga.length === 0 ? (
-              <p className="mt-1 text-sm text-neutral-400">Belum ada.</p>
+              <p className="mt-2 text-sm text-neutral-400">Belum ada.</p>
             ) : (
-              <ul className="mt-1.5 space-y-1.5">
+              <div className="mt-1 divide-y divide-neutral-100">
                 {olahraga.map((o, i) => (
-                  <li key={i} className="flex justify-between gap-3 text-sm">
-                    <span className="truncate text-neutral-700">
-                      {o.nama} · {durasiSingkat(o.durasi_jam)}
-                    </span>
-                    <span className="shrink-0 font-semibold text-neutral-500">
-                      {n(Number(o.kalori))} kkal
-                    </span>
-                  </li>
+                  <BarisCatatan key={i} samar
+                    label={`${o.nama} · ${durasiSingkat(o.durasi_jam)}`}
+                    nilai={`${n(Number(o.kalori))} kkal`} />
                 ))}
-              </ul>
+              </div>
             )}
           </div>
         </div>
