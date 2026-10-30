@@ -12,8 +12,6 @@ PANJANG_MIN_FUZZY = 4
 
 SELISIH_MET_TANYA = 3.0
 
-# diurutkan dari yang paling lugas menjelaskan usaha; dipakai juga untuk memilih
-# label ketika satu kode MET punya beberapa alias
 KATA_INTENSITAS: tuple[str, ...] = (
     "santai", "pelan", "lambat", "ringan", "biasa", "sedang", "cepat", "kencang",
     "berat", "kompetitif", "pantai", "gunung", "statis", "indoor", "bebas",
@@ -69,8 +67,6 @@ class OlahragaMatcher:
         for kata in self._alias_keys:
             if kata in q:
                 return self._by_kode[self._alias[kata]]
-        # batas kata wajib: tanpa itu "nasi" cocok di tengah "gymnasium" dan
-        # dibaca sebagai voli kompetitif
         pola = re.compile(rf"\b{re.escape(q)}\b")
         for o in sorted(self._daftar, key=lambda o: len(o.deskripsi)):
             if not o.deskripsi:

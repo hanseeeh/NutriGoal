@@ -32,6 +32,9 @@ TANPA_ANGKA = "(tidak ada angka)"
 def _susun(data: str, situasi: str) -> str:
     return f"[DATA]\n{data}\n\n[SITUASI]\n{situasi}\n"
 
+def _nama_rapi(nama: str) -> str:
+    return nama.split(",")[0].strip()
+
 def prompt_lapor_makanan(
     nama_makanan: str,
     kalori_makanan: float,
@@ -47,7 +50,9 @@ def prompt_lapor_makanan(
 - Sisa jatah kalori: {sisa_kalori:.0f} kkal"""
     situasi = (
         "Dia lapor habis makan. Konfirmasi makanannya, sebut kalori "
-        "dan sisa jatah harian, lalu beri komentar coach singkat."
+        "dan sisa jatah harian, lalu beri komentar coach singkat. "
+        "Kalori ini MASUK dari makanan, bukan dibakar; jangan memakai kata "
+        "'membakar' atau 'terbakar'."
     )
     return _susun(data, situasi)
 
@@ -86,7 +91,7 @@ def prompt_peringatan_olahraga(
 - Kebutuhan dasar tubuh (BMR): {bmr:.0f} kkal
 - Target harian: {target_kalori:.0f} kkal"""
     situasi = (
-        "Kalori bersih pengguna (makanan dikurangi olahraga) sudah di BAWAH "
+        "Kalori bersihnya (makanan dikurangi olahraga) sudah di BAWAH "
         "kebutuhan dasar tubuh (BMR). Ini tidak sehat. Ingatkan dengan lembut "
         "untuk TIDAK olahraga berlebihan, dan sarankan makan lebih banyak & "
         "seimbang. JANGAN menyuruh dia olahraga lagi."
@@ -147,7 +152,7 @@ def prompt_progress(progress: Progress, goal: Goal) -> str:
 - Progress: {progress.persen:.0f}%
 - Sisa menuju target: {progress.sisa_kg:.1f} kg"""
     situasi = (
-        f"Laporkan progress {arah} berat pengguna dengan angka di DATA. "
+        f"Laporkan progress {arah} beratnya dengan angka di DATA. "
         "Beri apresiasi dan dorongan sesuai capaian."
     )
     return _susun(data, situasi)
@@ -158,20 +163,22 @@ def prompt_penolakan_guardrail(alasan: str, batas_bawah: float, batas_atas: floa
 - Alasan penolakan: {alasan}
 - Rentang aman: {batas_bawah:.0f} - {batas_atas:.0f} kkal"""
     situasi = (
-        "Rencana asupan pengguna di luar batas aman. Tolak dengan lembut, "
+        "Rencana asupannya di luar batas aman. Tolak dengan lembut, "
         "jelaskan pakai angka di DATA, arahkan ke rentang aman."
     )
     return _susun(data, situasi)
 
 def prompt_rekomendasi(rekomendasi: list[Rekomendasi], goal: Goal) -> str:
     data = "\n".join(
-        f"- {r.makanan.nama} ({r.makanan.kalori:.0f} kkal/100g): {r.alasan}"
+        f"- {_nama_rapi(r.makanan.nama)} ({r.makanan.kalori:.0f} kkal/100g): {r.alasan}"
         for r in rekomendasi
     )
     situasi = (
         f"Rekomendasikan makanan berikut untuk program {goal.value}. Sebut nama "
-        "dan alasan cocok, dengan gaya coach. Semua sudah aman dari alergi "
-        "pengguna. JANGAN menambah makanan di luar daftar."
+        "dan alasan cocok, dengan gaya coach. Semua sudah aman dari alergimu. "
+        "JANGAN menambah makanan di luar daftar. Pakai HANYA alasan yang "
+        "tertulis di DATA; jangan membandingkan makanan satu sama lain dan "
+        "jangan menyebut sifat yang tidak tertulis. MAKSIMAL 3 kalimat."
     )
     return _susun(data, situasi)
 

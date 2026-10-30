@@ -10,6 +10,12 @@ EMOJI_AIR = "\U0001f4a7"
 EMOJI_PERINGATAN = "\u26a0\ufe0f" 
 
 
+def _nama_rapi(nama: str) -> str:
+    return nama.split(",")[0].strip()
+
+def _kkal(nilai: float) -> str:
+    return f"minus {abs(nilai):.0f} kkal" if nilai < 0 else f"{nilai:.0f} kkal"
+
 def butuh_data() -> str:
     return "Aku masih butuh data dirimu dulu ya sebelum bisa mulai."
 
@@ -52,7 +58,7 @@ def lapor_makanan_tanpa_target(nama: str, kalori: float) -> str:
 
 def lapor_makanan(nama: str, kalori: float, sisa: float, target: float) -> str:
     return (f"{nama} {kalori:.0f} kkal dicatat. Sisa jatah "
-            f"{sisa:.0f} kkal dari target {target:.0f}. (kalau salah, ketik 'batal')")
+            f"{_kkal(sisa)} dari target {target:.0f}. (kalau salah, ketik 'batal')")
 
 def undo(nama: str, kalori: float, sisa: float | None) -> str:
     if sisa is None:
@@ -70,7 +76,7 @@ def multi_makanan(rincian: str, total: float, sisa: float | None,
     if rincian:
         if sisa is not None and target is not None:
             bagian.append(f"Dicatat: {rincian}. Total {total:.0f} kkal. Sisa jatah "
-                          f"{sisa:.0f} kkal dari target {target:.0f}.")
+                          f"{_kkal(sisa)} dari target {target:.0f}.")
         else:
             bagian.append(f"{rincian}. Total sekitar {total:.0f} kkal.")
     if perlu_pastikan:
@@ -99,7 +105,7 @@ def olahraga_tanpa_berat(nama: str) -> str:
     return f"Oke, {nama} aku catat. Lengkapi berat badanmu dulu ya biar bisa hitung kalorinya."
 
 def olahraga_peringatan(nama: str, kalori: float, net: float, bmr: float) -> str:
-    return (f"{nama} bakar {kalori:.0f} kkal. Tapi asupan bersihmu tinggal {net:.0f} kkal, "
+    return (f"{nama} bakar {kalori:.0f} kkal. Tapi asupan bersihmu {_kkal(net)}, "
             f"di bawah kebutuhan dasar {bmr:.0f} kkal. "
             f"Jangan olahraga berlebihan ya, mending makan lebih banyak & seimbang dulu {EMOJI_DOA}")
 
@@ -108,12 +114,12 @@ def olahraga_tanpa_sisa(nama: str, kalori: float) -> str:
             "Lengkapi profilmu ya biar bisa hitung sisa jatah.")
 
 def olahraga_lapor(nama: str, kalori: float, net: float, sisa: float, target: float) -> str:
-    return (f"Mantap, {nama} bakar {kalori:.0f} kkal! Asupan bersihmu jadi {net:.0f} kkal, "
-            f"sisa jatah {sisa:.0f} kkal dari target {target:.0f}.")
+    return (f"Mantap, {nama} bakar {kalori:.0f} kkal! Asupan bersihmu jadi {_kkal(net)}, "
+            f"sisa jatah {_kkal(sisa)} dari target {target:.0f}.")
 
 def status_kalori(makan: float, olahraga: float, net: float, sisa: float, target: float) -> str:
     return (f"Hari ini: makan {makan:.0f} kkal, olahraga −{olahraga:.0f} kkal → "
-            f"bersih {net:.0f} kkal. Sisa jatah {sisa:.0f} kkal dari target {target:.0f} kkal.")
+            f"bersih {_kkal(net)}. Sisa jatah {_kkal(sisa)} dari target {target:.0f} kkal.")
 
 def progress_belum_lengkap() -> str:
     return "Aku belum bisa hitung; lengkapi profil & target beratmu ya."
@@ -146,7 +152,8 @@ def rekomendasi_kosong() -> str:
     return "Maaf, aku belum nemu menu yang cocok & aman dari alergimu."
 
 def rekomendasi(rek: list[Rekomendasi]) -> str:
-    daftar = ", ".join(f"{r.makanan.nama} ({r.makanan.kalori:.0f} kkal)" for r in rek)
+    daftar = ", ".join(f"{_nama_rapi(r.makanan.nama)} ({r.makanan.kalori:.0f} kkal)"
+                       for r in rek)
     return f"Rekomendasi menu buat kamu: {daftar}."
 
 def mealplan_belum_lengkap() -> str:
@@ -155,14 +162,84 @@ def mealplan_belum_lengkap() -> str:
 def mealplan_gagal() -> str:
     return "Maaf, aku belum bisa menyusun menu seimbang dari data yang ada."
 
+def _baris_slot(s) -> list[str]:
+    baris = [f"{s.nama} (±{s.total_kalori:.0f} kkal)"]
+    baris.extend(f"- {it.nama} {it.gram:.0f} g ({it.kalori:.0f} kkal)" for it in s.items)
+    return baris
+
 def mealplan(mp) -> str:
     baris = [f"{EMOJI_MAKAN} Menu seimbang harianmu (±{mp.total_kalori:.0f} kkal dari target "
              f"{mp.target_kalori:.0f} kkal):"]
     for s in mp.slots:
         baris.append("")
-        baris.append(f"{s.nama} (±{s.total_kalori:.0f} kkal)")
-        baris.extend(f"- {it.nama} {it.gram:.0f} g ({it.kalori:.0f} kkal)" for it in s.items)
+        baris.extend(_baris_slot(s))
     baris.append("")
     baris.append(f"Jangan lupa minum air minimal 8 gelas ya! {EMOJI_AIR} "
                  "Boleh makan yang ini atau menu lain—nanti tinggal lapor aja.")
     return "\n".join(baris)
+
+LABEL_KATEGORI = {
+    "pokok": "makanan pokok", "protein_hewani": "protein hewani",
+    "protein_nabati": "protein nabati", "sayur": "sayur", "buah": "buah",
+}
+
+LABEL_PERAN = {
+    "pokok": "makanan pokok", "protein_hewani": "protein",
+    "protein_nabati": "protein", "sayur": "sayur", "buah": "buah",
+}
+
+def ganti_slot_mana(pilihan: list[tuple[str, str]]) -> str:
+    rinci = "; ".join(f"{slot} ({item})" for slot, item in pilihan)
+    return f"Yang mana yang mau diganti? {rinci}."
+
+def ganti_bukan_di_menu(nama: str, semua: list[str]) -> str:
+    return (f"{nama} tidak ada di menumu sekarang. Yang ada: {', '.join(semua)}. "
+            "Sebutin yang mana yang mau diganti ya.")
+
+def ganti_beda_kategori(lama: str, kat_lama: str, baru: str, kat_baru: str,
+                        opsi: list[str]) -> str:
+    return (f"{baru} itu {LABEL_KATEGORI[kat_baru]}, sedangkan {lama} mengisi peran "
+            f"{LABEL_PERAN[kat_lama]} di waktu makan itu. Kalau ditukar, komposisi "
+            f"seimbangnya hilang. Pilihan {LABEL_PERAN[kat_lama]} lain: "
+            f"{', '.join(opsi)}.")
+
+def ganti_pengganti_asing(nama: str, opsi: list[str]) -> str:
+    return (f"Aku belum punya '{nama}' sebagai pilihan menu sehat. "
+            f"Yang ada: {', '.join(opsi)}.")
+
+def ganti_tak_ada_pengganti(nama: str) -> str:
+    return f"Waduh, aku belum punya pengganti lain untuk {nama}."
+
+def ganti_berhasil(lama: str, baru: str, slot, mp) -> str:
+    baris = [f"Oke, {lama} di {slot.nama.lower()} aku ganti jadi {baru}.", ""]
+    baris.extend(_baris_slot(slot))
+    baris.append("")
+    baris.append(f"Total harian jadi ±{mp.total_kalori:.0f} kkal dari target "
+                 f"{mp.target_kalori:.0f} kkal.")
+    return "\n".join(baris)
+
+def ganti_menu_belum_ada() -> str:
+    return ("Kalau mau ganti salah satu komponen menu, aku perlu menunya tampil dulu "
+            "ya. Minta menunya lagi, baru sebutin mana yang mau diganti.")
+
+def pesan_kosong() -> str:
+    return ("Pesannya kosong nih. Coba tulis makanan yang kamu makan, olahraganya, "
+            "atau tanya sisa jatah kalorimu ya.")
+
+def ubah_profil_via_form() -> str:
+    return ("Data dirimu diubah lewat form profil ya, bukan dari chat, biar semua "
+            "perhitungannya ikut diperbarui. Ini angkamu yang sekarang:")
+
+def luar_cakupan() -> str:
+    return ("Soal kondisi medis, obat, dan suplemen itu di luar yang boleh aku bantu "
+            "ya, itu wilayah dokter atau ahli gizi. Aku bisa bantu catat makanan, "
+            "hitung kalori, dan susun menu seimbang.")
+
+def laju_tak_aman(kg: float, laju: float, batas: float) -> str:
+    return (f"Turun {kg:.0f} kg secepat itu berarti sekitar {laju:.1f} kg per minggu, "
+            f"di atas batas aman {batas:.1f} kg per minggu. Aku tidak menyusun rencana "
+            "ke situ ya. Kalau memang mau sedrastis itu, bicarakan dulu dengan dokter "
+            "atau ahli gizi.")
+
+def porsi_tanpa_catatan() -> str:
+    return "Porsi untuk makanan yang mana? Sebutin nama makanannya ya."

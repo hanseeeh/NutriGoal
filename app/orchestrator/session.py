@@ -2,13 +2,17 @@
 from __future__ import annotations
 from app.core.models import Goal, Intent, NutritionTarget, Profile, ProfilPengguna, StatusMatch
 from app.food_matcher.matcher import FoodMatcher, hitung_gizi_porsi
-from app.planner.mealplan import susun_mealplan
+from app.food_matcher.porsi import gram_takaran
+from app.planner.mealplan import (KATEGORI_MENU, cari_di_kolam, ganti_item,
+                                  kolam_peran, nama_menu, pengganti_otomatis,
+                                  pilihan_lain, pokok_sanggup, susun_mealplan)
 from app.planner.recommender import rekomendasikan
 from app.llm import responder
 from app.llm import templates as T
 from app.llm.client import LLMError
-from app.nlu.entity import (_cari_porsi, cari_durasi_jam, ekstrak_makanan,
-                            ekstrak_olahraga, pisah_makanan)
+from app.nlu.entity import (ANGKA_KATA, KATA_PORSI, _cari_porsi, cari_durasi_jam,
+                            cari_takaran, ekstrak_makanan, ekstrak_olahraga,
+                            pisah_makanan, pisah_takaran)
 from app.nlu.nlu import analisis
 from app.rule_engine.calculator import hitung_target
 from app.rule_engine.exercise import KATA_INTENSITAS, OlahragaMatcher, hitung_kalori_olahraga
@@ -26,6 +30,109 @@ KATA_UNDO = (
 KATA_YA = {
     "ya", "iya", "betul", "bener", "benar", "yoi", "yes", "yup", "iyaa"
 }
+
+_POLA_GANTI = re.compile(
+    r"\b(?:di)?gant\w*\b|\b(?:di)?tuk[ae]r\w*\b|\bubah\b|\bbosen\b|"
+    r"\b(?:ga|gak|gk|nggak|ngga|tidak|tak|ndak)\s+(?:mau|suka|doyan)\b")
+
+_POLA_PENGGANTI = re.compile(r"\b(?:jadi\w*|ke|pakai|pake|sama|dengan)\b")
+
+ALIAS_SLOT = {"makan pagi": "sarapan", "siang": "makan siang", "malam": "makan malam"}
+
+PERAN_DISEBUT = {
+    "sayur": ("sayur",), "sayuran": ("sayur",), "sayurnya": ("sayur",),
+    "buah": ("buah",), "buahan": ("buah",),
+    "pokok": ("pokok",), "karbo": ("pokok",), "karbohidrat": ("pokok",),
+    "protein": ("protein_hewani", "protein_nabati"),
+    "lauk": ("protein_hewani", "protein_nabati"),
+}
+
+KATA_BUANG_GANTI = frozenset((
+    "ganti", "gantiin", "gantinya", "diganti", "tukar", "tuker", "ditukar", "ubah",
+    "aku", "saya", "gua", "gue", "gw", "ga", "gak", "gk", "nggak", "ngga", "tidak",
+    "tak", "ndak", "mau", "suka", "doyan", "bosen", "aja", "saja", "deh", "dong",
+    "nih", "sih", "yang", "itu", "jadi", "pengen", "pingin", "ingin",
+))
+
+MIN_POTONGAN_NAMA = 3
+
+LAJU_MAKS_AMAN = 1.0
+
+KATA_MEDIS = frozenset((
+    "diabetes", "diabetesi", "hipertensi", "kolesterol", "maag", "gastritis",
+    "tiroid", "ginjal", "kanker", "tumor", "stroke", "insulin", "obat",
+    "suplemen", "penyakit", "gejala", "diagnosa", "diagnosis", "hamil",
+    "menyusui", "operasi", "asam",
+))
+
+KATA_SISA_PORSI = frozenset((
+    "ya", "yah", "aja", "saja", "deh", "dong", "nih", "sih", "kok", "jadi",
+    "nya", "tadi", "yang", "itu", "jd", "oke", "ok",
+))
+
+_POLA_KG = re.compile(r"(\d+(?:[.,]\d+)?)\s*kg\b")
+_POLA_RENTANG = re.compile(r"(\d+)\s*(minggu|bulan|hari)\b")
+_MINGGU_PER = {"minggu": 1.0, "bulan": 4.345, "hari": 1.0 / 7.0}
+_FRASA_WAKTU = (
+    ("sehari", 1.0 / 7.0), ("per hari", 1.0 / 7.0),
+    ("seminggu", 1.0), ("per minggu", 1.0),
+    ("sebulan", 4.345), ("per bulan", 4.345),
+    ("setahun", 52.0), ("per tahun", 52.0),
+)
+
+
+def _minggu_diminta(low: str) -> float | None:
+    m = _POLA_RENTANG.search(low)
+    if m:
+        return int(m.group(1)) * _MINGGU_PER[m.group(2)]
+    for frasa, minggu in _FRASA_WAKTU:
+        if frasa in low:
+            return minggu
+    return None
+
+
+def _laju_diminta(low: str) -> tuple[float, float] | None:
+    m = _POLA_KG.search(low)
+    minggu = _minggu_diminta(low)
+    if not m or not minggu:
+        return None
+    kg = float(m.group(1).replace(",", "."))
+    return kg, kg / minggu
+
+
+def _hanya_porsi(low: str) -> float | None:
+    porsi = _cari_porsi(low)
+    if porsi is None:
+        return None
+    for kata in re.findall(r"[a-z]+", low):
+        pokok = kata[:-3] if kata.endswith("nya") and len(kata) > 4 else kata
+        if (pokok in KATA_PORSI or pokok in KATA_SISA_PORSI
+                or pokok in ANGKA_KATA):
+            continue
+        return None
+    return porsi
+
+KATA_MENU_BARU = frozenset((
+    "baru", "lain", "lainnya", "ulang", "acak", "random", "refresh",
+    "semua", "seluruh",
+))
+
+
+def _minta_menu_baru(teks: str) -> bool:
+    return bool(KATA_MENU_BARU & set(re.findall(r"[a-z]+", teks.lower())))
+
+
+def _kata_sebut(low: str) -> set[str]:
+    kata = set(re.findall(r"[a-z]+", low))
+    return kata | {k[:-3] for k in kata if k.endswith("nya") and len(k) > 5}
+
+
+def _potongan_nama(nama: str) -> set[str]:
+    return {w for w in nama.lower().split() if len(w) >= MIN_POTONGAN_NAMA}
+
+def _belah_ganti(low: str) -> tuple[str, str]:
+    m = _POLA_PENGGANTI.search(low)
+    return (low[:m.start()], low[m.end():]) if m else (low, "")
 
 def _sisa_koreksi(teks: str) -> str:
     t = teks.lower()
@@ -47,9 +154,11 @@ class Sesi:
         self.perlu_dokter = False
         self.rujuk: HasilKelayakan | None = None
         self.target_tak_aman: bool = False
-        self._klarifikasi_makanan: bool | None = None
+        self._klarifikasi_makanan: tuple | None = None
         self._konfirmasi_makanan: tuple | None = None
         self._olahraga_menunggu: tuple | None = None
+        self._mealplan = None
+        self._ganti_menunggu: tuple | None = None
         self._catatan_hari: list[tuple[str, float]] = []
         self._olahraga_hari: list[tuple[str, float, float]] = []
         self.total_kalori_hari_ini = 0.0
@@ -124,46 +233,77 @@ class Sesi:
 
     def pesan(self, teks: str) -> str:
         low = teks.lower().strip()
-        if self._klarifikasi_makanan is not None:
-            lapor, porsi_ingat = self._klarifikasi_makanan
+        if not re.search(r"[a-z0-9]", low):
+            return T.pesan_kosong()
+        porsi_baru = _hanya_porsi(low)
+        if porsi_baru is not None:
             self._klarifikasi_makanan = None
-            return self._proses_makanan_nama(
-                ekstrak_makanan(teks) or teks.strip(),
-                _cari_porsi(low) or porsi_ingat, lapor)
+            self._konfirmasi_makanan = None
+            if not self._catatan_hari:
+                return T.porsi_tanpa_catatan()
+            return self._koreksi_porsi(porsi_baru)
+
+        hasil = analisis(teks)
+
+        if self._klarifikasi_makanan is not None:
+            lapor, porsi_ingat, satuan_ingat = self._klarifikasi_makanan
+            self._klarifikasi_makanan = None
+            if self._masih_soal_makanan(teks, hasil):
+                takaran = cari_takaran(low)
+                return self._proses_makanan_nama(
+                    ekstrak_makanan(teks) or teks.strip(),
+                    takaran[0] if takaran else porsi_ingat, lapor,
+                    satuan=takaran[1] if takaran else satuan_ingat)
 
         if self._olahraga_menunggu is not None:
             balasan = self._lanjut_olahraga(teks)
             if balasan is not None:
                 return balasan
 
+        if self._ganti_menunggu is not None:
+            balasan = self._lanjut_ganti(teks)
+            if balasan is not None:
+                return balasan
+
+        if self._mealplan is not None and _POLA_GANTI.search(low):
+            balasan = self._pesan_ganti_menu(teks)
+            if balasan is not None:
+                return balasan
+
         if self._konfirmasi_makanan is not None:
-            nama, porsi = self._konfirmasi_makanan
+            nama, porsi, satuan = self._konfirmasi_makanan
             self._konfirmasi_makanan = None
             if low in KATA_YA:
-                return self._proses_makanan_nama(nama, porsi, True, paksa=True)
-            koreksi = _sisa_koreksi(teks) or teks.strip()
-            return self._proses_makanan_nama(
-                ekstrak_makanan(koreksi) or koreksi,
-                _cari_porsi(koreksi.lower()) or porsi, True)
-        
-        if self._catatan_hari and any(k in low for k in KATA_UNDO):
-            balasan = self._undo_makanan()
-            koreksi = _sisa_koreksi(teks)
-            if koreksi:
-                return f"{balasan}\n{self._proses_makanan_nama(koreksi, 1.0, True)}"
-            return balasan
+                return self._proses_makanan_nama(nama, porsi, True, paksa=True,
+                                                 satuan=satuan)
+            if self._masih_soal_makanan(teks, hasil):
+                koreksi = _sisa_koreksi(teks) or teks.strip()
+                takaran = cari_takaran(koreksi.lower())
+                return self._proses_makanan_nama(
+                    ekstrak_makanan(koreksi) or koreksi,
+                    takaran[0] if takaran else porsi, True,
+                    satuan=takaran[1] if takaran else satuan)
 
-        hasil = analisis(teks)
+        if self._catatan_hari and any(k in low for k in KATA_UNDO):
+            return self._undo_lalu_koreksi(teks)
+
+        if KATA_MEDIS & set(re.findall(r"[a-z]+", low)):
+            return T.luar_cakupan()
+
+        laju = _laju_diminta(low)
+        if laju and laju[1] > LAJU_MAKS_AMAN:
+            return T.laju_tak_aman(laju[0], laju[1], LAJU_MAKS_AMAN)
+
         intent = hasil.intent
 
         if intent in (Intent.BUTUH_MOTIVASI, Intent.FALLBACK):
             return self._balas_llm(lambda: responder.balas_motivasi(teks), T.motivasi())
-        
+
         if self.perlu_dokter:
             return self._pesan_rujuk_dokter()
 
         if intent == Intent.MINTA_MEALPLAN:
-            return self._pesan_mealplan()
+            return self._pesan_mealplan(teks)
 
         if intent == Intent.CEK_PROGRESS:
             return self.progress_hari_ini()
@@ -172,14 +312,33 @@ class Sesi:
             return self._proses_olahraga(hasil)
 
         if intent in (Intent.LAPOR_MAKANAN, Intent.TANYA_KALORI):
+            if (intent == Intent.LAPOR_MAKANAN and self._mealplan is None
+                    and _POLA_GANTI.search(low)):
+                return T.ganti_menu_belum_ada()
             return self._proses_makanan(hasil, lapor=(intent == Intent.LAPOR_MAKANAN))
 
         if intent in (Intent.SET_PROFILE, Intent.SET_GOAL):
-            return self._pesan_onboarding(None) if self.target else T.lengkapi_via_form()
+            if not self.target:
+                return T.lengkapi_via_form()
+            if self._bawa_data_diri(hasil.entities, low):
+                return f"{T.ubah_profil_via_form()}\n\n{self._pesan_onboarding(None)}"
+            return self._pesan_onboarding(None)
         return T.tidak_paham()
 
-    def catat_makanan(self, nama: str, porsi: float = 1.0) -> dict:
-        info = self._lihat_makanan(nama, porsi)
+    def _bawa_data_diri(self, ent, low: str) -> bool:
+        if any(getattr(ent, k) is not None for k in
+               ("berat", "tinggi", "umur", "target_berat", "gender", "aktivitas")):
+            return True
+        return bool(re.search(r"\d", low))
+
+    def _koreksi_porsi(self, porsi: float) -> str:
+        nama, _ = self._catatan_hari[-1]
+        self._undo_makanan()
+        return self._proses_makanan_nama(nama, porsi, True, paksa=True)
+
+    def catat_makanan(self, nama: str, porsi: float = 1.0,
+                      satuan: str | None = None) -> dict:
+        info = self._lihat_makanan(nama, porsi, satuan)
         if info["status"] == "ok":
             self.total_kalori_hari_ini += info["kalori"]
             self._catatan_hari.append((info["nama"], info["kalori"]))
@@ -210,6 +369,8 @@ class Sesi:
         self.total_olahraga_hari_ini = 0.0
         self._catatan_hari.clear()
         self._olahraga_hari.clear()
+        self._mealplan = None
+        self._ganti_menunggu = None
         self.hari += 1
         return pesan
 
@@ -229,12 +390,14 @@ class Sesi:
         return f"{status}\n{berat}"
 
     def _proses_makanan(self, hasil, lapor: bool) -> str:
-        segmen = pisah_makanan(hasil.teks_asli)        
+        segmen = pisah_takaran(hasil.teks_asli)
         if len(segmen) >= 2:
             return self._proses_multi_makanan(segmen, lapor)
         nama = hasil.entities.makanan or hasil.teks_asli
-        porsi = hasil.entities.porsi or 1.0
-        return self._proses_makanan_nama(nama, porsi, lapor)
+        takaran = cari_takaran(hasil.teks_asli.lower())
+        porsi = hasil.entities.porsi or (takaran[0] if takaran else 1.0)
+        satuan = takaran[1] if takaran else None
+        return self._proses_makanan_nama(nama, porsi, lapor, satuan=satuan)
 
     def _proses_multi_makanan(self, segmen: list, lapor: bool) -> str:
         """Satu pesan berisi beberapa makanan.
@@ -244,14 +407,14 @@ class Sesi:
         `semur ayam kecap`. Yang belum pasti sekarang ditahan, bukan dicatat.
         """
         dicatat, perlu_pastikan, gagal = [], [], []
-        for nama, porsi in segmen:
-            info = self._lihat_makanan(nama, porsi)
+        for nama, porsi, satuan in segmen:
+            info = self._lihat_makanan(nama, porsi, satuan)
             if info["status"] == "tidak_ketemu":
                 gagal.append(nama)
             elif info["status"] == "ambigu":
-                perlu_pastikan.append((nama, info["opsi"], porsi))
+                perlu_pastikan.append((nama, info["opsi"], porsi, satuan))
             elif info["skor"] < KONFIRMASI_SKOR:
-                perlu_pastikan.append((nama, [info["nama"]], porsi))
+                perlu_pastikan.append((nama, [info["nama"]], porsi, satuan))
             else:
                 if lapor:
                     self._simpan(info["nama"], info["kalori"])
@@ -259,9 +422,8 @@ class Sesi:
         if not dicatat and not perlu_pastikan:
             return T.multi_kosong()
         if perlu_pastikan:
-            # tanpa ini, jawaban "tempe" sesudahnya tidak dibaca sebagai
-            # laporan makanan dan malah jatuh ke jalur obrolan biasa
-            self._klarifikasi_makanan = (lapor, perlu_pastikan[0][2])
+            self._klarifikasi_makanan = (lapor, perlu_pastikan[0][2],
+                                         perlu_pastikan[0][3])
         rincian = ", ".join(f"{n} ({k:.0f} kkal)" for n, k in dicatat)
         total = sum(k for _, k in dicatat)
         pakai_target = lapor and self.target is not None and dicatat
@@ -269,28 +431,27 @@ class Sesi:
             rincian, total,
             self._sisa_jatah() if pakai_target else None,
             self.target.target_kalori if pakai_target else None,
-            gagal, [(n, o) for n, o, _ in perlu_pastikan])
+            gagal, [(n, o) for n, o, _, _ in perlu_pastikan])
 
     def _simpan(self, nama: str, kalori: float) -> None:
         self.total_kalori_hari_ini += kalori
         self._catatan_hari.append((nama, kalori))
 
-    def _proses_makanan_nama(self, nama: str, porsi: float, lapor: bool, paksa: bool = False) -> str:
-        info = self._lihat_makanan(nama, porsi)
+    def _proses_makanan_nama(self, nama: str, porsi: float, lapor: bool,
+                             paksa: bool = False, satuan: str | None = None) -> str:
+        info = self._lihat_makanan(nama, porsi, satuan)
 
         if info["status"] == "tidak_ketemu":
             return self._balas_llm(lambda: responder.balas_tidak_ketemu(info["query"]),
                                    T.makanan_tidak_ketemu(info["query"]))
         if info["status"] == "ambigu":
-            # jumlah porsi diingat: "telur 2 butir" lalu dijawab "telur rebus"
-            # dulu tercatat satu porsi karena angkanya hilang saat klarifikasi
-            self._klarifikasi_makanan = (lapor, porsi)
+            self._klarifikasi_makanan = (lapor, porsi, satuan)
             return T.makanan_ambigu(info["klarifikasi"], info["opsi"])
         if not lapor:
             return T.cek_kalori(info["nama"], info["kalori"])
 
         if not paksa and info.get("skor", 1.0) < KONFIRMASI_SKOR:
-            self._konfirmasi_makanan = (nama, porsi)
+            self._konfirmasi_makanan = (nama, porsi, satuan)
             return T.konfirmasi(info["nama"], info["kalori"])
 
         self._simpan(info["nama"], info["kalori"])
@@ -307,10 +468,27 @@ class Sesi:
                 self.target.target_kalori, sisa),
             T.lapor_makanan(info["nama"], info["kalori"], sisa, self.target.target_kalori))
 
-    def _undo_makanan(self) -> str:
+    def _undo_makanan(self) -> tuple[str, str]:
         nama, kalori = self._catatan_hari.pop()
         self.total_kalori_hari_ini -= kalori
-        return T.undo(nama, kalori, self._sisa_jatah() if self.target else None)
+        return nama, T.undo(nama, kalori, self._sisa_jatah() if self.target else None)
+
+    def _undo_lalu_koreksi(self, teks: str) -> str:
+        dihapus, balasan = self._undo_makanan()
+        koreksi = _sisa_koreksi(teks)
+        nama = ekstrak_makanan(koreksi) if koreksi else None
+        if not nama or nama == dihapus.lower():
+            return balasan
+        return f"{balasan}\n{self._proses_makanan_nama(nama, 1.0, True)}"
+
+    def _masih_soal_makanan(self, teks: str, hasil) -> bool:
+        if len(pisah_makanan(teks)) >= 2:
+            return False
+        if hasil.intent not in (Intent.LAPOR_MAKANAN, Intent.TANYA_KALORI,
+                                Intent.FALLBACK):
+            return False
+        nama = ekstrak_makanan(teks) or teks.strip()
+        return self.matcher.cari(nama).status is not StatusMatch.TIDAK_KETEMU
 
     def _proses_olahraga(self, hasil) -> str:
         nama = hasil.entities.olahraga
@@ -416,13 +594,15 @@ class Sesi:
                 nama, kalori, net, self.target.target_kalori, info["sisa"]),
             T.olahraga_lapor(nama, kalori, net, info["sisa"], self.target.target_kalori))
 
-    def _lihat_makanan(self, nama: str, porsi: float) -> dict:
+    def _lihat_makanan(self, nama: str, porsi: float,
+                       satuan: str | None = None) -> dict:
         m = self.matcher.cari(nama)
         if m.status == StatusMatch.TIDAK_KETEMU:
             return {"status": "tidak_ketemu", "query": m.query}
         if m.status == StatusMatch.AMBIGU:
             return {"status": "ambigu", "klarifikasi": m.klarifikasi, "opsi": m.opsi}
-        kalori = hitung_gizi_porsi(m.makanan, porsi * m.makanan.porsi_gram)["kalori"]
+        gram = gram_takaran(porsi, satuan, m.makanan.nama, m.makanan.porsi_gram)
+        kalori = hitung_gizi_porsi(m.makanan, gram)["kalori"]
         return {"status": "ok", "nama": m.makanan.nama, "kalori": kalori,
                 "skor": m.skor or 1.0, "sisa": None}
 
@@ -458,18 +638,143 @@ class Sesi:
                 pass
         return T.rekomendasi(rek)
 
-    def _pesan_mealplan(self) -> str:
+    def _pesan_mealplan(self, teks: str = "") -> str:
         if not self.target:
             return T.mealplan_belum_lengkap()
+        if self._mealplan is not None and not _minta_menu_baru(teks):
+            return T.mealplan(self._mealplan)
         mp = susun_mealplan(self.matcher.daftar_makanan, self.target, self.profil.alergi)
         if mp is None:
             return T.mealplan_gagal()
-        # Menu SELALU memakai template, tidak lewat LLM. Penjagaan grounding
-        # hanya menolak angka yang dikarang, bukan data yang dibuang, sehingga
-        # model pernah menyajikan menu dengan makan siang dan malam hilang
-        # sama sekali. Urutan dan kelengkapan slot tidak boleh bergantung
-        # pada model.
+        self._mealplan = mp
         return T.mealplan(mp)
+
+    def _slot_disebut(self, low: str) -> int | None:
+        nama_slot = {s.nama.lower(): i for i, s in enumerate(self._mealplan.slots)}
+        for nama in sorted(nama_slot, key=len, reverse=True):
+            if nama in low:
+                return nama_slot[nama]
+        for kata in sorted(ALIAS_SLOT, key=len, reverse=True):
+            if kata in low and ALIAS_SLOT[kata] in nama_slot:
+                return nama_slot[ALIAS_SLOT[kata]]
+        return None
+
+    def _item_disebut(self, teks: str, i_slot: int | None) -> list[tuple[int, int]]:
+        slots = self._mealplan.slots
+        indeks = range(len(slots)) if i_slot is None else (i_slot,)
+        pasangan = [(i, j) for i in indeks for j in range(len(slots[i].items))]
+        low = " ".join(teks.lower().split())
+
+        urut = sorted({slots[i].items[j].nama.lower() for i, j in pasangan},
+                      key=len, reverse=True)
+        for n in urut:
+            if n in low:
+                return [(i, j) for i, j in pasangan
+                        if slots[i].items[j].nama.lower() == n]
+
+        kata = _kata_sebut(low)
+        sebagian = [(i, j) for i, j in pasangan
+                    if kata & _potongan_nama(slots[i].items[j].nama)]
+        if sebagian:
+            return sebagian
+
+        for k in kata:
+            kel = PERAN_DISEBUT.get(k)
+            if not kel:
+                continue
+            peran = [(i, j) for i, j in pasangan
+                     if slots[i].items[j].kategori in kel]
+            if peran:
+                return peran
+        return []
+
+    def _pilihan_ganti(self, temuan: list[tuple[int, int]]) -> list[tuple[str, str]]:
+        slots = self._mealplan.slots
+        return [(slots[i].nama, slots[i].items[j].nama) for i, j in temuan]
+
+    def _pesan_ganti_menu(self, teks: str) -> str | None:
+        low = " ".join(teks.lower().split())
+        kiri, kanan = _belah_ganti(low)
+        i_slot = self._slot_disebut(low)
+        temuan = self._item_disebut(kiri, i_slot)
+        if not temuan:
+            pesan = self._pesan_bukan_di_menu(kiri, i_slot)
+            if pesan or i_slot is None:
+                return pesan
+            temuan = [(i_slot, j)
+                      for j in range(len(self._mealplan.slots[i_slot].items))]
+        if len(temuan) > 1:
+            self._ganti_menunggu = (temuan, kanan)
+            return T.ganti_slot_mana(self._pilihan_ganti(temuan))
+        i, j = temuan[0]
+        return self._lakukan_ganti(i, j, kanan)
+
+    def _pesan_bukan_di_menu(self, kiri: str, i_slot: int | None) -> str | None:
+        slots = self._mealplan.slots
+        buang = set(KATA_BUANG_GANTI)
+        for sl in slots:
+            buang |= set(sl.nama.lower().split())
+        buang |= {w for frasa in ALIAS_SLOT for w in frasa.split()}
+        sisa = " ".join(w for w in kiri.split() if w not in buang).strip()
+        if not sisa:
+            return None
+        if self.matcher.cari(sisa).status is StatusMatch.TIDAK_KETEMU:
+            return None
+        acuan = [i_slot] if i_slot is not None else range(len(slots))
+        ada = [it.nama for i in acuan for it in slots[i].items]
+        return T.ganti_bukan_di_menu(sisa, ada)
+
+    def _lanjut_ganti(self, teks: str) -> str | None:
+        temuan, kanan_lama = self._ganti_menunggu
+        low = " ".join(teks.lower().split())
+        i_slot = self._slot_disebut(low)
+        cocok = [(i, j) for i, j in temuan if i_slot is None or i == i_slot]
+        if i_slot is None or not cocok:
+            self._ganti_menunggu = None
+            return None
+        self._ganti_menunggu = None
+        _, kanan = _belah_ganti(low)
+        i, j = cocok[0]
+        return self._lakukan_ganti(i, j, kanan or kanan_lama)
+
+    def _kategori_lain(self, teks: str, kecuali: tuple[str, ...]) -> tuple[str, str] | None:
+        for kel in KATEGORI_MENU:
+            if kel in kecuali:
+                continue
+            m = cari_di_kolam(teks, kolam_peran(self.matcher.daftar_makanan, kel,
+                                                self.profil.alergi))
+            if m is not None and m.kategori == kel:
+                return nama_menu(m), kel
+        return None
+
+    def _lakukan_ganti(self, i: int, j: int, teks_pengganti: str) -> str:
+        slot = self._mealplan.slots[i]
+        lama = slot.items[j]
+        kolam = kolam_peran(self.matcher.daftar_makanan, lama.kategori,
+                            self.profil.alergi)
+        dipakai = {it.nama.lower() for it in slot.items}
+        opsi = pilihan_lain(kolam, dipakai)
+        if teks_pengganti.strip():
+            baru = cari_di_kolam(teks_pengganti, kolam)
+            if baru is None:
+                salah = self._kategori_lain(teks_pengganti,
+                                            tuple({m.kategori for m in kolam}))
+                if salah:
+                    return T.ganti_beda_kategori(lama.nama, lama.kategori,
+                                                 salah[0], salah[1], opsi)
+                return T.ganti_pengganti_asing(teks_pengganti.strip(), opsi)
+        else:
+            pilihan = kolam
+            if lama.kategori == "pokok":
+                sisa = slot.target_kalori - sum(it.kalori for k, it in enumerate(slot.items)
+                                                if k != j)
+                pilihan = pokok_sanggup(kolam, sisa) or kolam
+            baru = pengganti_otomatis(pilihan, dipakai)
+            if baru is None:
+                return T.ganti_tak_ada_pengganti(lama.nama)
+        mp = ganti_item(self._mealplan, i, j, baru)
+        self._mealplan = mp
+        return T.ganti_berhasil(lama.nama, nama_menu(baru), mp.slots[i], mp)
 
     def _balas_llm(self, fn, cadangan: str) -> str:
         if not self.pakai_llm:

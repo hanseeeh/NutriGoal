@@ -95,7 +95,8 @@ _SEMUA_KURASI = frozenset(n for grup in PILIHAN_UMUM.values() for n in grup)
 _BAGIAN_TAK_LAZIM = re.compile(r"\b(?:%s)\b" % "|".join((
     "darah", "dideh", "otak", "limpa", "pankreas", "ginjal", "paru", "usus",
     "babat", "empedu", "sumsum", "torpedo", "jeroan", "iso", "ceker",
-    "liver", "daleman",
+    "liver", "daleman", "hati", "ampela", "rempela", "kikil", "lidah",
+    "gajih", "jerohan",
 )))
 
 _DERAU_OCR = re.compile(r"\d")
@@ -113,7 +114,7 @@ def _kolam(kand: list[Makanan], kel: str) -> list[Makanan]:
     teratas hasil sortir masih memuat bahan tak lazim (mis. telur penyu) karena
     kategorisasi otomatis belum divalidasi ahli gizi, jadi tidak dipakai mentah."""
     umum = PILIHAN_UMUM.get(kel, ())
-    terkurasi = [m for m in kand if _bersih(m.nama) in umum]
+    terkurasi = [m for m in kand if _bersih(m.nama) in umum and dikurasi(m.nama)]
     return terkurasi or kand[:UKURAN_KOLAM]
 
 
@@ -139,10 +140,14 @@ def _kandidat(daftar: list[Makanan], kel: str, alergi: set[str]) -> list[Makanan
                              m.nama.count(","), len(m.nama)))
     return kand
 
-def _item(m: Makanan, gram: float, kategori: str) -> ItemMakan:
+def _item_mentah(nama: str, kalori_per_100: float, gram: float,
+                 kategori: str) -> ItemMakan:
     gram = max(GRAM_MIN, min(GRAM_MAX, gram))
-    return ItemMakan(nama=_bersih(m.nama), kategori=kategori, gram=round(gram),
-                     kalori=round(m.kalori * gram / 100.0))
+    return ItemMakan(nama=nama, kategori=kategori, gram=round(gram),
+                     kalori=round(kalori_per_100 * gram / 100.0))
+
+def _item(m: Makanan, gram: float, kategori: str) -> ItemMakan:
+    return _item_mentah(_bersih(m.nama), m.kalori, gram, kategori)
 
 # Titik masuk
 def susun_mealplan(daftar: list[Makanan], target: NutritionTarget,
@@ -195,3 +200,104 @@ def susun_mealplan(daftar: list[Makanan], target: NutritionTarget,
 
     return MealPlan(slots=slots, total_kalori=sum(s.total_kalori for s in slots),
                     target_kalori=target.target_kalori)
+
+
+# Revisi menu per komponen
+KATEGORI_MENU = ("pokok", "protein_hewani", "protein_nabati", "sayur", "buah")
+
+PERAN = {
+    "pokok": ("pokok",),
+    "protein_hewani": ("protein_hewani", "protein_nabati"),
+    "protein_nabati": ("protein_hewani", "protein_nabati"),
+    "sayur": ("sayur",),
+    "buah": ("buah",),
+}
+
+GRAM_LAUK = 100.0
+
+
+def nama_menu(m: Makanan) -> str:
+    return _bersih(m.nama)
+
+
+def kolam_kategori(daftar: list[Makanan], kategori: str,
+                   alergi: list[str] | None = None) -> list[Makanan]:
+    src = [m for m in daftar if m.sumber == "tkpi"] or daftar
+    kand = _kandidat(src, kategori, {a.strip().lower() for a in (alergi or [])})
+    return _kolam(kand, kategori) if kand else []
+
+
+def kolam_peran(daftar: list[Makanan], kategori: str,
+                alergi: list[str] | None = None) -> list[Makanan]:
+    kolam: list[Makanan] = []
+    for kel in PERAN.get(kategori, (kategori,)):
+        kolam.extend(kolam_kategori(daftar, kel, alergi))
+    return kolam
+
+
+def cari_di_kolam(nama: str, kolam: list[Makanan]) -> Makanan | None:
+    q = " ".join(str(nama).lower().split())
+    if not q:
+        return None
+    for m in kolam:
+        if nama_menu(m).lower() == q:
+            return m
+    cocok = [m for m in kolam if q in nama_menu(m).lower()]
+    return min(cocok, key=lambda m: len(m.nama)) if cocok else None
+
+
+def _unik(kolam: list[Makanan], hindari: set[str]) -> dict[str, Makanan]:
+    unik: dict[str, Makanan] = {}
+    for m in kolam:
+        n = nama_menu(m).lower()
+        if n not in hindari and n not in unik:
+            unik[n] = m
+    return unik
+
+
+def pilihan_lain(kolam: list[Makanan], hindari: set[str], maks: int = 5) -> list[str]:
+    return [nama_menu(m) for m in _unik(kolam, hindari).values()][:maks]
+
+
+def pokok_sanggup(kolam: list[Makanan], sisa: float) -> list[Makanan]:
+    return [m for m in kolam if m.kalori and m.kalori * GRAM_MAX / 100.0 >= sisa]
+
+
+def pengganti_otomatis(kolam: list[Makanan], hindari: set[str],
+                       benih: int | None = None) -> Makanan | None:
+    unik = _unik(kolam, hindari)
+    return random.Random(benih).choice(list(unik.values())) if unik else None
+
+
+def _per_100(it: ItemMakan) -> float:
+    return it.kalori / it.gram * 100.0 if it.gram else 0.0
+
+
+def _slot_dihitung_ulang(slot: SlotMakan, items: list[ItemMakan]) -> SlotMakan:
+    i = next((i for i, it in enumerate(items) if it.kategori == "pokok"), None)
+    if i is not None:
+        per100 = _per_100(items[i])
+        if per100:
+            sisa = slot.target_kalori - sum(it.kalori for j, it in enumerate(items)
+                                            if j != i)
+            items[i] = _item_mentah(items[i].nama, per100,
+                                    sisa / (per100 / 100.0), "pokok")
+    return SlotMakan(nama=slot.nama, target_kalori=slot.target_kalori, items=items,
+                     total_kalori=sum(it.kalori for it in items))
+
+
+def ganti_item(mp: MealPlan, i_slot: int, i_item: int, baru: Makanan) -> MealPlan:
+    slot = mp.slots[i_slot]
+    lama = slot.items[i_item]
+    items = list(slot.items)
+    if lama.kategori in ("pokok", "buah"):
+        budget = slot.target_kalori - sum(it.kalori for j, it in enumerate(items)
+                                          if j != i_item)
+        gram = budget / (baru.kalori / 100.0) if baru.kalori else GRAM_LAUK
+    else:
+        gram = GRAM_LAUK
+    items[i_item] = _item(baru, gram, baru.kategori)
+    slots = list(mp.slots)
+    slots[i_slot] = _slot_dihitung_ulang(slot, items)
+    return MealPlan(slots=slots, total_kalori=sum(s.total_kalori for s in slots),
+                    target_kalori=mp.target_kalori)

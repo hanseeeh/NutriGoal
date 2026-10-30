@@ -26,6 +26,8 @@ KATA_BUANG_MAKANAN = [
     "sarapan", "siang", "sore", "malem", "malam", "pagi", "nih", "dong", "sih", "kok",
     "hari", "ini", "kemarin", "semalam", "tdi", "lagi", "lg",
     "berapa", "kalori", "kalorinya", "kandungan", "gizi", "di", "ada", "itu", "dgn",
+    "aja", "saja", "deh", "doang", "juga", "sekaligus", "banget", "eh", "oh", "ah",
+    "dan", "dengan", "serta", "plus", "ama", "trus", "terus", "lalu", "kemudian",
 ]
 
 PENGHUBUNG_MAKANAN = re.compile(
@@ -36,13 +38,18 @@ KATA_PORSI = [
     "sendok", "sdt", "sdm", "scoop", "cup", "botol", "bungkus", "bungkusnya",
     "lembar", "lbr", "iris", "keping", "batang", "ikat", "siung", "kotak",
     "kaleng", "sachet", "centong", "biji",
+    "gram", "gr", "g",
 ]
+
+SATUAN_ALIAS = {"bungkusnya": "bungkus", "lbr": "lembar", "gr": "gram", "g": "gram"}
 
 KATA_BUANG_OLAHRAGA = [
     "gua", "gue", "gw", "aku", "saya", "ku", "abis", "habis", "tadi", "barusan",
     "baru", "udah", "sudah", "selesai", "sehabis", "setelah", "olahraga", "olah",
     "raga", "workout", "work", "out", "latihan", "nge", "ngegym", "selama", "during",
     "nih", "dong", "sih", "kok", "tadi", "pagi", "siang", "sore", "malam", "malem",
+    "aja", "saja", "deh", "doang", "juga", "banget", "eh", "oh", "ah",
+    "gak", "ga", "gk", "nggak", "ngga", "tidak", "tak", "ndak", "bukan", "salah",
 ]
 
 ANGKA_KATA = {
@@ -106,18 +113,24 @@ def _klasifikasi_berat(t: str, ada_konteks_goal: bool) -> tuple[float | None, fl
             berat = nilai
     return berat, target
 
-def _cari_porsi(t: str) -> float | None:
-    satuan = "|".join(KATA_PORSI)
-    m = re.search(rf"\b(\d+|{'|'.join(ANGKA_KATA)})\s*(?:{satuan})\b", t)
+def cari_takaran(t: str) -> tuple[float, str | None] | None:
+    satuan = "|".join(sorted(KATA_PORSI, key=len, reverse=True))
+    m = re.search(rf"\b(\d+(?:[.,]\d+)?|{'|'.join(ANGKA_KATA)})\s*({satuan})\b", t)
     if m:
         tok = m.group(1)
-        return float(tok) if tok.isdigit() else float(ANGKA_KATA[tok])
-    if re.search(rf"\bse(?:{satuan})\b", t):
-        return 1.0
-    # Angka kecil yang berdiri sendiri, mis. "apel 2". Dibatasi 1-20 supaya
-    # takaran gram seperti "nasi 250" tidak salah dibaca sebagai jumlah porsi.
+        jumlah = (float(tok.replace(",", ".")) if tok[0].isdigit()
+                  else float(ANGKA_KATA[tok]))
+        return jumlah, SATUAN_ALIAS.get(m.group(2), m.group(2))
+    m = re.search(rf"\bse({satuan})\b", t)
+    if m:
+        return 1.0, SATUAN_ALIAS.get(m.group(1), m.group(1))
     m = re.search(r"(?<![\d,.])([1-9]|1\d|20)(?![\d,.])", t)
-    return float(m.group(1)) if m else None
+    return (float(m.group(1)), None) if m else None
+
+
+def _cari_porsi(t: str) -> float | None:
+    takaran = cari_takaran(t)
+    return takaran[0] if takaran else None
 
 def cari_durasi_jam(teks: str) -> float | None:
     t = teks.lower()
@@ -143,16 +156,23 @@ def ekstrak_olahraga(teks: str) -> str | None:
     frasa = " ".join(w for w in t.split() if w not in KATA_BUANG_OLAHRAGA).strip()
     return frasa or None
 
-def pisah_makanan(teks: str) -> list[tuple[str, float]]:
+def pisah_takaran(teks: str) -> list[tuple[str, float, str | None]]:
     hasil = []
     for bagian in PENGHUBUNG_MAKANAN.split(teks.lower()):
         bagian = bagian.strip()
         if not bagian:
             continue
         nama = ekstrak_makanan(bagian)
-        if nama:
-            hasil.append((nama, _cari_porsi(bagian) or 1.0))
+        if not nama:
+            continue
+        takaran = cari_takaran(bagian)
+        hasil.append((nama, takaran[0] if takaran else 1.0,
+                      takaran[1] if takaran else None))
     return hasil
+
+
+def pisah_makanan(teks: str) -> list[tuple[str, float]]:
+    return [(nama, jumlah) for nama, jumlah, _ in pisah_takaran(teks)]
 
 
 def ekstrak_makanan(teks: str) -> str | None:

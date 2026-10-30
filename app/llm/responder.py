@@ -1,6 +1,6 @@
 from __future__ import annotations
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from app.core.models import EstimasiWaktu, Goal, NutritionTarget, Progress, Rekomendasi
 from app.llm import prompt as P
 from app.llm.client import generate_rinci
@@ -8,20 +8,87 @@ from app.llm.client import generate_rinci
 @dataclass
 class BalasanLLM:
     teks: str
-    angka_diberikan: list[int]
-    angka_mengarang: list[int]
+    angka_diberikan: list[str]
+    angka_mengarang: list[str]
+    angka_hilang: list[str] = field(default_factory=list)
+    gaya_dilarang: list[str] = field(default_factory=list)
 
     @property
     def terverifikasi(self) -> bool:
-        return not self.angka_mengarang
+        return not (self.angka_mengarang or self.angka_hilang or self.gaya_dilarang)
 
-def _angka_dalam(teks: str) -> list[int]:
-    return [int(x) for x in re.findall(r"\d+", teks)]
 
-def _periksa_grounding(balasan: str, data_prompt: str) -> tuple[list[int], list[int]]:
-    diberikan = set(_angka_dalam(data_prompt))
-    mengarang = [n for n in _angka_dalam(balasan) if n > 12 and n not in diberikan]
-    return sorted(diberikan), mengarang
+KATA_DILARANG = ("pengguna", "user", "klien", "pasien")
+
+_SAPAAN_SALAH = re.compile(r"\b(?:%s)\b" % "|".join(KATA_DILARANG), re.I)
+
+MAKS_KALIMAT_SAMBUTAN = 4
+MAKS_KALIMAT_REKOMENDASI = 3
+
+_PEMISAH_KALIMAT = re.compile(r"(?<=[.!?…])\s+")
+
+
+def _periksa_gaya(teks: str) -> list[str]:
+    return sorted({m.lower() for m in _SAPAAN_SALAH.findall(teks)})
+
+
+def _batasi_kalimat(teks: str, maks: int) -> str:
+    satu = " ".join(b.strip() for b in teks.splitlines() if b.strip())
+    kalimat = [k for k in _PEMISAH_KALIMAT.split(satu) if k.strip()]
+    return " ".join(kalimat[:maks]).strip()
+
+
+AMBANG_ANGKA_BEBAS = 12
+
+_SATUAN = r"(?:kkal|kalori|kg|kilo|%|persen|minggu|hari|bulan|gram|gr|g)"
+_ANGKA = re.compile(r"\d+(?:[.,]\d+)?")
+_ANGKA_BERSATUAN = re.compile(rf"(\d+(?:[.,]\d+)?)\s*{_SATUAN}\b", re.I)
+
+
+def _normal_angka(angka: str) -> str:
+    t = str(angka).strip().replace(",", ".")
+    if "." in t:
+        t = t.rstrip("0").rstrip(".")
+    return t or "0"
+
+
+def _bentuk(angka: str) -> set[str]:
+    polos = re.sub(r"\D", "", str(angka)).lstrip("0")
+    return {_normal_angka(angka), polos or "0"}
+
+
+def _himpunan(teks: str) -> set[str]:
+    sah: set[str] = set()
+    for a in _ANGKA.findall(teks):
+        sah |= _bentuk(a)
+    return sah
+
+
+def _angka_dalam(teks: str) -> list[str]:
+    return [_normal_angka(a) for a in _ANGKA.findall(teks)]
+
+
+def _periksa_grounding(balasan: str, data_prompt: str,
+                       wajib: tuple[float, ...] = ()) -> tuple[list[str], list[str], list[str]]:
+    sah = _himpunan(data_prompt)
+    ada = _himpunan(balasan)
+    bersatuan = set(_ANGKA_BERSATUAN.findall(balasan))
+
+    mengarang = []
+    for a in _ANGKA.findall(balasan):
+        if _bentuk(a) & sah:
+            continue
+        polos = re.sub(r"\D", "", a) or "0"
+        if ("," in a or "." in a) or a in bersatuan or int(polos) > AMBANG_ANGKA_BEBAS:
+            mengarang.append(_normal_angka(a))
+
+    hilang = []
+    for w in wajib:
+        bentuk = _bentuk(f"{w:.0f}") | _bentuk(f"{w:.1f}")
+        if not (bentuk & ada):
+            hilang.append(_normal_angka(f"{w:.0f}"))
+
+    return sorted(sah), mengarang, hilang
 
 MAKS_TOKEN_PENDEK = 220
 MAKS_TOKEN_PANJANG = 600
@@ -82,35 +149,45 @@ def _buang_kalimat_gantung(teks: str) -> str:
     return teks[:akhir[-1]].strip() if akhir else teks
 
 
-def _jalankan(prompt_teks: str, maks: int = MAKS_TOKEN_PENDEK) -> BalasanLLM:
+def _jalankan(prompt_teks: str, maks: int = MAKS_TOKEN_PENDEK,
+              wajib: tuple[float, ...] = (),
+              maks_kalimat: int | None = None) -> BalasanLLM:
     mentah, terpotong = generate_rinci(P.SYSTEM_PROMPT, prompt_teks,
                                        max_output_tokens=maks)
     teks = _rapikan(mentah)
     if terpotong:
         teks = _buang_kalimat_gantung(teks)
-    diberikan, mengarang = _periksa_grounding(teks, prompt_teks)
-    return BalasanLLM(teks=teks, angka_diberikan=diberikan, angka_mengarang=mengarang)
+    if maks_kalimat:
+        teks = _batasi_kalimat(teks, maks_kalimat)
+    diberikan, mengarang, hilang = _periksa_grounding(teks, prompt_teks, wajib)
+    return BalasanLLM(teks=teks, angka_diberikan=diberikan,
+                      angka_mengarang=mengarang, angka_hilang=hilang,
+                      gaya_dilarang=_periksa_gaya(teks))
 
 def balas_target(target: NutritionTarget) -> BalasanLLM:
-    return _jalankan(P.prompt_target(target))
+    return _jalankan(P.prompt_target(target), wajib=(target.target_kalori,))
 
 def balas_lapor_makanan(nama_makanan, kalori_makanan, total_kalori,
                         target_kalori, sisa_kalori) -> BalasanLLM:
     return _jalankan(P.prompt_lapor_makanan(nama_makanan, kalori_makanan, total_kalori,
-                                            target_kalori, sisa_kalori))
+                                            target_kalori, sisa_kalori),
+                     wajib=(kalori_makanan, sisa_kalori))
 
 def balas_lapor_olahraga(nama_olahraga, kalori_terbakar, net_kalori,
                          target_kalori, sisa_kalori) -> BalasanLLM:
     return _jalankan(P.prompt_lapor_olahraga(nama_olahraga, kalori_terbakar, net_kalori,
-                                             target_kalori, sisa_kalori))
+                                             target_kalori, sisa_kalori),
+                     wajib=(kalori_terbakar, sisa_kalori))
 
 def balas_peringatan_olahraga(nama_olahraga, kalori_terbakar, net_kalori,
                               bmr, target_kalori) -> BalasanLLM:
     return _jalankan(P.prompt_peringatan_olahraga(nama_olahraga, kalori_terbakar,
-                                                  net_kalori, bmr, target_kalori))
+                                                  net_kalori, bmr, target_kalori),
+                     wajib=(kalori_terbakar, net_kalori, bmr))
 
 def balas_penolakan(alasan, batas_bawah, batas_atas) -> BalasanLLM:
-    return _jalankan(P.prompt_penolakan_guardrail(alasan, batas_bawah, batas_atas))
+    return _jalankan(P.prompt_penolakan_guardrail(alasan, batas_bawah, batas_atas),
+                     wajib=(batas_bawah, batas_atas))
 
 def balas_tidak_ketemu(nama_dicari: str) -> BalasanLLM:
     return _jalankan(P.prompt_tidak_ketemu(nama_dicari))
@@ -122,15 +199,16 @@ def balas_rujuk_dokter(kategori: str) -> BalasanLLM:
     return _jalankan(P.prompt_rujuk_dokter(kategori))
 
 def balas_onboarding(nama, target: NutritionTarget, est: EstimasiWaktu) -> BalasanLLM:
-    # sambutan menyebut TDEE, target, tiga makro, selisih berat, dan perkiraan
-    # waktu sekaligus, jadi jatah pendek selalu memotongnya di tengah
-    return _jalankan(P.prompt_onboarding(nama, target, est), MAKS_TOKEN_PANJANG)
+    return _jalankan(P.prompt_onboarding(nama, target, est), MAKS_TOKEN_PANJANG,
+                     wajib=(target.tdee, target.target_kalori),
+                     maks_kalimat=MAKS_KALIMAT_SAMBUTAN)
 
 def balas_rekomendasi(rekomendasi: list[Rekomendasi], goal: Goal) -> BalasanLLM:
-    return _jalankan(P.prompt_rekomendasi(rekomendasi, goal), MAKS_TOKEN_PANJANG)
+    return _jalankan(P.prompt_rekomendasi(rekomendasi, goal), MAKS_TOKEN_PANJANG,
+                     maks_kalimat=MAKS_KALIMAT_REKOMENDASI)
 
 def balas_progress(progress: Progress, goal: Goal) -> BalasanLLM:
-    return _jalankan(P.prompt_progress(progress, goal))
+    return _jalankan(P.prompt_progress(progress, goal), wajib=(progress.persen,))
 
 def balas_mealplan(mp) -> BalasanLLM:
     return _jalankan(P.prompt_mealplan(mp), MAKS_TOKEN_PANJANG)

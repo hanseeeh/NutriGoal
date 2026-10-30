@@ -18,6 +18,19 @@ MODEL_GEMINI = "gemini-flash-lite-latest"
 MODEL_OLLAMA = os.getenv("OLLAMA_MODEL", "llama3.1:8b")
 
 
+def _benih() -> int | None:
+    nilai = os.getenv("LLM_SEED", "").strip()
+    return int(nilai) if nilai.lstrip("-").isdigit() else None
+
+
+def _suhu(bawaan: float) -> float:
+    nilai = os.getenv("LLM_TEMPERATURE", "").strip()
+    try:
+        return float(nilai)
+    except ValueError:
+        return bawaan
+
+
 class LLMError(RuntimeError):
     """Gagal memanggil LLM (key hilang, jaringan, kuota, server mati)."""
 
@@ -37,7 +50,7 @@ def _generate_gemini(system, user, temperature, max_output_tokens) -> tuple[str,
             model=MODEL_GEMINI, contents=user,
             config=types.GenerateContentConfig(
                 system_instruction=system, temperature=temperature,
-                max_output_tokens=max_output_tokens,
+                max_output_tokens=max_output_tokens, seed=_benih(),
             ),
         )
     except Exception as e:
@@ -55,6 +68,14 @@ def _kena_batas_gemini(resp) -> bool:
         return False
 
 
+def _opsi_ollama(temperature: float, max_output_tokens: int) -> dict:
+    opsi = {"temperature": temperature, "num_predict": max_output_tokens}
+    benih = _benih()
+    if benih is not None:
+        opsi["seed"] = benih
+    return opsi
+
+
 def _generate_ollama(system, user, temperature, max_output_tokens) -> tuple[str, bool]:
     import ollama
     try:
@@ -62,7 +83,7 @@ def _generate_ollama(system, user, temperature, max_output_tokens) -> tuple[str,
             model=MODEL_OLLAMA,
             messages=[{"role": "system", "content": system},
                       {"role": "user", "content": user}],
-            options={"temperature": temperature, "num_predict": max_output_tokens},
+            options=_opsi_ollama(temperature, max_output_tokens),
         )
     except Exception as e:
         raise LLMError(f"Panggilan Ollama gagal: {type(e).__name__}: {e}. "
@@ -86,6 +107,7 @@ def generate_rinci(system_instruction: str, user_prompt: str,
     tidak perlu ditebak dari bentuk teksnya.
     """
     try:
+        temperature = _suhu(temperature)
         if PROVIDER == "ollama":
             teks, terpotong = _generate_ollama(system_instruction, user_prompt,
                                                temperature, max_output_tokens)
