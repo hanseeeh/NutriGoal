@@ -83,7 +83,8 @@ export default function OnboardingForm({ onSelesai, onKeluar }: Props) {
         <div className="flex h-full flex-col justify-center rounded-r-[3.5rem]
                         bg-neutral-100 px-14 py-16">
           <div className="mx-auto h-[300px] w-full max-w-[560px]">
-            <Gambar />
+            <Gambar tinggi={form.tinggi} berat={form.berat}
+                    target={form.target_berat} />
           </div>
           <p className="mx-auto mt-12 max-w-[26rem] text-center text-lg leading-relaxed
                         text-neutral-600">

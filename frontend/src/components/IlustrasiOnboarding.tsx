@@ -1,7 +1,20 @@
 const S = { fill: "none", stroke: "currentColor", strokeLinecap: "round" as const,
             strokeLinejoin: "round" as const };
 
-export function IlustrasiKenalan() {
+export type AngkaIlustrasi = {
+  tinggi?: string;
+  berat?: string;
+  target?: string;
+};
+
+const BAWAAN = { tinggi: "175", berat: "70", target: "65" };
+
+function angka(nilai: string | undefined, bawaan: string) {
+  const bersih = (nilai ?? "").trim();
+  return bersih === "" ? bawaan : bersih;
+}
+
+export function IlustrasiKenalan(_: AngkaIlustrasi = {}) {
   return (
     <svg viewBox="0 0 320 190" className="h-full w-full text-black" aria-hidden>
       <rect x="22" y="26" width="276" height="140" rx="20" {...S} strokeWidth="2" />
@@ -22,7 +35,7 @@ export function IlustrasiKenalan() {
   );
 }
 
-export function IlustrasiUkuran() {
+export function IlustrasiUkuran({ tinggi, berat }: AngkaIlustrasi = {}) {
   return (
     <svg viewBox="0 0 320 190" className="h-full w-full text-black" aria-hidden>
       <path d="M58 18 V172" {...S} strokeWidth="2" />
@@ -41,16 +54,16 @@ export function IlustrasiUkuran() {
       <rect x="206" y="122" width="88" height="36" rx="12" {...S} strokeWidth="2" />
       <path d="M220 122 V110 M280 122 V110" {...S} strokeWidth="2" opacity="0.5" />
       <text x="250" y="146" fontSize="15" fill="currentColor" textAnchor="middle"
-            fontWeight="700">70 kg</text>
+            fontWeight="700">{angka(berat, BAWAAN.berat)} kg</text>
 
       <rect x="196" y="40" width="108" height="34" rx="17" fill="currentColor" />
       <text x="250" y="62" fontSize="14" fill="#fff" textAnchor="middle"
-            fontWeight="600">175 cm</text>
+            fontWeight="600">{angka(tinggi, BAWAAN.tinggi)} cm</text>
     </svg>
   );
 }
 
-export function IlustrasiTujuan() {
+export function IlustrasiTujuan({ target }: AngkaIlustrasi = {}) {
   return (
     <svg viewBox="0 0 320 190" className="h-full w-full text-black" aria-hidden>
       <path d="M26 158 H294" {...S} strokeWidth="2" opacity="0.35" />
@@ -70,7 +83,7 @@ export function IlustrasiTujuan() {
 
       <rect x="176" y="24" width="124" height="34" rx="17" fill="currentColor" />
       <text x="238" y="46" fontSize="14" fill="#fff" textAnchor="middle"
-            fontWeight="600">target 65 kg</text>
+            fontWeight="600">target {angka(target, BAWAAN.target)} kg</text>
       <path d="M238 58 V96" {...S} strokeWidth="2" strokeDasharray="4 6" opacity="0.5" />
     </svg>
   );
