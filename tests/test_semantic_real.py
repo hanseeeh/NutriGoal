@@ -27,7 +27,7 @@ pytestmark = pytest.mark.skipif(
 @pytest.fixture(scope="module")
 def matcher() -> FoodMatcher:
     # Embedder asli + data dummy kecil (stabil untuk uji kualitas semantic).
-    from app.food_matcher.loader import PATH_CSV_DUMMY
+    from jalur_uji import PATH_CSV_DUMMY
     return FoodMatcher(path_csv=PATH_CSV_DUMMY, threshold=0.80)
 
 

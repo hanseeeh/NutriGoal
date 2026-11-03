@@ -7,7 +7,8 @@ test_semantic_real.py."""
 import pytest
 
 from app.core.models import StatusMatch
-from app.food_matcher.loader import PATH_CSV_DUMMY, muat_makanan
+from app.food_matcher.loader import muat_makanan
+from jalur_uji import PATH_CSV_DUMMY
 from app.food_matcher.matcher import hitung_gizi_porsi
 from app.food_matcher.normalizer import normalisasi
 

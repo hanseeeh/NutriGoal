@@ -1,6 +1,6 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]   # root ke sys.path -> import `app` tanpa __init__.py
+pythonpath = [".", "tests"]   # root -> import `app`; tests -> import `jalur_uji`
 filterwarnings = [
     "ignore::DeprecationWarning",
     "ignore::UserWarning",

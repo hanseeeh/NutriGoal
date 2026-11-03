@@ -3,7 +3,8 @@
 import pytest
 
 from app.core.models import Goal, Makanan
-from app.food_matcher.loader import PATH_CSV_DUMMY, muat_makanan
+from app.food_matcher.loader import muat_makanan
+from jalur_uji import PATH_CSV_DUMMY
 from app.planner.mealplan import PILIHAN_UMUM, _bersih
 from app.planner.recommender import rekomendasikan
 

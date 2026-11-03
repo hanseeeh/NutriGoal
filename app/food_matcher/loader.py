@@ -8,7 +8,6 @@ from app.core.models import Makanan, Olahraga
 
 DIR_DATA = Path(__file__).resolve().parents[2] / "data" / "processed"
 PATH_CSV_DEFAULT = DIR_DATA / "food_db.csv"
-PATH_CSV_DUMMY = DIR_DATA / "food_dummy.csv"
 PATH_MET_DEFAULT = DIR_DATA / "met.csv"
 KOLOM_WAJIB = ["nama", "kalori", "protein_g", "lemak_g", "karbo_g"]
 

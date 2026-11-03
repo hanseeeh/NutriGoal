@@ -13,9 +13,9 @@ os.environ.setdefault("NLU_MODEL", "0")
 os.environ.setdefault("NLU_NER", "0")
 
 from app.food_matcher.embedder import Embedder
-from app.food_matcher.loader import PATH_CSV_DUMMY
 from app.food_matcher.matcher import FoodMatcher
 from app.orchestrator.session import Sesi
+from jalur_uji import PATH_CSV_DUMMY
 
 ALPHABET = "abcdefghijklmnopqrstuvwxyz "
 
