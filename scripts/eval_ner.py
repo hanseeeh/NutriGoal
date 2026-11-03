@@ -22,6 +22,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from seqeval.metrics import classification_report, f1_score, precision_score, recall_score
 
 from _split_dataset import muat_baris, split_group_aware
+from _statistik import selang
+from adjudikasi_ner import PILIHAN, muat_adjudikasi
 from app.nlu.entity import cari_durasi_jam, ekstrak_makanan, ekstrak_olahraga
 from app.nlu.ner_model import get_ner_model, tersedia
 from app.nlu.nlu import _kata_isian
@@ -84,6 +86,7 @@ def main() -> None:
 
     tulis_beda(test, model)
     lapor_peran_produksi(test, model)
+    lapor_adjudikasi(test, model)
 
 
 def _span(tokens: list[str], labels: list[str]) -> dict[str, list[str]]:
@@ -178,6 +181,73 @@ def lapor_peran_produksi(test: list[dict], model) -> None:
           f"({hanya_model / total * 100:.1f}%)  <- sumbangan asli NER")
     print("Tanpa anotasi manusia, baris kedua bukan berarti model salah;")
     print("artinya keputusan akhir tidak bergantung padanya.")
+
+
+def lapor_adjudikasi(test: list[dict], model) -> None:
+    """Ketepatan model DAN ketepatan regex, dari penilaian manusia.
+
+    Hanya kalimat yang keduanya berbeda yang perlu dinilai orang; sisanya
+    dianggap benar karena model dan regex sepakat. Asumsi itu harus disebut
+    saat melaporkan angkanya, karena ia belum diverifikasi.
+    """
+    adj = [b for b in muat_adjudikasi()
+           if b.get("held_out") and b.get("benar") in PILIHAN]
+    print()
+    print("=== KETEPATAN SETELAH ADJUDIKASI MANUSIA ===")
+    if not adj:
+        print("Belum ada baris berlabel. Jalankan scripts/adjudikasi_ner.py,")
+        print("lalu isi kolom \"benar\" pada data/nlu/adjudikasi_ner.jsonl.")
+        return
+
+    sepakat: dict[str, int] = {}
+    for r in test:
+        tokens = r["tokens"]
+        words, tags = model._tag(" ".join(tokens))
+        if len(words) != len(tokens):
+            continue
+        acuan, duga = _span(tokens, r["labels"]), _span(tokens, tags)
+        for jenis in set(acuan) | set(duga):
+            if acuan.get(jenis, []) == duga.get(jenis, []):
+                sepakat[jenis] = sepakat.get(jenis, 0) + 1
+
+    beda: dict[str, dict[str, int]] = {}
+    for b in adj:
+        beda.setdefault(b["entitas"], {}).setdefault(b["benar"], 0)
+        beda[b["entitas"]][b["benar"]] += 1
+
+    jenis_semua = sorted(set(sepakat) | set(beda))
+    print(f"{'Entitas':<16}{'sepakat':>9}{'beda':>6}"
+          f"{'model benar':>13}{'regex benar':>13}")
+    print("-" * 74)
+    t_sepakat = t_model = t_regex = t_beda = 0
+    for jenis in jenis_semua:
+        s_ = sepakat.get(jenis, 0)
+        d = beda.get(jenis, {})
+        n_beda = sum(d.values())
+        m, g = d.get("model", 0), d.get("regex", 0)
+        t_sepakat += s_
+        t_beda += n_beda
+        t_model += m
+        t_regex += g
+        print(f"{jenis:<16}{s_:>9}{n_beda:>6}{m:>13}{g:>13}")
+
+    total = t_sepakat + t_beda
+    if not total:
+        return
+    km, kg = t_sepakat + t_model, t_sepakat + t_regex
+    print("-" * 74)
+    print(f"{'TOTAL':<16}{t_sepakat:>9}{t_beda:>6}{t_model:>13}{t_regex:>13}")
+    print()
+    print(f"Ketepatan NER   : {km}/{total} = {km / total * 100:.1f}%  "
+          f"{selang(km, total)}")
+    print(f"Ketepatan regex : {kg}/{total} = {kg / total * 100:.1f}%  "
+          f"{selang(kg, total)}")
+    print()
+    print("Satuan hitungnya pasangan (kalimat, jenis entitas), dan "
+          f"{t_sepakat} pasangan")
+    print("yang keduanya sepakat dianggap benar tanpa diperiksa manusia.")
+    print("Angka ini menggantikan F1 kesesuaian di atas sebagai ketepatan,")
+    print("sebatas asumsi tersebut.")
 
 
 if __name__ == "__main__":

@@ -4,7 +4,6 @@ Butuh Ollama/Gemini hidup. Skenario dibangkitkan dari food_db.csv dengan seed
 tetap, termasuk kasus tanpa angka di mana angka apa pun = halusinasi.
 """
 
-import math
 import random
 import re
 import sys
@@ -12,6 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from _statistik import wilson
 from app.core.models import Aktivitas, Gender, Goal, Profile
 from app.food_matcher.loader import muat_makanan
 from app.llm import responder
@@ -26,16 +26,6 @@ SEED = 42
 N_MAKANAN = 12
 N_OLAHRAGA = 4
 N_TRUTH = 8
-
-
-def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
-    """Selang kepercayaan 95% untuk proporsi (penting karena n kecil)."""
-    if n == 0:
-        return 0.0, 0.0
-    p, d = k / n, 1 + z * z / n
-    c = (p + z * z / (2 * n)) / d
-    m = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
-    return max(0.0, c - m), min(1.0, c + m)
 
 
 _profil = Profile(Gender.PRIA, 25, 175, 70, Aktivitas.SEDANG)
