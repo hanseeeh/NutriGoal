@@ -1,12 +1,9 @@
-"""Pembatas laju permintaan: per token bila ada, baru per alamat IP."""
-
+# Pembatas Laju Permintaan
 from __future__ import annotations
-
 import hashlib
 import os
 import time
 from collections import defaultdict, deque
-
 from fastapi import Request
 from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
@@ -22,17 +19,12 @@ PESAN = {
     "chat": "Kebanyakan pesan beruntun. Tunggu sebentar ya.",
     "auth": "Terlalu banyak permintaan. Tunggu sebentar ya.",
     "umum": "Terlalu banyak permintaan. Tunggu sebentar ya.",
-    "sandi": "Terlalu sering salah memasukkan sandi untuk email ini. "
-             "Coba lagi beberapa menit lagi.",
+    "sandi": "Terlalu sering salah memasukkan sandi untuk email ini. " "Coba lagi beberapa menit lagi.",
 }
 
 _jejak: dict[tuple[str, str], deque[float]] = defaultdict(deque)
 
-# Dinyalakan hanya saat aplikasi diakses lewat tunnel/proxy. Mempercayai
-# X-Forwarded-For tanpa proxy di depan membuat siapa pun bisa memalsukan
-# alamatnya, jadi bawaannya mati.
 MODE_PUBLIK = os.getenv("MODE_PUBLIK", "0") == "1"
-
 
 # Pemetaan jalur & identitas
 def _grup(jalur: str) -> str:
@@ -42,10 +34,7 @@ def _grup(jalur: str) -> str:
         return "chat"
     return "umum"
 
-
 def _alamat(request: Request) -> str:
-    """Di belakang tunnel, request.client selalu alamat proses tunnel itu
-    sendiri, sehingga semua peserta terhitung sebagai satu orang."""
     if MODE_PUBLIK:
         maju = request.headers.get("x-forwarded-for", "")
         if maju:
@@ -63,7 +52,6 @@ def _identitas(request: Request) -> str:
 
 # Penghitungan jendela geser
 def _lewat_batas(kunci: tuple[str, str], maks: int, jendela: int) -> int:
-    """Kembalikan 0 bila masih boleh, atau detik tunggu bila sudah lewat batas."""
     sekarang = time.monotonic()
     jejak = _jejak[kunci]
     while jejak and sekarang - jejak[0] > jendela:
@@ -73,13 +61,11 @@ def _lewat_batas(kunci: tuple[str, str], maks: int, jendela: int) -> int:
     jejak.append(sekarang)
     return 0
 
-
 def bersihkan() -> None:
     _jejak.clear()
 
-
+# Batasi percobaan sandi per email
 def periksa_sandi(email: str) -> None:
-    """Batasi percobaan sandi per email, bukan per IP yang dipakai bersama."""
     from fastapi import HTTPException
 
     maks, jendela = BATAS["sandi"]
