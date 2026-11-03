@@ -1,30 +1,21 @@
-
 from __future__ import annotations
 import os
 from app.core.models import Intent, NLUResult
-from app.nlu.entity import (KATA_BUANG_OLAHRAGA, cari_durasi_jam,
-                            ekstrak_entitas, ekstrak_makanan, ekstrak_olahraga)
+from app.nlu.entity import (KATA_BUANG_OLAHRAGA, cari_durasi_jam, ekstrak_entitas, ekstrak_makanan, ekstrak_olahraga)
 from app.nlu.intent import klasifikasi_intent
 
 INTENT_BUTUH_MAKANAN = {Intent.LAPOR_MAKANAN, Intent.TANYA_KALORI}
 
+# Pengutamaan Model IndoBERT
 def _pakai_model(env: str) -> bool:
-    """Model IndoBERT jadi jalur utama; regex jadi cadangan."""
     return os.getenv(env, "1") != "0"
 
-
 def _kata_isian(nama: str) -> bool:
-    """Nama yang seluruh katanya kata pembuka, mis. "olahraga" sendirian.
-
-    Pengenal entitas kadang mengembalikan kata itu sebagai nama olahraganya,
-    sehingga yang dicari di tabel MET adalah kata "olahraga" dan selalu gagal.
-    """
     kata = str(nama).lower().split()
     return bool(kata) and all(k in KATA_BUANG_OLAHRAGA for k in kata)
 
-
+# Fallback ke regex
 def _klasifikasi(teks: str) -> Intent:
-    """FALLBACK dari model berarti tidak tahu, jadi diserahkan ke regex."""
     if _pakai_model("NLU_MODEL"):
         from app.nlu.intent_model import get_intent_model, tersedia
         if tersedia():
@@ -36,6 +27,7 @@ def _klasifikasi(teks: str) -> Intent:
                 pass
     return klasifikasi_intent(teks)
 
+# Ekstraksi entitas
 def _ekstrak_entitas(teks: str, intent: Intent):
     if _pakai_model("NLU_NER"):
         from app.nlu.ner_model import get_ner_model, tersedia
