@@ -37,6 +37,30 @@ MAKS_SELISIH_AWALAN = 2
 MAKS_OPSI_AWALAN = 8
 
 
+def _gabung(utama: list[Makanan], tambahan: list[Makanan]) -> list[Makanan]:
+    hasil = list(utama)
+    sudah = {m.nama for m in hasil}
+    for m in tambahan:
+        if m.nama not in sudah:
+            hasil.append(m)
+            sudah.add(m.nama)
+    return hasil
+
+
+def _tanpa_ulang(*teks: str) -> list[str]:
+    urut = []
+    for t in teks:
+        if t and t not in urut:
+            urut.append(t)
+    return urut
+
+
+def _persis(hasil: "HasilMatch | None") -> bool:
+    """Cocok persis, bukan tawaran yang masih perlu dikonfirmasi."""
+    return (hasil is not None and hasil.status is StatusMatch.KETEMU
+            and hasil.skor == 1.0)
+
+
 def _serupa(kata: str, token: str) -> bool:
     if kata == token:
         return True
@@ -54,8 +78,8 @@ def _bergizi(m: Makanan) -> bool:
     return (m.protein_g + m.lemak_g + m.karbo_g) >= GIZI_MINIMUM
 
 
-def _token(teks: str) -> list[str]:
-    return _TOKEN.findall(normalisasi(teks))
+def _token(teks: str, pakai_slang: bool = True) -> list[str]:
+    return _TOKEN.findall(normalisasi(teks, pakai_slang=pakai_slang))
 
 
 # Pencocok makanan
@@ -69,7 +93,7 @@ class FoodMatcher:
                       if _bergizi(m) or m.sumber == SUMBER_PENGGUNA]
         self._by_nama = {m.nama: m for m in self._pool}
         self._by_normal = self._indeks_normal()
-        self._token_pool = [(m, set(_token(m.nama))) for m in self._pool]
+        self._token_pool = [(m, set(_token(m.nama, False))) for m in self._pool]
         self._embedder = embedder or get_embedder()
         self._store = VectorStore(self._pool, self._embedder)
 
@@ -79,7 +103,7 @@ class FoodMatcher:
         nama yang sama, yang sumbernya lebih tepercaya yang dipakai."""
         indeks: dict[str, Makanan] = {}
         for m in self._pool:
-            kunci = normalisasi(m.nama)
+            kunci = normalisasi(m.nama, pakai_slang=False)
             if not kunci:
                 continue
             lama = indeks.get(kunci)
@@ -87,7 +111,7 @@ class FoodMatcher:
                 indeks[kunci] = m
         return indeks
 
-    def _cocok_kata(self, query: str) -> list[Makanan]:
+    def _cocok_kata(self, query: str, pakai_slang: bool = True) -> list[Makanan]:
         """Cari entri yang memuat SELURUH kata pada query.
 
         Pencarian semantik gagal untuk nama berformat TKPI: "buah durian"
@@ -98,7 +122,7 @@ class FoodMatcher:
         Kembalikan satu entri bila ada pemenang tunggal, atau beberapa bila
         seri supaya pengguna yang memilih — bukan sistem yang menebak.
         """
-        kata = set(_token(query))
+        kata = set(_token(query, pakai_slang))
         if not kata:
             return []
         kand = [m for m, tok in self._token_pool
@@ -106,15 +130,15 @@ class FoodMatcher:
         if not kand:
             return []
         kand.sort(key=lambda m: (_peringkat(m),
-                                 len(set(_token(m.nama)) - kata),
+                                 len(set(_token(m.nama, False)) - kata),
                                  len(m.nama)))
-        kunci = lambda m: (_peringkat(m), len(set(_token(m.nama)) - kata))
+        kunci = lambda m: (_peringkat(m), len(set(_token(m.nama, False)) - kata))
         teratas = kunci(kand[0])
         seri = [m for m in kand if kunci(m) == teratas]
         return [kand[0]] if len(seri) == 1 else seri
 
-    def _cocok_bagian(self, query: str) -> Makanan | None:
-        kata = _token(query)
+    def _cocok_bagian(self, query: str, pakai_slang: bool = True) -> Makanan | None:
+        kata = _token(query, pakai_slang)
         if len(kata) < 2:
             return None
         urut = {k: i for i, k in enumerate(kata)}
@@ -124,9 +148,11 @@ class FoodMatcher:
         for m, tok_set in self._token_pool:
             if len(tok_set) < MIN_TOKEN_BAGIAN or not tok_set <= pakai:
                 continue
-            tok = _token(m.nama)
+            tok = _token(m.nama, False)
             posisi = [urut[t] for t in tok]
-            if sorted(posisi) != list(range(min(posisi), min(posisi) + len(tok))):
+            if min(posisi) != 0:
+                continue
+            if sorted(posisi) != list(range(len(tok))):
                 continue
             nilai = (-len(tok), min(posisi), _peringkat(m), len(m.nama))
             if nilai_terbaik is None or nilai < nilai_terbaik:
@@ -138,30 +164,31 @@ class FoodMatcher:
         self._pool.append(makanan)
         self._by_nama[makanan.nama] = makanan
         self._by_normal = self._indeks_normal()
-        self._token_pool.append((makanan, set(_token(makanan.nama))))
+        self._token_pool.append((makanan, set(_token(makanan.nama, False))))
 
     @property
     def daftar_makanan(self) -> list[Makanan]:
         return self._makanan
 
     def cari(self, nama_mentah: str) -> HasilMatch:
+        apa_adanya = normalisasi(nama_mentah, pakai_slang=False)
         query = normalisasi(nama_mentah)
-        if not query:
+        if not query and not apa_adanya:
             return HasilMatch(status=StatusMatch.TIDAK_KETEMU, query=query)
 
-        tepat = self._by_nama.get(query) or self._by_normal.get(query)
-        if tepat is not None:
-            return HasilMatch(status=StatusMatch.KETEMU, query=query,
-                              makanan=tepat, skor=1.0)
+        kasar = self._cocok_kata_demi_kata(apa_adanya, False) if apa_adanya else None
+        if kasar is not None and (_persis(kasar)
+                                  or kasar.status is StatusMatch.AMBIGU):
+            return kasar
 
-        kand = self._cocok_kata(query)
-        if kand:
-            return self._tawarkan(query, [m.nama for m in kand], kand[0])
-
-        bagian = self._cocok_bagian(query)
-        if bagian is not None:
-            return HasilMatch(status=StatusMatch.KETEMU, query=query,
-                              makanan=bagian, skor=SKOR_PERKIRAAN, perkiraan=True)
+        if query and query != apa_adanya:
+            baku = self._cocok_kata_demi_kata(query, True)
+            if _persis(baku):
+                return baku
+            if kasar is None and baku is not None:
+                return baku
+        if kasar is not None:
+            return kasar
 
         varian = cari_varian(self._pool, query)
         if len(varian) >= 2:
@@ -174,8 +201,24 @@ class FoodMatcher:
 
         return self._tawarkan_semantik(query)
 
-    def _cocok_awalan(self, query: str) -> list[Makanan]:
-        kata = _token(query)
+    def _cocok_kata_demi_kata(self, q: str, pakai_slang: bool) -> HasilMatch | None:
+        tepat = self._by_nama.get(q) or self._by_normal.get(q)
+        if tepat is not None:
+            return HasilMatch(status=StatusMatch.KETEMU, query=q,
+                              makanan=tepat, skor=1.0)
+        kand = self._cocok_kata(q, pakai_slang)
+        if kand:
+            if len(kand) > 1:
+                kand = _gabung(kand, self._cocok_awalan(q, pakai_slang))
+            return self._tawarkan(q, [m.nama for m in kand], kand[0])
+        bagian = self._cocok_bagian(q, pakai_slang)
+        if bagian is not None:
+            return HasilMatch(status=StatusMatch.KETEMU, query=q, makanan=bagian,
+                              skor=SKOR_PERKIRAAN, perkiraan=True)
+        return None
+
+    def _cocok_awalan(self, query: str, pakai_slang: bool = True) -> list[Makanan]:
+        kata = _token(query, pakai_slang)
         if not kata or any(len(k) < MIN_TOKEN_AWALAN for k in kata):
             return []
         kand = [m for m, tok in self._token_pool

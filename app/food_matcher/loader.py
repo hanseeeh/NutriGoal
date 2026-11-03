@@ -17,6 +17,33 @@ def _parse_alergen(nilai) -> list[str]:
         return []
     return [t.strip().lower() for t in re.split(r"[;,]", str(nilai)) if t.strip()]
 
+PORSI_BAKU = 100.0
+_TOKEN_NAMA = re.compile(r"[a-z0-9]+")
+
+def _gizi(m: Makanan) -> tuple[float, float, float, float]:
+    return (m.kalori, m.protein_g, m.lemak_g, m.karbo_g)
+
+def _token_nama(nama: str) -> frozenset[str]:
+    return frozenset(_TOKEN_NAMA.findall(nama.lower()))
+
+def _samakan_porsi(daftar: list[Makanan]) -> list[Makanan]:
+    rujukan: dict[tuple, list[Makanan]] = {}
+    for m in daftar:
+        if m.porsi_gram != PORSI_BAKU:
+            rujukan.setdefault(_gizi(m), []).append(m)
+    if not rujukan:
+        return daftar
+    for m in daftar:
+        if m.porsi_gram != PORSI_BAKU:
+            continue
+        kata = _token_nama(m.nama)
+        for acuan in rujukan.get(_gizi(m), ()):
+            lain = _token_nama(acuan.nama)
+            if kata <= lain or lain <= kata:
+                m.porsi_gram = acuan.porsi_gram
+                break
+    return daftar
+
 def muat_makanan(path_csv: Path | str = PATH_CSV_DEFAULT) -> list[Makanan]:
     df = pd.read_csv(path_csv)
     kurang = [k for k in KOLOM_WAJIB if k not in df.columns]
@@ -27,7 +54,7 @@ def muat_makanan(path_csv: Path | str = PATH_CSV_DEFAULT) -> list[Makanan]:
     ada_porsi = "porsi_gram" in df.columns
     ada_kategori = "kategori" in df.columns
     ada_bentuk = "bentuk" in df.columns
-    return [
+    return _samakan_porsi([
         Makanan(
             nama=str(row["nama"]).strip().lower(),
             kalori=float(row["kalori"]), protein_g=float(row["protein_g"]),
@@ -39,7 +66,7 @@ def muat_makanan(path_csv: Path | str = PATH_CSV_DEFAULT) -> list[Makanan]:
             bentuk=str(row["bentuk"]).strip().lower() if ada_bentuk else "",
         )
         for _, row in df.iterrows()
-    ]
+    ])
 
 def muat_olahraga(path_csv: Path | str = PATH_MET_DEFAULT) -> list[Olahraga]:
     df = pd.read_csv(path_csv, dtype={"kode": str})
