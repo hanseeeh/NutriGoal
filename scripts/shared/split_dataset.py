@@ -11,14 +11,14 @@ from pathlib import Path
 
 from sklearn.model_selection import train_test_split
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data/nlu/dataset.jsonl"
 SEED, TEST_SIZE = 42, 0.2
 
 
 def muat_baris(path: Path = DATA) -> list[dict]:
     if not path.exists():
-        raise SystemExit(f"File tak ada: {path}. Jalankan build_nlu_dataset.py dulu.")
+        raise SystemExit(f"File tak ada: {path}. Jalankan scripts/build/build_nlu_dataset.py dulu.")
     return [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
 
 

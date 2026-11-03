@@ -3,7 +3,7 @@
 Baca data/nlu/ner_dataset.jsonl (token + BIO) -> split -> fine-tune IndoBERT
 token classification -> simpan ke models/ner_indobert/ -> cetak entity-level F1.
 
-Jalankan: python scripts\\train_ner.py
+Jalankan: python scripts/train/train_ner.py
 Butuh internet sekali untuk unduh IndoBERT (bila belum ter-cache)."""
 
 import json
@@ -18,7 +18,7 @@ from sklearn.model_selection import train_test_split
 from torch.utils.data import DataLoader, Dataset
 from transformers import AutoModelForTokenClassification, AutoTokenizer
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data/nlu/ner_dataset.jsonl"
 OUT_DIR = ROOT / "models/ner_indobert"
 

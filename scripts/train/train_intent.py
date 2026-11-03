@@ -4,12 +4,15 @@ Baca data/nlu/dataset.jsonl -> split train/test (stratified) -> fine-tune
 IndoBERT (sequence classification) -> simpan model + label ke models/intent_indobert/
 -> cetak akurasi & classification report.
 
-Jalankan: python scripts\\train_intent.py
+Jalankan: python scripts/train/train_intent.py
 Butuh internet sekali untuk unduh bobot IndoBERT (~500 MB)."""
 
 import json
 import random
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import numpy as np
 import torch
@@ -17,9 +20,9 @@ from sklearn.metrics import accuracy_score, classification_report
 from torch.utils.data import DataLoader, Dataset
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-from _split_dataset import muat_baris, split_group_aware
+from scripts.shared.split_dataset import muat_baris, split_group_aware
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data/nlu/dataset.jsonl"
 OUT_DIR = ROOT / "models/intent_indobert"
 
@@ -55,7 +58,7 @@ class DataIntent(Dataset):
 
 def main() -> None:
     if not DATA.exists():
-        raise SystemExit(f"File tak ada: {DATA}. Jalankan build_nlu_dataset.py dulu.")
+        raise SystemExit(f"File tak ada: {DATA}. Jalankan scripts/build/build_nlu_dataset.py dulu.")
     set_seed(SEED)
     device = "cuda" if torch.cuda.is_available() else "cpu"
 

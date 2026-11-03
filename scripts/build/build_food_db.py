@@ -9,13 +9,13 @@ import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from pypdf import PdfReader
 
 from app.planner.categorizer import kategori_makanan
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 PDF = ROOT / "data/raw/TKPI_2017.pdf"
 JSON_RESEP = ROOT / "data/raw/data_updated_sampai_1400.json"
 OUT = ROOT / "data/processed/food_db.csv"

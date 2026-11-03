@@ -1,12 +1,12 @@
 """Perluas dataset NLU (intent classification) -> data/nlu/dataset.jsonl.
 Gabung contoh lama (punya entitas) + contoh baru per intent, dedup by text.
-Jalankan: python scripts\\build_nlu_dataset.py"""
+Jalankan: python scripts\\scripts/build/build_nlu_dataset.py"""
 
 import collections
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data/nlu/dataset.jsonl"
 
 BARU: dict[str, list[str]] = {

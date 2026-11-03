@@ -9,12 +9,12 @@ import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from app.nlu.entity import ANGKA_KATA, KATA_AKTIVITAS, KATA_GENDER, KATA_GOAL, KATA_PORSI
 from app.nlu.nlu import analisis
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "data/nlu/dataset.jsonl"
 OUT = ROOT / "data/nlu/ner_dataset.jsonl"
 
@@ -121,7 +121,7 @@ def label_kalimat(teks: str) -> tuple[list[str], list[str]]:
 
 def main() -> None:
     if not SRC.exists():
-        raise SystemExit(f"File tak ada: {SRC}. Jalankan build_nlu_dataset.py dulu.")
+        raise SystemExit(f"File tak ada: {SRC}. Jalankan scripts/build/build_nlu_dataset.py dulu.")
     rows = [json.loads(l) for l in SRC.read_text(encoding="utf-8").splitlines() if l.strip()]
     hasil, stat = [], collections.Counter()
     for r in rows:

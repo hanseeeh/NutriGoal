@@ -21,12 +21,12 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from _split_dataset import muat_baris, split_group_aware
+from scripts.shared.split_dataset import muat_baris, split_group_aware
 from app.nlu.ner_model import get_ner_model, tersedia
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DATA_NER = ROOT / "data/nlu/ner_dataset.jsonl"
 BERKAS = ROOT / "data/nlu/adjudikasi_ner.jsonl"
 
@@ -106,7 +106,7 @@ def kumpulkan(rows: list[dict], grup_test: set[str], model) -> list[dict]:
 def main() -> None:
     if not tersedia():
         raise SystemExit("Model NER belum ada di models/ner_indobert/. "
-                         "Jalankan scripts/train_ner.py dulu.")
+                         "Jalankan scripts/train/train_ner.py dulu.")
 
     _, te_intent = split_group_aware(muat_baris())
     grup_test = {r["grp"] for r in te_intent}

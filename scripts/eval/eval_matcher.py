@@ -7,7 +7,7 @@ Jalankan: python scripts\\eval_matcher.py"""
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from app.core.models import StatusMatch
 from app.food_matcher.matcher import FoodMatcher

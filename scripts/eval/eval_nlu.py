@@ -4,7 +4,7 @@ Test set = split sama seperti training (seed 42, stratified) -> held-out untuk
 IndoBERT, adil untuk baseline. Metrik: akurasi + macro-F1 + classification
 report, masing-masing disertai selang kepercayaan karena test set-nya kecil.
 
-Jalankan: python scripts\\eval_nlu.py
+Jalankan: python scripts/eval/eval_nlu.py
 Tambahan : --ganggu  uji ketahanan terhadap ejaan tak rapi
            --uji BERKAS  test set dari luar, mis. ujaran nyata peserta"""
 
@@ -13,17 +13,17 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from sklearn.metrics import accuracy_score, classification_report, f1_score
 
-from _gangguan import GANGGUAN
-from _split_dataset import muat_baris, split_group_aware
-from _statistik import selang, tumpang_tindih
+from scripts.shared.gangguan import GANGGUAN
+from scripts.shared.split_dataset import muat_baris, split_group_aware
+from scripts.shared.statistik import selang, tumpang_tindih
 from app.nlu.intent import klasifikasi_intent
 from app.nlu.intent_model import get_intent_model, tersedia
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data/nlu/dataset.jsonl"
 SEED, TEST_SIZE = 42, 0.2
 
@@ -37,7 +37,7 @@ def _muat_uji_luar(jalur: Path) -> list[dict]:
     if not terlabel:
         raise SystemExit(
             f"{jalur} belum punya label. Isi kolom \"intent\" tiap baris dulu "
-            f"(lihat scripts/ops_export_utterances.py).")
+            f"(lihat scripts/ops/ops_export_utterances.py).")
     kosong = len(baris) - len(terlabel)
     if kosong:
         print(f"CATATAN: {kosong} baris belum berlabel, dilewati.\n")

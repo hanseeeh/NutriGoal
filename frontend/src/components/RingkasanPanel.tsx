@@ -33,8 +33,8 @@ function KerangkaRingkasan() {
             <Bar lebar="50%" gelap />
           </span>
         </div>
-        <div className="grid grid-cols-3 gap-3 border-t border-white/15 pt-4">
-          {[0, 1, 2].map((i) => (
+        <div className="grid grid-cols-2 gap-3 border-t border-white/15 pt-4">
+          {[0, 1].map((i) => (
             <span key={i} className="space-y-2">
               <Bar lebar="70%" gelap />
               <Bar lebar="50%" gelap />
@@ -43,7 +43,7 @@ function KerangkaRingkasan() {
         </div>
       </section>
 
-      {[6, 2].map((baris, i) => (
+      {[2, 6, 2].map((baris, i) => (
         <section key={i}
           className="space-y-3 rounded-3xl border border-neutral-200 bg-white p-5">
           <Bar lebar="40%" />
@@ -136,6 +136,7 @@ export default function RingkasanPanel({
   const sisa = ringkasan?.sisa_kalori ?? 0;
   const persen = target > 0 ? Math.min(100, Math.max(0, (net / target) * 100)) : 0;
   const lewat = sisa < 0;
+  const terbakar = ringkasan?.total_olahraga ?? 0;
   const label = tanggal
     ? new Date(`${tanggal}T00:00:00`).toLocaleDateString("id-ID",
         { day: "numeric", month: "long", year: "numeric" })
@@ -147,7 +148,7 @@ export default function RingkasanPanel({
     <aside className="flex h-full flex-col gap-4 overflow-y-auto pb-1">
       <section className="rounded-3xl bg-black p-6 text-white">
         <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-white/50">
-          {label}
+          Makanan &middot; {label}
         </h2>
         <div className="mt-4 flex items-center gap-5">
           <div className="relative shrink-0">
@@ -166,14 +167,10 @@ export default function RingkasanPanel({
           </div>
         </div>
 
-        <div className="mt-5 grid grid-cols-3 gap-3 border-t border-white/15 pt-4">
+        <div className="mt-5 grid grid-cols-2 gap-3 border-t border-white/15 pt-4">
           <div>
             <p className="text-[11px] text-white/50">Masuk</p>
             <p className="text-sm font-semibold">{n(ringkasan?.total_makan)}</p>
-          </div>
-          <div>
-            <p className="text-[11px] text-white/50">Keluar</p>
-            <p className="text-sm font-semibold">{n(ringkasan?.total_olahraga)}</p>
           </div>
           <div>
             <p className="text-[11px] text-white/50">Bersih</p>
@@ -181,6 +178,15 @@ export default function RingkasanPanel({
           </div>
         </div>
       </section>
+
+      <Kartu judul={`Olahraga · ${label}`} anak={
+        <div className="mt-3">
+          <p className="flex items-baseline gap-2">
+            <span className="text-2xl font-bold text-black">{n(terbakar)}</span>
+            <span className="text-sm text-neutral-500">kkal terbakar</span>
+          </p>
+        </div>
+      } />
 
       <Kartu judul="Target gizi" anak={
         <div className="mt-2 divide-y divide-neutral-100">

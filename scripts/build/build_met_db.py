@@ -2,7 +2,7 @@ import csv
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SQL = ROOT / "data/raw/compendium_2011.sql"
 OUT = ROOT / "data/processed/met.csv"
 

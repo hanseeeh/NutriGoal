@@ -9,9 +9,9 @@ import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from _statistik import wilson
+from scripts.shared.statistik import wilson
 from app.core.models import Aktivitas, Gender, Goal, Profile
 from app.food_matcher.loader import muat_makanan
 from app.llm import responder

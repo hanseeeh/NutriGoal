@@ -11,11 +11,11 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from app.db.supabase_client import coba_ulang, get_supabase, terkonfigurasi
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 LATIH = ROOT / "data/nlu/dataset.jsonl"
 KELUAR = ROOT / "data/nlu/ujaran_nyata.jsonl"
 
@@ -103,7 +103,7 @@ def main() -> None:
     print(f"\nTersimpan di {tujuan}")
     print("Isi kolom \"intent\" pada tiap baris dengan salah satu:")
     print("  " + ", ".join(INTENT))
-    print("\nLalu: python scripts\\eval_nlu.py --uji " + str(tujuan))
+    print("\nLalu: python scripts/eval/eval_nlu.py --uji " + str(tujuan))
 
 
 if __name__ == "__main__":

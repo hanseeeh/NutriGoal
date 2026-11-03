@@ -17,18 +17,18 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from seqeval.metrics import classification_report, f1_score, precision_score, recall_score
 
-from _split_dataset import muat_baris, split_group_aware
-from _statistik import selang
-from adjudikasi_ner import PILIHAN, muat_adjudikasi
+from scripts.shared.split_dataset import muat_baris, split_group_aware
+from scripts.shared.statistik import selang
+from scripts.eval.adjudikasi_ner import PILIHAN, muat_adjudikasi
 from app.nlu.entity import cari_durasi_jam, ekstrak_makanan, ekstrak_olahraga
 from app.nlu.ner_model import get_ner_model, tersedia
 from app.nlu.nlu import _kata_isian
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DATA_NER = ROOT / "data/nlu/ner_dataset.jsonl"
 OUT_BEDA = ROOT / "data/nlu/ner_beda_dengan_regex.txt"
 
@@ -42,7 +42,7 @@ def muat_ner() -> list[dict]:
 def main() -> None:
     if not tersedia():
         raise SystemExit("Model NER belum ada di models/ner_indobert/. "
-                         "Jalankan scripts/train_ner.py dulu.")
+                         "Jalankan scripts/train/train_ner.py dulu.")
 
     intent_rows = muat_baris()
     _, te_intent = split_group_aware(intent_rows)
@@ -195,7 +195,7 @@ def lapor_adjudikasi(test: list[dict], model) -> None:
     print()
     print("=== KETEPATAN SETELAH ADJUDIKASI MANUSIA ===")
     if not adj:
-        print("Belum ada baris berlabel. Jalankan scripts/adjudikasi_ner.py,")
+        print("Belum ada baris berlabel. Jalankan scripts/eval/adjudikasi_ner.py,")
         print("lalu isi kolom \"benar\" pada data/nlu/adjudikasi_ner.jsonl.")
         return
 
