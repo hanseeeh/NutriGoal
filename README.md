@@ -47,7 +47,12 @@ app/              kode aplikasi
   planner/        meal plan, rekomendasi, kategorisasi
   rule_engine/    BMR/TDEE, MET, guardrail, kelayakan, progress
 frontend/         Next.js 16 + React 19 + Tailwind 4
-scripts/          build_* data, train_* model, eval_* metrik, ops_* sesi uji
+scripts/
+  shared/         helper dipakai beberapa skrip (split, statistik, gangguan)
+  build/          membangun berkas data dari sumber mentah
+  train/          fine-tune IndoBERT (intent & NER)
+  eval/           mengukur NLU, NER, matcher, grounding LLM
+  ops/            cadangan, ekspor ujaran, reset peserta
 tests/            pytest
 data/processed/   keluaran build (ikut repo)
 data/raw/         sumber mentah (gitignore)
@@ -84,7 +89,7 @@ menghubungi Supabase langsung — service key hanya ada di backend.
 | MET olahraga | 820 + 126 alias | Ainsworth dkk. (2011), *Compendium of Physical Activities* |
 
 Seluruhnya digabung jadi `data/processed/food_db.csv` (3188 entri, per 100 g,
-divalidasi Atwater) oleh `scripts/build_food_db.py`.
+divalidasi Atwater) oleh `scripts/build/build_food_db.py`.
 
 ## Setup
 
@@ -164,7 +169,7 @@ berlangsung. Setelah selesai, kembalikan `MODE_PUBLIK=0`.
 python scripts\build_food_db.py
 python scripts\build_met_db.py
 python scripts\build_slang_dict.py
-python scripts\build_nlu_dataset.py
+python scripts\scripts/build/build_nlu_dataset.py
 python scripts\build_ner_dataset.py
 
 # Melatih model
