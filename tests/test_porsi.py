@@ -108,7 +108,7 @@ def test_satuan_ikut_saat_klarifikasi(matcher_asli):
     """Satuan harus diingat bersama jumlahnya; kalau hilang saat bertanya,
     jawabannya tercatat sebagai porsi penuh."""
     s = _sesi(matcher_asli)
-    s._klarifikasi_makanan = (True, 2.0, "lembar")
+    s._klarifikasi_makanan = (True, 2.0, "lembar", [])
     s.pesan("roti putih")
     assert s._catatan_hari[-1][1] == pytest.approx(124, abs=15)
 

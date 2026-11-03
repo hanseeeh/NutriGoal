@@ -320,3 +320,58 @@ def test_nama_persis_tidak_jadi_ambigu():
     for nama in ("nasi", "ayam bakar", "nasi goreng", "tempe", "rendang",
                  "sate ayam", "roti putih", "telur dadar"):
         assert fm.cari(nama).status is StatusMatch.KETEMU, nama
+
+
+# ---------------------------------------------------------------- Slang vs data
+def test_slang_tidak_menimpa_nama_asli():
+    """'indomie' dipetakan ke 'mie goreng' di tabel slang, padahal ada 10 entri
+    indomie di basis data: jawabannya jadi makanan yang tidak dimakan."""
+    from app.core.models import StatusMatch
+    from app.food_matcher.matcher import FoodMatcher
+    h = FoodMatcher().cari("indomie")
+    assert h.status is StatusMatch.AMBIGU
+    assert all("indomie" in n for n in h.opsi)
+    assert len(h.opsi) >= 3
+
+
+def test_slang_tetap_bekerja_bila_tak_menimpa():
+    from app.food_matcher.matcher import FoodMatcher
+    fm = FoodMatcher()
+    for slang, baku in (("nasgor", "nasi goreng"), ("naspad", "nasi padang"),
+                        ("naskun", "nasi kuning"), ("esteh", "teh manis")):
+        assert fm.cari(slang).makanan.nama == baku, slang
+
+
+def test_nama_asli_menang_atas_slang():
+    from app.food_matcher.matcher import FoodMatcher
+    fm = FoodMatcher()
+    assert fm.cari("indomie goreng").makanan.nama == "indomie goreng"
+    assert fm.cari("ayam geprek").makanan.nama == "ayam geprek"
+    assert fm.cari("es teh manis").makanan.nama == "es teh manis"
+
+
+def test_nama_basis_data_tidak_ditulis_ulang_slang():
+    """Indeks token dibangun lewat normalisasi berslang, sehingga nama kanonik
+    'indomie goreng' tersimpan sebagai 'mie goreng goreng'."""
+    from app.food_matcher.matcher import FoodMatcher
+    fm = FoodMatcher()
+    pool = {m.nama: tok for m, tok in fm._token_pool}
+    assert "indomie" in pool["indomie goreng"]
+
+
+def test_ejaan_lain_kalah_dari_data_tapi_menang_dari_tebakan():
+    """'telor dadar' sempat dijawab 'semur telor dadar' — tebakan dari ejaan
+    apa adanya — padahal 'telur dadar' ada persis. Cocok persis pada ejaan baku
+    mengalahkan tebakan, tapi data apa adanya tetap menang lebih dulu."""
+    from app.core.models import StatusMatch
+    from app.food_matcher.matcher import FoodMatcher
+    fm = FoodMatcher()
+    for salah, benar in (("telor dadar", "telur dadar"),
+                         ("telor rebus", "telur rebus")):
+        h = fm.cari(salah)
+        assert h.status is StatusMatch.KETEMU, salah
+        assert h.makanan.nama == benar, (salah, h.makanan.nama)
+
+    tetap = fm.cari("indomie")
+    assert tetap.status is StatusMatch.AMBIGU
+    assert all("indomie" in n for n in tetap.opsi)

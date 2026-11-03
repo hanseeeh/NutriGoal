@@ -134,10 +134,20 @@ def test_fuzzy_memperbaiki_typo(typo, kode_benar):
     assert m.cari(typo).kode == m.cari(kode_benar).kode
 
 
-@pytest.mark.parametrize("bukan_olahraga", ["senang", "makan", "tidur"])
+@pytest.mark.parametrize("bukan_olahraga", ["senang", "makan", "minum"])
 def test_fuzzy_tidak_asal_cocok(bukan_olahraga):
     """Ambang 0.85 menjaga kata mirip tapi bukan olahraga tetap ditolak."""
     assert OlahragaMatcher().cari(bukan_olahraga) is None
+
+
+@pytest.mark.parametrize("kegiatan", ["tidur", "baca buku", "nyetrika", "nyapu"])
+def test_kegiatan_harian_dikenali_tapi_bukan_olahraga(kegiatan):
+    """Compendium memuat kegiatan sehari-hari, bukan olahraga saja; keduanya
+    harus terjangkau tapi tidak disebut dengan kata yang sama."""
+    m = OlahragaMatcher()
+    o = m.cari(kegiatan)
+    assert o is not None
+    assert not m.olahraga_betulan(o)
 
 
 # ---------------------------------------------------------------- Varian olahraga

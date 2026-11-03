@@ -123,7 +123,7 @@ def test_mealplan_tidak_pernah_lewat_llm(db):
         R.balas_mealplan = asli
 
     for nama in URUTAN_SLOT:
-        assert nama in teks
+        assert nama.lower() in teks.lower()
 
 
 # ---------------------------------------------------------------- Per waktu makan
@@ -163,7 +163,7 @@ def test_makan_sesuai_menu_dicatat_isinya():
 
 def test_makan_sesuai_menu_tidak_dihitung_dua_kali():
     s = _sesi_dengan_menu()
-    s.pesan("minta menu")
+    s.pesan("minta menu semua")
     s.pesan("aku makan malam sesuai rekomendasimu")
     jumlah = len(s._catatan_hari)
     balasan = s.pesan("saya makan malam sesuai dengan rekomendasimu").lower()
@@ -175,3 +175,199 @@ def test_sesuai_menu_tanpa_waktu_makan_ditanya():
     s = _sesi_dengan_menu()
     s.pesan("minta menu")
     assert "yang mana" in s.pesan("aku makan sesuai rekomendasimu").lower()
+
+
+def test_setuju_singkat_setelah_menu_waktu_makan_dicatat():
+    s = _sesi_dengan_menu()
+    s.pesan("saya mau makan malam sama kayak yang kamu berikan listnya")
+    malam = next(sl for sl in s._mealplan.slots if sl.nama == "Makan malam")
+    s.pesan("iya catat itu")
+    assert [n for n, _ in s._catatan_hari] == [it.nama for it in malam.items]
+    assert s.total_kalori_hari_ini == pytest.approx(malam.total_kalori, abs=1)
+
+
+def test_setuju_singkat_tanpa_kata_catat_tetap_dicatat():
+    s = _sesi_dengan_menu()
+    s.pesan("minta menu makan malam")
+    malam = next(sl for sl in s._mealplan.slots if sl.nama == "Makan malam")
+    s.pesan("gas")
+    assert s.total_kalori_hari_ini == pytest.approx(malam.total_kalori, abs=1)
+
+
+def test_setuju_singkat_atas_menu_penuh_ditanya_lalu_dicatat():
+    s = _sesi_dengan_menu()
+    s.pesan("minta menu semua")
+    assert "yang mana" in s.pesan("oke catat aja").lower()
+    siang = next(sl for sl in s._mealplan.slots if sl.nama == "Makan siang")
+    s.pesan("makan siang")
+    assert s.total_kalori_hari_ini == pytest.approx(siang.total_kalori, abs=1)
+
+
+def test_setuju_singkat_tanpa_menu_tidak_mencatat_apa_pun():
+    s = _sesi_dengan_menu()
+    s.pesan("gas")
+    assert s._catatan_hari == []
+
+
+def test_setuju_singkat_tidak_merebut_konfirmasi_makanan():
+    s = _sesi_dengan_menu()
+    s.pesan("minta menu makan malam")
+    s.pesan("aku makan ayam goreng")
+    s.pesan("iya")
+    assert all("nasi" not in n for n, _ in s._catatan_hari)
+    assert len(s._catatan_hari) <= 1
+
+
+# ---------------------------------------------------------------- Opsi per kelompok
+def test_opsi_slot_memberi_beberapa_pilihan_per_kelompok(db):
+    from app.planner.mealplan import JUMLAH_OPSI, opsi_slot
+    mp = susun_mealplan(db, _target(), benih=3)
+    for slot in mp.slots:
+        grup = opsi_slot(db, slot)
+        assert len(grup) == len(slot.items)
+        for (kategori, opsi), item in zip(grup, slot.items):
+            assert kategori == item.kategori
+            assert opsi[0] is item
+            assert 2 <= len(opsi) <= JUMLAH_OPSI
+            assert len({o.nama for o in opsi}) == len(opsi)
+
+
+def test_opsi_pokok_sepadan_kalorinya(db):
+    """Pilihan pengganti pokok ditawarkan pada kalori yang sama, gram berbeda,
+    supaya jatah waktu makan itu tetap terpenuhi pilihan mana pun yang diambil."""
+    from app.planner.mealplan import GRAM_MAX, GRAM_MIN, opsi_slot
+    mp = susun_mealplan(db, _target(), benih=3)
+    slot = next(sl for sl in mp.slots if sl.nama == "Makan malam")
+    kategori, opsi = next((k, o) for k, o in opsi_slot(db, slot) if k == "pokok")
+    for o in opsi:
+        assert GRAM_MIN <= o.gram <= GRAM_MAX
+        assert abs(o.kalori - opsi[0].kalori) <= 2
+
+
+def test_satu_bahan_tidak_muncul_dua_kali_dalam_sehari(db):
+    """Satu bahan bisa punya beberapa baris dengan kalori berbeda, mis. dua
+    entri bayam; tanpa penyaringan nama, satu menu memuatnya dua kali."""
+    for benih in range(12):
+        mp = susun_mealplan(db, _target(), benih=benih)
+        nama = [it.nama for sl in mp.slots for it in sl.items
+                if it.kategori in ("sayur", "buah")]
+        assert len(nama) == len(set(nama)), (benih, nama)
+
+
+def test_tampilan_menu_dipecah_satu_pesan_per_waktu_makan(db):
+    from app.llm import templates as T
+    from app.planner.mealplan import opsi_slot
+    mp = susun_mealplan(db, _target(), benih=3)
+    teks = T.mealplan_opsi(mp, [opsi_slot(db, sl) for sl in mp.slots])
+    bagian = teks.split(T.PEMISAH_BUBBLE)
+    assert len(bagian) == len(mp.slots)
+    for slot, isi in zip(mp.slots, bagian):
+        assert slot.nama.lower() in isi.lower()
+        assert isi.count("(pilih satu)") == len(slot.items)
+    assert teks.count("Karbohidrat") == JUMLAH_UTAMA
+    assert teks.count("Buah") == JUMLAH_SNACK
+    assert "target" in bagian[-1]
+
+
+def test_tampilan_satu_waktu_makan_hanya_waktu_itu(db):
+    from app.llm import templates as T
+    from app.planner.mealplan import opsi_slot
+    mp = susun_mealplan(db, _target(), benih=3)
+    slot = next(sl for sl in mp.slots if sl.nama == "Sarapan")
+    teks = T.slot_opsi(slot, opsi_slot(db, slot))
+    assert "Sarapan".lower() in teks.lower()
+    assert "Makan siang" not in teks
+    assert teks.count("Karbohidrat") == 1
+
+
+# ---------------------------------------------------------------- Tawaran pilihan
+def test_minta_rekomendasi_menawarkan_pilihan_dulu():
+    """Menu sehari penuh empat pesan sekaligus, padahal yang ditanya sering
+    satu waktu makan saja."""
+    s = _sesi_dengan_menu()
+    balasan = s.pesan("enaknya makan apa ya?")
+    for nama, _, _ in SLOT:
+        assert nama in balasan
+    assert "Karbohidrat" not in balasan
+    assert s.opsi_balasan[:len(SLOT)] == [nama for nama, _, _ in SLOT]
+
+
+def test_nomor_pilihan_menu_diterima():
+    s = _sesi_dengan_menu()
+    s.pesan("enaknya makan apa ya?")
+    balasan = s.pesan("2")
+    assert SLOT[1][0].lower() in balasan.lower()
+    assert "Karbohidrat" in balasan
+    assert s._catatan_hari == []
+
+
+def test_pilihan_terakhir_adalah_sisa_jatah():
+    s = _sesi_dengan_menu()
+    s.pesan("aku makan nasi goreng")
+    s.pesan("enaknya makan apa ya?")
+    balasan = s.pesan(str(len(SLOT) + 1))
+    assert "sisa jatah" in balasan.lower()
+
+
+def test_semua_melewati_tawaran_dan_beri_sehari_penuh():
+    s = _sesi_dengan_menu()
+    s.pesan("enaknya makan apa ya?")
+    balasan = s.pesan("semua")
+    assert balasan.count("(pilih satu)") >= len(SLOT)
+
+
+def test_sebut_waktu_makan_langsung_tanpa_ditawari():
+    s = _sesi_dengan_menu()
+    balasan = s.pesan("rekomendasi makan malam dong")
+    assert "Karbohidrat" in balasan
+    assert "Mau menu untuk yang mana" not in balasan
+
+
+def test_jawaban_di_luar_pilihan_tidak_dipaksa():
+    """Pengguna yang ganti topik tidak boleh terkunci di pertanyaan menu."""
+    s = _sesi_dengan_menu()
+    s.pesan("enaknya makan apa ya?")
+    balasan = s.pesan("aku makan nasi goreng")
+    assert [n for n, _ in s._catatan_hari] == ["nasi goreng"]
+    assert "dicatat" in balasan
+
+
+# ---------------------------------------------------------------- Setuju menu sisa
+SETUJU = ["yaudah aku makan itu semua", "oke makan itu", "gas", "catat aja",
+          "iya catat itu", "aku makan semuanya"]
+
+
+@pytest.mark.parametrize("jawab", SETUJU)
+def test_setuju_menu_sisa_langsung_dicatat(jawab):
+    """Menu penutup sisa jatah dulu tidak bisa disetujui sama sekali, karena
+    ia bukan salah satu waktu makan di rencana harian."""
+    s = _sesi_dengan_menu()
+    s.pesan("aku makan nasi goreng")
+    sebelum = len(s._catatan_hari)
+    s.pesan("makanan apa buat nutup sisa kaloriku")
+    balasan = s.pesan(jawab)
+    assert "aku catat pilihan pertama" in balasan
+    assert len(s._catatan_hari) == sebelum + 3
+
+
+def test_setuju_menu_sisa_mengikuti_pilihan_yang_ditampilkan():
+    s = _sesi_dengan_menu()
+    s.pesan("aku makan nasi goreng")
+    tampil = s.pesan("makanan apa buat nutup sisa kaloriku")
+    s.pesan("gas")
+    for nama, _ in s._catatan_hari[1:]:
+        assert nama in tampil
+
+
+def test_lapor_makanan_lain_tidak_direbut_menu_sisa():
+    s = _sesi_dengan_menu()
+    s.pesan("makanan apa buat nutup sisa kaloriku")
+    s.pesan("aku makan ayam goreng")
+    assert [n for n, _ in s._catatan_hari] == ["ayam goreng"]
+
+
+def test_setuju_menu_satu_waktu_makan_juga_bisa():
+    s = _sesi_dengan_menu()
+    s.pesan("rekomendasi makan malam dong")
+    s.pesan("yaudah aku makan itu semua")
+    assert len(s._catatan_hari) == 3

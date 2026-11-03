@@ -32,12 +32,19 @@ def test_goal_bulking_dari_target_naik(sesi):
 
 
 # ---------------------------------------------------------------- Sambutan Kondisi A
-def test_sambutan_tiga_pesan(sesi):
+def test_sambutan_empat_pesan(sesi):
     sesi.set_profil(_profil_cutting())
     pesan = sesi.sambutan()
-    assert len(pesan) == 3
+    assert len(pesan) == 4
     assert "2094" in pesan[0]
-    assert "laporkan makanan" in pesan[2].lower()
+    assert "perkiraan, bukan nilai pasti" in pesan[1]
+    assert "laporkan makanan" in pesan[-1].lower()
+
+
+def test_sambutan_cepat_memuat_catatan_perkiraan(sesi):
+    sesi.set_profil(_profil_cutting())
+    pesan = sesi.sambutan_cepat()
+    assert any("perkiraan, bukan nilai pasti" in p for p in pesan)
 
 
 def test_rekomendasi_hormati_alergi(sesi):
@@ -126,7 +133,7 @@ def test_multi_makanan(sesi):
 def test_klarifikasi_makanan_dijawab(sesi):
     # setelah pertanyaan varian (mis. "sate mana?"), pesan berikut = jawaban makanan
     sesi.set_profil(_profil_cutting())
-    sesi._klarifikasi_makanan = (True, 1.0, None)      # simulasi menunggu jawaban (mode lapor)
+    sesi._klarifikasi_makanan = (True, 1.0, None, [])      # simulasi menunggu jawaban (mode lapor)
     balasan = sesi.pesan("ayam bakar")           # bukan kalimat 'makan ...', tetap diproses
     assert "220" in balasan                      # tercatat
     assert sesi._klarifikasi_makanan is None     # flag sudah bersih
@@ -136,14 +143,14 @@ def test_porsi_tidak_hilang_saat_klarifikasi(sesi):
     # "telur 2 butir" lalu dijawab "telur rebus" dulu tercatat satu porsi,
     # karena angkanya tidak ikut diingat saat bertanya
     sesi.set_profil(_profil_cutting())
-    sesi._klarifikasi_makanan = (True, 3.0, None)
+    sesi._klarifikasi_makanan = (True, 3.0, None, [])
     sesi.pesan("ayam bakar")
     assert sesi.total_kalori_hari_ini == pytest.approx(220 * 3, rel=0.01)
 
 
 def test_porsi_di_jawaban_menang_atas_yang_diingat(sesi):
     sesi.set_profil(_profil_cutting())
-    sesi._klarifikasi_makanan = (True, 3.0, None)
+    sesi._klarifikasi_makanan = (True, 3.0, None, [])
     sesi.pesan("ayam bakar 2")
     assert sesi.total_kalori_hari_ini == pytest.approx(220 * 2, rel=0.01)
 
@@ -291,7 +298,7 @@ def test_pertanyaan_menunggu_tidak_menelan_permintaan_lain():
     from app.food_matcher.matcher import FoodMatcher
     s = Sesi(FoodMatcher(), pakai_llm=False)
     s.set_profil(_profil_cutting())
-    s._klarifikasi_makanan = (True, 1.0, None)
+    s._klarifikasi_makanan = (True, 1.0, None, [])
     balasan = s.pesan("total hari ini berapa?").lower()
     assert "yang mana" not in balasan
     assert "total" not in balasan
@@ -300,7 +307,7 @@ def test_pertanyaan_menunggu_tidak_menelan_permintaan_lain():
 
 def test_pertanyaan_menunggu_tidak_menggabung_dua_makanan(sesi):
     sesi.set_profil(_profil_cutting())
-    sesi._klarifikasi_makanan = (True, 1.0, None)
+    sesi._klarifikasi_makanan = (True, 1.0, None, [])
     balasan = sesi.pesan("makan ayam bakar dan tahu goreng").lower()
     assert "ayam bakar" in balasan and "tahu goreng" in balasan
 
@@ -394,10 +401,50 @@ def test_pertanyaan_siapa_saya_dari_profil(sesi):
     assert "Budi" in balasan and "175" in balasan and "70" in balasan
 
 
-def test_nama_panggilan_masuk_ke_prompt():
+def test_siapa_saya_ditutup_dengan_tujuan_bukan_asal_data(sesi):
+    sesi.set_profil(_profil_cutting())
+    balasan = sesi.pesan("siapa saya?").lower()
+    assert "form" not in balasan
+    assert "turun 5 kg" in balasan
+
+
+def test_siapa_saya_arah_mengikuti_target(sesi):
+    sesi.set_profil(ProfilPengguna(nama="Budi", gender=Gender.PRIA, umur=25,
+                                   tinggi=175, berat=60, target_berat=68,
+                                   aktivitas=Aktivitas.SEDANG))
+    assert "naik 8 kg" in sesi.pesan("siapa saya?").lower()
+
+
+def test_siapa_saya_berat_sudah_di_target(sesi):
+    sesi.set_profil(ProfilPengguna(nama="Budi", gender=Gender.PRIA, umur=25,
+                                   tinggi=175, berat=70, target_berat=70,
+                                   aktivitas=Aktivitas.SEDANG))
+    balasan = sesi.pesan("siapa saya?").lower()
+    assert "sudah pas di target" in balasan
+
+
+def test_nama_tidak_pernah_masuk_ke_prompt():
+    """Nama adalah data; model tidak boleh menuliskannya, karena yang ditulis
+    model bisa meleset jadi nama lain."""
     from app.llm.prompt import prompt_lapor_makanan
-    assert "Rizky" in prompt_lapor_makanan("roti", 124, 124, 2249, 2125, "Rizky")
-    assert "Nama panggilan" not in prompt_lapor_makanan("roti", 124, 124, 2249, 2125)
+    assert "Rizky" not in prompt_lapor_makanan("roti", 124, 124, 2249, 2125, "Rizky")
+
+
+def test_nama_ditempel_kode_bukan_model():
+    from app.orchestrator.session import _sapa_nama
+    assert _sapa_nama("Hans", "Kamu sudah makan.") == "Hans, kamu sudah makan."
+    assert _sapa_nama("A", "Kamu sudah makan.") == "A, kamu sudah makan."
+    assert _sapa_nama(None, "Kamu sudah makan.") == "Kamu sudah makan."
+    assert _sapa_nama("Hans", "Hans, kamu sudah makan.") == "Hans, kamu sudah makan."
+
+
+def test_nama_apa_pun_dari_model_ditolak():
+    from app.llm.responder import _periksa_gaya
+    for teks in ("Oke Rizky, kamu sudah makan.", "Halo Budi! Sisa jatahmu 100 kkal.",
+                 "Hai Rina, mantap!"):
+        assert _periksa_gaya(teks), teks
+    assert not _periksa_gaya("Kamu sudah makan 280 kkal.")
+    assert not _periksa_gaya("Mantap, kamu sudah olahraga.")
 
 
 def _profil_obesitas() -> ProfilPengguna:
@@ -430,3 +477,65 @@ def test_overweight_tetap_dilayani(sesi):
     assert sesi.perlu_dokter is False
     assert sesi.target is not None
     assert "220" in sesi.pesan("makan ayam bakar")
+
+
+def test_tanya_satu_olahraga_dijawab_kalorinya(sesi):
+    """'kalau boxing gimana?' dulu dipakai sebagai nama olahraga yang mau
+    dicatat, jadi balasannya 'Oke, kalau boxing gimana!'."""
+    sesi.set_profil(_profil_cutting())
+    balasan = sesi.pesan("kalau boxing gimana?").lower()
+    assert "boxing" in balasan and "kkal" in balasan
+    assert "berapa lama" not in balasan
+
+
+def test_tanya_olahraga_tidak_mengganggu_lapor(sesi):
+    sesi.set_profil(_profil_cutting())
+    assert "bakar" in sesi.pesan("abis boxing 30 menit").lower()
+
+
+def test_tanya_kalori_makanan_tidak_dibajak_olahraga(sesi):
+    sesi.set_profil(_profil_cutting())
+    assert "kkal" in sesi.pesan("berapa kalori ayam bakar").lower()
+
+
+def test_nama_asing_dari_llm_ditolak():
+    from app.llm.responder import BalasanLLM, _periksa_gaya
+    assert _periksa_gaya("Oke Rizky, kamu sudah makan.", None)
+    assert _periksa_gaya("Oke Rizky, kamu sudah makan.", "Hans")
+    assert not _periksa_gaya("Oke Hans, kamu sudah makan.", "Hans")
+    assert not _periksa_gaya("Mantap, kamu sudah olahraga.", None)
+    assert BalasanLLM("x", [], [], [], ["nama asing: Rizky"]).terverifikasi is False
+
+
+def test_goal_stay_dari_target_sama_dengan_berat(sesi):
+    sesi.set_profil(ProfilPengguna(nama="Budi", gender=Gender.PRIA, umur=25,
+                                   tinggi=175, berat=70, target_berat=70,
+                                   aktivitas=Aktivitas.SEDANG))
+    assert sesi.goal == Goal.STAY
+    assert sesi.target.target_kalori == pytest.approx(sesi.target.tdee, abs=0.5)
+
+
+def test_goal_stay_dipilih_tanpa_target_berat(sesi):
+    sesi.set_profil(ProfilPengguna(nama="Budi", gender=Gender.PRIA, umur=25,
+                                   tinggi=175, berat=70, aktivitas=Aktivitas.SEDANG,
+                                   goal=Goal.STAY))
+    assert sesi.goal == Goal.STAY
+    assert sesi.target.target_kalori == pytest.approx(sesi.target.tdee, abs=0.5)
+
+
+def test_sambutan_stay_tanpa_perkiraan_waktu(sesi):
+    sesi.set_profil(ProfilPengguna(nama="Budi", gender=Gender.PRIA, umur=25,
+                                   tinggi=175, berat=70, target_berat=70,
+                                   aktivitas=Aktivitas.SEDANG))
+    sambutan = sesi.sambutan()[0].lower()
+    assert "menjaga berat" in sambutan
+    assert "minggu" not in sambutan
+
+
+def test_progress_stay_tidak_bicara_persen(sesi):
+    sesi.set_profil(ProfilPengguna(nama="Budi", gender=Gender.PRIA, umur=25,
+                                   tinggi=175, berat=70, target_berat=70,
+                                   aktivitas=Aktivitas.SEDANG))
+    balasan = sesi.progress_hari_ini().lower()
+    assert "dijaga di 70.0 kg" in balasan
+    assert "progress berat kamu" not in balasan

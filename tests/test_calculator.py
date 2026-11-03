@@ -159,3 +159,26 @@ def test_protein_cutting_lebih_tinggi_dari_bulking():
 def test_profile_tolak_angka_mustahil(umur, tinggi, berat):
     with pytest.raises(ValueError):
         Profile(Gender.PRIA, umur, tinggi, berat, Aktivitas.SEDANG)
+
+
+def test_target_stay_sama_dengan_tdee():
+    assert hitung_target_kalori(2594.3125, Goal.STAY) == pytest.approx(
+        2594.3125, abs=TOL
+    )
+
+
+def test_target_lengkap_stay(pria_sedang):
+    t = hitung_target(pria_sedang, Goal.STAY)
+
+    assert t.tdee == pytest.approx(2594.3125, abs=TOL)
+    assert t.target_kalori == pytest.approx(t.tdee, abs=TOL)
+    # Protein stay = 1.6 g/kg * 70 = 112 g
+    assert t.protein_g == pytest.approx(112.0, abs=TOL)
+    assert t.goal == Goal.STAY
+
+
+def test_target_stay_di_antara_cutting_dan_bulking(pria_sedang):
+    cut = hitung_target(pria_sedang, Goal.CUTTING).target_kalori
+    stay = hitung_target(pria_sedang, Goal.STAY).target_kalori
+    bulk = hitung_target(pria_sedang, Goal.BULKING).target_kalori
+    assert cut < stay < bulk

@@ -54,3 +54,17 @@ def test_progress_dibatasi_100():
     # defisit berlebih -> persen tidak melebihi 100
     prog = hitung_progress(70, 65, 10 * KKAL_PER_KG)
     assert prog.persen == 100.0
+
+
+def test_estimasi_waktu_stay_tanpa_tenggat():
+    """Menjaga berat tidak punya tenggat, jadi laju dan durasinya nol dan
+    tidak ada pembagian dengan nol."""
+    est = estimasi_waktu(berat=70, target_berat=70, goal=Goal.STAY)
+    assert est.laju_kg_per_minggu == 0.0
+    assert est.minggu == 0.0
+    assert est.hari == 0
+
+
+def test_estimasi_waktu_stay_meski_berat_beda():
+    est = estimasi_waktu(berat=70, target_berat=68, goal=Goal.STAY)
+    assert est.minggu == 0.0
