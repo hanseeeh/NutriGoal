@@ -2,6 +2,7 @@
 from __future__ import annotations
 import csv
 import difflib
+import math
 import re
 from pathlib import Path
 from app.core.models import Olahraga
@@ -19,15 +20,34 @@ KATA_INTENSITAS: tuple[str, ...] = (
 _PERINGKAT_INTENSITAS = {k: i for i, k in enumerate(KATA_INTENSITAS)}
 
 PILIHAN_SARAN = (
-    "jalan kaki", "jalan cepat", "sepeda santai", "yoga", "renang",
-    "badminton", "jogging", "basket", "futsal", "senam", "naik tangga",
-    "skipping",
+    "jalan kaki", "jalan cepat", "sepeda santai", "sepeda", "yoga", "pilates",
+    "peregangan", "renang", "badminton", "jogging", "lari santai", "basket",
+    "futsal", "sepak bola", "voli", "tenis", "tenis meja", "bulutangkis",
+    "senam", "senam aerobik", "zumba", "menari", "naik tangga", "skipping",
+    "angkat beban", "push up", "mendayung", "panjat tebing", "boling",
+    "memanah", "golf", "berkuda", "beladiri", "tinju", "muay thai",
 )
 
 JUMLAH_SARAN = 5
 MET_RINGAN, MET_BERAT = 4.5, 7.5
 
 PATH_ALIAS = Path(__file__).resolve().parents[2] / "data" / "processed" / "olahraga_alias.csv"
+PATH_ISTILAH = Path(__file__).resolve().parents[2] / "data" / "processed" / "istilah_met.csv"
+
+KATEGORI_OLAHRAGA = frozenset((
+    "olahraga", "lari", "jalan kaki", "bersepeda", "aktivitas air",
+    "latihan kebugaran", "musim dingin", "menari",
+))
+
+_KATA = re.compile(r"[a-z]+")
+SKOR_MIN_ISTILAH = 1
+KATA_UMUM = frozenset(("umum", "biasa"))
+
+KATA_BUKAN_KEGIATAN = frozenset((
+    "makan", "makanan", "minum", "minuman", "ngemil", "nyemil", "sarapan",
+    "olahraga", "olah", "raga", "latihan", "workout", "kegiatan", "aktivitas",
+    "aktifitas", "gerak", "bergerak",
+))
 
 def _muat_alias(path: Path | str = PATH_ALIAS) -> dict[str, str]:
     path = Path(path)
@@ -38,6 +58,49 @@ def _muat_alias(path: Path | str = PATH_ALIAS) -> dict[str, str]:
                 for r in csv.DictReader(f) if r.get("alias")}
 
 INDEKS_ID = _muat_alias()
+
+
+def _muat_istilah(path: Path | str = PATH_ISTILAH) -> dict[str, list[str]]:
+    """Kamus istilah Inggris -> Indonesia, satu kata ke beberapa padanan.
+
+    Dipakai untuk menjangkau 820 baris Compendium lewat kata, bukan lewat
+    tabel alias per baris. Tabel alias hanya memuat 52 kode, sehingga sisanya
+    selalu dijawab 'tidak ketemu' meski MET-nya ada.
+    """
+    path = Path(path)
+    if not path.exists():
+        return {}
+    kamus: dict[str, list[str]] = {}
+    with open(path, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            kunci = (r.get("inggris") or "").strip().lower()
+            if kunci:
+                kamus.setdefault(kunci, []).extend(
+                    (r.get("indonesia") or "").lower().split())
+    return kamus
+
+
+ISTILAH = _muat_istilah()
+
+
+def _bobot_kata(kata_id: list) -> dict[str, float]:
+    """Kata yang muncul di banyak baris kurang menentukan daripada kata yang
+    hanya muncul di segelintir baris. Tanpa pembobotan ini "main gitar"
+    dijawab baris yang kebetulan memuat "main", bukan yang memuat "gitar".
+    """
+    jumlah: dict[str, int] = {}
+    for _, kata in kata_id:
+        for k in kata:
+            jumlah[k] = jumlah.get(k, 0) + 1
+    n = len(kata_id) or 1
+    return {k: math.log(1 + n / c) for k, c in jumlah.items()}
+
+
+def _kata_indonesia(deskripsi: str) -> frozenset[str]:
+    hasil: set[str] = set()
+    for kata in _KATA.findall(deskripsi.lower()):
+        hasil.update(ISTILAH.get(kata, ()))
+    return frozenset(hasil)
 
 def hitung_kalori_olahraga(berat_kg: float, met: float, jam: float) -> float:
     return met * berat_kg * jam
@@ -64,6 +127,9 @@ class OlahragaMatcher:
         self._alias = {k: v for k, v in INDEKS_ID.items() if v in self._by_kode}
         self._alias_keys = sorted(self._alias, key=len, reverse=True)
         self._alias_1kata = [k for k in self._alias if " " not in k]
+        self._kata_id = [(o, _kata_indonesia(f"{o.kategori} {o.deskripsi}"))
+                         for o in self._daftar]
+        self._bobot = _bobot_kata(self._kata_id)
 
     @property
     def daftar(self) -> list[Olahraga]:
@@ -83,7 +149,40 @@ class OlahragaMatcher:
             if o.deskripsi in q or (len(q) > 3 and pola.search(o.deskripsi)):
                 return o
         kode = self._fuzzy(q)
-        return self._by_kode[kode] if kode else None
+        if kode:
+            return self._by_kode[kode]
+        return self._cocok_istilah(q)
+
+    def _cocok_istilah(self, q: str) -> Olahraga | None:
+        """Jangkau baris Compendium yang tidak punya alias, lewat kata.
+
+        Deskripsinya berbahasa Inggris, jadi tiap baris diberi himpunan kata
+        Indonesia hasil kamus istilah. Baris dengan irisan kata terbanyak yang
+        menang; bila seri, yang paling umum dan paling sedikit kata tambahannya
+        dipilih, supaya "ski" tidak dijawab baris balap elite dan "duduk" tidak
+        dijawab baris bermain cello.
+        """
+        inti = [k for k in _KATA.findall(q) if k not in KATA_BUKAN_KEGIATAN]
+        if not inti:
+            return None
+        minta = {k for kata in inti for k in ISTILAH.get(kata, (kata,))}
+        minta -= KATA_BUKAN_KEGIATAN
+        if not minta:
+            return None
+        nilai = []
+        for o, kata in self._kata_id:
+            sama = minta & kata
+            if len(sama) < SKOR_MIN_ISTILAH:
+                continue
+            skor = sum(self._bobot[k] for k in sama)
+            nilai.append(((-skor, 0 if KATA_UMUM & kata else 1,
+                           len(kata - minta), len(o.deskripsi)), o))
+        if not nilai:
+            return None
+        return min(nilai, key=lambda n: n[0])[1]
+
+    def olahraga_betulan(self, o: Olahraga) -> bool:
+        return o.kategori in KATEGORI_OLAHRAGA
 
     def varian(self, nama_mentah: str, maks: int = 5) -> list[str]:
         """Pilihan intensitas untuk olahraga yang MET-nya berbeda jauh.
@@ -107,7 +206,12 @@ class OlahragaMatcher:
         if max(mets) - min(mets) < SELISIH_MET_TANYA:
             return []
         urut = sorted(per_kode.items(), key=lambda kv: self._by_kode[kv[0]].met)
-        return [_label_varian(dasar, alias) for _, alias in urut][:maks]
+        label: list[str] = []
+        for _, alias in urut:
+            n = _label_varian(dasar, alias)
+            if n not in label:
+                label.append(n)
+        return label[:maks] if len(label) >= 2 else []
 
     def _fuzzy(self, q: str) -> str | None:
         """Cocokkan nama olahraga secara longgar bila tidak ada padanan persis."""
@@ -125,10 +229,19 @@ class OlahragaMatcher:
 
 
 def saran_olahraga(matcher: "OlahragaMatcher", berat_kg: float,
-                   jam: float = 1.0, maks: int = JUMLAH_SARAN) -> list[tuple[str, float, float]]:
+                   jam: float = 1.0, maks: int = JUMLAH_SARAN,
+                   kecuali: set[str] | None = None) -> list[tuple[str, float, float]]:
+    """Daftar olahraga beserta kalori per jamnya untuk berat orang itu.
+
+    `kecuali` berisi nama yang sudah pernah disodorkan, supaya permintaan
+    saran lain benar-benar memberi yang lain, bukan daftar yang sama.
+    """
     hasil = []
     dipakai = set()
+    lewati = {n.lower() for n in (kecuali or ())}
     for nama in PILIHAN_SARAN:
+        if nama.lower() in lewati:
+            continue
         o = matcher.cari(nama)
         if o is None or o.kode in dipakai:
             continue
