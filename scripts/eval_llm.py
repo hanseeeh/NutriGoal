@@ -109,33 +109,125 @@ def bangun_skenario() -> list[tuple]:
     return sk
 
 
+def _satu_putaran(sk: list[tuple], diam: bool = False) -> dict:
+    lolos, gagal = 0, []
+    mengarang = hilang = gaya = 0
+    for nama, fn in sk:
+        try:
+            b = fn()
+        except Exception as e:
+            if not diam:
+                print(f"  {nama:34} ERROR {type(e).__name__}")
+            gagal.append((nama, "ERROR", type(e).__name__))
+            continue
+        if b.terverifikasi:
+            lolos += 1
+            if not diam:
+                print(f"  {nama:34} OK")
+            continue
+        if b.angka_mengarang:
+            sebab, rinci = "MENGARANG", b.angka_mengarang
+            mengarang += 1
+        elif b.angka_hilang:
+            sebab, rinci = "ANGKA HILANG", b.angka_hilang
+            hilang += 1
+        else:
+            sebab, rinci = "GAYA", b.gaya_dilarang
+            gaya += 1
+        if not diam:
+            print(f"  {nama:34} {sebab} {rinci}")
+        gagal.append((nama, sebab, rinci))
+    return {"lolos": lolos, "n": len(sk), "gagal": gagal,
+            "mengarang": mengarang, "hilang": hilang, "gaya": gaya}
+
+
+def eval_grounding_berulang(ulang: int) -> None:
+    """Tingkat grounding diukur beberapa kali.
+
+    Satu putaran tidak bisa dilaporkan sebagai angka tunggal: keluaran model
+    berbeda tiap kali dijalankan, bahkan dengan LLM_SEED dan suhu nol, jadi
+    satu angka hanya menggambarkan satu kali lemparan.
+    """
+    sk = bangun_skenario()
+    print(f"=== 1. GROUNDING RATE ({len(sk)} skenario x {ulang} putaran, "
+          f"seed={SEED}) ===")
+    putaran = []
+    for i in range(1, ulang + 1):
+        h = _satu_putaran(sk, diam=ulang > 1)
+        putaran.append(h)
+        laju = h["lolos"] / h["n"] * 100
+        print(f"  putaran {i}: {h['lolos']}/{h['n']} = {laju:.1f}%"
+              f"   (dikarang {h['mengarang']}, hilang {h['hilang']}, "
+              f"gaya {h['gaya']})")
+
+    total_lolos = sum(h["lolos"] for h in putaran)
+    total_n = sum(h["n"] for h in putaran)
+    laju = [h["lolos"] / h["n"] * 100 for h in putaran]
+    rata = sum(laju) / len(laju)
+    lo, hi = wilson(total_lolos, total_n)
+    print(f"\n  Rata-rata   : {rata:.1f}%")
+    print(f"  Rentang     : {min(laju):.1f}% - {max(laju):.1f}%")
+    print(f"  Gabungan    : {total_lolos}/{total_n} = "
+          f"{total_lolos / total_n * 100:.1f}%   95% CI: "
+          f"[{lo * 100:.1f}% - {hi * 100:.1f}%]")
+    print(f"  Angka dikarang (total): {sum(h['mengarang'] for h in putaran)}"
+          f" dari {total_n} balasan")
+    print("  Semua balasan yang ditolak diganti template, jadi tidak ada yang "
+          "sampai ke pengguna.")
+
+    sering: dict[str, int] = {}
+    for h in putaran:
+        for nama, sebab, _ in h["gagal"]:
+            sering[f"{nama} [{sebab}]"] = sering.get(f"{nama} [{sebab}]", 0) + 1
+    if sering:
+        print(f"\n  Skenario yang gagal (dari {ulang} putaran):")
+        for nama, c in sorted(sering.items(), key=lambda kv: -kv[1]):
+            print(f"    {c}x  {nama}")
+    print()
+
+
 def eval_grounding() -> None:
     sk = bangun_skenario()
     print(f"=== 1. GROUNDING RATE ({len(sk)} skenario, seed={SEED}) ===")
     lolos, gagal = 0, []
+    mengarang = hilang = gaya = 0
     for nama, fn in sk:
         try:
             b = fn()
         except Exception as e:
             print(f"  {nama:34} ERROR {type(e).__name__}")
-            gagal.append((nama, "error"))
+            gagal.append((nama, "ERROR", type(e).__name__))
             continue
         if b.terverifikasi:
             lolos += 1
             print(f"  {nama:34} OK")
+            continue
+        if b.angka_mengarang:
+            sebab, rinci = "MENGARANG", b.angka_mengarang
+            mengarang += 1
+        elif b.angka_hilang:
+            sebab, rinci = "ANGKA HILANG", b.angka_hilang
+            hilang += 1
         else:
-            print(f"  {nama:34} HALUSINASI {b.angka_mengarang}")
-            gagal.append((nama, b.angka_mengarang))
+            sebab, rinci = "GAYA", b.gaya_dilarang
+            gaya += 1
+        print(f"  {nama:34} {sebab} {rinci}")
+        gagal.append((nama, sebab, rinci))
 
     n = len(sk)
     lo, hi = wilson(lolos, n)
     print(f"\n  Grounding rate: {lolos}/{n} = {lolos / n * 100:.1f}%"
           f"   95% CI: [{lo * 100:.1f}% - {hi * 100:.1f}%]")
-    print(f"  Halusinasi angka: {len(gagal)}")
+    print(f"  Balasan ditolak penjaga: {len(gagal)}")
+    print(f"    - angka dikarang  : {mengarang}   <- satu-satunya yang berbahaya")
+    print(f"    - angka dihilangkan: {hilang}")
+    print(f"    - gaya dilarang    : {gaya}")
+    print("  Semua balasan yang ditolak diganti template, jadi tidak ada yang "
+          "sampai ke pengguna.")
     if gagal:
         print("  Rincian gagal:")
-        for nama, detail in gagal:
-            print(f"    - {nama}: {detail}")
+        for nama, sebab, detail in gagal:
+            print(f"    - {nama}: {sebab} {detail}")
     print()
 
 
@@ -173,6 +265,18 @@ def eval_hybrid_vs_llm() -> None:
     print(f"LLM murni meleset > 20%: {lewat20}/{len(dev)} makanan\n")
 
 
+def _argumen():
+    import argparse
+    p = argparse.ArgumentParser(description="Evaluasi grounding LLM.")
+    p.add_argument("--ulang", type=int, default=5,
+                   help="jumlah putaran grounding (default 5)")
+    p.add_argument("--lewati-deviasi", action="store_true",
+                   help="lewati perbandingan deviasi kalori")
+    return p.parse_args()
+
+
 if __name__ == "__main__":
-    eval_grounding()
-    eval_hybrid_vs_llm()
+    arg = _argumen()
+    eval_grounding_berulang(max(1, arg.ulang))
+    if not arg.lewati_deviasi:
+        eval_hybrid_vs_llm()

@@ -1,7 +1,14 @@
 """Evaluasi NER pada test set group-aware (F1 tingkat span, via seqeval).
 
-Batas keabsahan: label acuan dibuat weak supervision oleh ekstraktor regex,
-jadi angka ini mengukur kemiripan dengan regex, bukan ketepatan sebenarnya.
+Label acuannya dibuat ekstraktor regex, bukan manusia, jadi F1 di sini
+mengukur KESESUAIAN DENGAN REGEX, bukan ketepatan. Angka itu sendiri tidak
+bisa menjawab apakah NER-nya benar, maka skrip ini menambah dua hal yang
+bisa dijawab tanpa anotasi manusia:
+
+- daftar kalimat yang model dan regex berbeda, ditulis ke berkas untuk
+  diperiksa mata (akar dari angka, bukan ringkasannya);
+- seberapa sering keluaran model benar-benar dipakai di jalur produksi,
+  karena nama dan angka di sana diambil dari parser bila parser punya.
 """
 
 from __future__ import annotations
@@ -15,10 +22,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from seqeval.metrics import classification_report, f1_score, precision_score, recall_score
 
 from _split_dataset import muat_baris, split_group_aware
+from app.nlu.entity import cari_durasi_jam, ekstrak_makanan, ekstrak_olahraga
 from app.nlu.ner_model import get_ner_model, tersedia
+from app.nlu.nlu import _kata_isian
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_NER = ROOT / "data/nlu/ner_dataset.jsonl"
+OUT_BEDA = ROOT / "data/nlu/ner_beda_dengan_regex.txt"
 
 
 def muat_ner() -> list[dict]:
@@ -68,8 +78,106 @@ def main() -> None:
     print(classification_report(y_true, y_pred, digits=3, zero_division=0))
 
     print("CATATAN KEABSAHAN: label acuan dibuat weak supervision (regex),")
-    print("bukan anotasi manusia. Angka di atas = tingkat kesesuaian IndoBERT")
-    print("terhadap ekstraktor regex, bukan ketepatan NER sesungguhnya.")
+    print("bukan anotasi manusia. Angka di atas = tingkat KESESUAIAN IndoBERT")
+    print("terhadap ekstraktor regex, BUKAN ketepatan NER. Jangan dilaporkan")
+    print("sebagai akurasi NER tanpa anotasi manusia.")
+
+    tulis_beda(test, model)
+    lapor_peran_produksi(test, model)
+
+
+def _span(tokens: list[str], labels: list[str]) -> dict[str, list[str]]:
+    hasil: dict[str, list[str]] = {}
+    nama = None
+    buf: list[str] = []
+    for t, l in zip(tokens, labels):
+        if l.startswith("B-"):
+            if nama:
+                hasil.setdefault(nama, []).append(" ".join(buf))
+            nama, buf = l[2:], [t]
+        elif l.startswith("I-") and nama == l[2:]:
+            buf.append(t)
+        else:
+            if nama:
+                hasil.setdefault(nama, []).append(" ".join(buf))
+            nama, buf = None, []
+    if nama:
+        hasil.setdefault(nama, []).append(" ".join(buf))
+    return hasil
+
+
+def tulis_beda(test: list[dict], model) -> None:
+    """Kalimat yang model dan acuan regex berbeda, ditulis apa adanya.
+
+    Satu angka F1 tidak bisa diperiksa; daftar inilah yang bisa dibaca dan
+    dinilai orang, dan jadi bahan kalau anotasi manusia nanti dikerjakan.
+    """
+    baris = []
+    for r in test:
+        tokens, gold = r["tokens"], r["labels"]
+        words, tags = model._tag(" ".join(tokens))
+        if len(words) != len(tokens) or tags == gold:
+            continue
+        beda = [f"{t} (regex {a} / model {b})"
+                for t, a, b in zip(tokens, gold, tags) if a != b]
+        baris.append(" ".join(tokens))
+        baris.append(f"  regex : {_span(tokens, gold)}")
+        baris.append(f"  model : {_span(tokens, tags)}")
+        baris.append(f"  token : {'; '.join(beda)}")
+        baris.append("")
+    OUT_BEDA.parent.mkdir(parents=True, exist_ok=True)
+    OUT_BEDA.write_text(
+        f"{len(baris) // 5} kalimat berbeda dari {len(test)} kalimat uji.\n\n"
+        + "\n".join(baris), encoding="utf-8")
+    print(f"\n=== KALIMAT YANG BERBEDA ===")
+    print(f"{len(baris) // 5} dari {len(test)} kalimat uji ditulis ke")
+    print(f"{OUT_BEDA.relative_to(ROOT)} untuk diperiksa mata.")
+
+
+def lapor_peran_produksi(test: list[dict], model) -> None:
+    """Seberapa sering keluaran model benar-benar dipakai saat melayani.
+
+    Nama dan angka di jalur produksi diambil dari parser bila parser punya,
+    karena keluaran model pernah meleset: durasi 4,5 jam terbaca 30 menit dan
+    kata "olahraga" sendiri terbaca sebagai nama olahraganya. Bagian ini
+    menghitung berapa kali keputusan itu berpengaruh.
+    """
+    sama = dipakai_parser = hanya_model = 0
+    for r in test:
+        teks = " ".join(r["tokens"])
+        acuan = _span(r["tokens"], r["labels"])
+        ent = model.prediksi(teks)
+        pasangan = []
+        if "FOOD" in acuan:
+            pasangan.append((ent.makanan, ekstrak_makanan(teks)))
+        if "ACTIVITY" in acuan:
+            pasangan.append((ent.olahraga, ekstrak_olahraga(teks)))
+        if "DURATION" in acuan:
+            pasangan.append((ent.durasi_jam, cari_durasi_jam(teks)))
+        for dari_model, dari_parser in pasangan:
+            if dari_parser is None:
+                if dari_model is not None:
+                    hanya_model += 1
+                continue
+            if dari_model is None or str(dari_model) != str(dari_parser) or (
+                    isinstance(dari_model, str) and _kata_isian(dari_model)):
+                dipakai_parser += 1
+            else:
+                sama += 1
+
+    total = sama + dipakai_parser + hanya_model
+    print("\n=== PERAN NER DI JALUR PRODUKSI ===")
+    print("Hanya entitas yang memang disebut kalimatnya menurut label acuan:")
+    print(f"nama makanan / nama olahraga / durasi -> {total} perbandingan")
+    if not total:
+        return
+    print(f"  model sama dengan parser : {sama:4}  ({sama / total * 100:.1f}%)")
+    print(f"  parser yang dipakai      : {dipakai_parser:4}  "
+          f"({dipakai_parser / total * 100:.1f}%)  <- model diabaikan di sini")
+    print(f"  hanya model yang punya   : {hanya_model:4}  "
+          f"({hanya_model / total * 100:.1f}%)  <- sumbangan asli NER")
+    print("Tanpa anotasi manusia, baris kedua bukan berarti model salah;")
+    print("artinya keputusan akhir tidak bergantung padanya.")
 
 
 if __name__ == "__main__":
