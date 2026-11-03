@@ -7,6 +7,7 @@ from app.db.supabase_client import coba_ulang, get_supabase
 def _jalankan(kueri):
     return coba_ulang(kueri.execute)
 
+# User Management
 def buat_pengguna(data: dict[str, Any]) -> str:
     hasil = _jalankan(get_supabase().table("pengguna").insert(data))
     return hasil.data[0]["id"]
@@ -26,8 +27,8 @@ def ambil_pengguna(pengguna_id: str) -> dict | None:
 def ubah_pengguna(pengguna_id: str, data: dict[str, Any]) -> None:
     _jalankan(get_supabase().table("pengguna").update(data).eq("id", pengguna_id))
 
-def simpan_makan(pengguna_id: str, nama: str, porsi: float, kalori: float, 
-                 tanggal: date | None = None) -> None:_jalankan(get_supabase().table("catatan_makan").insert({
+# Daily Records Management
+def simpan_makan(pengguna_id: str, nama: str, porsi: float, kalori: float, tanggal: date | None = None) -> None:_jalankan(get_supabase().table("catatan_makan").insert({
         "pengguna_id": pengguna_id, "nama": nama, "porsi": porsi,
         "kalori": kalori, "tanggal": str(tanggal or date.today()),
     }))
@@ -50,6 +51,7 @@ def catatan_hari(pengguna_id: str, tanggal: date | None = None) -> tuple[list, l
                          .order("dicatat_pada")).data
     return makan, olahraga
 
+# Delete Records
 def hapus_makan_terakhir(pengguna_id: str, tanggal: date | None = None) -> None:
     hari = str(tanggal or date.today())
     sb = get_supabase()
@@ -59,14 +61,25 @@ def hapus_makan_terakhir(pengguna_id: str, tanggal: date | None = None) -> None:
     if baris:
         _jalankan(sb.table("catatan_makan").delete().eq("id", baris[0]["id"]))
 
+def _hapus_catatan(tabel: str, pengguna_id: str, catatan_id: str) -> bool:
+    baris = _jalankan(get_supabase().table(tabel).select("id")
+                      .eq("id", catatan_id).eq("pengguna_id", pengguna_id)).data
+    if not baris:
+        return False
+    _jalankan(get_supabase().table(tabel).delete()
+              .eq("id", catatan_id).eq("pengguna_id", pengguna_id))
+    return True
+
+def hapus_makan(pengguna_id: str, catatan_id: str) -> bool:
+    return _hapus_catatan("catatan_makan", pengguna_id, catatan_id)
+
+def hapus_olahraga(pengguna_id: str, catatan_id: str) -> bool:
+    return _hapus_catatan("catatan_olahraga", pengguna_id, catatan_id)
+
+# Feedback & Conversation
 def simpan_percakapan(pengguna_id: str, peran: str, teks: str) -> None:
     _jalankan(get_supabase().table("percakapan").insert({
         "pengguna_id": pengguna_id, "peran": peran, "teks": teks,
-    }))
-
-def simpan_masukan(pengguna_id: str, teks: str, halaman: str | None) -> None:
-    _jalankan(get_supabase().table("masukan").insert({
-        "pengguna_id": pengguna_id, "teks": teks, "halaman": halaman,
     }))
 
 def _awal_hari(hari: date) -> str:
@@ -92,6 +105,7 @@ def ambil_percakapan(pengguna_id: str, batas: int = 50,
                       .lt("waktu", _awal_hari(pada + timedelta(days=1))))
     return _jalankan(kueri.order("waktu").limit(batas)).data
 
+# Convorsation History
 def riwayat_percakapan(pengguna_id: str, batas_hari: int = 14) -> list[dict]:
     baris = _jalankan(get_supabase().table("percakapan")
                       .select("peran, teks, waktu")
@@ -148,6 +162,7 @@ def tanggal_riwayat(pengguna_id: str, sejak: date) -> set[str]:
                       .gte("tanggal", str(sejak))).data
     return {b["tanggal"] for b in baris if b.get("tanggal")}
 
+# User-defined Foods
 def ambil_makanan_pengguna(pengguna_id: str) -> list[dict]:
     return _jalankan(get_supabase().table("makanan_pengguna")
                      .select("nama, kalori, porsi_gram")
@@ -159,17 +174,8 @@ def tambah_makanan_pengguna(nama: str, kalori: float,
         "nama": nama, "kalori": kalori, "ditambah_oleh": pengguna_id,
     }))
 
-def _hapus_catatan(tabel: str, pengguna_id: str, catatan_id: str) -> bool:
-    baris = _jalankan(get_supabase().table(tabel).select("id")
-                      .eq("id", catatan_id).eq("pengguna_id", pengguna_id)).data
-    if not baris:
-        return False
-    _jalankan(get_supabase().table(tabel).delete()
-              .eq("id", catatan_id).eq("pengguna_id", pengguna_id))
-    return True
-
-def hapus_makan(pengguna_id: str, catatan_id: str) -> bool:
-    return _hapus_catatan("catatan_makan", pengguna_id, catatan_id)
-
-def hapus_olahraga(pengguna_id: str, catatan_id: str) -> bool:
-    return _hapus_catatan("catatan_olahraga", pengguna_id, catatan_id)
+# Feedback
+def simpan_masukan(pengguna_id: str, teks: str, halaman: str | None) -> None:
+    _jalankan(get_supabase().table("masukan").insert({
+        "pengguna_id": pengguna_id, "teks": teks, "halaman": halaman,
+    }))
