@@ -17,6 +17,9 @@ KATA_AKTIVITAS: dict[str, Aktivitas] = {
 KATA_GOAL: dict[str, Goal] = {
     "cutting": Goal.CUTTING, "diet": Goal.CUTTING, "turun": Goal.CUTTING,
     "kurus": Goal.CUTTING, "langsing": Goal.CUTTING, "defisit": Goal.CUTTING,
+    "stay": Goal.STAY, "maintain": Goal.STAY, "maintenance": Goal.STAY,
+    "pertahankan": Goal.STAY, "mempertahankan": Goal.STAY, "jaga": Goal.STAY,
+    "menjaga": Goal.STAY, "tetap": Goal.STAY, "stabil": Goal.STAY,
     "bulking": Goal.BULKING, "naik": Goal.BULKING, "gemuk": Goal.BULKING,
     "berotot": Goal.BULKING, "surplus": Goal.BULKING,
 }
@@ -49,6 +52,9 @@ KATA_BUANG_OLAHRAGA = [
     "raga", "workout", "work", "out", "latihan", "nge", "ngegym", "selama", "during",
     "nih", "dong", "sih", "kok", "tadi", "pagi", "siang", "sore", "malam", "malem",
     "aja", "saja", "deh", "doang", "juga", "banget", "eh", "oh", "ah",
+    "loh", "lho", "lah", "kan", "ya", "yah", "nanti", "entar", "ntar", "mau",
+    "sekitar", "kira", "kurleb", "ada", "adakah", "apakah", "emang",
+    "emangnya", "bisa", "boleh", "kalo", "kalau",
     "gak", "ga", "gk", "nggak", "ngga", "tidak", "tak", "ndak", "bukan", "salah",
 ]
 
@@ -246,9 +252,25 @@ def ekstrak_olahraga(teks: str) -> str | None:
     frasa = " ".join(w for w in t.split() if w not in KATA_BUANG_OLAHRAGA).strip()
     return frasa or None
 
+BARIS_DAFTAR = re.compile(r"[\r\n]+|^\s*[-*\u2022]\s*|(?m)^\s*\d+\s*[.)]\s*")
+
+
+def _baris_daftar(teks: str) -> list[str]:
+    """Pecah daftar bernomor atau berpoin menjadi baris.
+
+    Pengguna menulis makanannya sebagai daftar: "1. nasi 148 gram" di baris
+    sendiri. Tanpa pemecahan ini seluruh daftar dibaca sebagai satu nama dan
+    hanya satu makanan yang tercatat.
+    """
+    return [b.strip() for b in BARIS_DAFTAR.split(teks) if b and b.strip()]
+
+
 def pisah_takaran(teks: str) -> list[tuple[str, float, str | None]]:
     hasil = []
-    for bagian in PENGHUBUNG_MAKANAN.split(teks.lower()):
+    potongan = []
+    for baris in _baris_daftar(teks):
+        potongan.extend(PENGHUBUNG_MAKANAN.split(baris.lower()))
+    for bagian in potongan:
         bagian = bagian.strip()
         if not bagian:
             continue

@@ -117,7 +117,17 @@ def _kolam(kand: list[Makanan], kel: str) -> list[Makanan]:
     kategorisasi otomatis belum divalidasi ahli gizi, jadi tidak dipakai mentah."""
     umum = PILIHAN_UMUM.get(kel, ())
     terkurasi = [m for m in kand if _bersih(m.nama) in umum and dikurasi(m.nama)]
-    return terkurasi or kand[:UKURAN_KOLAM]
+    return _tanpa_nama_kembar(terkurasi or kand[:UKURAN_KOLAM])
+
+
+def _tanpa_nama_kembar(kolam: list[Makanan]) -> list[Makanan]:
+    """Satu bahan bisa punya beberapa baris di basis data, mis. dua entri
+    `bayam` dengan kalori berbeda. Tanpa penyaringan ini satu menu harian bisa
+    memuat bayam dua kali dengan angka yang tidak sama."""
+    unik: dict[str, Makanan] = {}
+    for m in kolam:
+        unik.setdefault(_bersih(m.nama), m)
+    return list(unik.values())
 
 
 def _pokok_pas(acak: random.Random, kolam: list[Makanan], sisa: float) -> Makanan:
@@ -208,6 +218,46 @@ def susun_mealplan(daftar: list[Makanan], target: NutritionTarget,
                     target_kalori=target.target_kalori)
 
 
+NAMA_SLOT_SISA = "Sisa jatah"
+KALORI_SISA_MIN = 100.0
+
+
+def menu_sisa(daftar: list[Makanan], sisa_kkal: float,
+              alergi: list[str] | None = None,
+              benih: int | None = None) -> SlotMakan | None:
+    """Satu set makanan untuk menutup sisa jatah hari itu.
+
+    Dipakai saat pengguna sudah makan sebagian dan bertanya apa lagi yang bisa
+    dimakan; menu sehari penuh tidak menjawab itu karena jatahnya sudah
+    terpakai sebagian.
+    """
+    if sisa_kkal < KALORI_SISA_MIN:
+        return None
+    acak = random.Random(benih)
+    alergi_set = {a.strip().lower() for a in (alergi or [])}
+    src = [m for m in daftar if m.sumber == "tkpi"] or daftar
+
+    pokok = _kandidat(src, "pokok", alergi_set)
+    hewani = _kandidat(src, "protein_hewani", alergi_set)
+    nabati = _kandidat(src, "protein_nabati", alergi_set)
+    sayur = _kandidat(src, "sayur", alergi_set)
+    if not (pokok and (hewani or nabati) and sayur):
+        return None
+
+    sumber_protein = hewani or nabati
+    kat_prot = "protein_hewani" if hewani else "protein_nabati"
+    prot = acak.choice(_kolam(sumber_protein, kat_prot))
+    syr = acak.choice(_kolam(sayur, "sayur"))
+    sisa = sisa_kkal - prot.kalori - syr.kalori
+    pkk = _pokok_pas(acak, _kolam(pokok, "pokok"), sisa)
+    gram = sisa / (pkk.kalori / 100.0) if pkk.kalori else 100.0
+    items = [_item(pkk, gram, "pokok"),
+             _item(prot, GRAM_LAUK, kat_prot),
+             _item(syr, GRAM_LAUK, "sayur")]
+    return SlotMakan(nama=NAMA_SLOT_SISA, target_kalori=round(sisa_kkal),
+                     items=items, total_kalori=sum(it.kalori for it in items))
+
+
 # Revisi menu per komponen
 KATEGORI_MENU = ("pokok", "protein_hewani", "protein_nabati", "sayur", "buah")
 
@@ -290,6 +340,42 @@ def _slot_dihitung_ulang(slot: SlotMakan, items: list[ItemMakan]) -> SlotMakan:
                                     sisa / (per100 / 100.0), "pokok")
     return SlotMakan(nama=slot.nama, target_kalori=slot.target_kalori, items=items,
                      total_kalori=sum(it.kalori for it in items))
+
+
+JUMLAH_OPSI = 3
+
+KATEGORI_BUDGET = ("pokok", "buah")
+
+
+def opsi_slot(daftar: list[Makanan], slot: SlotMakan,
+              alergi: list[str] | None = None,
+              maks: int = JUMLAH_OPSI) -> list[tuple[str, list[ItemMakan]]]:
+    """Pilihan sepadan untuk tiap komponen satu waktu makan. Komponen yang
+    porsinya mengejar jatah kalori (pokok, buah) ditawarkan pada kalori yang
+    sama dengan gram berbeda; lauk dan sayur tetap pada porsi 100 g."""
+    grup = []
+    for it in slot.items:
+        kolam = kolam_kategori(daftar, it.kategori, alergi)
+        pilihan, sudah = [it], {it.nama.lower()}
+        for longgar in (False, True):
+            for m in kolam:
+                if len(pilihan) >= maks:
+                    break
+                nama = nama_menu(m)
+                if nama.lower() in sudah or not m.kalori:
+                    continue
+                if it.kategori in KATEGORI_BUDGET:
+                    gram = it.kalori / (m.kalori / 100.0)
+                    if not longgar and not GRAM_MIN <= gram <= GRAM_MAX:
+                        continue
+                else:
+                    gram = GRAM_LAUK
+                sudah.add(nama.lower())
+                pilihan.append(_item(m, gram, it.kategori))
+            if len(pilihan) >= maks or it.kategori not in KATEGORI_BUDGET:
+                break
+        grup.append((it.kategori, pilihan))
+    return grup
 
 
 def ganti_item(mp: MealPlan, i_slot: int, i_item: int, baru: Makanan) -> MealPlan:

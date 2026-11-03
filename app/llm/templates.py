@@ -1,6 +1,6 @@
 
 from __future__ import annotations
-from app.core.models import NutritionTarget, Progress, Rekomendasi
+from app.core.models import Goal, NutritionTarget, Progress, Rekomendasi
 
 EMOJI_MAKAN = "\U0001f37d\ufe0f" 
 EMOJI_SEMANGAT = "\U0001f4aa"      
@@ -18,6 +18,12 @@ def _kkal(nilai: float) -> str:
 
 def butuh_data() -> str:
     return "Aku masih butuh data dirimu dulu ya sebelum bisa mulai."
+
+def catatan_perkiraan() -> str:
+    return (f"{EMOJI_PERINGATAN} Semua angka di sini perkiraan, bukan nilai pasti. "
+            "Kalori makanan dihitung dari tabel komposisi pangan dan kalori "
+            "olahraga dari nilai MET, jadi hasilnya bisa berbeda dari kondisi "
+            "tubuhmu yang sebenarnya. Pakai sebagai panduan ya, bukan angka mutlak.")
 
 def ajakan_mulai() -> str:
     return f"Silakan mulai laporkan makanan yang sudah kamu makan hari ini ya! {EMOJI_MAKAN}"
@@ -40,13 +46,31 @@ def guardrail(alasan: str, batas_bawah: float, batas_atas: float) -> str:
     return (f"Hati-hati ya, {alasan} Coba tahan di rentang "
             f"{batas_bawah:.0f}-{batas_atas:.0f} kkal.")
 
+def makanan_belum_disebut() -> str:
+    return ("Makanannya apa nih? Sebutin namanya ya, contoh: 'nasi goreng 1 "
+            "porsi' atau 'telur rebus 2 biji'.")
+
 def makanan_tidak_ketemu(query: str) -> str:
     return f"Waduh, aku belum punya data buat '{query}'. Coba nama lain ya."
 
+JAWAB_TAMBAH = ("Ya, tambahkan", "Tidak usah")
+
+
+def cara_tambah_makanan() -> str:
+    return ("Kalau makanan yang kamu makan belum ada di databaseku, langsung "
+            "sebutin aja namanya. Nanti aku tawarin buat nambahin, kamu tinggal "
+            "kasih tahu kira-kira berapa kkal per porsinya, dan seterusnya "
+            "langsung aku kenali. Makanan tambahan itu cuma berlaku di akunmu, "
+            "tidak kelihatan pengguna lain.")
+
 def tawarkan_tambah(nama: str) -> str:
-    return (f"Aku belum punya data buat '{nama}'. Mau aku tambahkan? "
-            "Kira-kira berapa kkal untuk satu porsinya? Tulis angkanya aja, "
-            "atau ketik 'batal' kalau tidak jadi.")
+    return (f"Aku belum punya data buat '{nama}'. Mau aku tambahkan ke "
+            "database makanan? Kalau iya, nanti aku tanya kalorinya sekali, "
+            "dan seterusnya langsung dikenali.")
+
+def tanya_kalori_tambah(nama: str) -> str:
+    return (f"Oke. Kira-kira berapa kkal untuk satu porsi '{nama}'? Tulis "
+            "angkanya aja, atau ketik 'batal' kalau tidak jadi.")
 
 def tambah_batal(nama: str) -> str:
     return f"Oke, '{nama}' tidak jadi aku tambahkan."
@@ -109,6 +133,10 @@ def multi_makanan(rincian: str, total: float, sisa: float | None,
         bagian.append(f"(Belum nemu: {', '.join(gagal)}.)")
     return " ".join(bagian)
 
+def saran_olahraga_habis() -> str:
+    return ("Itu semua yang aku punya buat disaranin. Kalau ada olahraga lain "
+            "yang kamu minat, sebutin aja namanya, nanti aku hitung kalorinya.")
+
 def saran_olahraga(nama: str | None, daftar, berat: float) -> str:
     sapa = f"{nama}, " if nama else ""
     baris = [f"{EMOJI_LARI} {sapa}ini perkiraan kalori yang kebakar per jam buat berat {berat:.0f} kg:", ""]
@@ -123,6 +151,23 @@ def siapa_kamu() -> str:
 def bisa_apa() -> str:
     return ("Yang bisa aku bantu: catat makanan (\"abis makan nasi goreng\"), catat olahraga (\"jogging 30 menit\"), cek sisa jatah kalori, minta menu sehari atau satu waktu makan aja, dan ganti komponen menunya kalau ada yang kamu nggak suka.")
 
+AMBANG_BERAT_SAMA = 0.5
+
+
+def _semangat_target(profil) -> str:
+    if not profil.berat or not profil.target_berat:
+        return ("Lengkapi target beratmu lewat form, biar aku bisa bantu "
+                "hitung jatah kalorimu tiap hari.")
+    selisih = profil.target_berat - profil.berat
+    if abs(selisih) < AMBANG_BERAT_SAMA:
+        return ("Beratmu sudah pas di target, jadi misi kita sekarang "
+                "menjaganya tetap di situ. Aku bantu pantau tiap hari ya!")
+    arah = "turun" if selisih < 0 else "naik"
+    return (f"Jadi misi kita {arah} {abs(selisih):.0f} kg. Kamu yang jalanin, "
+            "aku yang bantu hitung kalorinya tiap hari. Pelan-pelan aja yang "
+            f"penting konsisten! {EMOJI_SEMANGAT}")
+
+
 def siapa_saya(profil) -> str:
     if not profil or not profil.nama:
         return "Aku belum tahu nama kamu. Lengkapi dulu data dirimu lewat form ya."
@@ -134,20 +179,22 @@ def siapa_saya(profil) -> str:
     inti = ", ".join(bagian)
     if profil.target_berat:
         inti += f", dengan target {profil.target_berat:.0f} kg"
-    return f"{inti}. Itu yang kamu isi di form profil."
+    return f"{inti}. {_semangat_target(profil)}"
 
 def olahraga_minta_jenis() -> str:
     return f"Olahraga apa nih? Sebutin jenis dan durasinya ya, contoh: 'lari 30 menit'. {EMOJI_LARI}"
 
-def olahraga_minta_durasi(nama: str) -> str:
-    return f"Oke, {nama}! Berapa lama olahraganya? Contoh: '{nama} 30 menit'."
+def olahraga_minta_durasi(nama: str, olahraga: bool = True) -> str:
+    sebut = "olahraganya" if olahraga else "kegiatannya"
+    return f"Oke, {nama}! Berapa lama {sebut}? Contoh: '{nama} 30 menit'."
 
 def olahraga_minta_varian(nama: str, opsi: list[str]) -> str:
     return (f"{nama.capitalize()} yang seperti apa nih? Pilihannya: {', '.join(opsi)}. "
             "Soalnya kalorinya beda jauh.")
 
 def olahraga_tidak_ketemu(query: str) -> str:
-    return f"Waduh, aku belum punya data MET buat '{query}'. Coba sebut olahraga lain ya."
+    return (f"Waduh, aku belum punya data MET buat '{query}'. Coba sebut "
+            "olahraga atau kegiatan lain ya.")
 
 def olahraga_tanpa_berat(nama: str) -> str:
     return f"Oke, {nama} aku catat. Lengkapi berat badanmu dulu ya biar bisa hitung kalorinya."
@@ -156,6 +203,12 @@ def olahraga_peringatan(nama: str, kalori: float, net: float, bmr: float) -> str
     return (f"{nama} bakar {kalori:.0f} kkal. Tapi asupan bersihmu {_kkal(net)}, "
             f"di bawah kebutuhan dasar {bmr:.0f} kkal. "
             f"Jangan olahraga berlebihan ya, mending makan lebih banyak & seimbang dulu {EMOJI_DOA}")
+
+def kegiatan_bukan_olahraga(nama: str) -> str:
+    return (f"{nama.capitalize()} itu kegiatan harian, bukan olahraga, jadi "
+            "tidak aku potong dari jatah kalorimu — kegiatan sehari-hari sudah "
+            "ikut terhitung di kebutuhan harianmu. Kalau tadi kamu olahraga, "
+            "sebutin ya biar aku hitung.")
 
 def olahraga_tanpa_sisa(nama: str, kalori: float) -> str:
     return (f"Mantap, {nama} bakar {kalori:.0f} kkal! "
@@ -175,15 +228,25 @@ def progress_belum_lengkap() -> str:
 def dengan_peringatan(peringatan: str, pesan: str) -> str:
     return f"{EMOJI_PERINGATAN} {peringatan}\n\n{pesan}"
 
-def progress(p: Progress) -> str:
+def progress(p: Progress, goal=None) -> str:
+    if goal == Goal.STAY:
+        return (f"Beratmu dijaga di {p.target_berat:.1f} kg. Estimasi sekarang "
+                f"{p.berat_estimasi_sekarang:.1f} kg dari awal {p.berat_awal:.1f} kg, "
+                f"jadi selisihnya {p.sisa_kg:.1f} kg.")
     return (f"Progress berat kamu {p.persen:.0f}%. Estimasi sekarang "
             f"{p.berat_estimasi_sekarang:.1f} kg dari awal {p.berat_awal:.1f} kg "
             f"menuju {p.target_berat:.1f} kg (sisa {p.sisa_kg:.1f} kg).")
 
+LABEL_GOAL = {
+    Goal.CUTTING: "menurunkan berat", Goal.STAY: "menjaga berat",
+    Goal.BULKING: "menaikkan berat",
+}
+
+
 def onboarding(nama: str | None, t: NutritionTarget, est) -> str:
     nama = nama or "kamu"
     dasar = (f"Halo {nama}! Kebutuhan normalmu sekitar {t.tdee:.0f} kkal/hari. "
-             f"Untuk {t.goal.value}, targetmu jadi {t.target_kalori:.0f} kkal/hari "
+             f"Untuk {LABEL_GOAL[t.goal]}, targetmu jadi {t.target_kalori:.0f} kkal/hari "
              f"(protein {t.protein_g:.0f}g, lemak {t.lemak_g:.0f}g, karbo {t.karbo_g:.0f}g).")
     if est and est.minggu:
         dasar += (f" Perkiraan {est.minggu:.0f} minggu untuk {est.selisih_kg:.1f} kg "
@@ -215,6 +278,101 @@ def _baris_slot(s) -> list[str]:
     baris.extend(f"- {it.nama} {it.gram:.0f} g ({it.kalori:.0f} kkal)" for it in s.items)
     return baris
 
+PEMISAH_BUBBLE = "\f"
+
+LABEL_KELOMPOK = {
+    "pokok": "Karbohidrat", "protein_hewani": "Protein hewani",
+    "protein_nabati": "Protein nabati", "sayur": "Sayur", "buah": "Buah",
+}
+
+
+def _baris_opsi(grup) -> list[str]:
+    baris = []
+    for kategori, opsi in grup:
+        baris.append("")
+        pilih = " (pilih satu)" if len(opsi) > 1 else ""
+        baris.append(f"{LABEL_KELOMPOK[kategori]}{pilih}:")
+        baris.extend(f"- {it.nama} {it.gram:.0f} g ({it.kalori:.0f} kkal)"
+                     for it in opsi)
+    return baris
+
+
+def slot_opsi(slot, grup) -> str:
+    baris = [f"{EMOJI_MAKAN} Menu {slot.nama.lower()}mu — jatah "
+             f"±{slot.target_kalori:.0f} kkal"]
+    baris.extend(_baris_opsi(grup))
+    return "\n".join(baris)
+
+
+LABEL_SISA_JATAH = "Sisa jatah hari ini"
+
+
+def mealplan_pilih(pilihan: list[str], sisa: float | None) -> str:
+    baris = ["Mau menu untuk yang mana?", ""]
+    baris.extend(f"{i}. {nama}" for i, nama in enumerate(pilihan, 1))
+    if sisa is not None:
+        baris.append("")
+        baris.append(f"Sisa jatahmu hari ini {sisa:.0f} kkal. Sebutin salah satu, "
+                     "atau bilang 'semua' kalau mau menu sehari penuh.")
+    else:
+        baris.append("")
+        baris.append("Sebutin salah satu, atau bilang 'semua' kalau mau menu "
+                     "sehari penuh.")
+    return "\n".join(baris)
+
+
+LABEL_SISA_JATAH = "Sisa jatah hari ini"
+
+
+def mealplan_pilih(pilihan: list[str], sisa: float | None) -> str:
+    baris = ["Mau menu untuk yang mana?", ""]
+    baris.extend(f"{i}. {nama}" for i, nama in enumerate(pilihan, 1))
+    if sisa is not None:
+        baris.append("")
+        baris.append(f"Sisa jatahmu hari ini {sisa:.0f} kkal. Sebutin salah satu, "
+                     "atau bilang 'semua' kalau mau menu sehari penuh.")
+    else:
+        baris.append("")
+        baris.append("Sebutin salah satu, atau bilang 'semua' kalau mau menu "
+                     "sehari penuh.")
+    return "\n".join(baris)
+
+
+def menu_sisa(slot, grup, sisa: float) -> str:
+    baris = [f"{EMOJI_MAKAN} Buat nutup sisa jatahmu yang {sisa:.0f} kkal, "
+             "kira-kira ini:"]
+    baris.extend(_baris_opsi(grup))
+    return "\n".join(baris)
+
+def menu_sisa_dicatat(items, total: float, sisa: float | None,
+                      target: float | None) -> str:
+    rinci = ", ".join(f"{it.nama} {it.gram:.0f} g ({it.kalori:.0f} kkal)" for it in items)
+    inti = (f"Oke, aku catat pilihan pertama tiap kelompok: {rinci}. "
+            f"Total {total:.0f} kkal.")
+    if sisa is None or target is None:
+        return inti
+    return f"{inti} Sisa jatah {_kkal(sisa)} dari target {target:.0f}."
+
+def menu_sisa_habis(sisa: float) -> str:
+    if sisa <= 0:
+        return (f"Jatah kalorimu hari ini sudah terpakai semua, malah lewat "
+                f"{abs(sisa):.0f} kkal. Istirahat dulu aja ya, besok kita mulai "
+                "lagi dari awal.")
+    return (f"Sisa jatahmu tinggal {sisa:.0f} kkal, terlalu sedikit untuk satu "
+            "set makan. Kalau masih lapar, ambil buah atau sayur aja ya.")
+
+def menu_sisa_tanpa_target() -> str:
+    return "Lengkapi profilmu dulu ya biar aku tahu berapa sisa jatah kalorimu."
+
+def mealplan_opsi(mp, opsi_per_slot) -> str:
+    bagian = [slot_opsi(sl, grup) for sl, grup in zip(mp.slots, opsi_per_slot)]
+    bagian[-1] += (
+        f"\n\nTotal harianmu ±{mp.total_kalori:.0f} kkal dari target "
+        f"{mp.target_kalori:.0f} kkal, kalau kamu ambil pilihan pertama tiap "
+        f"kelompok. Jangan lupa minum air minimal 8 gelas ya! {EMOJI_AIR}")
+    return PEMISAH_BUBBLE.join(bagian)
+
+
 def mealplan_slot(slot, mp) -> str:
     baris = [f"{EMOJI_MAKAN} Menu {slot.nama.lower()}mu (±{slot.total_kalori:.0f} kkal "
              f"dari jatah {slot.target_kalori:.0f} kkal):", ""]
@@ -235,7 +393,8 @@ def ikut_menu_sudah(nama_slot: str) -> str:
 def ikut_menu(nama_slot: str, items, total: float, sisa: float | None,
               target: float | None) -> str:
     rinci = ", ".join(f"{it.nama} {it.gram:.0f} g ({it.kalori:.0f} kkal)" for it in items)
-    inti = f"Oke, {nama_slot.lower()} sesuai menu aku catat: {rinci}. Total {total:.0f} kkal."
+    inti = (f"Oke, {nama_slot.lower()} aku catat pakai pilihan pertama tiap "
+            f"kelompok: {rinci}. Total {total:.0f} kkal.")
     if sisa is None or target is None:
         return inti
     return f"{inti} Sisa jatah {_kkal(sisa)} dari target {target:.0f}."
@@ -264,6 +423,10 @@ LABEL_PERAN = {
 def ganti_slot_mana(pilihan: list[tuple[str, str]]) -> str:
     rinci = "; ".join(f"{slot} ({item})" for slot, item in pilihan)
     return f"Yang mana yang mau diganti? {rinci}."
+
+def ganti_item_mana(nama_slot: str, item: list[str]) -> str:
+    return (f"Yang mana yang mau diganti dari {nama_slot.lower()}? "
+            f"{', '.join(item)}.")
 
 def ganti_bukan_di_menu(nama: str, semua: list[str]) -> str:
     return (f"{nama} tidak ada di menumu sekarang. Yang ada: {', '.join(semua)}. "
@@ -316,3 +479,9 @@ def laju_tak_aman(kg: float, laju: float, batas: float) -> str:
 
 def porsi_tanpa_catatan() -> str:
     return "Porsi untuk makanan yang mana? Sebutin nama makanannya ya."
+
+def olahraga_info(nama: str, kkal_per_jam: float, nama_panggilan: str | None = None) -> str:
+    sapa = f"{nama_panggilan}, " if nama_panggilan else ""
+    return (f"{sapa}{nama} juga menarik! Kira-kira {kkal_per_jam:.0f} kkal kebakar "
+            f"per jam buat berat badanmu. Mau lakukan {nama} hari ini? Sebutin "
+            "durasinya ya kalau udah selesai.")

@@ -2,7 +2,8 @@
 from __future__ import annotations
 import os
 from app.core.models import Intent, NLUResult
-from app.nlu.entity import ( cari_durasi_jam, ekstrak_entitas, ekstrak_makanan, ekstrak_olahraga )
+from app.nlu.entity import (KATA_BUANG_OLAHRAGA, cari_durasi_jam,
+                            ekstrak_entitas, ekstrak_makanan, ekstrak_olahraga)
 from app.nlu.intent import klasifikasi_intent
 
 INTENT_BUTUH_MAKANAN = {Intent.LAPOR_MAKANAN, Intent.TANYA_KALORI}
@@ -10,6 +11,16 @@ INTENT_BUTUH_MAKANAN = {Intent.LAPOR_MAKANAN, Intent.TANYA_KALORI}
 def _pakai_model(env: str) -> bool:
     """Model IndoBERT jadi jalur utama; regex jadi cadangan."""
     return os.getenv(env, "1") != "0"
+
+
+def _kata_isian(nama: str) -> bool:
+    """Nama yang seluruh katanya kata pembuka, mis. "olahraga" sendirian.
+
+    Pengenal entitas kadang mengembalikan kata itu sebagai nama olahraganya,
+    sehingga yang dicari di tabel MET adalah kata "olahraga" dan selalu gagal.
+    """
+    kata = str(nama).lower().split()
+    return bool(kata) and all(k in KATA_BUANG_OLAHRAGA for k in kata)
 
 
 def _klasifikasi(teks: str) -> Intent:
@@ -33,10 +44,10 @@ def _ekstrak_entitas(teks: str, intent: Intent):
                 ent = get_ner_model().prediksi(teks)
                 if intent in INTENT_BUTUH_MAKANAN and not ent.makanan:
                     ent.makanan = ekstrak_makanan(teks)
-                if intent == Intent.LAPOR_OLAHRAGA and not ent.olahraga:
-                    ent.olahraga = ekstrak_olahraga(teks)
-                    if ent.durasi_jam is None:
-                        ent.durasi_jam = cari_durasi_jam(teks)
+                if intent == Intent.LAPOR_OLAHRAGA:
+                    if not ent.olahraga or _kata_isian(ent.olahraga):
+                        ent.olahraga = ekstrak_olahraga(teks) or ent.olahraga
+                    ent.durasi_jam = cari_durasi_jam(teks) or ent.durasi_jam
                 return ent
             except Exception:
                 pass

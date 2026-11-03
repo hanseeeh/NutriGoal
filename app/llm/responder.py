@@ -22,14 +22,35 @@ KATA_DILARANG = ("pengguna", "user", "klien", "pasien")
 
 _SAPAAN_SALAH = re.compile(r"\b(?:%s)\b" % "|".join(KATA_DILARANG), re.I)
 
+_POLA_SAPA_NAMA = re.compile(
+    r"(?i:\b(?:oke|ok|halo|hai|hei|hey|mantap|siap|wah)\b)[,!]?\s+"
+    r"([A-Z][a-zA-Z]{2,15})\b")
+
 MAKS_KALIMAT_SAMBUTAN = 4
 MAKS_KALIMAT_REKOMENDASI = 3
 
 _PEMISAH_KALIMAT = re.compile(r"(?<=[.!?…])\s+")
 
 
-def _periksa_gaya(teks: str) -> list[str]:
-    return sorted({m.lower() for m in _SAPAAN_SALAH.findall(teks)})
+BUKAN_NAMA = frozenset((
+    "kamu", "kak", "bro", "sis", "mantap", "siap", "oke", "selamat", "semangat",
+    "ayo", "yuk", "wah", "sip", "jangan", "sekarang", "tetap", "hari", "total",
+    "sisa", "makan", "nutrigoal",
+    "saya", "aku", "kita", "kami", "anda", "dia", "mereka", "beliau",
+    "halo", "hai", "hei", "terima", "kasih", "maaf", "yang", "ini", "itu",
+    "kalau", "untuk", "dengan", "tapi", "jadi", "ingat", "coba", "mari",
+))
+
+
+def _periksa_gaya(teks: str, nama: str | None = None) -> list[str]:
+    salah = {m.lower() for m in _SAPAAN_SALAH.findall(teks)}
+    benar = (nama or "").strip().lower()
+    for sapa in _POLA_SAPA_NAMA.findall(teks):
+        kandidat = sapa.lower()
+        if kandidat in BUKAN_NAMA or kandidat == benar:
+            continue
+        salah.add(f"nama asing: {sapa}")
+    return sorted(salah)
 
 
 def _batasi_kalimat(teks: str, maks: int) -> str:
@@ -151,7 +172,8 @@ def _buang_kalimat_gantung(teks: str) -> str:
 
 def _jalankan(prompt_teks: str, maks: int = MAKS_TOKEN_PENDEK,
               wajib: tuple[float, ...] = (),
-              maks_kalimat: int | None = None) -> BalasanLLM:
+              maks_kalimat: int | None = None,
+              nama: str | None = None) -> BalasanLLM:
     mentah, terpotong = generate_rinci(P.SYSTEM_PROMPT, prompt_teks,
                                        max_output_tokens=maks)
     teks = _rapikan(mentah)
@@ -171,13 +193,13 @@ def balas_lapor_makanan(nama_makanan, kalori_makanan, total_kalori,
                         target_kalori, sisa_kalori, nama=None) -> BalasanLLM:
     return _jalankan(P.prompt_lapor_makanan(nama_makanan, kalori_makanan, total_kalori,
                                             target_kalori, sisa_kalori, nama),
-                     wajib=(kalori_makanan, sisa_kalori))
+                     wajib=(kalori_makanan, sisa_kalori), nama=nama)
 
 def balas_lapor_olahraga(nama_olahraga, kalori_terbakar, net_kalori,
                          target_kalori, sisa_kalori, nama=None) -> BalasanLLM:
     return _jalankan(P.prompt_lapor_olahraga(nama_olahraga, kalori_terbakar, net_kalori,
                                              target_kalori, sisa_kalori, nama),
-                     wajib=(kalori_terbakar, sisa_kalori))
+                     wajib=(kalori_terbakar, sisa_kalori), nama=nama)
 
 def balas_peringatan_olahraga(nama_olahraga, kalori_terbakar, net_kalori,
                               bmr, target_kalori) -> BalasanLLM:
@@ -201,7 +223,7 @@ def balas_rujuk_dokter(kategori: str) -> BalasanLLM:
 def balas_onboarding(nama, target: NutritionTarget, est: EstimasiWaktu) -> BalasanLLM:
     return _jalankan(P.prompt_onboarding(nama, target, est), MAKS_TOKEN_PANJANG,
                      wajib=(target.tdee, target.target_kalori),
-                     maks_kalimat=MAKS_KALIMAT_SAMBUTAN)
+                     maks_kalimat=MAKS_KALIMAT_SAMBUTAN, nama=nama)
 
 def balas_rekomendasi(rekomendasi: list[Rekomendasi], goal: Goal) -> BalasanLLM:
     return _jalankan(P.prompt_rekomendasi(rekomendasi, goal), MAKS_TOKEN_PANJANG,

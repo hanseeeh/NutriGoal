@@ -21,10 +21,9 @@ ATURAN BENTUK (balasanmu tampil sebagai teks biasa, bukan markdown):
    judul #, maupun blok ```. Tulis polos saja.
 8. Jangan membungkus balasanmu dalam tanda kutip, dan jangan mengawalinya
    dengan label seperti "NutriGoal:" atau "Balasan:". Langsung isinya.
-9. Bila nama panggilannya ada di [DATA], SEBUT namanya di kalimat pertama,
-   persis seperti tertulis di sana. JANGAN memakai nama lain, dan bila
-   [DATA] tidak memuat nama, sapa dia dengan "kamu" saja.
-   DILARANG menyapa dengan kata "pengguna" atau "user".
+9. Sapa dia dengan "kamu" saja. DILARANG menulis nama orang, termasuk
+   menebak atau mengarang nama. DILARANG juga menyapa dengan kata
+   "pengguna" atau "user".
 9b. Tulis santai seperti teman mengobrol, bukan laporan resmi. Kalimat
     pendek, boleh "oke", "siap", "mantap". Jangan menggurui.
 10. Pakai satuan "kkal", bukan "kalori" atau "cal", dan tulis angkanya persis
@@ -33,12 +32,26 @@ ATURAN BENTUK (balasanmu tampil sebagai teks biasa, bukan markdown):
 
 TANPA_ANGKA = "(tidak ada angka)"
 
+LABEL_GOAL: dict[Goal, str] = {
+    Goal.CUTTING: "menurunkan berat badan",
+    Goal.STAY: "mempertahankan berat badan",
+    Goal.BULKING: "menaikkan berat badan",
+}
+
+ARAH_GOAL: dict[Goal, str] = {
+    Goal.CUTTING: "menurunkan",
+    Goal.STAY: "mempertahankan",
+    Goal.BULKING: "menaikkan",
+}
+
+ARAH_PROGRESS: dict[Goal, str] = {
+    Goal.CUTTING: "turun",
+    Goal.STAY: "terjaga",
+    Goal.BULKING: "naik",
+}
+
 def _susun(data: str, situasi: str) -> str:
     return f"[DATA]\n{data}\n\n[SITUASI]\n{situasi}\n"
-
-def _baris_nama(nama: str | None) -> str:
-    return f"- Nama panggilan: {nama}" + chr(10) if nama else ""
-
 
 def _nama_rapi(nama: str) -> str:
     return nama.split(",")[0].strip()
@@ -52,7 +65,7 @@ def prompt_lapor_makanan(
     nama: str | None = None,
 ) -> str:
     data = f"""\
-{_baris_nama(nama)}- Makanan: {nama_makanan}
+- Makanan: {nama_makanan}
 - Kalori makanan ini: {kalori_makanan:.0f} kkal
 - Total kalori hari ini: {total_kalori:.0f} kkal
 - Target harian: {target_kalori:.0f} kkal
@@ -75,7 +88,7 @@ def prompt_lapor_olahraga(
     nama: str | None = None,
 ) -> str:
     data = f"""\
-{_baris_nama(nama)}- Olahraga: {nama_olahraga}
+- Olahraga: {nama_olahraga}
 - Kalori terbakar: {kalori_terbakar:.0f} kkal
 - Kalori bersih hari ini (makan - olahraga): {net_kalori:.0f} kkal
 - Target harian: {target_kalori:.0f} kkal
@@ -102,9 +115,11 @@ def prompt_peringatan_olahraga(
 - Target harian: {target_kalori:.0f} kkal"""
     situasi = (
         "Kalori bersihnya (makanan dikurangi olahraga) sudah di BAWAH "
-        "kebutuhan dasar tubuh (BMR). Ini tidak sehat. Ingatkan dengan lembut "
-        "untuk TIDAK olahraga berlebihan, dan sarankan makan lebih banyak & "
-        "seimbang. JANGAN menyuruh dia olahraga lagi."
+        "kebutuhan dasar tubuh (BMR). Ini tidak sehat. WAJIB sebutkan ketiga "
+        "angka ini: kalori terbakar, kalori bersih hari ini, dan BMR-nya. "
+        "Lalu ingatkan dengan lembut untuk TIDAK olahraga berlebihan, dan "
+        "sarankan makan lebih banyak & seimbang. JANGAN menyuruh dia "
+        "olahraga lagi."
     )
     return _susun(data, situasi)
 
@@ -125,7 +140,7 @@ def prompt_target(target: NutritionTarget) -> str:
 - Protein: {target.protein_g:.0f} g
 - Lemak: {target.lemak_g:.0f} g
 - Karbohidrat: {target.karbo_g:.0f} g
-- Tujuan: {target.goal.value}"""
+- Tujuan: {LABEL_GOAL[target.goal]}"""
     situasi = (
         "Dia baru mengatur target. Sampaikan target kalori dan makronya "
         "dengan semangat, ajak dia mulai."
@@ -134,18 +149,17 @@ def prompt_target(target: NutritionTarget) -> str:
 
 
 def prompt_onboarding(nama: str | None, target: NutritionTarget, est: EstimasiWaktu) -> str:
-    sapaan = nama or "kamu"
-    arah = "menurunkan" if target.goal == Goal.CUTTING else "menaikkan"
+    arah = ARAH_GOAL[target.goal]
     data = f"""\
-- Nama panggilan: {sapaan}
 - Kalori normal (TDEE): {target.tdee:.0f} kkal/hari
-- Kalori {target.goal.value} (target): {target.target_kalori:.0f} kkal/hari
+- Kalori target: {target.target_kalori:.0f} kkal/hari
 - Protein: {target.protein_g:.0f} g, Lemak: {target.lemak_g:.0f} g, Karbo: {target.karbo_g:.0f} g
 - Selisih berat ke target: {est.selisih_kg:.1f} kg
 - Perkiraan waktu: {est.minggu:.0f} minggu (sekitar {est.hari} hari)
 - Laju aman: {est.laju_kg_per_minggu:.2f} kg/minggu"""
     situasi = (
-        f"Sambut {sapaan} dengan hangat. Jelaskan kebutuhan normalnya (TDEE) "
+        "Sambut dia dengan hangat, tanpa menyebut nama. Jelaskan kebutuhan "
+        "normalnya (TDEE) "
         f"sekian, dan untuk {arah} berat targetnya jadi sekian kkal. Sebutkan "
         "perkiraan waktu, lalu semangati untuk mulai. MAKSIMAL 4 kalimat dalam "
         "satu paragraf. JANGAN menghitung selisih antar angka di DATA."
@@ -154,7 +168,7 @@ def prompt_onboarding(nama: str | None, target: NutritionTarget, est: EstimasiWa
 
 
 def prompt_progress(progress: Progress, goal: Goal) -> str:
-    arah = "turun" if goal == Goal.CUTTING else "naik"
+    arah = ARAH_PROGRESS[goal]
     data = f"""\
 - Berat awal: {progress.berat_awal:.1f} kg
 - Estimasi berat sekarang: {progress.berat_estimasi_sekarang:.1f} kg
@@ -163,11 +177,13 @@ def prompt_progress(progress: Progress, goal: Goal) -> str:
 - Sisa menuju target: {progress.sisa_kg:.1f} kg"""
     situasi = (
         f"Laporkan progress {arah} beratnya dengan angka di DATA. "
-        "Beri apresiasi dan dorongan sesuai capaian."
+        "Beri apresiasi dan dorongan sesuai capaian. JANGAN menghitung "
+        "selisih atau perubahan antar angka di DATA; selisihnya sudah "
+        "tertulis sebagai 'Sisa menuju target'."
     )
     return _susun(data, situasi)
 
-
+    
 def prompt_penolakan_guardrail(alasan: str, batas_bawah: float, batas_atas: float) -> str:
     data = f"""\
 - Alasan penolakan: {alasan}
@@ -184,7 +200,7 @@ def prompt_rekomendasi(rekomendasi: list[Rekomendasi], goal: Goal) -> str:
         for r in rekomendasi
     )
     situasi = (
-        f"Rekomendasikan makanan berikut untuk program {goal.value}. Sebut nama "
+        f"Rekomendasikan makanan berikut untuk program {LABEL_GOAL[goal]}. Sebut nama "
         "dan alasan cocok, dengan gaya coach. Semua sudah aman dari alergimu. "
         "JANGAN menambah makanan di luar daftar. Pakai HANYA alasan yang "
         "tertulis di DATA; jangan membandingkan makanan satu sama lain dan "
