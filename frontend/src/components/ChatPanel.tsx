@@ -16,11 +16,15 @@ type Props = {
 
 const JEDA_PETUNJUK = 5;
 
+const TINGGI_KOLOM_MAKS = 160;
+
 const CONTOH = [
   "gua abis makan nasgor 1 porsi",
   "tadi jogging 30 menit",
-  "sisa kaloriku berapa?",
   "enaknya makan apa ya?",
+  "berikan rekomendasi olahraga",
+  "makanan apa buat nutup sisa kaloriku?",
+  "tambah database makanan",
 ];
 
 export default function ChatPanel({
@@ -32,6 +36,24 @@ export default function ChatPanel({
   const [memuat, setMemuat] = useState(false);
   const [detik, setDetik] = useState(0);
   const bawah = useRef<HTMLDivElement>(null);
+  const kolom = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    const el = kolom.current;
+    if (!el) return;
+    el.style.height = "0px";
+    const gaya = window.getComputedStyle(el);
+    const garis = parseFloat(gaya.borderTopWidth) + parseFloat(gaya.borderBottomWidth);
+    const penuh = el.scrollHeight + garis;
+    el.style.height = `${Math.min(penuh, TINGGI_KOLOM_MAKS)}px`;
+    el.style.overflowY = penuh > TINGGI_KOLOM_MAKS ? "auto" : "hidden";
+  }, [teks]);
+
+  function tekanTombol(e: React.KeyboardEvent<HTMLTextAreaElement>) {
+    if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing) return;
+    e.preventDefault();
+    kirim(teks);
+  }
 
   useEffect(() => {
     if (!memuat) return;
@@ -58,7 +80,15 @@ export default function ChatPanel({
     setMemuat(true);
     try {
       const hasil = await api.chat(bersih);
-      setPesan((p) => [...p, { peran: "asisten", teks: hasil.balasan }]);
+      const bagian = hasil.pesan?.length ? hasil.pesan : [hasil.balasan];
+      setPesan((p) => [
+        ...p,
+        ...bagian.map((teks, k) => ({
+          peran: "asisten" as const,
+          teks,
+          opsi: k === bagian.length - 1 ? hasil.opsi : undefined,
+        })),
+      ]);
       onRingkasan(hasil.ringkasan);
     } catch (err) {
       setPesan((p) => [
@@ -72,7 +102,8 @@ export default function ChatPanel({
   }
 
   return (
-    <section className="flex h-full flex-col rounded-3xl border border-neutral-200 bg-white">
+    <section className="flex h-full min-w-0 flex-col overflow-hidden rounded-3xl
+                        border border-neutral-200 bg-white">
       <header className="flex items-start justify-between gap-4 border-b
                          border-neutral-100 px-6 py-5">
         <div className="min-w-0">
@@ -99,7 +130,7 @@ export default function ChatPanel({
         )}
       </header>
 
-      <div className="flex-1 space-y-3 overflow-y-auto px-6 py-5">
+      <div className="min-w-0 flex-1 space-y-3 overflow-y-auto px-6 py-5">
         {memuatAwal && pesan.length === 0 && <KerangkaChat />}
 
         {!memuatAwal && !tanggalLampau && pesan.length === 0 && (
@@ -124,17 +155,36 @@ export default function ChatPanel({
         )}
 
         {pesan.map((p, i) => (
-          <div key={i} className={p.peran === "pengguna" ? "flex justify-end" : "flex justify-start"}>
+          <div key={i}
+            className={p.peran === "pengguna"
+              ? "flex justify-end"
+              : "flex flex-col items-start gap-2"}>
             <div
               className={
-                "max-w-[78%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-relaxed " +
+                "whitespace-pre-wrap break-words rounded-2xl px-4 py-3 " +
+                "text-sm leading-relaxed " +
                 (p.peran === "pengguna"
-                  ? "bg-black text-white"
-                  : "bg-neutral-100 text-neutral-800")
+                  ? "max-w-[78%] bg-black text-white"
+                  : "w-[78%] bg-neutral-100 text-neutral-800")
               }
             >
               {p.teks}
             </div>
+
+            {p.opsi && p.opsi.length > 0 && i === pesan.length - 1 && (
+              <div className="flex max-w-[78%] flex-wrap gap-2">
+                {p.opsi.map((o) => (
+                  <button key={o} type="button" onClick={() => kirim(o)}
+                    disabled={memuat}
+                    className="rounded-full border border-neutral-300 bg-white px-3.5
+                               py-1.5 text-xs font-semibold text-neutral-700 transition
+                               hover:border-black hover:text-black
+                               disabled:cursor-not-allowed disabled:opacity-50">
+                    {o}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         ))}
 
@@ -162,12 +212,13 @@ export default function ChatPanel({
       </div>
 
       {!tanggalLampau && (
-        <div className="flex gap-2 overflow-x-auto px-6 pb-3">
+        <div className="flex flex-wrap gap-2 border-t border-neutral-100
+                        px-6 pb-3 pt-3">
           {CONTOH.map((c) => (
             <button key={c} onClick={() => kirim(c)} disabled={memuat}
-              className="shrink-0 whitespace-nowrap rounded-full border border-neutral-200
-                         px-3.5 py-1.5 text-xs text-neutral-600 transition
-                         hover:border-black hover:text-black disabled:opacity-50">
+              className="rounded-full border border-neutral-200 px-3.5 py-1.5
+                         text-xs text-neutral-600 transition hover:border-black
+                         hover:text-black disabled:opacity-50">
               {c}
             </button>
           ))}
@@ -188,17 +239,22 @@ export default function ChatPanel({
       ) : (
       <form
         onSubmit={(e) => { e.preventDefault(); kirim(teks); }}
-        className="flex gap-2 border-t border-neutral-100 p-4"
+        className="flex items-end gap-2 px-4 pb-4 pt-1"
       >
-        <input
+        <textarea
+          ref={kolom}
           value={teks}
           onChange={(e) => setTeks(e.target.value)}
+          onKeyDown={tekanTombol}
+          rows={1}
           placeholder="Tulis pesan…"
           maxLength={500}
-          className="min-w-0 flex-1 rounded-full border border-neutral-200 bg-neutral-50
-                     px-5 py-3 text-sm text-black placeholder-neutral-400 outline-none
-                     transition focus:border-neutral-900 focus:bg-white
-                     focus:ring-4 focus:ring-black/5"
+          className="min-w-0 flex-1 resize-none rounded-3xl border border-neutral-200
+                     [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
+                     bg-neutral-50 px-5 py-3 text-sm leading-relaxed text-black
+                     placeholder-neutral-400 outline-none transition
+                     focus:border-neutral-900 focus:bg-white focus:ring-4
+                     focus:ring-black/5"
         />
         <button type="submit" disabled={memuat || !teks.trim()}
           className="shrink-0 rounded-full bg-black px-5 py-3 text-sm font-semibold

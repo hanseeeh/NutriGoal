@@ -12,6 +12,7 @@ type Props = {
   tanggal?: string | null;
   memuat?: boolean;
   onHapusMakan?: (id: string) => void;
+  onHapusOlahraga?: (id: string) => void;
 };
 
 const Bar = ({ lebar, gelap = false }: { lebar: string; gelap?: boolean }) => (
@@ -128,6 +129,7 @@ function Cincin({ persen, lewat }: { persen: number; lewat: boolean }) {
 
 export default function RingkasanPanel({
   ringkasan, makan, olahraga, tanggal = null, memuat = false, onHapusMakan,
+  onHapusOlahraga,
 }: Props) {
   const target = ringkasan?.target_kalori ?? 0;
   const net = ringkasan?.net_kalori ?? 0;
@@ -222,9 +224,11 @@ export default function RingkasanPanel({
             ) : (
               <div className="mt-1 divide-y divide-neutral-100">
                 {olahraga.map((o, i) => (
-                  <BarisCatatan key={i} samar
+                  <BarisCatatan key={o.id ?? i} samar
                     label={`${o.nama} · ${durasiSingkat(o.durasi_jam)}`}
-                    nilai={`${n(Number(o.kalori))} kkal`} />
+                    nilai={`${n(Number(o.kalori))} kkal`}
+                    onHapus={onHapusOlahraga && o.id
+                      ? () => onHapusOlahraga(o.id as string) : undefined} />
                 ))}
               </div>
             )}

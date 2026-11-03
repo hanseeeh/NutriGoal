@@ -67,9 +67,16 @@ export default function Halaman() {
 
   const tutupNotifikasi = useCallback(() => setNotifikasi(null), []);
 
-  const hapusMakan = useCallback(async (id: string) => {
+  const hapusCatatan = useCallback(async (
+    hapus: (id: string) => Promise<{
+      ringkasan: Ringkasan;
+      catatan_makan: CatatanMakan[];
+      catatan_olahraga: CatatanOlahraga[];
+    }>,
+    id: string,
+  ) => {
     try {
-      const d = await api.hapusCatatanMakan(id);
+      const d = await hapus(id);
       setRingkasan(d.ringkasan);
       setMakan(d.catatan_makan);
       setOlahraga(d.catatan_olahraga);
@@ -78,6 +85,12 @@ export default function Halaman() {
       setNotifikasi("Gagal menghapus catatan.");
     }
   }, []);
+
+  const hapusMakan = useCallback(
+    (id: string) => hapusCatatan(api.hapusCatatanMakan, id), [hapusCatatan]);
+
+  const hapusOlahraga = useCallback(
+    (id: string) => hapusCatatan(api.hapusCatatanOlahraga, id), [hapusCatatan]);
 
   const muatData = useCallback(async () => {
     const [d, p, r, s] = await Promise.all([
@@ -334,13 +347,13 @@ export default function Halaman() {
       <main className="min-w-0 overflow-hidden p-4 lg:p-6">
         <div className="grid h-full min-h-0 grid-cols-1 gap-5 lg:grid-cols-[1fr_340px]
                         xl:grid-cols-[1fr_380px]">
-          <div className="flex min-h-0 flex-col gap-3">
+          <div className="flex min-h-0 min-w-0 flex-col gap-3">
             {halaman === "percakapan" && !tanggalChat && (
               <RingkasanRingkas ringkasan={ringkasan}
                 onBuka={() => setHalaman("ringkasan")} />
             )}
 
-            <div className="min-h-0 flex-1">
+            <div className="min-h-0 min-w-0 flex-1">
               {halaman === "percakapan" ? (
                 <ChatPanel
                   pesanAwal={pesan}
@@ -364,6 +377,7 @@ export default function Halaman() {
                   ringkasan={ringkasanTampil} makan={makanTampil}
                   olahraga={olahragaTampil} memuat={memuatHari}
                   tanggal={tanggalChat} onHapusMakan={hapusMakan}
+                  onHapusOlahraga={hapusOlahraga}
                 />
               ) : halaman === "riwayat" ? (
                 <RiwayatPanel riwayat={riwayat} />
@@ -382,6 +396,7 @@ export default function Halaman() {
               ringkasan={ringkasanTampil} makan={makanTampil}
               olahraga={olahragaTampil} memuat={memuatHari}
               tanggal={tanggalChat} onHapusMakan={hapusMakan}
+                  onHapusOlahraga={hapusOlahraga}
             />
           </div>
         </div>

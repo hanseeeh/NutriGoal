@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 import logging
 from contextlib import asynccontextmanager
@@ -8,8 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from app.api.rate_limit import PembatasLaju, periksa_sandi
-from app.core.models import (Aktivitas, Gender, Goal, Makanan,
-                             ProfilPengguna)
+from app.core.models import (Aktivitas, Gender, Goal, Makanan, ProfilPengguna)
 from app.db import repo
 from app.llm import templates
 from app.db.auth import (AuthError, auth_id_dari_token, daftar, kirim_reset_sandi, masuk)
@@ -30,28 +28,21 @@ async def lifespan(app: FastAPI):
     global _matcher, _matcher_olahraga
     _matcher = FoodMatcher()
     _matcher_olahraga = OlahragaMatcher()
-    _muat_makanan_pengguna()
     _panaskan_llm()
     yield
     _cache.clear()
     _tanggal_sesi.clear()
 
-
-def _muat_makanan_pengguna() -> None:
+def _muat_makanan_pribadi(s: Sesi, pengguna_id: str) -> None:
     if not terkonfigurasi():
         return
     try:
-        baris = repo.ambil_makanan_pengguna()
+        baris = repo.ambil_makanan_pengguna(pengguna_id)
     except Exception:
         log.exception("gagal memuat makanan tambahan pengguna")
         return
     for b in baris:
-        _matcher.tambah(Makanan(
-            nama=str(b["nama"]).strip().lower(), kalori=float(b["kalori"]),
-            protein_g=float(b.get("protein_g") or 0), lemak_g=float(b.get("lemak_g") or 0),
-            karbo_g=float(b.get("karbo_g") or 0), sumber="pengguna",
-            porsi_gram=float(b.get("porsi_gram") or 100)))
-
+        s.tambah_makanan_pribadi(str(b["nama"]), float(b["kalori"]),float(b.get("porsi_gram") or 100))
 
 def _panaskan_llm() -> None:
     try:
@@ -61,15 +52,11 @@ def _panaskan_llm() -> None:
         pass
 
 log = logging.getLogger("nutrigoal")
-
 app = FastAPI(title="NutriGoal API", version="1.1", lifespan=lifespan)
-
 
 # Jaring pengaman galat
 @app.exception_handler(Exception)
 async def _galat_tak_terduga(request: Request, exc: Exception) -> JSONResponse:
-    """Tanpa ini, galat tak tertangani lewat tanpa jejak sama sekali, sehingga
-    keluhan peserta tidak bisa ditelusuri setelah sesi selesai."""
     log.exception("galat tak tertangani: %s %s", request.method, request.url.path)
     return JSONResponse(
         {"detail": "Terjadi kesalahan di server. Coba lagi sebentar lagi."},
@@ -82,12 +69,13 @@ app.add_middleware(
     allow_methods=["*"], allow_headers=["*"],
 )
 
-# Skema permintaan
+# Login Section
 class AkunMasuk(BaseModel):
     email: str = Field(pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$", max_length=254)
     sandi: str = Field(min_length=6, max_length=72)
     captcha_token: str | None = None
 
+# Register Profile
 class ProfilMasuk(BaseModel):
     nama: str | None = None
     gender: str = Field(pattern="^(pria|wanita)$")
@@ -96,12 +84,13 @@ class ProfilMasuk(BaseModel):
     berat: float = Field(ge=20, le=400)
     target_berat: float | None = Field(default=None, ge=20, le=400)
     aktivitas: str = Field(pattern="^(ringan|sedang|berat)$")
-    goal: str | None = Field(default=None, pattern="^(cutting|bulking)$")
+    goal: str | None = Field(default=None, pattern="^(cutting|stay|bulking)$")
     alergi: list[str] = []
 
 class EmailSaja(BaseModel):
     email: str = Field(pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$", max_length=254)
 
+# Welcome Text
 class PesanMasuk(BaseModel):
     teks: str = Field(min_length=1, max_length=500)
 
@@ -177,6 +166,7 @@ def _sesi(row: dict) -> Sesi:
 
     s = Sesi(_matcher, matcher_olahraga=_matcher_olahraga)
     s.set_profil(_profil_dari_row(row))
+    _muat_makanan_pribadi(s, pengguna_id)
 
     makan, olahraga = repo.catatan_hari(pengguna_id)
     for m in makan:
@@ -230,9 +220,12 @@ def auth_daftar(a: AkunMasuk) -> dict:
         repo.buat_pengguna_kosong(auth_id, a.email)
 
     if not token:
-        return {"token": None, "punya_profil": False,
+        return {"token": None, 
+                "punya_profil": False,
                 "pesan": "Akun dibuat. Cek email untuk konfirmasi, lalu masuk."}
-    return {"token": token, "punya_profil": False, "pesan": "Akun berhasil dibuat."}
+    return {"token": token, 
+            "punya_profil": False, 
+            "pesan": "Akun berhasil dibuat."}
 
 @app.post("/api/auth/masuk")
 def auth_masuk(a: AkunMasuk) -> dict:
@@ -249,13 +242,11 @@ def auth_masuk(a: AkunMasuk) -> dict:
         row = repo.ambil_pengguna_by_auth(auth_id)
     return {"token": token, "punya_profil": _punya_profil(row)}
 
-
 @app.post("/api/auth/lupa-sandi")
 def auth_lupa_sandi(a: EmailSaja) -> dict:
     _cek_db()
     kirim_reset_sandi(a.email)
-    return {"pesan": "Kalau email itu terdaftar, tautan pemulihan sudah dikirim."}
-
+    return {"pesan": "Pemulihan sudah terkirim ke Email-mu."}
 
 # Endpoint: profil pengguna
 @app.get("/api/saya")
@@ -269,14 +260,12 @@ def saya(row: dict = Depends(pengguna_saat_ini)) -> dict:
             "layak": layak,
             "rujukan": _rujukan(s) if not layak else None}
 
-
 def _rujukan(s) -> dict | None:
     if not s or not s.rujuk:
         return None
     return {"kategori": s.rujuk.kategori, "alasan": s.rujuk.alasan,
             "bmi": round(s.rujuk.bmi, 1) if s.rujuk.bmi else None,
             "pesan": templates.rujuk_dokter(s.rujuk.alasan)}
-
 
 @app.get("/api/profil")
 def ambil_profil(row: dict = Depends(pengguna_saat_ini)) -> dict:
@@ -365,28 +354,40 @@ def chat(m: PesanMasuk, row: dict = Depends(pengguna_saat_ini)) -> dict:
     if len(s._catatan_hari) < n_makan:
         repo.hapus_makan_terakhir(pengguna_id)
 
+    bagian = [b for b in balasan.split(templates.PEMISAH_BUBBLE) if b.strip()]
     repo.simpan_percakapan(pengguna_id, "pengguna", m.teks)
-    repo.simpan_percakapan(pengguna_id, "asisten", balasan)
+    for teks in bagian:
+        repo.simpan_percakapan(pengguna_id, "asisten", teks)
     repo.simpan_riwayat(pengguna_id, date.today(), s.total_kalori_hari_ini,
                         s.total_olahraga_hari_ini,
                         s.target.target_kalori if s.target else None)
 
-    return {"balasan": balasan, "ringkasan": _ringkasan(s)}
+    return {"balasan": bagian[0] if bagian else balasan, "pesan": bagian,
+            "opsi": s.opsi_balasan, "ringkasan": _ringkasan(s)}
 
-@app.delete("/api/catatan/makan/{catatan_id}")
-def hapus_catatan_makan(catatan_id: str,
-                        row: dict = Depends(pengguna_saat_ini)) -> dict:
-    if not repo.hapus_makan(row["id"], catatan_id):
-        raise HTTPException(status_code=404, detail="Catatan tidak ditemukan.")
+def _setelah_hapus(row: dict) -> dict:
     _cache.pop(row["id"], None)
     s = _sesi(row)
     makan, olahraga = repo.catatan_hari(row["id"])
-    repo.simpan_riwayat(row["id"], date.today(), s.total_kalori_hari_ini,
+    repo.simpan_riwayat(row["id"], date.today(), 
+                        s.total_kalori_hari_ini,
                         s.total_olahraga_hari_ini,
                         s.target.target_kalori if s.target else None)
-    return {"ringkasan": _ringkasan(s), "catatan_makan": makan,
+    return {"ringkasan": _ringkasan(s), 
+            "catatan_makan": makan,
             "catatan_olahraga": olahraga}
 
+@app.delete("/api/catatan/makan/{catatan_id}")
+def hapus_catatan_makan(catatan_id: str, row: dict = Depends(pengguna_saat_ini)) -> dict:
+    if not repo.hapus_makan(row["id"], catatan_id):
+        raise HTTPException(status_code=404, detail="Catatan tidak ditemukan.")
+    return _setelah_hapus(row)
+
+@app.delete("/api/catatan/olahraga/{catatan_id}")
+def hapus_catatan_olahraga(catatan_id: str, row: dict = Depends(pengguna_saat_ini)) -> dict:
+    if not repo.hapus_olahraga(row["id"], catatan_id):
+        raise HTTPException(status_code=404, detail="Catatan tidak ditemukan.")
+    return _setelah_hapus(row)
 
 @app.get("/api/dashboard")
 def dashboard(row: dict = Depends(pengguna_saat_ini)) -> dict:
@@ -396,14 +397,23 @@ def dashboard(row: dict = Depends(pengguna_saat_ini)) -> dict:
         "ringkasan": _ringkasan(s),
         "catatan_makan": makan,
         "catatan_olahraga": olahraga,
-        "profil": {"nama": s.profil.nama, "berat": s.profil.berat,
+        "profil": {"nama": s.profil.nama, 
+                   "berat": s.profil.berat,
                    "target_berat": s.profil.target_berat},
     }
+
+def _pembuka_hari(row: dict, s: Sesi, hari: date,
+                  pesan: list[dict]) -> list[dict]:
+    if pesan or hari != date.today() or s.perlu_dokter or not s.target:
+        return pesan
+    teks = templates.catatan_perkiraan()
+    repo.simpan_percakapan(row["id"], "asisten", teks)
+    return [{"peran": "asisten", "teks": teks}]
 
 @app.get("/api/percakapan")
 def percakapan(batas: int = 50, tanggal: str | None = None,
                row: dict = Depends(pengguna_saat_ini)) -> dict:
-    _sesi(row)
+    s = _sesi(row)
     if tanggal:
         try:
             hari = date.fromisoformat(tanggal)
@@ -411,8 +421,9 @@ def percakapan(batas: int = 50, tanggal: str | None = None,
             raise HTTPException(400, "Format tanggal harus YYYY-MM-DD.")
     else:
         hari = date.today()
+    pesan = repo.ambil_percakapan(row["id"], batas, hari)
     return {"tanggal": hari.isoformat(),
-            "pesan": repo.ambil_percakapan(row["id"], batas, hari)}
+            "pesan": _pembuka_hari(row, s, hari, pesan)}
 
 @app.get("/api/percakapan-riwayat")
 def percakapan_riwayat(batas_hari: int = 14,
