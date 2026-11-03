@@ -1,4 +1,4 @@
-"""Normalisasi teks makanan: samakan pemisah, slang jadi baku, buang kata pembuka."""
+# Normalisation Food Name
 
 from __future__ import annotations
 
@@ -19,26 +19,19 @@ SLANG_MAKANAN: dict[str, str] = {
     "geprek": "ayam goreng",
 }
 
-STOPWORD_AWALAN = {"makan", "makanan", "menu", "porsi", "seporsi", "sepiring",
-                   "buah", "butir", "batang", "lembar", "potong"}
-
+STOPWORD_AWALAN = {"makan", "makanan", "menu", "porsi", "seporsi", "sepiring", "buah", "butir", "batang", "lembar", "potong"}
 
 def _muat_slang_umum(path: Path = PATH_KAMUS_SLANG) -> dict[str, str]:
-    """Baca kamus slang umum (slang -> formal). Kosong bila file tak ada."""
     if not path.exists():
         return {}
     with open(path, encoding="utf-8") as f:
         return {r["slang"]: r["formal"] for r in csv.DictReader(f) if r.get("slang")}
 
-
 SLANG_UMUM = _muat_slang_umum()
-
 
 PEMISAH = re.compile(r"[-‐-―_/]+")
 
-
 def normalisasi(teks: str, pakai_slang: bool = True) -> str:
-    """Samakan pemisah jadi spasi, ganti slang, buang kata pembuka."""
     if not teks:
         return ""
     hasil = re.sub(r"\s+", " ", PEMISAH.sub(" ", teks.lower()).strip())
