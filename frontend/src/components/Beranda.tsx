@@ -48,7 +48,7 @@ const FITUR = [
     isi: "Setiap laporan langsung memperbarui hitungan hari itu: berapa yang " +
       "masuk, berapa yang keluar, dan berapa sisa jatah kalorimu. Targetnya " +
       "bukan angka umum — dihitung dari BMR, tingkat aktivitas, dan tujuanmu.",
-    poin: ["BMR Mifflin-St Jeor dan TDEE", "Target cutting atau bulking",
+    poin: ["BMR Mifflin-St Jeor dan TDEE", "Target cutting, stay atau bulking",
            "Riwayat harian untuk melihat tren"],
   },
   {

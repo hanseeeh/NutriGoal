@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 from dataclasses import dataclass, field
 from enum import Enum
@@ -14,6 +13,7 @@ class Aktivitas(str, Enum):
 
 class Goal(str, Enum):
     CUTTING = "cutting"
+    STAY = "stay"
     BULKING = "bulking"
 
 FAKTOR_AKTIVITAS: dict[Aktivitas, float] = {
@@ -136,7 +136,7 @@ class ProfilPengguna:
             return Goal.CUTTING
         if self.target_berat > self.berat:
             return Goal.BULKING
-        return self.goal
+        return Goal.STAY
 
 @dataclass
 class EstimasiWaktu:

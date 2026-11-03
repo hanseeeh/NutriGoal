@@ -16,14 +16,16 @@ def _mengandung_alergen(makanan: Makanan, alergi: set[str]) -> bool:
             or any(a in makanan.nama for a in alergi))
 
 def _skor(makanan: Makanan, goal: Goal) -> float:
-    if goal == Goal.CUTTING:
-        return makanan.protein_g / makanan.kalori if makanan.kalori else 0.0
-    return makanan.kalori + makanan.protein_g * 4
+    if goal == Goal.BULKING:
+        return makanan.kalori + makanan.protein_g * 4
+    return makanan.protein_g / makanan.kalori if makanan.kalori else 0.0
 
 def _alasan(makanan: Makanan, goal: Goal) -> str:
-    if goal == Goal.CUTTING:
-        return f"tinggi protein ({makanan.protein_g:.0f}g), kalori terkontrol ({makanan.kalori:.0f} kkal/100g)"
-    return f"padat energi ({makanan.kalori:.0f} kkal/100g) & berprotein ({makanan.protein_g:.0f}g)"
+    if goal == Goal.BULKING:
+        return f"padat energi ({makanan.kalori:.0f} kkal/100g) & berprotein ({makanan.protein_g:.0f}g)"
+    if goal == Goal.STAY:
+        return f"berprotein ({makanan.protein_g:.0f}g) dengan kalori wajar ({makanan.kalori:.0f} kkal/100g)"
+    return f"tinggi protein ({makanan.protein_g:.0f}g), kalori terkontrol ({makanan.kalori:.0f} kkal/100g)"
 
 def rekomendasikan(daftar_makanan: list[Makanan], goal: Goal,
                    alergi: list[str] | None = None, jumlah: int = 3) -> list[Rekomendasi]:

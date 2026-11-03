@@ -29,7 +29,7 @@ export type ProfilMasuk = {
   berat: number;
   target_berat?: number | null;
   aktivitas: "ringan" | "sedang" | "berat";
-  goal?: "cutting" | "bulking" | null;
+  goal?: "cutting" | "stay" | "bulking" | null;
   alergi: string[];
 };
 
@@ -56,12 +56,21 @@ export type RincianHari = {
 };
 
 export type CatatanMakan = { id?: string; nama: string; kalori: number; porsi: number };
-export type CatatanOlahraga = { nama: string; durasi_jam: number; kalori: number };
+export type CatatanOlahraga = {
+  id?: string;
+  nama: string;
+  durasi_jam: number;
+  kalori: number;
+};
 export type Rujukan = {
   kategori: string; alasan: string; bmi: number | null; pesan: string;
 };
 
-export type Pesan = { peran: "pengguna" | "asisten"; teks: string };
+export type Pesan = {
+  peran: "pengguna" | "asisten";
+  teks: string;
+  opsi?: string[];
+};
 
 export type HariPercakapan = {
   tanggal: string;
@@ -157,7 +166,9 @@ export const api = {
       "/api/profil", { method: "POST", body: JSON.stringify(p) }),
 
   chat: (teks: string) =>
-    minta<{ balasan: string; ringkasan: Ringkasan }>("/api/chat", {
+    minta<{
+      balasan: string; pesan?: string[]; opsi?: string[]; ringkasan: Ringkasan;
+    }>("/api/chat", {
       method: "POST", body: JSON.stringify({ teks }),
     }),
 
@@ -167,6 +178,13 @@ export const api = {
       catatan_makan: CatatanMakan[];
       catatan_olahraga: CatatanOlahraga[];
     }>(`/api/catatan/makan/${id}`, { method: "DELETE" }),
+
+  hapusCatatanOlahraga: (id: string) =>
+    minta<{
+      ringkasan: Ringkasan;
+      catatan_makan: CatatanMakan[];
+      catatan_olahraga: CatatanOlahraga[];
+    }>(`/api/catatan/olahraga/${id}`, { method: "DELETE" }),
 
   dashboard: () =>
     minta<{

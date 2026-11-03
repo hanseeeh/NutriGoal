@@ -1,13 +1,13 @@
 
 from __future__ import annotations
 from app.core.models import EstimasiWaktu, Goal, Progress
-from app.rule_engine.calculator import DEFISIT_CUTTING, SURPLUS_BULKING
+from app.rule_engine.calculator import SELISIH_KALORI
 
 KKAL_PER_KG = 7700
 
 def estimasi_waktu(berat: float, target_berat: float, goal: Goal) -> EstimasiWaktu:
     selisih = abs(berat - target_berat)
-    kalori_harian = DEFISIT_CUTTING if goal == Goal.CUTTING else SURPLUS_BULKING
+    kalori_harian = abs(SELISIH_KALORI[goal])
     laju = (kalori_harian * 7) / KKAL_PER_KG
 
     if selisih == 0 or laju == 0:

@@ -25,6 +25,7 @@ const AKTIVITAS = [
 
 const TUJUAN = [
   { nilai: "cutting", label: "Cutting (turun berat)" },
+  { nilai: "stay", label: "Stay (jaga berat)" },
   { nilai: "bulking", label: "Bulking (naik berat)" },
 ] as const;
 
@@ -98,7 +99,9 @@ export default function ProfilPanel({ onSimpan }: Props) {
         umur: Number(form.umur),
         tinggi: Number(form.tinggi),
         berat: Number(form.berat),
-        target_berat: form.target_berat ? Number(form.target_berat) : null,
+        target_berat: form.goal === "stay"
+          ? Number(form.berat)
+          : form.target_berat ? Number(form.target_berat) : null,
         aktivitas: form.aktivitas as ProfilMasuk["aktivitas"],
         goal: form.goal as ProfilMasuk["goal"],
         alergi: form.alergi.split(",").map((a) => a.trim()).filter(Boolean),
@@ -184,12 +187,21 @@ export default function ProfilPanel({ onSimpan }: Props) {
               onPilih={(v) => ubah("goal", v)} />
           </div>
 
-          <div>
-            <label className={labelKelas}>Target Berat (Kg) — Opsional</label>
-            <input className={inputKelas} type="number" min={20} max={400} step="0.1"
-              value={form.target_berat}
-              onChange={(e) => ubah("target_berat", e.target.value)} placeholder="65" />
-          </div>
+          {form.goal === "stay" ? (
+            <div>
+              <label className={labelKelas}>Target Berat (Kg)</label>
+              <p className="rounded-xl bg-neutral-100 px-4 py-3 text-sm text-neutral-600">
+                Targetmu beratmu sekarang{form.berat ? `, ${form.berat} kg` : ""}.
+              </p>
+            </div>
+          ) : (
+            <div>
+              <label className={labelKelas}>Target Berat (Kg) — Opsional</label>
+              <input className={inputKelas} type="number" min={20} max={400} step="0.1"
+                value={form.target_berat}
+                onChange={(e) => ubah("target_berat", e.target.value)} placeholder="65" />
+            </div>
+          )}
 
           <div>
             <label className={labelKelas}>Alergi Makanan — Opsional</label>

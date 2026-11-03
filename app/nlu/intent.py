@@ -20,6 +20,7 @@ PENANDA_MEALPLAN = [
     "enaknya makan", "makan apa", "rekomendasi", "saran makan", "saranin",
     "menu", "sebaiknya makan", "bagusnya makan", "mau makan apa", "usul",
     "mealplan", "meal plan", "rencana makan", "jadwal makan", "atur makan",
+    "cemilan", "camilan", "snack", "sarapan apa", "lauk apa",
 ]
 
 PENANDA_TANYA_KALORI = [
@@ -48,6 +49,8 @@ PENANDA_GOAL = [
     "cutting", "bulking", "mau turun", "mau naik", "target berat", "pengen kurus",
     "pengen gemuk", "mau diet", "goal", "tujuan", "mau cutting", "mau bulking",
     "pengen turun", "pengen naik", "defisit", "surplus",
+    "stay", "maintain", "mau stay", "jaga berat", "pertahankan berat",
+    "mempertahankan berat", "berat tetap",
 ]
 
 def _ada(teks: str, penanda: list[str]) -> bool:
