@@ -1,3 +1,4 @@
+# Entity Recognizer (REGEX)
 
 from __future__ import annotations
 import re
@@ -62,7 +63,6 @@ ANGKA_KATA = {
     "se": 1, "satu": 1, "dua": 2, "tiga": 3, "empat": 4, "lima": 5,
     "enam": 6, "tujuh": 7, "delapan": 8, "sembilan": 9, "sepuluh": 10,
 }
-
 
 def _cari_gender(t: str) -> Gender | None:
     for kata, nilai in KATA_GENDER.items():
@@ -178,34 +178,37 @@ POLA_DURASI = re.compile(
     rf"|(?P<f>sejam)\b"
     rf"|(?P<gp>{_PECAHAN})\b)")
 
-
 def _nilai_angka(tok: str) -> float:
     tok = tok.strip()
     return float(tok.replace(",", ".")) if tok[0].isdigit() else float(ANGKA_UCAP[tok])
 
-
 def _ke_24jam(jam: int, waktu: str | None) -> float:
     if waktu is None:
         return float(jam)
+    
     geser = WAKTU_HARI[waktu]
+
     if jam == 12:
         return 0.0 if waktu in ("malam", "pagi", "subuh") else 12.0
+    
     return float(jam + geser if jam < 12 else jam)
-
 
 def _rentang_jam(t: str) -> float | None:
     m = POLA_RENTANG_JAM.search(t)
     if m is None:
         return None
+    
     mulai = _ke_24jam(int(m.group("j1")), m.group("w1")) + int(m.group("m1") or 0) / 60.0
     selesai = _ke_24jam(int(m.group("j2")), m.group("w2")) + int(m.group("m2") or 0) / 60.0
+
     if max(mulai, selesai) > JAM_SEHARI:
         return None
+    
     lama = selesai - mulai
+
     if lama <= 0:
         lama += JAM_SEHARI
     return round(lama, 3)
-
 
 def _jam_dari(m: re.Match, sudah_ada: bool) -> float | None:
     if m.group("a"):
@@ -224,23 +227,29 @@ def _jam_dari(m: re.Match, sudah_ada: bool) -> float | None:
         return PECAHAN_JAM[m.group("gp")]
     return None
 
-
 def cari_durasi_jam(teks: str) -> float | None:
     t = " ".join(teks.lower().split())
     rentang = _rentang_jam(t)
+
     if rentang is not None:
         return rentang
+    
     total = 0.0
     ada = False
+
     for m in POLA_DURASI.finditer(t):
         nilai = _jam_dari(m, ada)
+
         if nilai is None:
             continue
+
         kurang = (m.group("tanda") or "") == "kurang"
         total += -nilai if kurang else nilai
         ada = True
+
     if not ada or total <= 0:
         return None
+    
     return round(total, 3)
 
 def ekstrak_olahraga(teks: str) -> str | None:
@@ -254,38 +263,34 @@ def ekstrak_olahraga(teks: str) -> str | None:
 
 BARIS_DAFTAR = re.compile(r"[\r\n]+|^\s*[-*\u2022]\s*|(?m)^\s*\d+\s*[.)]\s*")
 
-
 def _baris_daftar(teks: str) -> list[str]:
-    """Pecah daftar bernomor atau berpoin menjadi baris.
-
-    Pengguna menulis makanannya sebagai daftar: "1. nasi 148 gram" di baris
-    sendiri. Tanpa pemecahan ini seluruh daftar dibaca sebagai satu nama dan
-    hanya satu makanan yang tercatat.
-    """
     return [b.strip() for b in BARIS_DAFTAR.split(teks) if b and b.strip()]
-
 
 def pisah_takaran(teks: str) -> list[tuple[str, float, str | None]]:
     hasil = []
     potongan = []
+
     for baris in _baris_daftar(teks):
         potongan.extend(PENGHUBUNG_MAKANAN.split(baris.lower()))
+
     for bagian in potongan:
         bagian = bagian.strip()
+
         if not bagian:
             continue
+
         nama = ekstrak_makanan(bagian)
+
         if not nama:
             continue
+
         takaran = cari_takaran(bagian)
         hasil.append((nama, takaran[0] if takaran else 1.0,
                       takaran[1] if takaran else None))
     return hasil
 
-
 def pisah_makanan(teks: str) -> list[tuple[str, float]]:
     return [(nama, jumlah) for nama, jumlah, _ in pisah_takaran(teks)]
-
 
 def ekstrak_makanan(teks: str) -> str | None:
     satuan = "|".join(KATA_PORSI)
@@ -296,12 +301,15 @@ def ekstrak_makanan(teks: str) -> str | None:
     frasa = " ".join(w for w in t.split() if w not in KATA_BUANG_MAKANAN).strip()
     return frasa or None
 
-
 def ekstrak_entitas(teks: str, ada_konteks_goal: bool = False) -> Entities:
     t = teks.lower()
     ent = Entities(
-        gender=_cari_gender(t), umur=_cari_umur(t), tinggi=_cari_tinggi(t),
-        aktivitas=_cari_aktivitas(t), goal=_cari_goal(t), porsi=_cari_porsi(t),
+        gender=_cari_gender(t), 
+        umur=_cari_umur(t),
+        tinggi=_cari_tinggi(t),
+        aktivitas=_cari_aktivitas(t),
+        goal=_cari_goal(t),
+        porsi=_cari_porsi(t),
     )
     ent.berat, ent.target_berat = _klasifikasi_berat(t, ada_konteks_goal)
     return ent

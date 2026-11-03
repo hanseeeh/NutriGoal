@@ -1,4 +1,5 @@
-# Regex Intent Classifier
+# Regex Intent Classifier (REGEX)
+
 from __future__ import annotations
 import re
 from app.core.models import Intent
