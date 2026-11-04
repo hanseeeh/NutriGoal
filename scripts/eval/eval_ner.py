@@ -1,15 +1,4 @@
-"""Evaluasi NER pada test set group-aware (F1 tingkat span, via seqeval).
-
-Label acuannya dibuat ekstraktor regex, bukan manusia, jadi F1 di sini
-mengukur KESESUAIAN DENGAN REGEX, bukan ketepatan. Angka itu sendiri tidak
-bisa menjawab apakah NER-nya benar, maka skrip ini menambah dua hal yang
-bisa dijawab tanpa anotasi manusia:
-
-- daftar kalimat yang model dan regex berbeda, ditulis ke berkas untuk
-  diperiksa mata (akar dari angka, bukan ringkasannya);
-- seberapa sering keluaran model benar-benar dipakai di jalur produksi,
-  karena nama dan angka di sana diambil dari parser bila parser punya.
-"""
+# Eval NER (Named Entity Recognition)
 
 from __future__ import annotations
 
@@ -32,12 +21,10 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA_NER = ROOT / "data/nlu/ner_dataset.jsonl"
 OUT_BEDA = ROOT / "data/nlu/ner_beda_dengan_regex.txt"
 
-
 def muat_ner() -> list[dict]:
     if not DATA_NER.exists():
         raise SystemExit(f"File tak ada: {DATA_NER}")
     return [json.loads(l) for l in DATA_NER.read_text(encoding="utf-8").splitlines() if l.strip()]
-
 
 def main() -> None:
     if not tersedia():
@@ -88,7 +75,6 @@ def main() -> None:
     lapor_peran_produksi(test, model)
     lapor_adjudikasi(test, model)
 
-
 def _span(tokens: list[str], labels: list[str]) -> dict[str, list[str]]:
     hasil: dict[str, list[str]] = {}
     nama = None
@@ -108,13 +94,7 @@ def _span(tokens: list[str], labels: list[str]) -> dict[str, list[str]]:
         hasil.setdefault(nama, []).append(" ".join(buf))
     return hasil
 
-
 def tulis_beda(test: list[dict], model) -> None:
-    """Kalimat yang model dan acuan regex berbeda, ditulis apa adanya.
-
-    Satu angka F1 tidak bisa diperiksa; daftar inilah yang bisa dibaca dan
-    dinilai orang, dan jadi bahan kalau anotasi manusia nanti dikerjakan.
-    """
     baris = []
     for r in test:
         tokens, gold = r["tokens"], r["labels"]
@@ -138,13 +118,7 @@ def tulis_beda(test: list[dict], model) -> None:
 
 
 def lapor_peran_produksi(test: list[dict], model) -> None:
-    """Seberapa sering keluaran model benar-benar dipakai saat melayani.
 
-    Nama dan angka di jalur produksi diambil dari parser bila parser punya,
-    karena keluaran model pernah meleset: durasi 4,5 jam terbaca 30 menit dan
-    kata "olahraga" sendiri terbaca sebagai nama olahraganya. Bagian ini
-    menghitung berapa kali keputusan itu berpengaruh.
-    """
     sama = dipakai_parser = hanya_model = 0
     for r in test:
         teks = " ".join(r["tokens"])

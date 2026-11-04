@@ -1,8 +1,4 @@
-"""Evaluasi Food Matcher (semantic search): akurasi deteksi + relevansi top-1.
-
-- Query makanan valid (slang/typo/parafrase) -> HARUS ketemu & relevan.
-- Query non-makanan/asing -> HARUS ditolak (< ambang 0,88).
-Jalankan: python scripts\\eval_matcher.py"""
+# Eval Matcher (Pencocokan Makanan)
 
 import sys
 from pathlib import Path
@@ -20,7 +16,6 @@ VALID = [
 ]
 ASING = ["sushi salmon roll", "pizza pepperoni", "hamburger keju",
          "mobil sport merah", "laptop gaming", "meja kayu jati"]
-
 
 def main() -> None:
     m = FoodMatcher()
@@ -54,7 +49,6 @@ def main() -> None:
     if ketemu_valid:
         print(f"Relevansi top-1 (dari yg ketemu)     : {relevan}/{ketemu_valid} = {relevan/ketemu_valid*100:.1f}%")
     print("Ambang (threshold): 0,88")
-
 
 if __name__ == "__main__":
     main()

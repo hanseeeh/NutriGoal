@@ -1,8 +1,4 @@
-"""Evaluasi LLM: grounding rate dan deviasi kalori hybrid vs LLM murni.
-
-Butuh Ollama/Gemini hidup. Skenario dibangkitkan dari food_db.csv dengan seed
-tetap, termasuk kasus tanpa angka di mana angka apa pun = halusinasi.
-"""
+#LLM Evaluation Script
 
 import random
 import re
@@ -27,16 +23,13 @@ N_MAKANAN = 12
 N_OLAHRAGA = 4
 N_TRUTH = 8
 
-
 _profil = Profile(Gender.PRIA, 25, 175, 70, Aktivitas.SEDANG)
 _target = hitung_target(_profil, Goal.CUTTING)
 _est = estimasi_waktu(70, 65, Goal.CUTTING)
 _prog = hitung_progress(70, 65, 5000)
 _makanan = muat_makanan()
 
-
 def _skenario_makanan(rnd: random.Random) -> list[tuple]:
-    """Lapor makan: nama & kalori diambil dari database, sisa dihitung rule engine."""
     layak = [m for m in _makanan if 30 <= m.kalori <= 600 and len(m.nama) < 40]
     out = []
     for m in rnd.sample(layak, N_MAKANAN):
@@ -48,11 +41,9 @@ def _skenario_makanan(rnd: random.Random) -> list[tuple]:
                         m.nama, k, t, _target.target_kalori, s)))
     return out
 
-
 def _skenario_olahraga(rnd: random.Random) -> list[tuple]:
     out = []
-    for nama, met in rnd.sample([("lari", 7.0), ("renang", 8.3), ("sepeda", 6.8),
-                                 ("senam aerobik", 6.5), ("badminton", 5.5)], N_OLAHRAGA):
+    for nama, met in rnd.sample([("lari", 7.0), ("renang", 8.3), ("sepeda", 6.8), ("senam aerobik", 6.5), ("badminton", 5.5)], N_OLAHRAGA):
         jam = rnd.choice([0.5, 0.75, 1.0])
         bakar = round(hitung_kalori_olahraga(_profil.berat, met, jam))
         net = round(_target.target_kalori * 0.7) - bakar
@@ -61,7 +52,6 @@ def _skenario_olahraga(rnd: random.Random) -> list[tuple]:
                     lambda n=nama, b=bakar, ne=net, s=sisa: responder.balas_lapor_olahraga(
                         n, b, ne, _target.target_kalori, s)))
     return out
-
 
 def bangun_skenario() -> list[tuple]:
     rnd = random.Random(SEED)
@@ -98,7 +88,6 @@ def bangun_skenario() -> list[tuple]:
     ]
     return sk
 
-
 def _satu_putaran(sk: list[tuple], diam: bool = False) -> dict:
     lolos, gagal = 0, []
     mengarang = hilang = gaya = 0
@@ -130,14 +119,7 @@ def _satu_putaran(sk: list[tuple], diam: bool = False) -> dict:
     return {"lolos": lolos, "n": len(sk), "gagal": gagal,
             "mengarang": mengarang, "hilang": hilang, "gaya": gaya}
 
-
 def eval_grounding_berulang(ulang: int) -> None:
-    """Tingkat grounding diukur beberapa kali.
-
-    Satu putaran tidak bisa dilaporkan sebagai angka tunggal: keluaran model
-    berbeda tiap kali dijalankan, bahkan dengan LLM_SEED dan suhu nol, jadi
-    satu angka hanya menggambarkan satu kali lemparan.
-    """
     sk = bangun_skenario()
     print(f"=== 1. GROUNDING RATE ({len(sk)} skenario x {ulang} putaran, "
           f"seed={SEED}) ===")
@@ -220,11 +202,9 @@ def eval_grounding() -> None:
             print(f"    - {nama}: {sebab} {detail}")
     print()
 
-
 def _angka(teks: str) -> float | None:
     m = re.search(r"\d+(?:[.,]\d+)?", teks.replace(".", ""))
     return float(m.group().replace(",", ".")) if m else None
-
 
 def eval_hybrid_vs_llm() -> None:
     rnd = random.Random(SEED)
@@ -254,7 +234,6 @@ def eval_hybrid_vs_llm() -> None:
     print(f"Rata-rata deviasi -> Hybrid: 0.0%  |  LLM murni: {rata:.1f}%")
     print(f"LLM murni meleset > 20%: {lewat20}/{len(dev)} makanan\n")
 
-
 def _argumen():
     import argparse
     p = argparse.ArgumentParser(description="Evaluasi grounding LLM.")
@@ -263,7 +242,6 @@ def _argumen():
     p.add_argument("--lewati-deviasi", action="store_true",
                    help="lewati perbandingan deviasi kalori")
     return p.parse_args()
-
 
 if __name__ == "__main__":
     arg = _argumen()

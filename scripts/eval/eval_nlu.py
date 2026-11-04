@@ -1,12 +1,4 @@
-"""Evaluasi NLU intent: baseline (pattern-matching) vs IndoBERT fine-tuned.
-
-Test set = split sama seperti training (seed 42, stratified) -> held-out untuk
-IndoBERT, adil untuk baseline. Metrik: akurasi + macro-F1 + classification
-report, masing-masing disertai selang kepercayaan karena test set-nya kecil.
-
-Jalankan: python scripts/eval/eval_nlu.py
-Tambahan : --ganggu  uji ketahanan terhadap ejaan tak rapi
-           --uji BERKAS  test set dari luar, mis. ujaran nyata peserta"""
+# Evaluasi klasifikasi intent (NLU)
 
 import argparse
 import json
@@ -27,10 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data/nlu/dataset.jsonl"
 SEED, TEST_SIZE = 42, 0.2
 
-
 def _muat_uji_luar(jalur: Path) -> list[dict]:
-    """Test set dari luar dipakai UTUH, tanpa split: berkasnya memang sudah
-    berisi ujaran nyata peserta yang tak pernah ikut melatih model."""
     with open(jalur, encoding="utf-8") as f:
         baris = [json.loads(b) for b in f if b.strip()]
     terlabel = [r for r in baris if r.get("intent")]
@@ -43,14 +32,12 @@ def _muat_uji_luar(jalur: Path) -> list[dict]:
         print(f"CATATAN: {kosong} baris belum berlabel, dilewati.\n")
     return terlabel
 
-
 def _nilai(y_benar: list[str], y_duga: list[str], labels: list[str]) -> tuple:
     benar = sum(1 for a, b in zip(y_benar, y_duga) if a == b)
     return (accuracy_score(y_benar, y_duga),
             f1_score(y_benar, y_duga, labels=labels, average="macro",
                      zero_division=0),
             benar)
-
 
 def _laporkan(nilai_base: tuple, nilai_bert: tuple, n: int) -> None:
     acc_b, f1_b, benar_b = nilai_base
@@ -83,11 +70,6 @@ def _laporkan(nilai_base: tuple, nilai_bert: tuple, n: int) -> None:
 
 def _uji_ketahanan(x_te: list[str], y_te: list[str], labels: list[str],
                    model) -> None:
-    """Akurasi kedua metode pada kalimat uji yang sama tapi diganggu.
-
-    Ini yang membuat pernyataan "test set internal terlalu mudah" jadi
-    terukur: penurunan akurasinya adalah ukuran kemudahan itu.
-    """
     print("=== UJI KETAHANAN TERHADAP EJAAN TAK RAPI ===")
     print(f"{len(x_te)} kalimat held-out yang sama, satu jenis gangguan "
           f"tiap baris.")
@@ -103,7 +85,6 @@ def _uji_ketahanan(x_te: list[str], y_te: list[str], labels: list[str],
     print("\nPenurunan di kolom IndoBERT adalah ukuran seberapa banyak akurasi")
     print("di test set asli bergantung pada ejaan yang rapi.")
     print()
-
 
 def main() -> None:
     p = argparse.ArgumentParser(description="Evaluasi klasifikasi intent.")

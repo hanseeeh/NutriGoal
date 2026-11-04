@@ -1,19 +1,4 @@
-"""Siapkan berkas adjudikasi untuk setiap ketidaksepakatan model vs regex.
-
-F1 pada eval_ner.py mengukur kesesuaian dengan acuan regex, bukan ketepatan,
-karena acuannya bukan anotasi manusia. Memberi label tangan pada seluruh
-dataset mahal, tapi tidak perlu: model dan regex hanya berbeda pada sebagian
-kecil kalimat, dan hanya pada kalimat itulah penilaian manusia mengubah
-angka. Skrip ini mengumpulkan seluruh beda tersebut, satu baris tiap jenis
-entitas, lalu eval_ner.py membacanya kembali untuk menghitung ketepatan
-model DAN ketepatan regex.
-
-Isi kolom "benar" dengan salah satu: regex | model | dua-duanya_salah
-Baris yang kolomnya masih kosong diabaikan saat berhitung, jadi berkasnya
-boleh diisi bertahap.
-
-Jalankan: python scripts/eval/adjudikasi_ner.py
-"""
+# Adjudikasi ketidaksepakatan antara parser regex dan model NER
 
 from __future__ import annotations
 
@@ -64,15 +49,7 @@ def muat_ner() -> list[dict]:
     return [json.loads(l) for l in
             DATA_NER.read_text(encoding="utf-8").splitlines() if l.strip()]
 
-
 def muat_adjudikasi(jalur: Path = BERKAS) -> list[dict]:
-    """Baca berkas adjudikasi apa pun bentuknya.
-
-    Berkas ini diisi tangan, jadi bentuknya bisa berubah: senarai JSON
-    berindentasi, satu objek per baris, atau campuran keduanya setelah
-    sebagian dirapikan editor. Pemindaian objek demi objek menerima
-    ketiganya, sehingga label yang sudah diisi tidak pernah hilang.
-    """
     if not jalur.exists():
         return []
     isi = jalur.read_text(encoding="utf-8").strip()
@@ -83,7 +60,6 @@ def muat_adjudikasi(jalur: Path = BERKAS) -> list[dict]:
     except json.JSONDecodeError:
         return _pindai_objek(isi)
     return data if isinstance(data, list) else [data]
-
 
 def _pindai_objek(isi: str) -> list[dict]:
     pembaca = json.JSONDecoder()
@@ -98,10 +74,8 @@ def _pindai_objek(isi: str) -> list[dict]:
         hasil.append(obj)
     return hasil
 
-
 def kunci(baris: dict) -> tuple[str, str]:
     return baris["teks"], baris["entitas"]
-
 
 def kumpulkan(rows: list[dict], grup_test: set[str], model) -> list[dict]:
     keluar: list[dict] = []
@@ -128,7 +102,6 @@ def kumpulkan(rows: list[dict], grup_test: set[str], model) -> list[dict]:
                 "benar": "",
             })
     return keluar
-
 
 def main() -> None:
     if not tersedia():
