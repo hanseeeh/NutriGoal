@@ -1,10 +1,8 @@
 'use client';
 
 import { useEffect, useState } from "react";
-import {
-  IsianAktivitas, IsianAlergi, IsianBerat, IsianGender, IsianNama,
-  IsianTargetBerat, IsianTinggi, IsianTujuan, IsianUmur,
-} from "@/components/onboarding/IsianProfil";
+import { IsianAktivitas, IsianAlergi, IsianBerat, IsianGender, IsianNama, IsianTargetBerat, IsianTinggi, IsianTujuan, IsianUmur,} 
+from "@/components/onboarding/IsianProfil";
 import { api, type Ringkasan } from "@/lib/api";
 import { ISIAN_KOSONG, keProfilMasuk, type Isian } from "@/lib/profil";
 

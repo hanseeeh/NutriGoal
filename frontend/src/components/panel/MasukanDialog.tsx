@@ -56,9 +56,9 @@ export default function MasukanDialog({ halaman, onTutup, onTerkirim }: Props) {
         onClick={(e) => e.stopPropagation()}
         className="muncul muncul-tampil w-full max-w-lg rounded-t-3xl bg-white p-6
                    shadow-2xl sm:rounded-3xl">
-        <h2 className="text-lg font-bold tracking-tight text-black">Beri masukan</h2>
+        <h2 className="text-lg font-bold tracking-tight text-black">Beri Masukanmu</h2>
         <p className="mt-1.5 text-sm text-neutral-500">
-          Ada yang keliru, membingungkan, atau kurang? Tulis apa adanya — ini
+          Ada yang keliru, membingungkan, atau kurang? Tulis apa adanya ini
           dipakai untuk memperbaiki aplikasi.
         </p>
 

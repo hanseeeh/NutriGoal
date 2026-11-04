@@ -1,8 +1,6 @@
 'use client';
 
-import type {
-  CatatanMakan, CatatanOlahraga, Ringkasan,
-} from "@/lib/api";
+import type {CatatanMakan, CatatanOlahraga, Ringkasan} from "@/lib/api";
 import { angkaRingkas, durasiSingkat } from "@/lib/format";
 
 type Props = {
