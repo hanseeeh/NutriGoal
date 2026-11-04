@@ -12,7 +12,7 @@ Isi kolom "benar" dengan salah satu: regex | model | dua-duanya_salah
 Baris yang kolomnya masih kosong diabaikan saat berhitung, jadi berkasnya
 boleh diisi bertahap.
 
-Jalankan: python scripts\adjudikasi_ner.py
+Jalankan: python scripts/eval/adjudikasi_ner.py
 """
 
 from __future__ import annotations
@@ -28,7 +28,7 @@ from app.nlu.ner_model import get_ner_model, tersedia
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA_NER = ROOT / "data/nlu/ner_dataset.jsonl"
-BERKAS = ROOT / "data/nlu/adjudikasi_ner.json"
+BERKAS = ROOT / "data/nlu/adjudikasi_ner.jsonl"
 
 PILIHAN = ("regex", "model", "dua-duanya_salah")
 
@@ -151,7 +151,7 @@ def main() -> None:
 
     BERKAS.parent.mkdir(parents=True, exist_ok=True)
     BERKAS.write_text(
-        json.dumps(baru, ensure_ascii=False, indent=2) + "\n",
+        "\n".join(json.dumps(b, ensure_ascii=False) for b in baru) + "\n",
         encoding="utf-8")
 
     print(f"{len(baru)} ketidaksepakatan ditulis ke "

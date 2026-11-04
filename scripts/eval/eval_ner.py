@@ -196,7 +196,7 @@ def lapor_adjudikasi(test: list[dict], model) -> None:
     print("=== KETEPATAN SETELAH ADJUDIKASI MANUSIA ===")
     if not adj:
         print("Belum ada baris berlabel. Jalankan scripts/eval/adjudikasi_ner.py,")
-        print("lalu isi kolom \"benar\" pada data/nlu/adjudikasi_ner.json.")
+        print("lalu isi kolom \"benar\" pada data/nlu/adjudikasi_ner.jsonl.")
         return
 
     sepakat: dict[str, int] = {}

@@ -57,3 +57,4 @@ models/
 Thumbs.db
 desktop.ini
 .DS_Store
+data/nlu/ner_beda_dengan_regex.txt
