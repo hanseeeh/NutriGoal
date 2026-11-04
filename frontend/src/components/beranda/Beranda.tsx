@@ -28,27 +28,6 @@ const LANGKAH = [
   { no: "04", judul: "Biarkan hari berganti", isi: "Ringkasan harian tersimpan sendiri jadi riwayat." },
 ];
 
-const KEUNGGULAN = [
-  {
-    judul: "Angka tidak pernah dikarang",
-    isi: "Seluruh perhitungan dikerjakan mesin aturan dan basis data. Model " +
-      "bahasa hanya merangkai kalimatnya. Setiap angka pada balasan diperiksa " +
-      "ulang — kalau ada angka yang tidak berasal dari data, balasan itu " +
-      "diganti dengan jawaban baku.",
-  },
-  {
-    judul: "Makanan Indonesia, bukan terjemahan",
-    isi: "Basis datanya disusun dari Tabel Komposisi Pangan Indonesia dan " +
-      "beberapa sumber masakan lokal, jadi rendang, gado-gado, dan pecel lele " +
-      "memang ada — lengkap dengan takaran per porsi.",
-  },
-  {
-    judul: "Model bahasa berjalan lokal",
-    isi: "Percakapanmu dirangkai model yang berjalan di server sendiri, " +
-      "sehingga isi obrolan tidak dikirim ke penyedia model pihak ketiga.",
-  },
-];
-
 const FAQ = [
   {
     tanya: "Apakah NutriGoal gratis?",
@@ -461,56 +440,6 @@ export default function Beranda({ onMasuk, onDaftar }: Props) {
                 } />
               ))}
             </ol>
-          </div>
-        </div>
-      } />
-
-      <Bagian id="kenapa" anak={
-        <div className="border-t border-neutral-200 py-20 lg:py-28">
-          <div className="max-w-2xl">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em]
-                             text-neutral-400">
-              Kenapa Kita
-            </span>
-            <h2 className="mt-4 text-4xl font-bold tracking-tight text-black sm:text-5xl">
-              Dibangun supaya angkanya bisa dipercaya
-            </h2>
-          </div>
-
-          <div className="mt-14 grid gap-5 lg:grid-cols-3">
-            <Muncul className="lg:col-span-2 lg:row-span-2" anak={
-              <div className="relative flex h-full flex-col justify-center overflow-hidden
-                              rounded-[2rem] bg-black p-9 text-white lg:p-12">
-                <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72
-                                rounded-full bg-white/10 blur-3xl" />
-                <h3 className="relative text-2xl font-bold leading-snug sm:text-3xl
-                               lg:text-4xl">
-                  {KEUNGGULAN[0].judul}
-                </h3>
-                <p className="relative mt-4 max-w-xl text-base leading-relaxed text-white/60">
-                  {KEUNGGULAN[0].isi}
-                </p>
-                <div className="relative mt-8 flex flex-wrap gap-2.5">
-                  {["Mesin aturan", "Basis data", "Guardrail", "Template cadangan"].map((t) => (
-                    <span key={t} className="rounded-full border border-white/20 px-3.5
-                                             py-1.5 text-xs font-medium text-white/70">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            } />
-
-            {KEUNGGULAN.slice(1).map(({ judul, isi }, i) => (
-              <Muncul key={judul} jeda={(i + 1) * 100} anak={
-                <div className="h-full rounded-[2rem] border border-neutral-200 p-8
-                                transition duration-300 hover:-translate-y-1
-                                hover:border-black hover:shadow-xl hover:shadow-black/5">
-                  <h3 className="text-lg font-bold leading-snug text-black">{judul}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-neutral-600">{isi}</p>
-                </div>
-              } />
-            ))}
           </div>
         </div>
       } />

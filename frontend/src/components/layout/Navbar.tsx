@@ -11,7 +11,6 @@ const AMBANG_TURUN = 40;
 const TAUTAN = [
   { label: "Fitur", href: "#fitur" },
   { label: "Cara kerja", href: "#cara-kerja" },
-  { label: "Kenapa Kita", href: "#kenapa" },
   { label: "FAQ", href: "#faq" },
 ];
 
