@@ -14,7 +14,6 @@ type Props = {
   targetKalori?: number | null;
 };
 
-const JEDA_PETUNJUK = 5;
 
 const TINGGI_KOLOM_MAKS = 160;
 
@@ -202,9 +201,6 @@ export default function ChatPanel({
               <span className="tabular-nums">{detik}s</span>
               <span className="text-neutral-300">·</span>
               <span>Menyiapkan jawaban</span>
-              {detik >= JEDA_PETUNJUK && (
-                <span className="text-neutral-400">· biasanya 10–20 detik</span>
-              )}
             </p>
           </div>
         )}
