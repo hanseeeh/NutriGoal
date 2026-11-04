@@ -1,9 +1,7 @@
 
 from __future__ import annotations
-
 import random
 import re
-
 from app.core.models import ItemMakan, Makanan, MealPlan, NutritionTarget, SlotMakan
 
 SLOT = [
@@ -30,7 +28,7 @@ _TAK_LAYAK = re.compile(r"\b(?:%s)\b" % "|".join((
 
 _DILINDUNGI = (
     "penyu", "maleo", "trenggiling", "duyung", "babirusa", "anoa",
-    "banteng", "kuskus", "cendrawasih"
+    "banteng", "kuskus", "cendrawasih", "hiu"
 )
 
 _BUKAN_PANGAN_LAZIM = (
@@ -58,7 +56,8 @@ UMUM = (
     "bayam", "kangkung", "brokoli", "wortel", "buncis", "sawi", "kacang panjang",
     "tomat", "timun", "terong", "tauge", "labu",
     "pisang", "apel", "jeruk", "pepaya", "semangka", "mangga", "melon", "nanas",
-    "jambu", "alpukat", "anggur")
+    "jambu", "alpukat", "anggur"
+)
 
 def _umum(nama: str) -> int:
     return 0 if any(u in nama for u in UMUM) else 1
@@ -80,12 +79,13 @@ def _bentuk(m: Makanan) -> int:
 # Daftar kurasi bahan sehari-hari
 PILIHAN_UMUM = {
     "pokok": (
-        "nasi", "nasi tim", "kentang", "jagung muda", "ubi jalar manis","roti putih"
+        "nasi", "nasi tim", "kentang", "jagung muda", "ubi jalar manis", "roti putih"
     ),
 
     "protein_hewani": (
-        "ayam", "telur ayam ras", "telur ayam kampung", "ikan mas",
-         "ikan kakap", "ikan bandeng", "ikan tongkol", "ikan oci", "udang"
+        "ayam", "telur ayam ras", "telur ayam kampung",
+         "ikan kakap", "ikan bandeng", "ikan tongkol", "udang",
+         "daging sapi",
     ),
 
     "protein_nabati": (
@@ -223,6 +223,7 @@ def menu_sisa(daftar: list[Makanan], sisa_kkal: float,
 
     if sisa_kkal < KALORI_SISA_MIN:
         return None
+    
     acak = random.Random(benih)
     alergi_set = {a.strip().lower() for a in (alergi or [])}
     src = [m for m in daftar if m.sumber == "tkpi"] or daftar
@@ -245,8 +246,7 @@ def menu_sisa(daftar: list[Makanan], sisa_kkal: float,
              _item(prot, GRAM_LAUK, kat_prot),
              _item(syr, GRAM_LAUK, "sayur")]
     
-    return SlotMakan(nama=NAMA_SLOT_SISA, target_kalori=round(sisa_kkal),
-                     items=items, total_kalori=sum(it.kalori for it in items))
+    return SlotMakan(nama=NAMA_SLOT_SISA, target_kalori=round(sisa_kkal), items=items, total_kalori=sum(it.kalori for it in items))
 
 # Revisi menu per komponen
 KATEGORI_MENU = ("pokok", "protein_hewani", "protein_nabati", "sayur", "buah")
@@ -322,7 +322,6 @@ def _slot_dihitung_ulang(slot: SlotMakan, items: list[ItemMakan]) -> SlotMakan:
                      total_kalori=sum(it.kalori for it in items))
 
 JUMLAH_OPSI = 3
-
 KATEGORI_BUDGET = ("pokok", "buah")
 
 def opsi_slot(daftar: list[Makanan], slot: SlotMakan,
@@ -365,5 +364,4 @@ def ganti_item(mp: MealPlan, i_slot: int, i_item: int, baru: Makanan) -> MealPla
     items[i_item] = _item(baru, gram, baru.kategori)
     slots = list(mp.slots)
     slots[i_slot] = _slot_dihitung_ulang(slot, items)
-    return MealPlan(slots=slots, total_kalori=sum(s.total_kalori for s in slots),
-                    target_kalori=mp.target_kalori)
+    return MealPlan(slots=slots, total_kalori=sum(s.total_kalori for s in slots), target_kalori=mp.target_kalori)
