@@ -1,3 +1,4 @@
+# LLM Template Chat Return
 
 from __future__ import annotations
 from app.core.models import Goal, NutritionTarget, Progress, Rekomendasi
@@ -9,7 +10,6 @@ EMOJI_LARI = "\U0001f3c3"
 EMOJI_AIR = "\U0001f4a7"            
 EMOJI_PERINGATAN = "\u26a0\ufe0f" 
 
-
 def _nama_rapi(nama: str) -> str:
     return nama.split(",")[0].strip()
 
@@ -20,7 +20,7 @@ def butuh_data() -> str:
     return "Aku masih butuh data dirimu dulu ya sebelum bisa mulai."
 
 def catatan_perkiraan() -> str:
-    return (f"{EMOJI_PERINGATAN} Semua angka di sini perkiraan, bukan nilai pasti. "
+    return ("Semua angka di sini perkiraan, bukan nilai pasti. "
             "Kalori makanan dihitung dari tabel komposisi pangan dan kalori "
             "olahraga dari nilai MET, jadi hasilnya bisa berbeda dari kondisi "
             "tubuhmu yang sebenarnya. Pakai sebagai panduan ya, bukan angka mutlak.")
@@ -54,7 +54,6 @@ def makanan_tidak_ketemu(query: str) -> str:
     return f"Waduh, aku belum punya data buat '{query}'. Coba nama lain ya."
 
 JAWAB_TAMBAH = ("Ya, tambahkan", "Tidak usah")
-
 
 def cara_tambah_makanan() -> str:
     return ("Kalau makanan yang kamu makan belum ada di databaseku, langsung "
