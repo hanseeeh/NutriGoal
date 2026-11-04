@@ -20,7 +20,7 @@ def butuh_data() -> str:
     return "Aku masih butuh data dirimu dulu ya sebelum bisa mulai."
 
 def catatan_perkiraan() -> str:
-    return ("Semua angka di sini perkiraan, bukan nilai pasti. "
+    return ("Semua angka di sini perkiraan, bukan nilai pasti."
             "Kalori makanan dihitung dari tabel komposisi pangan dan kalori "
             "olahraga dari nilai MET, jadi hasilnya bisa berbeda dari kondisi "
             "tubuhmu yang sebenarnya. Pakai sebagai panduan ya, bukan angka mutlak.")
