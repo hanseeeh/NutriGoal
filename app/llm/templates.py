@@ -320,23 +320,6 @@ def mealplan_pilih(pilihan: list[str], sisa: float | None) -> str:
     return "\n".join(baris)
 
 
-LABEL_SISA_JATAH = "Sisa jatah hari ini"
-
-
-def mealplan_pilih(pilihan: list[str], sisa: float | None) -> str:
-    baris = ["Mau menu untuk yang mana?", ""]
-    baris.extend(f"{i}. {nama}" for i, nama in enumerate(pilihan, 1))
-    if sisa is not None:
-        baris.append("")
-        baris.append(f"Sisa jatahmu hari ini {sisa:.0f} kkal. Sebutin salah satu, "
-                     "atau bilang 'semua' kalau mau menu sehari penuh.")
-    else:
-        baris.append("")
-        baris.append("Sebutin salah satu, atau bilang 'semua' kalau mau menu "
-                     "sehari penuh.")
-    return "\n".join(baris)
-
-
 def menu_sisa(slot, grup, sisa: float) -> str:
     baris = [f"{EMOJI_MAKAN} Buat nutup sisa jatahmu yang {sisa:.0f} kkal, "
              "kira-kira ini:"]
