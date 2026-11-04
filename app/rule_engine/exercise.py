@@ -10,13 +10,13 @@ from app.food_matcher.loader import muat_olahraga
 
 AMBANG_FUZZY = 0.85
 PANJANG_MIN_FUZZY = 4
-
 SELISIH_MET_TANYA = 3.0
 
 KATA_INTENSITAS: tuple[str, ...] = (
     "santai", "pelan", "lambat", "ringan", "biasa", "sedang", "cepat", "kencang",
     "berat", "kompetitif", "pantai", "gunung", "statis", "indoor", "bebas",
 )
+
 _PERINGKAT_INTENSITAS = {k: i for i, k in enumerate(KATA_INTENSITAS)}
 
 PILIHAN_SARAN = (
@@ -30,7 +30,6 @@ PILIHAN_SARAN = (
 
 JUMLAH_SARAN = 5
 MET_RINGAN, MET_BERAT = 4.5, 7.5
-
 PATH_ALIAS = Path(__file__).resolve().parents[2] / "data" / "processed" / "olahraga_alias.csv"
 PATH_ISTILAH = Path(__file__).resolve().parents[2] / "data" / "processed" / "istilah_met.csv"
 
@@ -61,12 +60,6 @@ INDEKS_ID = _muat_alias()
 
 
 def _muat_istilah(path: Path | str = PATH_ISTILAH) -> dict[str, list[str]]:
-    """Kamus istilah Inggris -> Indonesia, satu kata ke beberapa padanan.
-
-    Dipakai untuk menjangkau 820 baris Compendium lewat kata, bukan lewat
-    tabel alias per baris. Tabel alias hanya memuat 52 kode, sehingga sisanya
-    selalu dijawab 'tidak ketemu' meski MET-nya ada.
-    """
     path = Path(path)
     if not path.exists():
         return {}
@@ -79,22 +72,15 @@ def _muat_istilah(path: Path | str = PATH_ISTILAH) -> dict[str, list[str]]:
                     (r.get("indonesia") or "").lower().split())
     return kamus
 
-
 ISTILAH = _muat_istilah()
 
-
 def _bobot_kata(kata_id: list) -> dict[str, float]:
-    """Kata yang muncul di banyak baris kurang menentukan daripada kata yang
-    hanya muncul di segelintir baris. Tanpa pembobotan ini "main gitar"
-    dijawab baris yang kebetulan memuat "main", bukan yang memuat "gitar".
-    """
     jumlah: dict[str, int] = {}
     for _, kata in kata_id:
         for k in kata:
             jumlah[k] = jumlah.get(k, 0) + 1
     n = len(kata_id) or 1
     return {k: math.log(1 + n / c) for k, c in jumlah.items()}
-
 
 def _kata_indonesia(deskripsi: str) -> frozenset[str]:
     hasil: set[str] = set()
@@ -105,14 +91,7 @@ def _kata_indonesia(deskripsi: str) -> frozenset[str]:
 def hitung_kalori_olahraga(berat_kg: float, met: float, jam: float) -> float:
     return met * berat_kg * jam
 
-
 def _label_varian(dasar: str, alias: list[str]) -> str:
-    """Nama yang paling menjelaskan intensitas di antara alias satu kode.
-
-    Satu kode bisa punya beberapa alias, mis. 15720 dipanggil "voli", "voli
-    indoor", dan "voli santai". Yang dipilih adalah yang menyebut intensitas,
-    karena itu yang sedang ditanyakan; kalau tak ada, pakai nama dasarnya.
-    """
     def peringkat(a: str) -> int:
         return min((_PERINGKAT_INTENSITAS[k] for k in a.split()
                     if k in _PERINGKAT_INTENSITAS), default=len(KATA_INTENSITAS))
@@ -154,14 +133,6 @@ class OlahragaMatcher:
         return self._cocok_istilah(q)
 
     def _cocok_istilah(self, q: str) -> Olahraga | None:
-        """Jangkau baris Compendium yang tidak punya alias, lewat kata.
-
-        Deskripsinya berbahasa Inggris, jadi tiap baris diberi himpunan kata
-        Indonesia hasil kamus istilah. Baris dengan irisan kata terbanyak yang
-        menang; bila seri, yang paling umum dan paling sedikit kata tambahannya
-        dipilih, supaya "ski" tidak dijawab baris balap elite dan "duduk" tidak
-        dijawab baris bermain cello.
-        """
         inti = [k for k in _KATA.findall(q) if k not in KATA_BUKAN_KEGIATAN]
         if not inti:
             return None
@@ -185,13 +156,6 @@ class OlahragaMatcher:
         return o.kategori in KATEGORI_OLAHRAGA
 
     def varian(self, nama_mentah: str, maks: int = 5) -> list[str]:
-        """Pilihan intensitas untuk olahraga yang MET-nya berbeda jauh.
-
-        Satu kata seperti "sepeda" menutupi MET 4,0 sampai 14,0 di Compendium,
-        jadi menebak sendiri berarti selisih ratusan kalori per jam. Kembalikan
-        daftar pilihan supaya intensitasnya ditanyakan, dan kosong bila
-        pengguna sudah menyebut intensitasnya atau rentangnya memang sempit.
-        """
         kata = str(nama_mentah).lower().split()
         if not kata or any(k in _PERINGKAT_INTENSITAS for k in kata):
             return []
@@ -214,7 +178,6 @@ class OlahragaMatcher:
         return label[:maks] if len(label) >= 2 else []
 
     def _fuzzy(self, q: str) -> str | None:
-        """Cocokkan nama olahraga secara longgar bila tidak ada padanan persis."""
         cocok = difflib.get_close_matches(q, self._alias_keys, n=1, cutoff=AMBANG_FUZZY)
         if cocok:
             return self._alias[cocok[0]]
@@ -228,14 +191,9 @@ class OlahragaMatcher:
         return None
 
 
-def saran_olahraga(matcher: "OlahragaMatcher", berat_kg: float,
-                   jam: float = 1.0, maks: int = JUMLAH_SARAN,
+def saran_olahraga(matcher: "OlahragaMatcher", berat_kg: float, jam: float = 1.0, maks: int = JUMLAH_SARAN,
                    kecuali: set[str] | None = None) -> list[tuple[str, float, float]]:
-    """Daftar olahraga beserta kalori per jamnya untuk berat orang itu.
-
-    `kecuali` berisi nama yang sudah pernah disodorkan, supaya permintaan
-    saran lain benar-benar memberi yang lain, bukan daftar yang sama.
-    """
+    
     hasil = []
     dipakai = set()
     lewati = {n.lower() for n in (kecuali or ())}

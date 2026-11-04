@@ -32,5 +32,4 @@ def periksa_kelayakan(umur: int, berat_kg: float, tinggi_cm: float) -> HasilKela
     if bmi >= BMI_OBESITAS:
         return HasilKelayakan(False, "obesitas", "berat badan tergolong obesitas", bmi=round(bmi, 1))
     
-    return HasilKelayakan(True, "dewasa_sehat", "dewasa dengan berat dalam rentang sehat",
-                          bmi=round(bmi, 1))
+    return HasilKelayakan(True, "dewasa_sehat", "dewasa dengan berat dalam rentang sehat", bmi=round(bmi, 1))
