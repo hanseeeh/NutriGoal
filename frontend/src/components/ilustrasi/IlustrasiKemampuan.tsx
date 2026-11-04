@@ -42,7 +42,7 @@ export function IlustrasiOlahraga() {
 
             <rect x="120" y="120" width="168" height="48" rx="24" fill="currentColor" />
       <text x="204" y="150" fontSize="16" fill="#fff" textAnchor="middle" fontWeight="600">
-        −203 kkal
+        -203 kkal
       </text>
       <text x="56" y="152" fontSize="12" fill="currentColor" textAnchor="middle">jogging</text>
       <text x="56" y="168" fontSize="12" fill="currentColor" textAnchor="middle">30 menit</text>

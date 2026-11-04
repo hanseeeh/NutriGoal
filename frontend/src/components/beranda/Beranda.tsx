@@ -20,59 +20,6 @@ const ANGKA = [
 
 const [Bahasa, Olahraga, Progres, Menu] = ILUSTRASI;
 
-const FITUR = [
-  {
-    Gambar: Bahasa,
-    judul: "Lapor makan dengan bahasa sendiri",
-    isi: "Tulis seperti mengobrol “gua abis makan nasgor 1 porsi”. " +
-      "Kalimatmu dibaca model bahasa Indonesia untuk menebak maksudnya, lalu " +
-      "nama makanannya dicocokkan ke basis data. Tidak ada formulir, tidak " +
-      "perlu memilih dari daftar panjang, dan singkatan seperti “nasgor” " +
-      "atau “mijon” tetap dikenali.",
-    poin: ["Mengerti slang dan salah ketik", "Bisa dibatalkan kalau salah lapor",
-           "Menanyakan ulang kalau nama makanannya ambigu"],
-  },
-  {
-    Gambar: Olahraga,
-    judul: "Olahraga ikut dihitung, bukan ditebak",
-    isi: "Sebut jenis dan durasinya saja, misalnya “tadi jogging 30 menit”. " +
-      "Kalori yang terbakar dihitung memakai nilai MET dari Compendium of " +
-      "Physical Activities, dikalikan berat badan dan lama latihanmu — bukan " +
-      "angka kira-kira.",
-    poin: ["Ratusan jenis aktivitas", "Rumus MET * berat * jam",
-           "Langsung mengurangi kalori bersih harian"],
-  },
-  {
-    Gambar: Progres,
-    judul: "Tahu sisa jatah tanpa menebak",
-    isi: "Setiap laporan langsung memperbarui hitungan hari itu: berapa yang " +
-      "masuk, berapa yang keluar, dan berapa sisa jatah kalorimu. Targetnya " +
-      "bukan angka umum dihitung dari BMR, tingkat aktivitas, dan tujuanmu.",
-    poin: ["BMR Mifflin-St Jeor dan TDEE", "Target cutting, stay atau bulking",
-           "Riwayat harian untuk melihat tren"],
-  },
-  {
-    Gambar: Menu,
-    judul: "Bingung mau makan apa?",
-    isi: "Minta menu, dan kamu akan diberi rencana makan sehari penuh: tiga " +
-      "kali makan dan dua selingan. Tiap paket disusun seimbang — makanan " +
-      "pokok, lauk protein, sayur, dan buah — mengikuti pola yang lazim " +
-      "dianjurkan ahli gizi, dan menghindari bahan yang kamu alergi.",
-    poin: ["3 makan + 2 selingan", "Pokok, protein, sayur, buah",
-           "Menyesuaikan sisa kalori dan alergi"],
-  },
-  {
-    Gambar: IlustrasiTujuan,
-    judul: "Target yang masuk akal, bukan ekstrem",
-    isi: "Dari berat sekarang dan berat yang kamu tuju, NutriGoal " +
-      "memperkirakan berapa lama perjalanannya pada laju yang aman. " +
-      "Kalau datamu menunjukkan kondisi yang sebaiknya ditangani tenaga " +
-      "kesehatan, kamu akan diberi tahu dan diarahkan ke dokter — bukan " +
-      "diberi angka diet.",
-    poin: ["Perkiraan durasi dari selisih berat", "Menolak defisit yang terlalu ekstrem",
-           "Mengarahkan ke dokter bila perlu"],
-  },
-];
 
 const LANGKAH = [
   { no: "01", judul: "Buat akun", isi: "Cukup email dan kata sandi." },
@@ -140,6 +87,32 @@ const FAQ = [
 ];
 
 const JUMLAH_ILUSTRASI = 4;
+
+function Nomor({ angka }: { angka: string }) {
+  return (
+    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full
+                     border border-neutral-300 text-xs font-bold text-neutral-500
+                     transition group-hover:border-black group-hover:bg-black
+                     group-hover:text-white">
+      {angka}
+    </span>
+  );
+}
+
+function Poin({ teks }: { teks: string }) {
+  return (
+    <li className="flex items-start gap-3 text-sm text-neutral-700">
+      <svg viewBox="0 0 24 24" aria-hidden
+           className="mt-0.5 h-4 w-4 shrink-0 text-black" fill="none"
+           stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"
+           strokeLinejoin="round">
+        <path d="m5 12.5 4.5 4.5L19 7" />
+      </svg>
+      {teks}
+    </li>
+  );
+}
+
 
 function GambarFitur({ nomor, Cadangan }:
   { nomor: number; Cadangan: () => React.ReactElement }) {
@@ -263,49 +236,188 @@ export default function Beranda({ onMasuk, onDaftar }: Props) {
           </div>
 
           <div className="mt-16 space-y-20 lg:space-y-28">
-            {FITUR.map(({ Gambar, judul, isi, poin }, i) => (
-              <Muncul key={judul} anak={
-                <div className="group grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-                  <div className={`overflow-hidden rounded-[2rem] bg-neutral-100 p-8
-                                   transition-colors duration-500
-                                   group-hover:bg-neutral-200/70 lg:p-12 ${
-                    i % 2 ? "lg:order-2" : ""}`}>
-                    <div className="mx-auto h-[260px] w-full max-w-[460px] transition-transform
-                                    duration-700 group-hover:scale-[1.04]">
-                      <GambarFitur nomor={i + 1} Cadangan={Gambar} />
-                    </div>
-                  </div>
-
-                  <div className={i % 2 ? "lg:order-1" : ""}>
-                    <span className="inline-flex h-9 w-9 items-center justify-center
-                                     rounded-full border border-neutral-300 text-xs
-                                     font-bold text-neutral-500 transition
-                                     group-hover:border-black group-hover:bg-black
-                                     group-hover:text-white">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <h3 className="mt-4 text-2xl font-bold tracking-tight text-black
-                                   sm:text-3xl">
-                      {judul}
-                    </h3>
-                    <p className="mt-4 text-base leading-relaxed text-neutral-600">{isi}</p>
-                    <ul className="mt-6 space-y-2.5">
-                      {poin.map((p) => (
-                        <li key={p} className="flex items-start gap-3 text-sm text-neutral-700">
-                          <svg viewBox="0 0 24 24" aria-hidden
-                               className="mt-0.5 h-4 w-4 shrink-0 text-black" fill="none"
-                               stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"
-                               strokeLinejoin="round">
-                            <path d="m5 12.5 4.5 4.5L19 7" />
-                          </svg>
-                          {p}
-                        </li>
-                      ))}
-                    </ul>
+            <Muncul anak={
+              <div className="group grid items-center gap-10 lg:grid-cols-2
+                              lg:gap-16">
+                <div className="overflow-hidden rounded-[2rem] bg-neutral-100 p-8
+                                transition-colors duration-500
+                                group-hover:bg-neutral-200/70 lg:p-12">
+                  <div className="mx-auto h-[260px] w-full max-w-[460px]
+                                  transition-transform duration-700
+                                  group-hover:scale-[1.04]">
+                    <GambarFitur nomor={1} Cadangan={Bahasa} />
                   </div>
                 </div>
-              } />
-            ))}
+
+                <div>
+                  <Nomor angka="01" />
+                  <h3 className="mt-4 text-2xl font-bold tracking-tight text-black
+                                 sm:text-3xl">
+                    Lapor makan dengan bahasa sendiri
+                  </h3>
+                  <p className="mt-4 text-base leading-relaxed text-neutral-600">
+                    {
+                      "Tulis seperti mengobrol “gua abis makan nasgor 1 porsi”. " +
+                      "Kalimatmu dibaca model bahasa Indonesia untuk menebak maksudnya, lalu " +
+                      "nama makanannya dicocokkan ke basis data. Tidak ada formulir, tidak " +
+                      "perlu memilih dari daftar panjang, dan singkatan seperti “nasgor” " +
+                      "atau “mijon” tetap dikenali."
+                    }
+                  </p>
+                  <ul className="mt-6 space-y-2.5">
+                    <Poin teks="Mengerti slang dan salah ketik" />
+                    <Poin teks="Bisa dibatalkan kalau salah lapor" />
+                    <Poin teks="Menanyakan ulang kalau nama makanannya ambigu" />
+                  </ul>
+                </div>
+              </div>
+            } />
+
+            <Muncul anak={
+              <div className="group grid items-center gap-10 lg:grid-cols-2
+                              lg:gap-16">
+                <div className="overflow-hidden rounded-[2rem] bg-neutral-100 p-8
+                                transition-colors duration-500
+                                group-hover:bg-neutral-200/70 lg:order-2
+                                lg:p-12">
+                  <div className="mx-auto h-[260px] w-full max-w-[460px]
+                                  transition-transform duration-700
+                                  group-hover:scale-[1.04]">
+                    <GambarFitur nomor={2} Cadangan={Olahraga} />
+                  </div>
+                </div>
+
+                <div className="lg:order-1">
+                  <Nomor angka="02" />
+                  <h3 className="mt-4 text-2xl font-bold tracking-tight text-black
+                                 sm:text-3xl">
+                    Olahraga ikut dihitung, bukan ditebak
+                  </h3>
+                  <p className="mt-4 text-base leading-relaxed text-neutral-600">
+                    {
+                      "Sebut jenis dan durasinya saja, misalnya “tadi jogging 30 menit”. " +
+                      "Kalori yang terbakar dihitung memakai nilai MET dari Compendium of " +
+                      "Physical Activities, dikalikan berat badan dan lama latihanmu — bukan " +
+                      "angka kira-kira."
+                    }
+                  </p>
+                  <ul className="mt-6 space-y-2.5">
+                    <Poin teks="Ratusan jenis aktivitas" />
+                    <Poin teks="Rumus MET * berat * jam" />
+                    <Poin teks="Langsung mengurangi kalori bersih harian" />
+                  </ul>
+                </div>
+              </div>
+            } />
+
+            <Muncul anak={
+              <div className="group grid items-center gap-10 lg:grid-cols-2
+                              lg:gap-16">
+                <div className="overflow-hidden rounded-[2rem] bg-neutral-100 p-8
+                                transition-colors duration-500
+                                group-hover:bg-neutral-200/70 lg:p-12">
+                  <div className="mx-auto h-[260px] w-full max-w-[460px]
+                                  transition-transform duration-700
+                                  group-hover:scale-[1.04]">
+                    <GambarFitur nomor={3} Cadangan={Progres} />
+                  </div>
+                </div>
+
+                <div>
+                  <Nomor angka="03" />
+                  <h3 className="mt-4 text-2xl font-bold tracking-tight text-black
+                                 sm:text-3xl">
+                    Tahu sisa jatah tanpa menebak
+                  </h3>
+                  <p className="mt-4 text-base leading-relaxed text-neutral-600">
+                    {
+                      "Setiap laporan langsung memperbarui hitungan hari itu: berapa yang " +
+                      "masuk, berapa yang keluar, dan berapa sisa jatah kalorimu. Targetnya " +
+                      "bukan angka umum dihitung dari BMR, tingkat aktivitas, dan tujuanmu."
+                    }
+                  </p>
+                  <ul className="mt-6 space-y-2.5">
+                    <Poin teks="BMR Mifflin-St Jeor dan TDEE" />
+                    <Poin teks="Target cutting, stay atau bulking" />
+                    <Poin teks="Riwayat harian untuk melihat tren" />
+                  </ul>
+                </div>
+              </div>
+            } />
+
+            <Muncul anak={
+              <div className="group grid items-center gap-10 lg:grid-cols-2
+                              lg:gap-16">
+                <div className="overflow-hidden rounded-[2rem] bg-neutral-100 p-8
+                                transition-colors duration-500
+                                group-hover:bg-neutral-200/70 lg:order-2
+                                lg:p-12">
+                  <div className="mx-auto h-[260px] w-full max-w-[460px]
+                                  transition-transform duration-700
+                                  group-hover:scale-[1.04]">
+                    <GambarFitur nomor={4} Cadangan={Menu} />
+                  </div>
+                </div>
+
+                <div className="lg:order-1">
+                  <Nomor angka="04" />
+                  <h3 className="mt-4 text-2xl font-bold tracking-tight text-black
+                                 sm:text-3xl">
+                    Bingung mau makan apa?
+                  </h3>
+                  <p className="mt-4 text-base leading-relaxed text-neutral-600">
+                    {
+                      "Minta menu, dan kamu akan diberi rencana makan sehari penuh: tiga " +
+                      "kali makan dan dua selingan. Tiap paket disusun seimbang — makanan " +
+                      "pokok, lauk protein, sayur, dan buah — mengikuti pola yang lazim " +
+                      "dianjurkan ahli gizi, dan menghindari bahan yang kamu alergi."
+                    }
+                  </p>
+                  <ul className="mt-6 space-y-2.5">
+                    <Poin teks="3 makan + 2 selingan" />
+                    <Poin teks="Pokok, protein, sayur, buah" />
+                    <Poin teks="Menyesuaikan sisa kalori dan alergi" />
+                  </ul>
+                </div>
+              </div>
+            } />
+
+            <Muncul anak={
+              <div className="group grid items-center gap-10 lg:grid-cols-2
+                              lg:gap-16">
+                <div className="overflow-hidden rounded-[2rem] bg-neutral-100 p-8
+                                transition-colors duration-500
+                                group-hover:bg-neutral-200/70 lg:p-12">
+                  <div className="mx-auto h-[260px] w-full max-w-[460px]
+                                  transition-transform duration-700
+                                  group-hover:scale-[1.04]">
+                    <GambarFitur nomor={5} Cadangan={IlustrasiTujuan} />
+                  </div>
+                </div>
+
+                <div>
+                  <Nomor angka="05" />
+                  <h3 className="mt-4 text-2xl font-bold tracking-tight text-black
+                                 sm:text-3xl">
+                    Target yang masuk akal, bukan ekstrem
+                  </h3>
+                  <p className="mt-4 text-base leading-relaxed text-neutral-600">
+                    {
+                      "Dari berat sekarang dan berat yang kamu tuju, NutriGoal " +
+                      "memperkirakan berapa lama perjalanannya pada laju yang aman. " +
+                      "Kalau datamu menunjukkan kondisi yang sebaiknya ditangani tenaga " +
+                      "kesehatan, kamu akan diberi tahu dan diarahkan ke dokter — bukan " +
+                      "diberi angka diet."
+                    }
+                  </p>
+                  <ul className="mt-6 space-y-2.5">
+                    <Poin teks="Perkiraan durasi dari selisih berat" />
+                    <Poin teks="Menolak defisit yang terlalu ekstrem" />
+                    <Poin teks="Mengarahkan ke dokter bila perlu" />
+                  </ul>
+                </div>
+              </div>
+            } />
           </div>
         </div>
       } />

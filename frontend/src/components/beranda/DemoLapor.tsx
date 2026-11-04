@@ -71,8 +71,7 @@ export default function DemoLapor() {
                             text-sm leading-relaxed text-white">
               {kini.teks.slice(0, ketik)}
               {!selesaiKetik && (
-                <span className="kursor-ketik ml-0.5 inline-block h-[1.05em] w-[2px]
-                                 translate-y-[2px] bg-white" />
+                <span className="kursor-ketik ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[2px] bg-white" />
               )}
             </div>
           </div>
