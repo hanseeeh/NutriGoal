@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ILUSTRASI_ONBOARDING } from "@/components/IlustrasiOnboarding";
+import LayarMemuat from "@/components/LayarMemuat";
 import {
   IsianAktivitas, IsianAlergi, IsianBerat, IsianGender, IsianNama,
   IsianTargetBerat, IsianTinggi, IsianTujuan, IsianUmur,
@@ -49,6 +50,13 @@ export default function OnboardingForm({ onSelesai, onKeluar }: Props) {
     } finally {
       setMemuat(false);
     }
+  }
+
+  if (memuat) {
+    return (
+      <LayarMemuat pesan="Menghitung target & menyiapkan saran"
+        catatan="Butuh ±15 detik karena jawaban dirangkai LLM lokal." />
+    );
   }
 
   return (
@@ -122,7 +130,7 @@ export default function OnboardingForm({ onSelesai, onKeluar }: Props) {
 
             <div className="mt-1 flex gap-3 sm:col-span-2">
               {langkah > 0 && (
-                <button type="button" disabled={memuat}
+                <button type="button"
                   onClick={() => { setGalat(null); setLangkah((l) => l - 1); }}
                   className="rounded-full border border-neutral-300 px-7 py-3.5 text-sm
                              font-semibold text-neutral-700 transition
@@ -131,23 +139,15 @@ export default function OnboardingForm({ onSelesai, onKeluar }: Props) {
                   Kembali
                 </button>
               )}
-              <button type="submit" disabled={memuat}
+              <button type="submit"
                 className="flex-1 rounded-full bg-black px-5 py-3.5 text-sm font-semibold
                            text-white shadow-sm shadow-black/20 transition
                            hover:bg-neutral-800 active:scale-[0.99]
                            disabled:cursor-not-allowed disabled:bg-neutral-300
                            disabled:shadow-none">
-                {memuat
-                  ? "Menghitung target & menyiapkan saran…"
-                  : terakhir ? "Mulai" : "Lanjut"}
+                {terakhir ? "Mulai" : "Lanjut"}
               </button>
             </div>
-
-            {memuat && (
-              <p className="text-center text-xs text-neutral-500 sm:col-span-2">
-                Butuh ±15 detik karena jawaban dirangkai LLM lokal.
-              </p>
-            )}
           </form>
 
           <p className="mt-10 text-center text-sm text-neutral-500">
