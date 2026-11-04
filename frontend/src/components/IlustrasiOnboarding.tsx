@@ -14,7 +14,7 @@ function angka(nilai: string | undefined, bawaan: string) {
   return bersih === "" ? bawaan : bersih;
 }
 
-export function IlustrasiKenalan(_: AngkaIlustrasi = {}) {
+export function IlustrasiKenalan() {
   return (
     <svg viewBox="0 0 320 190" className="h-full w-full text-black" aria-hidden>
       <rect x="22" y="26" width="276" height="140" rx="20" {...S} strokeWidth="2" />

@@ -3,7 +3,7 @@
 import type {
   CatatanMakan, CatatanOlahraga, Ringkasan,
 } from "@/lib/api";
-import { durasiSingkat } from "@/lib/format";
+import { angkaRingkas, durasiSingkat } from "@/lib/format";
 
 type Props = {
   ringkasan: Ringkasan | null;
@@ -58,9 +58,6 @@ function KerangkaRingkasan() {
     </aside>
   );
 }
-
-const n = (v: number | null | undefined) =>
-  v == null ? "—" : Math.round(v).toLocaleString("id-ID");
 
 function Kartu({ judul, anak }: { judul: string; anak: React.ReactNode }) {
   return (
@@ -154,15 +151,15 @@ export default function RingkasanPanel({
           <div className="relative shrink-0">
             <Cincin persen={persen} lewat={lewat} />
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-2xl font-bold">{n(net)}</span>
+              <span className="text-2xl font-bold">{angkaRingkas(net)}</span>
               <span className="text-[11px] text-white/60">kkal</span>
             </div>
           </div>
           <div className="min-w-0">
             <p className="text-sm text-white/60">dari target</p>
-            <p className="text-lg font-semibold">{n(target)} kkal</p>
+            <p className="text-lg font-semibold">{angkaRingkas(target)} kkal</p>
             <p className="mt-3 text-sm font-semibold">
-              {lewat ? `Lewat ${n(Math.abs(sisa))} kkal` : `Sisa ${n(sisa)} kkal`}
+              {lewat ? `Lewat ${angkaRingkas(Math.abs(sisa))} kkal` : `Sisa ${angkaRingkas(sisa)} kkal`}
             </p>
           </div>
         </div>
@@ -170,11 +167,11 @@ export default function RingkasanPanel({
         <div className="mt-5 grid grid-cols-2 gap-3 border-t border-white/15 pt-4">
           <div>
             <p className="text-[11px] text-white/50">Masuk</p>
-            <p className="text-sm font-semibold">{n(ringkasan?.total_makan)}</p>
+            <p className="text-sm font-semibold">{angkaRingkas(ringkasan?.total_makan)}</p>
           </div>
           <div>
             <p className="text-[11px] text-white/50">Bersih</p>
-            <p className="text-sm font-semibold">{n(net)}</p>
+            <p className="text-sm font-semibold">{angkaRingkas(net)}</p>
           </div>
         </div>
       </section>
@@ -182,7 +179,7 @@ export default function RingkasanPanel({
       <Kartu judul={`Olahraga · ${label}`} anak={
         <div className="mt-3">
           <p className="flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-black">{n(terbakar)}</span>
+            <span className="text-2xl font-bold text-black">{angkaRingkas(terbakar)}</span>
             <span className="text-sm text-neutral-500">kkal terbakar</span>
           </p>
         </div>
@@ -190,12 +187,12 @@ export default function RingkasanPanel({
 
       <Kartu judul="Target gizi" anak={
         <div className="mt-2 divide-y divide-neutral-100">
-          <Baris label="BMR" nilai={`${n(ringkasan?.bmr)} kkal`} />
-          <Baris label="TDEE" nilai={`${n(ringkasan?.tdee)} kkal`} />
-          <Baris label={`Target (${ringkasan?.goal ?? "—"})`} nilai={`${n(target)} kkal`} />
-          <Baris label="Protein" nilai={`${n(ringkasan?.protein_g)} g`} />
-          <Baris label="Lemak" nilai={`${n(ringkasan?.lemak_g)} g`} />
-          <Baris label="Karbohidrat" nilai={`${n(ringkasan?.karbo_g)} g`} />
+          <Baris label="BMR" nilai={`${angkaRingkas(ringkasan?.bmr)} kkal`} />
+          <Baris label="TDEE" nilai={`${angkaRingkas(ringkasan?.tdee)} kkal`} />
+          <Baris label={`Target (${ringkasan?.goal ?? "—"})`} nilai={`${angkaRingkas(target)} kkal`} />
+          <Baris label="Protein" nilai={`${angkaRingkas(ringkasan?.protein_g)} g`} />
+          <Baris label="Lemak" nilai={`${angkaRingkas(ringkasan?.lemak_g)} g`} />
+          <Baris label="Karbohidrat" nilai={`${angkaRingkas(ringkasan?.karbo_g)} g`} />
         </div>
       } />
 
@@ -212,7 +209,7 @@ export default function RingkasanPanel({
               <div className="mt-1 divide-y divide-neutral-100">
                 {makan.map((m, i) => (
                   <BarisCatatan key={m.id ?? i} label={m.nama}
-                    nilai={`${n(Number(m.kalori))} kkal`}
+                    nilai={`${angkaRingkas(Number(m.kalori))} kkal`}
                     onHapus={onHapusMakan && m.id
                       ? () => onHapusMakan(m.id as string) : undefined} />
                 ))}
@@ -232,7 +229,7 @@ export default function RingkasanPanel({
                 {olahraga.map((o, i) => (
                   <BarisCatatan key={o.id ?? i} samar
                     label={`${o.nama} · ${durasiSingkat(o.durasi_jam)}`}
-                    nilai={`${n(Number(o.kalori))} kkal`}
+                    nilai={`${angkaRingkas(Number(o.kalori))} kkal`}
                     onHapus={onHapusOlahraga && o.id
                       ? () => onHapusOlahraga(o.id as string) : undefined} />
                 ))}

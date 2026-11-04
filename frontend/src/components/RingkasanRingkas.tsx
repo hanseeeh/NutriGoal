@@ -1,11 +1,9 @@
 "use client";
 
 import type { Ringkasan } from "@/lib/api";
+import { angkaRingkas } from "@/lib/format";
 
 type Props = { ringkasan: Ringkasan | null; onBuka: () => void };
-
-const n = (v: number | null | undefined) =>
-  v == null ? "—" : Math.round(v).toLocaleString("id-ID");
 
 export default function RingkasanRingkas({ ringkasan, onBuka }: Props) {
   const target = ringkasan?.target_kalori ?? 0;
@@ -22,7 +20,7 @@ export default function RingkasanRingkas({ ringkasan, onBuka }: Props) {
       <span className="min-w-0 flex-1">
         <span className="flex items-baseline gap-2">
           <span className="text-xl font-bold text-black">
-            {lewat ? n(Math.abs(sisa)) : n(sisa)}
+            {lewat ? angkaRingkas(Math.abs(sisa)) : angkaRingkas(sisa)}
           </span>
           <span className="text-xs text-neutral-500">
             {lewat ? "kkal lewat target" : "kkal sisa hari ini"}
@@ -35,8 +33,8 @@ export default function RingkasanRingkas({ ringkasan, onBuka }: Props) {
             style={{ width: `${persen}%` }} />
         </span>
         <span className="mt-1.5 block text-[11px] text-neutral-400">
-          Masuk {n(ringkasan?.total_makan)} · Keluar {n(ringkasan?.total_olahraga)} ·
-          Target {n(target)} kkal
+          Masuk {angkaRingkas(ringkasan?.total_makan)} · Keluar {angkaRingkas(ringkasan?.total_olahraga)} ·
+          Target {angkaRingkas(target)} kkal
         </span>
       </span>
 

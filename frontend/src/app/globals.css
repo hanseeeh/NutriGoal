@@ -87,11 +87,6 @@ body {
 
 .kursor-ketik { animation: kedip-kursor 1s steps(1) infinite; }
 
-.latar-titik {
-  background-image: radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.08) 1px, transparent 0);
-  background-size: 26px 26px;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .muncul { opacity: 1; transform: none; transition: none; }
   .kursor-ketik { animation: none; }

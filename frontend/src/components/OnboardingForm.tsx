@@ -2,8 +2,12 @@
 
 import { useState } from "react";
 import { ILUSTRASI_ONBOARDING } from "@/components/IlustrasiOnboarding";
-import Pilihan from "@/components/Pilihan";
-import { api, type ProfilMasuk } from "@/lib/api";
+import {
+  IsianAktivitas, IsianAlergi, IsianBerat, IsianGender, IsianNama,
+  IsianTargetBerat, IsianTinggi, IsianTujuan, IsianUmur,
+} from "@/components/IsianProfil";
+import { api } from "@/lib/api";
+import { ISIAN_KOSONG, keProfilMasuk, type Isian } from "@/lib/profil";
 
 import type { Rujukan } from "@/lib/api";
 
@@ -11,29 +15,6 @@ type Props = {
   onSelesai: (sambutan: string[], rujukan: Rujukan | null) => void;
   onKeluar: () => void;
 };
-
-const inputKelas =
-  "w-full rounded-2xl border border-neutral-200 bg-neutral-50 px-4 py-3.5 text-base " +
-  "text-black placeholder-neutral-400 outline-none transition " +
-  "focus:border-neutral-900 focus:bg-white focus:ring-4 focus:ring-black/5";
-const labelKelas = "mb-2 block text-sm font-semibold text-neutral-700";
-
-const GENDER = [
-  { nilai: "pria", label: "Pria" },
-  { nilai: "wanita", label: "Wanita" },
-] as const;
-
-const AKTIVITAS = [
-  { nilai: "ringan", label: "Ringan (jarang olahraga)" },
-  { nilai: "sedang", label: "Sedang (3-5x seminggu)" },
-  { nilai: "berat", label: "Berat (hampir tiap hari)" },
-] as const;
-
-const TUJUAN = [
-  { nilai: "cutting", label: "Cutting (turun berat)" },
-  { nilai: "stay", label: "Stay (jaga berat)" },
-  { nilai: "bulking", label: "Bulking (naik berat)" },
-] as const;
 
 const LANGKAH = [
   { judul: "Kenalan dulu", info: "Dipakai untuk menyapamu dan menghitung BMR." },
@@ -43,16 +24,14 @@ const LANGKAH = [
 
 export default function OnboardingForm({ onSelesai, onKeluar }: Props) {
   const [langkah, setLangkah] = useState(0);
-  const [form, setForm] = useState({
-    nama: "", gender: "pria", umur: "", tinggi: "", berat: "",
-    target_berat: "", aktivitas: "sedang", goal: "cutting", alergi: "",
-  });
+  const [form, setForm] = useState<Isian>(ISIAN_KOSONG);
   const [memuat, setMemuat] = useState(false);
   const [galat, setGalat] = useState<string | null>(null);
 
-  const ubah = (k: string, v: string) => setForm((f) => ({ ...f, [k]: v }));
+  const ubah = (k: keyof Isian, v: string) => setForm((f) => ({ ...f, [k]: v }));
   const terakhir = langkah === LANGKAH.length - 1;
   const Gambar = ILUSTRASI_ONBOARDING[langkah];
+  const bidang = { form, ubah };
 
   async function kirim(e: React.FormEvent) {
     e.preventDefault();
@@ -63,20 +42,7 @@ export default function OnboardingForm({ onSelesai, onKeluar }: Props) {
     }
     setMemuat(true);
     try {
-      const data: ProfilMasuk = {
-        nama: form.nama.trim() || "kamu",
-        gender: form.gender as ProfilMasuk["gender"],
-        umur: Number(form.umur),
-        tinggi: Number(form.tinggi),
-        berat: Number(form.berat),
-        target_berat: form.goal === "stay"
-          ? Number(form.berat)
-          : form.target_berat ? Number(form.target_berat) : null,
-        aktivitas: form.aktivitas as ProfilMasuk["aktivitas"],
-        goal: form.goal as ProfilMasuk["goal"],
-        alergi: form.alergi.split(",").map((a) => a.trim()).filter(Boolean),
-      };
-      const hasil = await api.simpanProfil(data);
+      const hasil = await api.simpanProfil(keProfilMasuk(form));
       onSelesai(hasil.sambutan, hasil.layak ? null : hasil.rujukan);
     } catch (err) {
       setGalat(err instanceof Error ? err.message : "Gagal menghubungi server");
@@ -125,82 +91,25 @@ export default function OnboardingForm({ onSelesai, onKeluar }: Props) {
           <form onSubmit={kirim} className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
             {langkah === 0 && (
               <>
-                <div className="sm:col-span-2">
-                  <label className={labelKelas}>Nama panggilan</label>
-                  <input className={inputKelas} value={form.nama} autoFocus
-                    onChange={(e) => ubah("nama", e.target.value)} placeholder="Budi" />
-                </div>
-
-                <div>
-                  <label className={labelKelas}>Jenis kelamin</label>
-                  <Pilihan label="Jenis kelamin" opsi={GENDER} nilai={form.gender}
-                    onPilih={(v) => ubah("gender", v)} />
-                </div>
-
-                <div>
-                  <label className={labelKelas}>Umur (tahun)</label>
-                  <input className={inputKelas} type="number" required min={1} max={120}
-                    value={form.umur} onChange={(e) => ubah("umur", e.target.value)}
-                    placeholder="25" />
-                </div>
+                <IsianNama {...bidang} kelas="sm:col-span-2" autoFocus />
+                <IsianGender {...bidang} />
+                <IsianUmur {...bidang} placeholder="25" />
               </>
             )}
 
             {langkah === 1 && (
               <>
-                <div>
-                  <label className={labelKelas}>Tinggi (cm)</label>
-                  <input className={inputKelas} type="number" required min={50} max={250}
-                    step="0.1" autoFocus value={form.tinggi}
-                    onChange={(e) => ubah("tinggi", e.target.value)} placeholder="175" />
-                </div>
-
-                <div>
-                  <label className={labelKelas}>Berat (kg)</label>
-                  <input className={inputKelas} type="number" required min={20} max={400}
-                    step="0.1" value={form.berat}
-                    onChange={(e) => ubah("berat", e.target.value)} placeholder="70" />
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label className={labelKelas}>Aktivitas harian</label>
-                  <Pilihan label="Aktivitas harian" opsi={AKTIVITAS} nilai={form.aktivitas}
-                    onPilih={(v) => ubah("aktivitas", v)} />
-                </div>
+                <IsianTinggi {...bidang} placeholder="175" autoFocus />
+                <IsianBerat {...bidang} placeholder="70" />
+                <IsianAktivitas {...bidang} kelas="sm:col-span-2" />
               </>
             )}
 
             {langkah === 2 && (
               <>
-                <div>
-                  <label className={labelKelas}>Tujuan</label>
-                  <Pilihan label="Tujuan" opsi={TUJUAN} nilai={form.goal}
-                    onPilih={(v) => ubah("goal", v)} />
-                </div>
-
-                {form.goal === "stay" ? (
-                  <div>
-                    <label className={labelKelas}>Target Berat (Kg)</label>
-                    <p className="rounded-xl bg-neutral-100 px-4 py-3 text-sm text-neutral-600">
-                      Targetmu beratmu sekarang{form.berat ? `, ${form.berat} kg` : ""}.
-                    </p>
-                  </div>
-                ) : (
-                  <div>
-                    <label className={labelKelas}>Target Berat (Kg) — Opsional</label>
-                    <input className={inputKelas} type="number" min={20} max={400} step="0.1"
-                      value={form.target_berat}
-                      onChange={(e) => ubah("target_berat", e.target.value)}
-                      placeholder="65" />
-                  </div>
-                )}
-
-                <div className="sm:col-span-2">
-                  <label className={labelKelas}>Alergi Makanan — Opsional</label>
-                  <input className={inputKelas} value={form.alergi}
-                    onChange={(e) => ubah("alergi", e.target.value)}
-                    placeholder="udang, kacang" />
-                </div>
+                <IsianTujuan {...bidang} />
+                <IsianTargetBerat {...bidang} />
+                <IsianAlergi {...bidang} kelas="sm:col-span-2" />
               </>
             )}
 

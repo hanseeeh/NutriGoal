@@ -2,16 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { api, type HariRiwayat, type RincianHari } from "@/lib/api";
-import { durasiSingkat } from "@/lib/format";
+import { angkaRingkas, durasiSingkat } from "@/lib/format";
 
 const HARI = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
 const BULAN = [
   "Januari", "Februari", "Maret", "April", "Mei", "Juni",
   "Juli", "Agustus", "September", "Oktober", "November", "Desember",
 ];
-
-const n = (v: number | null | undefined) =>
-  v == null ? "—" : Math.round(v).toLocaleString("id-ID");
 
 function kunci(t: Date) {
   const b = String(t.getMonth() + 1).padStart(2, "0");
@@ -193,10 +190,10 @@ export default function RiwayatPanel({ riwayat }: Props) {
               <>
                 <div className="mt-4 grid grid-cols-2 gap-3 @2xl:grid-cols-4">
                   {[
-                    ["Masuk", `${n(rincian.total_makan)} kkal`],
-                    ["Keluar", `${n(rincian.total_olahraga)} kkal`],
-                    ["Bersih", `${n(rincian.net_kalori)} kkal`],
-                    ["Target", `${n(rincian.target_kalori)} kkal`],
+                    ["Masuk", `${angkaRingkas(rincian.total_makan)} kkal`],
+                    ["Keluar", `${angkaRingkas(rincian.total_olahraga)} kkal`],
+                    ["Bersih", `${angkaRingkas(rincian.net_kalori)} kkal`],
+                    ["Target", `${angkaRingkas(rincian.target_kalori)} kkal`],
                   ].map(([label, nilai]) => (
                     <div key={label}
                       className="rounded-2xl border border-neutral-200 px-4 py-3">
@@ -219,7 +216,7 @@ export default function RiwayatPanel({ riwayat }: Props) {
                           <li key={i} className="flex justify-between gap-3 py-2.5 text-sm">
                             <span className="truncate text-neutral-700">{m.nama}</span>
                             <span className="shrink-0 font-semibold text-black">
-                              {n(Number(m.kalori))} kkal
+                              {angkaRingkas(Number(m.kalori))} kkal
                             </span>
                           </li>
                         ))}
@@ -240,7 +237,7 @@ export default function RiwayatPanel({ riwayat }: Props) {
                               {o.nama} · {durasiSingkat(o.durasi_jam)}
                             </span>
                             <span className="shrink-0 font-semibold text-neutral-500">
-                              {n(Number(o.kalori))} kkal
+                              {angkaRingkas(Number(o.kalori))} kkal
                             </span>
                           </li>
                         ))}

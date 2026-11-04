@@ -8,3 +8,7 @@ export function durasiSingkat(jam: number | string): string {
   const m = total % MENIT_PER_JAM;
   return m === 0 ? `${j} jam` : `${j} jam ${m} mnt`;
 }
+
+export function angkaRingkas(v: number | null | undefined): string {
+  return v == null ? "—" : Math.round(v).toLocaleString("id-ID");
+}

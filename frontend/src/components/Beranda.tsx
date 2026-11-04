@@ -181,9 +181,7 @@ export default function Beranda({ onMasuk, onDaftar }: Props) {
 
       <Navbar onDaftar={onDaftar} />
 
-      <div className="latar-titik relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40
-                        bg-gradient-to-b from-transparent to-white" />
+      <div className="relative overflow-hidden">
         <Bagian anak={
           <div className="relative grid items-center gap-14 py-16 lg:grid-cols-[1.05fr_1fr]
                           lg:gap-20 lg:py-24">
