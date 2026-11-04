@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import { useEffect, useState } from "react";
 import { api, type HariRiwayat, type RincianHari } from "@/lib/api";

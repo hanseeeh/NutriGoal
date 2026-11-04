@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import { useEffect, useRef, useState } from "react";
 import KerangkaChat from "@/components/chat/KerangkaChat";

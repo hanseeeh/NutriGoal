@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import Logo from "@/components/ui/Logo";
 import type { HariPercakapan } from "@/lib/api";

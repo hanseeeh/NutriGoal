@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import type { Ringkasan } from "@/lib/api";
 import { angkaRingkas } from "@/lib/format";
