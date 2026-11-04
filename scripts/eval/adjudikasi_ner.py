@@ -28,7 +28,7 @@ from app.nlu.ner_model import get_ner_model, tersedia
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA_NER = ROOT / "data/nlu/ner_dataset.jsonl"
-BERKAS = ROOT / "data/nlu/adjudikasi_ner.jsonl"
+BERKAS = ROOT / "data/nlu/adjudikasi_ner.json"
 
 PILIHAN = ("regex", "model", "dua-duanya_salah")
 
@@ -66,10 +66,37 @@ def muat_ner() -> list[dict]:
 
 
 def muat_adjudikasi(jalur: Path = BERKAS) -> list[dict]:
+    """Baca berkas adjudikasi apa pun bentuknya.
+
+    Berkas ini diisi tangan, jadi bentuknya bisa berubah: senarai JSON
+    berindentasi, satu objek per baris, atau campuran keduanya setelah
+    sebagian dirapikan editor. Pemindaian objek demi objek menerima
+    ketiganya, sehingga label yang sudah diisi tidak pernah hilang.
+    """
     if not jalur.exists():
         return []
-    return [json.loads(l) for l in
-            jalur.read_text(encoding="utf-8").splitlines() if l.strip()]
+    isi = jalur.read_text(encoding="utf-8").strip()
+    if not isi:
+        return []
+    try:
+        data = json.loads(isi)
+    except json.JSONDecodeError:
+        return _pindai_objek(isi)
+    return data if isinstance(data, list) else [data]
+
+
+def _pindai_objek(isi: str) -> list[dict]:
+    pembaca = json.JSONDecoder()
+    hasil: list[dict] = []
+    i, n = 0, len(isi)
+    while i < n:
+        while i < n and isi[i] in ' \t\r\n,':
+            i += 1
+        if i >= n:
+            break
+        obj, i = pembaca.raw_decode(isi, i)
+        hasil.append(obj)
+    return hasil
 
 
 def kunci(baris: dict) -> tuple[str, str]:
@@ -124,7 +151,7 @@ def main() -> None:
 
     BERKAS.parent.mkdir(parents=True, exist_ok=True)
     BERKAS.write_text(
-        "\n".join(json.dumps(b, ensure_ascii=False) for b in baru) + "\n",
+        json.dumps(baru, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8")
 
     print(f"{len(baru)} ketidaksepakatan ditulis ke "
