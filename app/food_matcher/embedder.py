@@ -1,11 +1,8 @@
-"""Embedder teks -> vektor (Sentence Transformers). Lazy-load model."""
 
 from __future__ import annotations
-
 from functools import lru_cache
 
 MODEL_DEFAULT = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-
 
 class Embedder:
     def __init__(self, nama_model: str = MODEL_DEFAULT) -> None:
@@ -27,5 +24,4 @@ class Embedder:
 
 @lru_cache(maxsize=1)
 def get_embedder() -> Embedder:
-    """Embedder bersama (singleton)."""
     return Embedder()

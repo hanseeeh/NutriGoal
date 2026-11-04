@@ -14,11 +14,9 @@ class HasilKelayakan:
     alasan: str = ""
     bmi: float | None = None
 
-
 def hitung_bmi(berat_kg: float, tinggi_cm: float) -> float:
     m = tinggi_cm / 100.0
     return berat_kg / (m * m) if m > 0 else 0.0
-
 
 def periksa_kelayakan(umur: int, berat_kg: float, tinggi_cm: float) -> HasilKelayakan:
     if umur < UMUR_DEWASA_MIN:

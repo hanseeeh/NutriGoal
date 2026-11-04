@@ -13,12 +13,10 @@ PRIORITAS_SUMBER = ("umum", "tkpi", "nilaigizi", "masakan")
 
 
 def _peringkat(m: Makanan) -> int:
-    """Makin kecil makin dipercaya saat dua entri bernama sama."""
     try:
         return PRIORITAS_SUMBER.index(m.sumber)
     except ValueError:
         return len(PRIORITAS_SUMBER)
-
 
 GIZI_MINIMUM = 1.0
 SUMBER_PENGGUNA = "pengguna"

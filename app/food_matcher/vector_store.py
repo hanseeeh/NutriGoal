@@ -1,22 +1,17 @@
-"""Vector store (Chroma) untuk semantic search cosine, dengan cache persisten."""
 
 from __future__ import annotations
-
 import logging
 from dataclasses import dataclass
 from pathlib import Path
-
 from app.core.models import Makanan
 from app.food_matcher.embedder import Embedder
 
 logging.getLogger("chromadb.telemetry").setLevel(logging.CRITICAL)
 
-
 @dataclass
 class HasilPencarian:
     makanan: Makanan
     skor: float 
-
 
 class VectorStore:
     CACHE_DIR = Path(__file__).resolve().parents[2] / "storage" / "chroma"
@@ -64,13 +59,6 @@ class VectorStore:
         )
 
     def cari_teratas(self, query: str, n: int = 3) -> list[HasilPencarian]:
-        """Beberapa kandidat terdekat, bukan cuma satu.
-
-        Dipakai saat pencarian semantik perlu MENAWARKAN pilihan alih-alih
-        memutuskan sendiri: skor cosine ternyata tidak bisa memisahkan
-        makanan yang benar dari makanan yang keliru, hanya makanan dari
-        bukan-makanan.
-        """
         qvec = self._embedder.embed_satu(query)
         res = self._collection.query(query_embeddings=[qvec], n_results=n)
         out = []
