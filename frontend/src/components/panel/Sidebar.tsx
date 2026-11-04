@@ -1,6 +1,6 @@
 "use client";
 
-import Logo from "@/components/Logo";
+import Logo from "@/components/ui/Logo";
 import type { HariPercakapan } from "@/lib/api";
 
 export type Halaman = "percakapan" | "ringkasan" | "riwayat" | "profil";

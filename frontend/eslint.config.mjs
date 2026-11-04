@@ -15,9 +15,9 @@ const eslintConfig = defineConfig([
   ]),
   {
     files: [
-      "src/components/AuthPage.tsx",
-      "src/components/Beranda.tsx",
-      "src/components/Logo.tsx",
+      "src/components/auth/AuthPage.tsx",
+      "src/components/beranda/Beranda.tsx",
+      "src/components/ui/Logo.tsx",
     ],
     rules: { "@next/next/no-img-element": "off" },
   },

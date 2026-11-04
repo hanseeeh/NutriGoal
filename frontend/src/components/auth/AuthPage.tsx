@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ILUSTRASI } from "@/components/IlustrasiKemampuan";
-import Captcha, { captchaAktif } from "@/components/Captcha";
-import Logo from "@/components/Logo";
+import { ILUSTRASI } from "@/components/ilustrasi/IlustrasiKemampuan";
+import Captcha, { captchaAktif } from "@/components/auth/Captcha";
+import Logo from "@/components/ui/Logo";
 import { api, token } from "@/lib/api";
 
 const JEDA_SLIDE = 6000;

@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { ILUSTRASI_ONBOARDING } from "@/components/IlustrasiOnboarding";
-import LayarMemuat from "@/components/LayarMemuat";
+import { ILUSTRASI_ONBOARDING } from "@/components/ilustrasi/IlustrasiOnboarding";
+import LayarMemuat from "@/components/ui/LayarMemuat";
 import {
   IsianAktivitas, IsianAlergi, IsianBerat, IsianGender, IsianNama,
   IsianTargetBerat, IsianTinggi, IsianTujuan, IsianUmur,
-} from "@/components/IsianProfil";
+} from "@/components/onboarding/IsianProfil";
 import { api } from "@/lib/api";
 import { ISIAN_KOSONG, keProfilMasuk, type Isian } from "@/lib/profil";
 

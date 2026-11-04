@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import KerangkaChat from "@/components/KerangkaChat";
+import KerangkaChat from "@/components/chat/KerangkaChat";
 import { api, type Pesan, type Ringkasan } from "@/lib/api";
 
 type Props = {

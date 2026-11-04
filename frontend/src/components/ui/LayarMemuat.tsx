@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Logo from "@/components/Logo";
+import Logo from "@/components/ui/Logo";
 
 type Props = { pesan: string; catatan?: string };
 

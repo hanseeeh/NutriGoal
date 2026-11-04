@@ -1,6 +1,6 @@
 "use client";
 
-import Pilihan from "@/components/Pilihan";
+import Pilihan from "@/components/ui/Pilihan";
 import {
   AKTIVITAS, GENDER, TUJUAN, inputKelas, labelKelas, type Isian,
 } from "@/lib/profil";

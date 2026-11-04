@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Angka from "@/components/Angka";
-import DemoLapor from "@/components/DemoLapor";
-import { ILUSTRASI } from "@/components/IlustrasiKemampuan";
-import { IlustrasiTujuan, IlustrasiUkuran } from "@/components/IlustrasiOnboarding";
-import Muncul from "@/components/Muncul";
+import Angka from "@/components/ui/Angka";
+import DemoLapor from "@/components/beranda/DemoLapor";
+import { ILUSTRASI } from "@/components/ilustrasi/IlustrasiKemampuan";
+import { IlustrasiTujuan, IlustrasiUkuran } from "@/components/ilustrasi/IlustrasiOnboarding";
+import Muncul from "@/components/ui/Muncul";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 

@@ -1,18 +1,18 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import AuthPage from "@/components/AuthPage";
-import Beranda from "@/components/Beranda";
-import ChatPanel from "@/components/ChatPanel";
-import MasukanDialog from "@/components/MasukanDialog";
-import Notifikasi from "@/components/Notifikasi";
-import OnboardingForm from "@/components/OnboardingForm";
-import TerkunciPanel from "@/components/TerkunciPanel";
-import ProfilPanel from "@/components/ProfilPanel";
-import RingkasanPanel from "@/components/RingkasanPanel";
-import RingkasanRingkas from "@/components/RingkasanRingkas";
-import RiwayatPanel from "@/components/RiwayatPanel";
-import Sidebar, { type Halaman as HalamanAktif } from "@/components/Sidebar";
+import AuthPage from "@/components/auth/AuthPage";
+import Beranda from "@/components/beranda/Beranda";
+import ChatPanel from "@/components/chat/ChatPanel";
+import MasukanDialog from "@/components/panel/MasukanDialog";
+import Notifikasi from "@/components/ui/Notifikasi";
+import OnboardingForm from "@/components/onboarding/OnboardingForm";
+import TerkunciPanel from "@/components/panel/TerkunciPanel";
+import ProfilPanel from "@/components/panel/ProfilPanel";
+import RingkasanPanel from "@/components/panel/RingkasanPanel";
+import RingkasanRingkas from "@/components/panel/RingkasanRingkas";
+import RiwayatPanel from "@/components/panel/RiwayatPanel";
+import Sidebar, { type Halaman as HalamanAktif } from "@/components/panel/Sidebar";
 import {
   api, daftarkanSesiHabis, token, type CatatanMakan, type CatatanOlahraga,
   type HariPercakapan, type HariRiwayat, type Pesan, type RincianHari,

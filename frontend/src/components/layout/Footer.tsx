@@ -1,4 +1,4 @@
-import Logo from "@/components/Logo";
+import Logo from "@/components/ui/Logo";
 
 const TEPI = "px-[2.5%]";
 
