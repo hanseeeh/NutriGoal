@@ -24,7 +24,7 @@ const FITUR = [
   {
     Gambar: Bahasa,
     judul: "Lapor makan dengan bahasa sendiri",
-    isi: "Tulis seperti mengobrol — “gua abis makan nasgor 1 porsi”. " +
+    isi: "Tulis seperti mengobrol “gua abis makan nasgor 1 porsi”. " +
       "Kalimatmu dibaca model bahasa Indonesia untuk menebak maksudnya, lalu " +
       "nama makanannya dicocokkan ke basis data. Tidak ada formulir, tidak " +
       "perlu memilih dari daftar panjang, dan singkatan seperti “nasgor” " +
@@ -47,7 +47,7 @@ const FITUR = [
     judul: "Tahu sisa jatah tanpa menebak",
     isi: "Setiap laporan langsung memperbarui hitungan hari itu: berapa yang " +
       "masuk, berapa yang keluar, dan berapa sisa jatah kalorimu. Targetnya " +
-      "bukan angka umum — dihitung dari BMR, tingkat aktivitas, dan tujuanmu.",
+      "bukan angka umum dihitung dari BMR, tingkat aktivitas, dan tujuanmu.",
     poin: ["BMR Mifflin-St Jeor dan TDEE", "Target cutting, stay atau bulking",
            "Riwayat harian untuk melihat tren"],
   },
@@ -183,8 +183,7 @@ export default function Beranda({ onMasuk, onDaftar }: Props) {
 
       <div className="relative overflow-hidden">
         <Bagian anak={
-          <div className="relative grid items-center gap-14 py-16 lg:grid-cols-[1.05fr_1fr]
-                          lg:gap-20 lg:py-24">
+          <div className="relative grid items-center gap-14 py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-20 lg:py-24">
             <Muncul anak={
               <div>
                 <h1 className="text-[1.95rem] font-bold leading-[1.06] tracking-tight

@@ -101,10 +101,8 @@ export default function ChatPanel({
   }
 
   return (
-    <section className="flex h-full min-w-0 flex-col overflow-hidden rounded-3xl
-                        border border-neutral-200 bg-white">
-      <header className="flex items-start justify-between gap-4 border-b
-                         border-neutral-100 px-6 py-5">
+    <section className="flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-neutral-200 bg-white">
+      <header className="flex items-start justify-between gap-4 border-b border-neutral-100 px-6 py-5">
         <div className="min-w-0">
           <h2 className="text-lg font-bold tracking-tight text-black">
             {tanggalLampau
