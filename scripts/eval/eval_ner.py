@@ -9,6 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from seqeval.metrics import classification_report, f1_score, precision_score, recall_score
+from seqeval.metrics.sequence_labeling import get_entities
 
 from scripts.shared.split_dataset import muat_baris, split_group_aware
 from scripts.shared.statistik import selang
@@ -20,6 +21,17 @@ from app.nlu.nlu import _kata_isian
 ROOT = Path(__file__).resolve().parents[2]
 DATA_NER = ROOT / "data/nlu/ner_dataset.jsonl"
 OUT_BEDA = ROOT / "data/nlu/ner_beda_dengan_regex.txt"
+
+def hitung_span(y_true: list[list[str]], y_pred: list[list[str]]) -> tuple[int, int, int]:
+    acuan: set[tuple[int, str, int, int]] = set()
+    tebakan: set[tuple[int, str, int, int]] = set()
+    for i, (gold, tags) in enumerate(zip(y_true, y_pred)):
+        for jenis, awal, akhir in get_entities([gold]):
+            acuan.add((i, jenis, awal, akhir))
+        for jenis, awal, akhir in get_entities([tags]):
+            tebakan.add((i, jenis, awal, akhir))
+    return len(acuan & tebakan), len(tebakan), len(acuan)
+
 
 def muat_ner() -> list[dict]:
     if not DATA_NER.exists():
@@ -56,10 +68,18 @@ def main() -> None:
     if not y_true:
         raise SystemExit("Tidak ada kalimat yang bisa dievaluasi.")
 
+    tp, n_tebak, n_acuan = hitung_span(y_true, y_pred)
+
     print("=== HASIL NER (tingkat span) ===")
-    print(f"Precision : {precision_score(y_true, y_pred):.3f}")
-    print(f"Recall    : {recall_score(y_true, y_pred):.3f}")
-    print(f"F1-score  : {f1_score(y_true, y_pred):.3f}")
+    print(f"Precision : {precision_score(y_true, y_pred):.3f}   "
+          f"{tp}/{n_tebak} span tebakan   {selang(tp, n_tebak)}")
+    print(f"Recall    : {recall_score(y_true, y_pred):.3f}   "
+          f"{tp}/{n_acuan} span acuan     {selang(tp, n_acuan)}")
+    print(f"F1-score  : {f1_score(y_true, y_pred):.3f}   "
+          "(rata-rata harmonik, bukan proporsi; selangnya butuh bootstrap)")
+    print("Selang di atas memakai satuan span, bukan kalimat. Beberapa span")
+    print("berasal dari kalimat yang sama, jadi asumsi saling bebas tidak")
+    print("sepenuhnya terpenuhi dan selang sebenarnya bisa sedikit lebih lebar.")
     if lewat:
         print(f"(dilewati karena tokenisasi tak sejajar: {lewat} kalimat)")
 
@@ -198,7 +218,9 @@ def lapor_adjudikasi(test: list[dict], model) -> None:
         s_ = sepakat.get(jenis, 0)
         d = beda.get(jenis, {})
         n_beda = sum(d.values())
-        m, g = d.get("model", 0), d.get("regex", 0)
+        dua = d.get("dua-duanya_benar", 0)
+        m = d.get("model", 0) + dua
+        g = d.get("regex", 0) + dua
         t_sepakat += s_
         t_beda += n_beda
         t_model += m
@@ -220,6 +242,8 @@ def lapor_adjudikasi(test: list[dict], model) -> None:
     print("Satuan hitungnya pasangan (kalimat, jenis entitas), dan "
           f"{t_sepakat} pasangan")
     print("yang keduanya sepakat dianggap benar tanpa diperiksa manusia.")
+    print("Baris berlabel dua-duanya_benar dihitung benar untuk keduanya;")
+    print("dua-duanya_salah tidak dihitung benar untuk satu pun.")
     print("Angka ini menggantikan F1 kesesuaian di atas sebagai ketepatan,")
     print("sebatas asumsi tersebut.")
 

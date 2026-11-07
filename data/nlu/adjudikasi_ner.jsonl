@@ -1,21 +1,10 @@
-{"teks": "gua td makan ayam geprek", "entitas": "FOOD", "regex": ["ayam geprek"], "model": [], "held_out": false, "peran_produksi": "model dipakai; parser hanya kalau model kosong", "benar": ""}
-{"teks": "nyemil keripik tadi", "entitas": "FOOD", "regex": ["keripik"], "model": [], "held_out": false, "peran_produksi": "model dipakai; parser hanya kalau model kosong", "benar": ""}
-{"teks": "td malem gua makan indomie", "entitas": "FOOD", "regex": ["indomie"], "model": [], "held_out": false, "peran_produksi": "model dipakai; parser hanya kalau model kosong", "benar": ""}
-{"teks": "kalori bakso berapa ya", "entitas": "FOOD", "regex": [], "model": ["bakso"], "held_out": false, "peran_produksi": "model dipakai; parser hanya kalau model kosong", "benar": ""}
-{"teks": "kalorinya gado gado berapa sih", "entitas": "FOOD", "regex": [], "model": ["gado gado"], "held_out": true, "peran_produksi": "model dipakai; parser hanya kalau model kosong", "benar": ""}
-{"teks": "mau turun ke 60 kg", "entitas": "GOAL", "regex": ["turun"], "model": [], "held_out": false, "peran_produksi": "tidak dipakai langsung", "benar": ""}
-{"teks": "bagusnya makan apa biar cepet turun", "entitas": "GOAL", "regex": ["turun"], "model": [], "held_out": true, "peran_produksi": "tidak dipakai langsung", "benar": ""}
-{"teks": "tadi minum es teh manis", "entitas": "FOOD", "regex": ["es teh manis"], "model": [], "held_out": false, "peran_produksi": "model dipakai; parser hanya kalau model kosong", "benar": ""}
-{"teks": "tadi main badminton 1 jam", "entitas": "ACTIVITY", "regex": ["main badminton"], "model": ["badminton"], "held_out": true, "peran_produksi": "parser menang kalau model kosong atau berisi kata pengisi", "benar": ""}
-{"teks": "barusan gowes 20 km", "entitas": "DURATION", "regex": [], "model": ["20"], "held_out": false, "peran_produksi": "parser selalu menang; model hanya kalau parser kosong", "benar": ""}
-{"teks": "tadi workout di rumah 40 menit", "entitas": "ACTIVITY", "regex": ["di rumah"], "model": [], "held_out": true, "peran_produksi": "parser menang kalau model kosong atau berisi kata pengisi", "benar": ""}
-{"teks": "gw main basket 2 jam tadi", "entitas": "ACTIVITY", "regex": ["main basket"], "model": ["basket"], "held_out": false, "peran_produksi": "parser menang kalau model kosong atau berisi kata pengisi", "benar": ""}
-{"teks": "tadi lari di treadmill 30 menit", "entitas": "ACTIVITY", "regex": ["lari di treadmill"], "model": ["lari di", "treadmill"], "held_out": false, "peran_produksi": "parser menang kalau model kosong atau berisi kata pengisi", "benar": ""}
-{"teks": "kalorinya pisang berapa", "entitas": "FOOD", "regex": [], "model": ["pisang"], "held_out": true, "peran_produksi": "model dipakai; parser hanya kalau model kosong", "benar": ""}
-{"teks": "kalori indomie satu bungkus", "entitas": "FOOD", "regex": ["indomie"], "model": ["indomie satu bungkus"], "held_out": false, "peran_produksi": "model dipakai; parser hanya kalau model kosong", "benar": ""}
-{"teks": "kalori indomie satu bungkus", "entitas": "QUANTITY", "regex": ["satu bungkus"], "model": [], "held_out": false, "peran_produksi": "tidak dipakai langsung", "benar": ""}
-{"teks": "berapa kalori susu segelas", "entitas": "FOOD", "regex": ["susu"], "model": ["susu segelas"], "held_out": false, "peran_produksi": "model dipakai; parser hanya kalau model kosong", "benar": ""}
-{"teks": "berapa kalori susu segelas", "entitas": "QUANTITY", "regex": ["segelas"], "model": [], "held_out": false, "peran_produksi": "tidak dipakai langsung", "benar": ""}
-{"teks": "mau turunin 10 kg dalam 3 bulan", "entitas": "TARGET_WEIGHT", "regex": [], "model": ["10 kg"], "held_out": true, "peran_produksi": "tidak dipakai langsung", "benar": ""}
-{"teks": "mau turunin 10 kg dalam 3 bulan", "entitas": "WEIGHT", "regex": ["10 kg"], "model": [], "held_out": true, "peran_produksi": "tidak dipakai langsung", "benar": ""}
-{"teks": "berat gua udah turun belum", "entitas": "GOAL", "regex": ["turun"], "model": [], "held_out": false, "peran_produksi": "tidak dipakai langsung", "benar": ""}
+{"teks": "udah makan nasi uduk pagi ini", "entitas": "FOOD", "regex": [], "model": ["nasi uduk"], "held_out": true, "peran_produksi": "model dipakai; parser hanya kalau model kosong", "benar": "model"}
+{"teks": "kalorinya gado gado berapa sih", "entitas": "FOOD", "regex": [], "model": ["gado gado"], "held_out": true, "peran_produksi": "model dipakai; parser hanya kalau model kosong", "benar": "model"}
+{"teks": "mau defisit kalori buat cutting", "entitas": "GOAL", "regex": ["defisit"], "model": ["defisit", "cutting"], "held_out": true, "peran_produksi": "tidak dipakai langsung", "benar": "dua-duanya_benar"}
+{"teks": "abis nyantap mie goreng tadi", "entitas": "FOOD", "regex": [], "model": ["mie goreng"], "held_out": true, "peran_produksi": "model dipakai; parser hanya kalau model kosong", "benar": "model"}
+{"teks": "tadi olahraga gym 1 jam", "entitas": "ACTIVITY", "regex": ["gym"], "model": ["olahraga", "gym"], "held_out": true, "peran_produksi": "parser menang kalau model kosong atau berisi kata pengisi", "benar": "dua-duanya_benar"}
+{"teks": "tadi workout di rumah 40 menit", "entitas": "ACTIVITY", "regex": ["di rumah"], "model": ["workout di rumah"], "held_out": true, "peran_produksi": "parser menang kalau model kosong atau berisi kata pengisi", "benar": "model"}
+{"teks": "kalorinya pisang berapa", "entitas": "FOOD", "regex": [], "model": ["pisang"], "held_out": true, "peran_produksi": "model dipakai; parser hanya kalau model kosong", "benar": "model"}
+{"teks": "berat badanku 68 tinggi 165", "entitas": "WEIGHT", "regex": [], "model": ["68"], "held_out": true, "peran_produksi": "tidak dipakai langsung", "benar": "model"}
+{"teks": "mau surplus buat naik massa", "entitas": "GOAL", "regex": ["surplus"], "model": ["surplus", "naik"], "held_out": true, "peran_produksi": "tidak dipakai langsung", "benar": "dua-duanya_benar"}
+{"teks": "mau turunin 10 kg dalam 3 bulan", "entitas": "DURATION", "regex": [], "model": ["3 bulan"], "held_out": true, "peran_produksi": "parser selalu menang; model hanya kalau parser kosong", "benar": "model"}

@@ -43,8 +43,7 @@ def set_seed(s: int) -> None:
 
 class DataIntent(Dataset):
     def __init__(self, teks, label, tokenizer):
-        self.enc = tokenizer(teks, truncation=True, padding="max_length",
-                             max_length=MAX_LEN, return_tensors="pt")
+        self.enc = tokenizer(teks, truncation=True, padding="max_length", max_length=MAX_LEN, return_tensors="pt")
         self.label = torch.tensor(label)
 
     def __len__(self):
@@ -81,7 +80,7 @@ def main() -> None:
 
     model.train()
     for ep in range(EPOCHS):
-        total = 0.0
+        total = 0.0 
         for batch in dl:
             opt.zero_grad()
             batch = {k: v.to(device) for k, v in batch.items()}

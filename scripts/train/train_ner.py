@@ -8,15 +8,19 @@ Butuh internet sekali untuk unduh IndoBERT (bila belum ter-cache)."""
 
 import json
 import random
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import numpy as np
 import torch
 from seqeval.metrics import classification_report as seq_report
 from seqeval.metrics import f1_score as seq_f1
-from sklearn.model_selection import train_test_split
 from torch.utils.data import DataLoader, Dataset
 from transformers import AutoModelForTokenClassification, AutoTokenizer
+
+from scripts.shared.split_dataset import muat_baris, split_group_aware
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data/nlu/ner_dataset.jsonl"
@@ -80,7 +84,11 @@ def main() -> None:
     i2l = {i: l for l, i in l2i.items()}
     print(f"{len(rows)} kalimat, {len(labels)} label BIO, device={device}")
 
-    tr, te = train_test_split(rows, test_size=TEST_SIZE, random_state=SEED)
+    _, uji_intent = split_group_aware(muat_baris(), SEED, TEST_SIZE)
+    grup_uji = {r["grp"] for r in uji_intent}
+    tr = [r for r in rows if r.get("grp") not in grup_uji]
+    te = [r for r in rows if r.get("grp") in grup_uji and not r.get("aug")]
+    print(f"latih {len(tr)} baris | uji {len(te)} kalimat asli (bebas leakage)")
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
     model = AutoModelForTokenClassification.from_pretrained(
         MODEL_NAME, num_labels=len(labels), id2label=i2l, label2id=l2i).to(device)

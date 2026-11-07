@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA_NER = ROOT / "data/nlu/ner_dataset.jsonl"
 BERKAS = ROOT / "data/nlu/adjudikasi_ner.jsonl"
 
-PILIHAN = ("regex", "model", "dua-duanya_salah")
+PILIHAN = ("regex", "model", "dua-duanya_benar", "dua-duanya_salah")
 
 DIPAKAI_PRODUKSI = {
     "FOOD": "model dipakai; parser hanya kalau model kosong",
