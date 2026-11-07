@@ -4,36 +4,66 @@ import { useEffect, useState } from "react";
 import Pilihan from "@/components/ui/Pilihan";
 import { api } from "@/lib/api";
 import {
-  AKTIVITAS, BULAN, CATATAN_AKTIVITAS, GENDER, TUJUAN, ambilBatasUsia, gabungTanggal,
-  hariDalamBulan, inputKelas, labelKelas, opsiHari, opsiTahun, pecahTanggal,
-  type BatasUsia, type Isian,
+  AKTIVITAS, BATAS, BULAN, CATATAN_AKTIVITAS, GENDER, TUJUAN, ambilBatasUsia,
+  gabungTanggal, hariDalamBulan, inputKelas, labelKelas, opsiHari, opsiTahun,
+  pecahTanggal, type BatasUsia, type Galat, type Isian,
 } from "@/lib/profil";
 
 type Dasar = {
   form: Isian;
   ubah: (k: keyof Isian, v: string) => void;
   kelas?: string;
+  galat?: Galat;
 };
 
 type Teks = Dasar & { placeholder?: string; autoFocus?: boolean };
 
-function Bidang({ label, kelas, anak }: {
+function Bidang({ label, kelas, anak, wajib, galat }: {
   label: string;
   kelas?: string;
   anak: React.ReactNode;
+  wajib?: boolean;
+  galat?: string;
 }) {
   return (
     <div className={kelas}>
-      <label className={labelKelas}>{label}</label>
+      <label className={labelKelas}>
+        {label}
+        {wajib && <span className="ml-1 text-black" aria-hidden>*</span>}
+        {wajib && <span className="sr-only"> (wajib diisi)</span>}
+      </label>
       {anak}
+      {galat && <PesanGalat teks={galat} />}
     </div>
   );
 }
 
-export function IsianNama({ form, ubah, kelas, autoFocus }: Teks) {
+function PesanGalat({ teks }: { teks: string }) {
   return (
-    <Bidang label="Nama panggilan" kelas={kelas} anak={
-      <input className={inputKelas} value={form.nama} autoFocus={autoFocus}
+    <p role="alert"
+       className="mt-2 flex items-start gap-2 text-sm font-medium text-black">
+      <svg viewBox="0 0 24 24" aria-hidden
+           className="mt-0.5 h-4 w-4 shrink-0" fill="none" stroke="currentColor"
+           strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7.5v5M12 16.2v.3" />
+      </svg>
+      {teks}
+    </p>
+  );
+}
+
+function kelasIsian(galat?: string) {
+  return galat
+    ? `${inputKelas} border-black bg-white ring-4 ring-black/10`
+    : inputKelas;
+}
+
+export function IsianNama({ form, ubah, kelas, autoFocus, galat }: Teks) {
+  return (
+    <Bidang label="Nama panggilan" kelas={kelas} wajib galat={galat?.nama} anak={
+      <input className={kelasIsian(galat?.nama)} value={form.nama}
+        autoFocus={autoFocus} maxLength={40} aria-invalid={!!galat?.nama}
         onChange={(e) => ubah("nama", e.target.value)} placeholder="Hans" />
     } />
   );
@@ -41,14 +71,14 @@ export function IsianNama({ form, ubah, kelas, autoFocus }: Teks) {
 
 export function IsianGender({ form, ubah, kelas }: Dasar) {
   return (
-    <Bidang label="Jenis kelamin" kelas={kelas} anak={
+    <Bidang label="Jenis kelamin" kelas={kelas} wajib anak={
       <Pilihan label="Jenis kelamin" opsi={GENDER} nilai={form.gender}
         onPilih={(v) => ubah("gender", v)} />
     } />
   );
 }
 
-export function IsianTanggalLahir({ form, ubah, kelas }: Dasar) {
+export function IsianTanggalLahir({ form, ubah, kelas, galat }: Dasar) {
   const batas = useBatasUsia();
   const [bagian, setBagian] = useState(() => pecahTanggal(form.tanggal_lahir));
   const [terakhir, setTerakhir] = useState(form.tanggal_lahir);
@@ -68,7 +98,8 @@ export function IsianTanggalLahir({ form, ubah, kelas }: Dasar) {
   }
 
   return (
-    <Bidang label="Tanggal lahir" kelas={kelas} anak={
+    <Bidang label="Tanggal lahir" kelas={kelas} wajib
+      galat={galat?.tanggal_lahir} anak={
       <div className="grid grid-cols-[1fr_1.4fr_1fr] gap-2.5">
         <Pilihan label="Tanggal" opsi={opsiHari(tahun, bulan)} nilai={hari}
           kosong="Tgl" onPilih={(v) => pilihBagian(tahun, bulan, v)} />
@@ -93,21 +124,23 @@ export function useBatasUsia(): BatasUsia | null {
   return batas;
 }
 
-export function IsianTinggi({ form, ubah, kelas, placeholder, autoFocus }: Teks) {
+export function IsianTinggi({ form, ubah, kelas, placeholder, autoFocus, galat }: Teks) {
   return (
-    <Bidang label="Tinggi (cm)" kelas={kelas} anak={
-      <input className={inputKelas} type="number" required min={50} max={250}
-        step="0.1" autoFocus={autoFocus} value={form.tinggi}
+    <Bidang label="Tinggi (cm)" kelas={kelas} wajib galat={galat?.tinggi} anak={
+      <input className={kelasIsian(galat?.tinggi)} type="number"
+        min={BATAS.tinggi.min} max={BATAS.tinggi.maks} step="0.1"
+        autoFocus={autoFocus} value={form.tinggi} aria-invalid={!!galat?.tinggi}
         onChange={(e) => ubah("tinggi", e.target.value)} placeholder={placeholder} />
     } />
   );
 }
 
-export function IsianBerat({ form, ubah, kelas, placeholder }: Teks) {
+export function IsianBerat({ form, ubah, kelas, placeholder, galat }: Teks) {
   return (
-    <Bidang label="Berat (kg)" kelas={kelas} anak={
-      <input className={inputKelas} type="number" required min={20} max={400}
-        step="0.1" value={form.berat}
+    <Bidang label="Berat (kg)" kelas={kelas} wajib galat={galat?.berat} anak={
+      <input className={kelasIsian(galat?.berat)} type="number"
+        min={BATAS.berat.min} max={BATAS.berat.maks} step="0.1"
+        value={form.berat} aria-invalid={!!galat?.berat}
         onChange={(e) => ubah("berat", e.target.value)} placeholder={placeholder} />
     } />
   );
@@ -115,7 +148,7 @@ export function IsianBerat({ form, ubah, kelas, placeholder }: Teks) {
 
 export function IsianAktivitas({ form, ubah, kelas }: Dasar) {
   return (
-    <Bidang label="Aktivitas harian" kelas={kelas} anak={
+    <Bidang label="Aktivitas harian" kelas={kelas} wajib anak={
       <>
         <Pilihan label="Aktivitas harian" opsi={AKTIVITAS} nilai={form.aktivitas}
           onPilih={(v) => ubah("aktivitas", v)} />
@@ -131,14 +164,14 @@ export function IsianAktivitas({ form, ubah, kelas }: Dasar) {
 
 export function IsianTujuan({ form, ubah, kelas }: Dasar) {
   return (
-    <Bidang label="Tujuan" kelas={kelas} anak={
+    <Bidang label="Tujuan" kelas={kelas} wajib anak={
       <Pilihan label="Tujuan" opsi={TUJUAN} nilai={form.goal}
         onPilih={(v) => ubah("goal", v)} />
     } />
   );
 }
 
-export function IsianTargetBerat({ form, ubah, kelas }: Dasar) {
+export function IsianTargetBerat({ form, ubah, kelas, galat }: Dasar) {
   if (form.goal === "stay") {
     return (
       <Bidang label="Target Berat (Kg)" kelas={kelas} anak={
@@ -149,9 +182,11 @@ export function IsianTargetBerat({ form, ubah, kelas }: Dasar) {
     );
   }
   return (
-    <Bidang label="Target Berat (Kg) — Opsional" kelas={kelas} anak={
-      <input className={inputKelas} type="number" min={20} max={400} step="0.1"
-        value={form.target_berat}
+    <Bidang label="Target Berat (Kg) — Opsional" kelas={kelas}
+      galat={galat?.target_berat} anak={
+      <input className={kelasIsian(galat?.target_berat)} type="number"
+        min={BATAS.target_berat.min} max={BATAS.target_berat.maks} step="0.1"
+        value={form.target_berat} aria-invalid={!!galat?.target_berat}
         onChange={(e) => ubah("target_berat", e.target.value)} placeholder="65" />
     } />
   );
@@ -160,9 +195,16 @@ export function IsianTargetBerat({ form, ubah, kelas }: Dasar) {
 export function IsianAlergi({ form, ubah, kelas }: Dasar) {
   return (
     <Bidang label="Alergi Makanan — Opsional" kelas={kelas} anak={
-      <input className={inputKelas} value={form.alergi}
-        onChange={(e) => ubah("alergi", e.target.value)}
-        placeholder="udang, kacang" />
+      <>
+        <input className={inputKelas} value={form.alergi}
+          onChange={(e) => ubah("alergi", e.target.value)}
+          placeholder="udang, kacang, susu" />
+        <p className="mt-2 text-sm leading-relaxed text-neutral-500">
+          Tulis nama bahannya saja, dipisah koma, dan sebutkan satu per satu.
+          Contoh: <span className="text-neutral-700">udang, cumi</span>, bukan
+          &ldquo;seafood&rdquo;.
+        </p>
+      </>
     } />
   );
 }

@@ -8,7 +8,10 @@ import {
   IsianTanggalLahir, IsianTargetBerat, IsianTinggi, IsianTujuan, useBatasUsia,
 } from "@/components/onboarding/IsianProfil";
 import { api } from "@/lib/api";
-import { ISIAN_KOSONG, keProfilMasuk, type Isian } from "@/lib/profil";
+import {
+  BIDANG_LANGKAH, ISIAN_KOSONG, keProfilMasuk, periksaIsian,
+  type Galat, type Isian,
+} from "@/lib/profil";
 
 import type { Rujukan } from "@/lib/api";
 
@@ -30,19 +33,25 @@ export default function OnboardingForm({ onSelesai, onKeluar }: Props) {
   const [galat, setGalat] = useState<string | null>(null);
 
   const [memeriksa, setMemeriksa] = useState(false);
+  const [galatBidang, setGalatBidang] = useState<Galat>({});
   const batas = useBatasUsia();
 
-  const ubah = (k: keyof Isian, v: string) => setForm((f) => ({ ...f, [k]: v }));
+  const ubah = (k: keyof Isian, v: string) => {
+    setForm((f) => ({ ...f, [k]: v }));
+    setGalatBidang((g) => (k in g ? { ...g, [k]: undefined } : g));
+  };
   const terakhir = langkah === LANGKAH.length - 1;
   const Gambar = ILUSTRASI_ONBOARDING[langkah];
-  const bidang = { form, ubah };
+  const bidang = { form, ubah, galat: galatBidang };
+
+  function periksaLangkah(): boolean {
+    const g = periksaIsian(form, BIDANG_LANGKAH[langkah]);
+    setGalatBidang(g);
+    return Object.keys(g).length === 0;
+  }
 
   async function periksaKelayakan(): Promise<boolean> {
     const tanggal_lahir = form.tanggal_lahir;
-    if (!tanggal_lahir) {
-      setGalat("Lengkapi tanggal lahir dulu.");
-      return false;
-    }
     const tinggi = Number(form.tinggi);
     const berat = Number(form.berat);
     const punyaUkuran = langkah >= 1 && tinggi > 0 && berat > 0;
@@ -65,6 +74,7 @@ export default function OnboardingForm({ onSelesai, onKeluar }: Props) {
   async function kirim(e: React.FormEvent) {
     e.preventDefault();
     setGalat(null);
+    if (!periksaLangkah()) return;
     if (!terakhir) {
       const lolos = await periksaKelayakan();
       if (lolos) setLangkah((l) => l + 1);
@@ -83,8 +93,7 @@ export default function OnboardingForm({ onSelesai, onKeluar }: Props) {
 
   if (memuat) {
     return (
-      <LayarMemuat pesan="Menghitung target & menyiapkan saran"
-        catatan="Butuh ±15 detik karena jawaban dirangkai LLM lokal." />
+      <LayarMemuat pesan="Menghitung target" />
     );
   }
 
@@ -125,7 +134,8 @@ export default function OnboardingForm({ onSelesai, onKeluar }: Props) {
             ))}
           </div>
 
-          <form onSubmit={kirim} className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <form onSubmit={kirim} noValidate
+                className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
             {langkah === 0 && (
               <>
                 <IsianNama {...bidang} kelas="sm:col-span-2" autoFocus />
@@ -144,8 +154,8 @@ export default function OnboardingForm({ onSelesai, onKeluar }: Props) {
 
             {langkah === 2 && (
               <>
-                <IsianTujuan {...bidang} />
-                <IsianTargetBerat {...bidang} />
+                <IsianTujuan {...bidang} kelas="sm:col-span-2" />
+                <IsianTargetBerat {...bidang} kelas="sm:col-span-2" />
                 <IsianAlergi {...bidang} kelas="sm:col-span-2" />
               </>
             )}

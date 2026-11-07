@@ -117,9 +117,63 @@ export const ISIAN_KOSONG: Isian = {
   target_berat: "", aktivitas: "sedang", goal: "cutting", alergi: "",
 };
 
+export const BATAS = {
+  tinggi: { min: 50, maks: 250, satuan: "cm" },
+  berat: { min: 20, maks: 400, satuan: "kg" },
+  target_berat: { min: 20, maks: 400, satuan: "kg" },
+} as const;
+
+export type Galat = Partial<Record<keyof Isian, string>>;
+
+export const BIDANG_LANGKAH: (keyof Isian)[][] = [
+  ["nama", "gender", "tanggal_lahir"],
+  ["tinggi", "berat", "aktivitas"],
+  ["goal", "target_berat"],
+];
+
+function periksaAngka(teks: string, nama: keyof typeof BATAS,
+                      label: string): string | null {
+  const b = BATAS[nama];
+  const n = Number(teks);
+  if (!teks.trim()) return `${label} wajib diisi.`;
+  if (!Number.isFinite(n)) return `${label} harus berupa angka.`;
+  if (n < b.min) return `${label} minimal ${b.min} ${b.satuan}.`;
+  if (n > b.maks) return `${label} maksimal ${b.maks} ${b.satuan}.`;
+  return null;
+}
+
+export function periksaBidang(form: Isian, k: keyof Isian): string | null {
+  if (k === "nama") {
+    if (!form.nama.trim()) return "Nama panggilan wajib diisi.";
+    if (form.nama.trim().length > 40) return "Nama panggilan maksimal 40 huruf.";
+    return null;
+  }
+  if (k === "tanggal_lahir") {
+    const { tahun, bulan, hari } = pecahTanggal(form.tanggal_lahir);
+    if (!tahun || !bulan || !hari) return "Lengkapi tanggal, bulan, dan tahun lahir.";
+    return null;
+  }
+  if (k === "tinggi") return periksaAngka(form.tinggi, "tinggi", "Tinggi badan");
+  if (k === "berat") return periksaAngka(form.berat, "berat", "Berat badan");
+  if (k === "target_berat") {
+    if (form.goal === "stay" || !form.target_berat.trim()) return null;
+    return periksaAngka(form.target_berat, "target_berat", "Target berat");
+  }
+  return null;
+}
+
+export function periksaIsian(form: Isian, bidang: (keyof Isian)[]): Galat {
+  const galat: Galat = {};
+  for (const k of bidang) {
+    const pesan = periksaBidang(form, k);
+    if (pesan) galat[k] = pesan;
+  }
+  return galat;
+}
+
 export function keProfilMasuk(form: Isian): ProfilMasuk {
   return {
-    nama: form.nama.trim() || "kamu",
+    nama: form.nama.trim(),
     gender: form.gender as ProfilMasuk["gender"],
     tanggal_lahir: form.tanggal_lahir,
     tinggi: Number(form.tinggi),

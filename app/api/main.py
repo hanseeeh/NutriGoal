@@ -87,7 +87,7 @@ def _umur_sah(lahir: date) -> int:
 
 # Register Profile
 class ProfilMasuk(BaseModel):
-    nama: str | None = None
+    nama: str = Field(min_length=1, max_length=40)
     gender: str = Field(pattern="^(pria|wanita)$")
     tanggal_lahir: date | None = None
     umur: int | None = Field(default=None, ge=1, le=120)
@@ -100,6 +100,9 @@ class ProfilMasuk(BaseModel):
 
     @model_validator(mode="after")
     def _turunkan_umur(self):
+        self.nama = self.nama.strip()
+        if not self.nama:
+            raise ValueError("Nama panggilan wajib diisi.")
         if self.tanggal_lahir:
             self.umur = _umur_sah(self.tanggal_lahir)
         elif self.umur is None:

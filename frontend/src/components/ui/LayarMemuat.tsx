@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 import Logo from "@/components/ui/Logo";
 
-type Props = { pesan: string; catatan?: string };
+type Props = { pesan: string };
 
 const JEDA_TITIK = [0, 180, 360];
 
-export default function LayarMemuat({ pesan, catatan }: Props) {
+export default function LayarMemuat({ pesan }: Props) {
   const [detik, setDetik] = useState(0);
 
   useEffect(() => {
@@ -29,9 +29,6 @@ export default function LayarMemuat({ pesan, catatan }: Props) {
 
       <div className="text-center">
         <p className="text-base font-semibold text-black">{pesan}</p>
-        {catatan && (
-          <p className="mt-2 text-sm text-neutral-500">{catatan}</p>
-        )}
         <p className="mt-4 text-sm tabular-nums text-neutral-400">{detik}s</p>
       </div>
     </div>

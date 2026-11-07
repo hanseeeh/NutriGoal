@@ -4,7 +4,10 @@ import { useEffect, useState } from "react";
 import { IsianAktivitas, IsianAlergi, IsianBerat, IsianGender, IsianNama, IsianTanggalLahir, IsianTargetBerat, IsianTinggi, IsianTujuan,} 
 from "@/components/onboarding/IsianProfil";
 import { api, type Ringkasan } from "@/lib/api";
-import { ISIAN_KOSONG, keProfilMasuk, type Isian } from "@/lib/profil";
+import {
+  BIDANG_LANGKAH, ISIAN_KOSONG, keProfilMasuk, periksaIsian,
+  type Galat, type Isian,
+} from "@/lib/profil";
 
 type Props = { onSimpan: (r: Ringkasan) => void };
 
@@ -15,6 +18,7 @@ export default function ProfilPanel({ onSimpan }: Props) {
   const [memuat, setMemuat] = useState(false);
   const [galat, setGalat] = useState<string | null>(null);
   const [sukses, setSukses] = useState(false);
+  const [galatBidang, setGalatBidang] = useState<Galat>({});
 
   useEffect(() => {
     let aktif = true;
@@ -55,18 +59,18 @@ export default function ProfilPanel({ onSimpan }: Props) {
 
   const ubah = (k: keyof Isian, v: string) => {
     setForm((f) => ({ ...f, [k]: v }));
+    setGalatBidang((g) => (k in g ? { ...g, [k]: undefined } : g));
     setSukses(false);
   };
 
-  const bidang = { form, ubah };
+  const bidang = { form, ubah, galat: galatBidang };
 
   async function kirim(e: React.FormEvent) {
     e.preventDefault();
     setGalat(null);
-    if (!form.tanggal_lahir) {
-      setGalat("Lengkapi tanggal lahir dulu.");
-      return;
-    }
+    const g = periksaIsian(form, BIDANG_LANGKAH.flat());
+    setGalatBidang(g);
+    if (Object.keys(g).length) return;
     setMemuat(true);
     try {
       const hasil = await api.simpanProfil(keProfilMasuk(form));
@@ -105,16 +109,17 @@ export default function ProfilPanel({ onSimpan }: Props) {
           </div>
         )}
 
-        <form onSubmit={kirim} className="mt-8 grid grid-cols-1 gap-5 xl:grid-cols-2">
+        <form onSubmit={kirim} noValidate
+              className="mt-8 grid grid-cols-1 gap-5 xl:grid-cols-2">
           <IsianNama {...bidang} kelas="xl:col-span-2" />
           <IsianGender {...bidang} />
           <IsianTanggalLahir {...bidang} kelas="xl:col-span-2" />
           <IsianTinggi {...bidang} />
           <IsianBerat {...bidang} />
-          <IsianAktivitas {...bidang} />
-          <IsianTujuan {...bidang} />
-          <IsianTargetBerat {...bidang} />
-          <IsianAlergi {...bidang} />
+          <IsianAktivitas {...bidang} kelas="xl:col-span-2" />
+          <IsianTujuan {...bidang} kelas="xl:col-span-2" />
+          <IsianTargetBerat {...bidang} kelas="xl:col-span-2" />
+          <IsianAlergi {...bidang} kelas="xl:col-span-2" />
 
           {galat && (
             <p className="rounded-xl bg-neutral-100 px-4 py-3 text-sm text-black xl:col-span-2">
