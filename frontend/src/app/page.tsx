@@ -8,6 +8,7 @@ import MasukanDialog from "@/components/panel/MasukanDialog";
 import Notifikasi from "@/components/ui/Notifikasi";
 import OnboardingForm from "@/components/onboarding/OnboardingForm";
 import TerkunciPanel from "@/components/panel/TerkunciPanel";
+import BantuanDialog from "@/components/panel/BantuanDialog";
 import DialogPeringatan from "@/components/ui/DialogPeringatan";
 import ProfilPanel from "@/components/panel/ProfilPanel";
 import RingkasanPanel from "@/components/panel/RingkasanPanel";
@@ -51,6 +52,7 @@ export default function Halaman() {
   const [ringkasan, setRingkasan] = useState<Ringkasan | null>(null);
   const [rujukan, setRujukan] = useState<Rujukan | null>(null);
   const [peringatan, setPeringatan] = useState<string | null>(null);
+  const [bantuanTampil, setBantuanTampil] = useState(false);
   const [makan, setMakan] = useState<CatatanMakan[]>([]);
   const [olahraga, setOlahraga] = useState<CatatanOlahraga[]>([]);
   const [nama, setNama] = useState<string | null>(null);
@@ -338,7 +340,12 @@ export default function Halaman() {
       <Sidebar aktif={halaman} onPindah={setHalaman} nama={nama} email={email}
         onKeluar={keluar} hariChat={daftarHariChat} tanggalChat={tanggalChat}
         hariIni={hariIni} onPilihHari={bukaHariChat}
-        onBeriMasukan={() => setMasukanTampil(true)} />
+        onBeriMasukan={() => setMasukanTampil(true)}
+        onBantuan={() => setBantuanTampil(true)} />
+
+      {bantuanTampil && (
+        <BantuanDialog onTutup={() => setBantuanTampil(false)} />
+      )}
 
       {masukanTampil && (
         <MasukanDialog halaman={halaman}
