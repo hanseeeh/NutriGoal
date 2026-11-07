@@ -18,19 +18,99 @@ export const AKTIVITAS = [
   { nilai: "berat", label: "Berat (hampir tiap hari)" },
 ] as const;
 
+export const CATATAN_AKTIVITAS: Record<string, string> = {
+  ringan: "Sebagian besar hari duduk, misalnya kerja kantor atau kuliah, "
+    + "dengan olahraga ringan 1-3 kali seminggu.",
+  sedang: "Olahraga 3-5 kali seminggu, atau pekerjaan yang membuatmu "
+    + "banyak berdiri dan berjalan sepanjang hari.",
+  berat: "Olahraga berat hampir tiap hari, atau pekerjaan fisik berat "
+    + "seperti kerja lapangan dan angkat beban berulang.",
+};
+
 export const TUJUAN = [
   { nilai: "cutting", label: "Cutting (turun berat)" },
   { nilai: "stay", label: "Stay (jaga berat)" },
   { nilai: "bulking", label: "Bulking (naik berat)" },
 ] as const;
 
+export const BULAN = [
+  { nilai: "01", label: "Januari" }, { nilai: "02", label: "Februari" },
+  { nilai: "03", label: "Maret" }, { nilai: "04", label: "April" },
+  { nilai: "05", label: "Mei" }, { nilai: "06", label: "Juni" },
+  { nilai: "07", label: "Juli" }, { nilai: "08", label: "Agustus" },
+  { nilai: "09", label: "September" }, { nilai: "10", label: "Oktober" },
+  { nilai: "11", label: "November" }, { nilai: "12", label: "Desember" },
+] as const;
+
+const UMUR_TERTUA = 120;
+
+export function hariDalamBulan(tahun: string, bulan: string): number {
+  const t = Number(tahun), b = Number(bulan);
+  if (!t || !b) return 31;
+  return new Date(t, b, 0).getDate();
+}
+
+export function opsiHari(tahun: string, bulan: string) {
+  return Array.from({ length: hariDalamBulan(tahun, bulan) }, (_, i) => {
+    const n = String(i + 1).padStart(2, "0");
+    return { nilai: n, label: String(i + 1) };
+  });
+}
+
+export type BatasUsia = { umur_min: number; umur_maks: number };
+
+export function opsiTahun(batas: BatasUsia | null) {
+  const kini = new Date().getFullYear();
+  return Array.from({ length: UMUR_TERTUA }, (_, i) => {
+    const tahun = kini - i;
+    const t = String(tahun);
+    if (!batas) return { nilai: t, label: t };
+    const umur_maks = kini - tahun;
+    const umur_min = umur_maks - 1;
+    const mati = umur_maks < batas.umur_min || umur_min > batas.umur_maks;
+    return { nilai: t, label: t, mati };
+  });
+}
+
+let _batas: Promise<BatasUsia> | null = null;
+
+export function ambilBatasUsia(
+  muat: () => Promise<BatasUsia>,
+): Promise<BatasUsia> {
+  if (!_batas) _batas = muat().catch((e) => { _batas = null; throw e; });
+  return _batas;
+}
+
+export function pecahTanggal(iso: string) {
+  const [tahun = "", bulan = "", hari = ""] = iso.split("-");
+  return { tahun, bulan, hari };
+}
+
+export function gabungTanggal(tahun: string, bulan: string, hari: string): string {
+  if (!tahun || !bulan || !hari) return "";
+  const maks = hariDalamBulan(tahun, bulan);
+  const h = Math.min(Number(hari), maks);
+  return `${tahun}-${bulan}-${String(h).padStart(2, "0")}`;
+}
+
+export const BATAS_LAHIR = (() => {
+  const kini = new Date();
+  const geser = (tahun: number) => {
+    const d = new Date(kini);
+    d.setFullYear(d.getFullYear() - tahun);
+    return d.toISOString().slice(0, 10);
+  };
+  return { paling_tua: geser(120), paling_muda: geser(1) };
+})();
+
 export type Isian = {
-  nama: string; gender: string; umur: string; tinggi: string; berat: string;
-  target_berat: string; aktivitas: string; goal: string; alergi: string;
+  nama: string; gender: string; tanggal_lahir: string; tinggi: string;
+  berat: string; target_berat: string; aktivitas: string; goal: string;
+  alergi: string;
 };
 
 export const ISIAN_KOSONG: Isian = {
-  nama: "", gender: "pria", umur: "", tinggi: "", berat: "",
+  nama: "", gender: "pria", tanggal_lahir: "", tinggi: "", berat: "",
   target_berat: "", aktivitas: "sedang", goal: "cutting", alergi: "",
 };
 
@@ -38,7 +118,7 @@ export function keProfilMasuk(form: Isian): ProfilMasuk {
   return {
     nama: form.nama.trim() || "kamu",
     gender: form.gender as ProfilMasuk["gender"],
-    umur: Number(form.umur),
+    tanggal_lahir: form.tanggal_lahir,
     tinggi: Number(form.tinggi),
     berat: Number(form.berat),
     target_berat: form.goal === "stay"

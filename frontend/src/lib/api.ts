@@ -24,7 +24,7 @@ export type Ringkasan = {
 export type ProfilMasuk = {
   nama: string;
   gender: "pria" | "wanita";
-  umur: number;
+  tanggal_lahir: string;
   tinggi: number;
   berat: number;
   target_berat?: number | null;
@@ -33,7 +33,7 @@ export type ProfilMasuk = {
   alergi: string[];
 };
 
-export type Profil = ProfilMasuk & { email: string | null };
+export type Profil = ProfilMasuk & { email: string | null; umur: number };
 
 export type HariRiwayat = {
   tanggal: string;
@@ -157,6 +157,12 @@ export const api = {
 
   rincianHari: (tanggal: string) =>
     minta<RincianHari>(`/api/riwayat/${tanggal}`),
+
+  batasUsia: () => minta<{ umur_min: number; umur_maks: number }>("/api/batas-usia"),
+
+  cekKelayakan: (k: { tanggal_lahir: string; tinggi?: number; berat?: number }) =>
+    minta<{ layak: boolean; rujukan: Rujukan | null }>(
+      "/api/kelayakan", { method: "POST", body: JSON.stringify(k) }),
 
   simpanProfil: (p: ProfilMasuk) =>
     minta<{
