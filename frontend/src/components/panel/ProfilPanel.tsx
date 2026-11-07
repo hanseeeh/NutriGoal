@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from "react";
-import { IsianAktivitas, IsianAlergi, IsianBerat, IsianGender, IsianNama, IsianTargetBerat, IsianTinggi, IsianTujuan, IsianUmur,} 
+import { IsianAktivitas, IsianAlergi, IsianBerat, IsianGender, IsianNama, IsianTanggalLahir, IsianTargetBerat, IsianTinggi, IsianTujuan,} 
 from "@/components/onboarding/IsianProfil";
 import { api, type Ringkasan } from "@/lib/api";
 import { ISIAN_KOSONG, keProfilMasuk, type Isian } from "@/lib/profil";
@@ -24,7 +24,8 @@ export default function ProfilPanel({ onSimpan }: Props) {
         const p = await api.profil();
         return {
           isi: {
-            nama: p.nama ?? "", gender: p.gender, umur: String(p.umur),
+            nama: p.nama ?? "", gender: p.gender,
+            tanggal_lahir: p.tanggal_lahir ?? "",
             tinggi: String(p.tinggi), berat: String(p.berat),
             target_berat: p.target_berat == null ? "" : String(p.target_berat),
             aktivitas: p.aktivitas, goal: p.goal ?? "cutting",
@@ -62,6 +63,10 @@ export default function ProfilPanel({ onSimpan }: Props) {
   async function kirim(e: React.FormEvent) {
     e.preventDefault();
     setGalat(null);
+    if (!form.tanggal_lahir) {
+      setGalat("Lengkapi tanggal lahir dulu.");
+      return;
+    }
     setMemuat(true);
     try {
       const hasil = await api.simpanProfil(keProfilMasuk(form));
@@ -103,7 +108,7 @@ export default function ProfilPanel({ onSimpan }: Props) {
         <form onSubmit={kirim} className="mt-8 grid grid-cols-1 gap-5 xl:grid-cols-2">
           <IsianNama {...bidang} kelas="xl:col-span-2" />
           <IsianGender {...bidang} />
-          <IsianUmur {...bidang} />
+          <IsianTanggalLahir {...bidang} kelas="xl:col-span-2" />
           <IsianTinggi {...bidang} />
           <IsianBerat {...bidang} />
           <IsianAktivitas {...bidang} />

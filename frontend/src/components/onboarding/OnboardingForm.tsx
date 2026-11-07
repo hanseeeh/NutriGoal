@@ -5,7 +5,7 @@ import { ILUSTRASI_ONBOARDING } from "@/components/ilustrasi/IlustrasiOnboarding
 import LayarMemuat from "@/components/ui/LayarMemuat";
 import {
   IsianAktivitas, IsianAlergi, IsianBerat, IsianGender, IsianNama,
-  IsianTargetBerat, IsianTinggi, IsianTujuan, IsianUmur,
+  IsianTanggalLahir, IsianTargetBerat, IsianTinggi, IsianTujuan, useBatasUsia,
 } from "@/components/onboarding/IsianProfil";
 import { api } from "@/lib/api";
 import { ISIAN_KOSONG, keProfilMasuk, type Isian } from "@/lib/profil";
@@ -29,16 +29,45 @@ export default function OnboardingForm({ onSelesai, onKeluar }: Props) {
   const [memuat, setMemuat] = useState(false);
   const [galat, setGalat] = useState<string | null>(null);
 
+  const [memeriksa, setMemeriksa] = useState(false);
+  const batas = useBatasUsia();
+
   const ubah = (k: keyof Isian, v: string) => setForm((f) => ({ ...f, [k]: v }));
   const terakhir = langkah === LANGKAH.length - 1;
   const Gambar = ILUSTRASI_ONBOARDING[langkah];
   const bidang = { form, ubah };
 
+  async function periksaKelayakan(): Promise<boolean> {
+    const tanggal_lahir = form.tanggal_lahir;
+    if (!tanggal_lahir) {
+      setGalat("Lengkapi tanggal lahir dulu.");
+      return false;
+    }
+    const tinggi = Number(form.tinggi);
+    const berat = Number(form.berat);
+    const punyaUkuran = langkah >= 1 && tinggi > 0 && berat > 0;
+    setMemeriksa(true);
+    try {
+      const h = await api.cekKelayakan(
+        punyaUkuran ? { tanggal_lahir, tinggi, berat } : { tanggal_lahir });
+      if (!h.layak && h.rujukan) {
+        onSelesai([], h.rujukan);
+        return false;
+      }
+      return true;
+    } catch {
+      return true;
+    } finally {
+      setMemeriksa(false);
+    }
+  }
+
   async function kirim(e: React.FormEvent) {
     e.preventDefault();
     setGalat(null);
     if (!terakhir) {
-      setLangkah((l) => l + 1);
+      const lolos = await periksaKelayakan();
+      if (lolos) setLangkah((l) => l + 1);
       return;
     }
     setMemuat(true);
@@ -100,8 +129,8 @@ export default function OnboardingForm({ onSelesai, onKeluar }: Props) {
             {langkah === 0 && (
               <>
                 <IsianNama {...bidang} kelas="sm:col-span-2" autoFocus />
-                <IsianGender {...bidang} />
-                <IsianUmur {...bidang} placeholder="25" />
+                <IsianGender {...bidang} kelas="sm:col-span-2" />
+                <IsianTanggalLahir {...bidang} kelas="sm:col-span-2" />
               </>
             )}
 
@@ -119,6 +148,27 @@ export default function OnboardingForm({ onSelesai, onKeluar }: Props) {
                 <IsianTargetBerat {...bidang} />
                 <IsianAlergi {...bidang} kelas="sm:col-span-2" />
               </>
+            )}
+
+            {langkah === 0 && batas && (
+              <p className="flex items-start gap-2.5 rounded-xl bg-neutral-100 px-4 py-3
+                            text-sm leading-relaxed text-neutral-600 sm:col-span-2">
+                <svg viewBox="0 0 24 24" aria-hidden
+                     className="mt-0.5 h-4 w-4 shrink-0 text-neutral-500" fill="none"
+                     stroke="currentColor" strokeWidth="2" strokeLinecap="round"
+                     strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 11v5M12 7.5v.5" />
+                </svg>
+                <span>
+                  Perhitungan kalori di sini hanya untuk usia{" "}
+                  <strong className="font-semibold text-black">
+                    {batas.umur_min}&ndash;{batas.umur_maks} tahun
+                  </strong>
+                  . Di luar rentang itu kebutuhan gizinya berbeda dan sebaiknya
+                  dibicarakan dengan dokter, jadi tahunnya tidak bisa dipilih.
+                </span>
+              </p>
             )}
 
             {galat && (
@@ -139,24 +189,26 @@ export default function OnboardingForm({ onSelesai, onKeluar }: Props) {
                   Kembali
                 </button>
               )}
-              <button type="submit"
+              <button type="submit" disabled={memeriksa}
                 className="flex-1 rounded-full bg-black px-5 py-3.5 text-sm font-semibold
                            text-white shadow-sm shadow-black/20 transition
                            hover:bg-neutral-800 active:scale-[0.99]
                            disabled:cursor-not-allowed disabled:bg-neutral-300
                            disabled:shadow-none">
-                {terakhir ? "Mulai" : "Lanjut"}
+                {memeriksa ? "Memeriksa…" : terakhir ? "Mulai" : "Lanjut"}
               </button>
             </div>
           </form>
 
-          <p className="mt-10 text-center text-sm text-neutral-500">
-            Bukan akunmu?{" "}
-            <button onClick={onKeluar}
-              className="font-semibold text-black underline underline-offset-4">
-              Keluar
-            </button>
-          </p>
+          {langkah === 0 && (
+            <p className="mt-10 text-center text-sm text-neutral-500">
+              Bukan akunmu?{" "}
+              <button onClick={onKeluar}
+                className="font-semibold text-black underline underline-offset-4">
+                Keluar
+              </button>
+            </p>
+          )}
         </div>
       </div>
     </div>
