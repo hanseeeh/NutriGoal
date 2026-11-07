@@ -20,7 +20,7 @@ def butuh_data() -> str:
     return "Aku masih butuh data dirimu dulu ya sebelum bisa mulai."
 
 def catatan_perkiraan() -> str:
-    return ("Semua angka di sini perkiraan, bukan nilai pasti."
+    return ("Semua angka di sini perkiraan, bukan nilai pasti. "
             "Kalori makanan dihitung dari tabel komposisi pangan dan kalori "
             "olahraga dari nilai MET, jadi hasilnya bisa berbeda dari kondisi "
             "tubuhmu yang sebenarnya. Pakai sebagai panduan ya, bukan angka mutlak.")
@@ -242,15 +242,46 @@ LABEL_GOAL = {
 }
 
 
+NAMA_PROGRAM = {
+    Goal.CUTTING: "penurunan berat badan",
+    Goal.STAY: "menjaga berat badan",
+    Goal.BULKING: "penambahan berat badan",
+}
+
+KALIMAT_TARGET = {
+    Goal.CUTTING: ("Untuk menurunkan berat badan menjadi target yang "
+                   "diinginkan, kita akan mengurangi konsumsi energi menjadi "
+                   "sekitar {kkal} kkal per hari."),
+    Goal.STAY: ("Untuk menjaga berat badanmu tetap stabil, konsumsi energi "
+                "kita pertahankan di sekitar {kkal} kkal per hari."),
+    Goal.BULKING: ("Untuk menaikkan berat badan menjadi target yang "
+                   "diinginkan, kita akan menambah konsumsi energi menjadi "
+                   "sekitar {kkal} kkal per hari."),
+}
+
+
 def onboarding(nama: str | None, t: NutritionTarget, est) -> str:
     nama = nama or "kamu"
-    dasar = (f"Halo {nama}! Kebutuhan normalmu sekitar {t.tdee:.0f} kkal/hari. "
-             f"Untuk {LABEL_GOAL[t.goal]}, targetmu jadi {t.target_kalori:.0f} kkal/hari "
-             f"(protein {t.protein_g:.0f}g, lemak {t.lemak_g:.0f}g, karbo {t.karbo_g:.0f}g).")
+    dasar = (
+        f"Halo {nama}!\n"
+        f"Selamat datang di program {NAMA_PROGRAM[t.goal]}!\n\n"
+        f"Kebutuhan energi tubuh normal kamu adalah sekitar {t.tdee:.0f} kkal "
+        "per hari, yaitu jumlah kalori yang dibutuhkan agar tubuh bisa "
+        "berfungsi dengan baik. "
+        + KALIMAT_TARGET[t.goal].format(kkal=f"{t.target_kalori:.0f}")
+    )
     if est and est.minggu:
-        dasar += (f" Perkiraan {est.minggu:.0f} minggu untuk {est.selisih_kg:.1f} kg "
-                  f"({est.laju_kg_per_minggu:.2f} kg/minggu).")
+        dasar += (f" Perkiraan waktunya sekitar {est.minggu:.0f} minggu untuk "
+                  f"{est.selisih_kg:.1f} kg, yaitu "
+                  f"{est.laju_kg_per_minggu:.2f} kg per minggu.")
     return dasar
+
+
+def sapaan_harian(nama: str | None, t: NutritionTarget) -> str:
+    nama = nama or "kamu"
+    return (f"Halo lagi, {nama}!\n"
+            f"Hari baru sudah dimulai. Target kalorimu hari ini tetap sekitar "
+            f"{t.target_kalori:.0f} kkal, dan catatanmu kembali dari nol.")
 
 def target_tak_aman() -> str:
     return ("Catatan: target beratmu masuk kategori kurang sehat, jadi aku tidak "

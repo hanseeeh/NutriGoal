@@ -167,7 +167,7 @@ export const api = {
   simpanProfil: (p: ProfilMasuk) =>
     minta<{
       layak: boolean; sambutan: string[]; ringkasan: Ringkasan;
-      rujukan: Rujukan | null;
+      peringatan: string | null; rujukan: Rujukan | null;
     }>(
       "/api/profil", { method: "POST", body: JSON.stringify(p) }),
 

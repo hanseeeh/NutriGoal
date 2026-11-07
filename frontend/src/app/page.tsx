@@ -8,6 +8,7 @@ import MasukanDialog from "@/components/panel/MasukanDialog";
 import Notifikasi from "@/components/ui/Notifikasi";
 import OnboardingForm from "@/components/onboarding/OnboardingForm";
 import TerkunciPanel from "@/components/panel/TerkunciPanel";
+import DialogPeringatan from "@/components/ui/DialogPeringatan";
 import ProfilPanel from "@/components/panel/ProfilPanel";
 import RingkasanPanel from "@/components/panel/RingkasanPanel";
 import RingkasanRingkas from "@/components/panel/RingkasanRingkas";
@@ -49,6 +50,7 @@ export default function Halaman() {
   const [pesan, setPesan] = useState<Pesan[]>([]);
   const [ringkasan, setRingkasan] = useState<Ringkasan | null>(null);
   const [rujukan, setRujukan] = useState<Rujukan | null>(null);
+  const [peringatan, setPeringatan] = useState<string | null>(null);
   const [makan, setMakan] = useState<CatatanMakan[]>([]);
   const [olahraga, setOlahraga] = useState<CatatanOlahraga[]>([]);
   const [nama, setNama] = useState<string | null>(null);
@@ -239,17 +241,14 @@ export default function Halaman() {
       .finally(() => setMemuatData(false));
   }
 
-  function selesaiOnboarding(sambutan: string[], rujuk: Rujukan | null) {
+  function selesaiOnboarding(sambutan: string[], rujuk: Rujukan | null,
+                             peringatan?: string | null) {
     setPesan(sambutan.map((t) => ({ peran: "asisten" as const, teks: t })));
     if (rujuk) { setRujukan(rujuk); setTahap("terkunci"); return; }
+    if (peringatan) setPeringatan(peringatan);
     setTahap("aplikasi");
     setMemuatData(false);
     muatData().catch(() => {});
-    api.saran()
-      .then((h) => {
-        if (h.saran) setPesan((p) => [...p, { peran: "asisten", teks: h.saran! }]);
-      })
-      .catch(() => {});
   }
 
   const bersihkanSesi = useCallback(() => {
@@ -333,6 +332,9 @@ export default function Halaman() {
   return (
     <div className="grid h-screen grid-cols-[76px_1fr] bg-neutral-50 lg:grid-cols-[248px_1fr]">
       {notif}
+      {peringatan && (
+        <DialogPeringatan teks={peringatan} onTutup={() => setPeringatan(null)} />
+      )}
       <Sidebar aktif={halaman} onPindah={setHalaman} nama={nama} email={email}
         onKeluar={keluar} hariChat={daftarHariChat} tanggalChat={tanggalChat}
         hariIni={hariIni} onPilihHari={bukaHariChat}

@@ -1,5 +1,5 @@
-"""Unit test pembuka percakapan harian: catatan 'angka ini perkiraan' muncul
-sekali di awal hari, tidak diulang, dan tidak menimpa riwayat hari lampau."""
+"""Unit test pembuka percakapan harian: pengguna yang kembali di hari baru
+disambut sekali, tidak diulang, dan riwayat hari lampau tidak disentuh."""
 
 from datetime import date, timedelta
 
@@ -30,11 +30,18 @@ def _sesi_siap() -> Sesi:
     return s
 
 
-def test_hari_kosong_dibuka_dengan_catatan_perkiraan(tersimpan):
+def test_hari_kosong_dibuka_dengan_sapaan(tersimpan):
     pesan = _pembuka_hari(ROW, _sesi_siap(), date.today(), [])
-    assert len(pesan) == 1
-    assert "perkiraan, bukan nilai pasti" in pesan[0]["teks"]
-    assert len(tersimpan) == 1
+    assert len(pesan) == 2
+    assert "Halo lagi, Budi!" in pesan[0]["teks"]
+    assert "laporkan makanan" in pesan[1]["teks"]
+    assert len(tersimpan) == 2
+
+
+def test_sapaan_harian_memuat_target_kalori(tersimpan):
+    s = _sesi_siap()
+    pesan = _pembuka_hari(ROW, s, date.today(), [])
+    assert f"{s.target.target_kalori:.0f} kkal" in pesan[0]["teks"]
 
 
 def test_hari_yang_sudah_ada_pesannya_tidak_ditambahi(tersimpan):

@@ -385,6 +385,8 @@ def simpan_profil(p: ProfilMasuk, row: dict = Depends(pengguna_saat_ini)) -> dic
 
     return {"layak": not s.perlu_dokter, "sambutan": sambutan,
             "ringkasan": _ringkasan(s),
+            "peringatan": None if (perbarui or s.perlu_dokter)
+                          else templates.catatan_perkiraan(),
             "rujukan": _rujukan(s) if s.perlu_dokter else None}
 
 # Endpoint: percakapan
@@ -470,9 +472,11 @@ def _pembuka_hari(row: dict, s: Sesi, hari: date,
                   pesan: list[dict]) -> list[dict]:
     if pesan or hari != date.today() or s.perlu_dokter or not s.target:
         return pesan
-    teks = templates.catatan_perkiraan()
-    repo.simpan_percakapan(row["id"], "asisten", teks)
-    return [{"peran": "asisten", "teks": teks}]
+    baru = [templates.sapaan_harian(s.profil.nama, s.target),
+            templates.ajakan_mulai()]
+    for teks in baru:
+        repo.simpan_percakapan(row["id"], "asisten", teks)
+    return [{"peran": "asisten", "teks": teks} for teks in baru]
 
 @app.get("/api/percakapan")
 def percakapan(batas: int = 50, tanggal: str | None = None,

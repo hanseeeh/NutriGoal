@@ -16,7 +16,8 @@ import {
 import type { Rujukan } from "@/lib/api";
 
 type Props = {
-  onSelesai: (sambutan: string[], rujukan: Rujukan | null) => void;
+  onSelesai: (sambutan: string[], rujukan: Rujukan | null,
+              peringatan?: string | null) => void;
   onKeluar: () => void;
 };
 
@@ -83,7 +84,8 @@ export default function OnboardingForm({ onSelesai, onKeluar }: Props) {
     setMemuat(true);
     try {
       const hasil = await api.simpanProfil(keProfilMasuk(form));
-      onSelesai(hasil.sambutan, hasil.layak ? null : hasil.rujukan);
+      onSelesai(hasil.sambutan, hasil.layak ? null : hasil.rujukan,
+               hasil.peringatan);
     } catch (err) {
       setGalat(err instanceof Error ? err.message : "Gagal menghubungi server");
     } finally {

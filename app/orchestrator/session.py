@@ -937,16 +937,7 @@ class Sesi:
         t = self.target
         if est is None and self.profil.target_berat and self.profil.berat:
             est = estimasi_waktu(self.profil.berat, self.profil.target_berat, self.goal)
-        teks = None
-        if self.pakai_llm and est:
-            try:
-                b = responder.balas_onboarding(self.profil.nama, t, est)
-                if b.terverifikasi:
-                    teks = b.teks
-            except LLMError:
-                pass
-        if teks is None:
-            teks = T.onboarding(self.profil.nama, t, est)
+        teks = T.onboarding(self.profil.nama, t, est)
         if self.target_tak_aman:
             teks += "\n\n" + T.target_tak_aman()
         return teks
