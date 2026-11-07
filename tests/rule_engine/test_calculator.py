@@ -81,6 +81,25 @@ def test_faktor_aktivitas_berbeda():
     assert hitung_tdee(berat) > hitung_tdee(ringan)
 
 
+def test_empat_tingkat_aktivitas_menaik():
+    urut = [Aktivitas.SANGAT_RINGAN, Aktivitas.RINGAN,
+            Aktivitas.SEDANG, Aktivitas.BERAT]
+    tdee = [hitung_tdee(Profile(Gender.PRIA, 25, 175, 70, a)) for a in urut]
+    assert tdee == sorted(tdee)
+    assert len(set(tdee)) == 4
+
+
+@pytest.mark.parametrize("aktivitas,faktor", [
+    (Aktivitas.SANGAT_RINGAN, 1.2),
+    (Aktivitas.RINGAN, 1.375),
+    (Aktivitas.SEDANG, 1.55),
+    (Aktivitas.BERAT, 1.725),
+])
+def test_faktor_aktivitas_sesuai_mifflin(aktivitas, faktor):
+    p = Profile(Gender.PRIA, 25, 175, 70, aktivitas)
+    assert hitung_tdee(p) == pytest.approx(hitung_bmr(p) * faktor, abs=TOL)
+
+
 # ---------------------------------------------------------------- Target kalori
 
 def test_target_cutting_defisit_500():

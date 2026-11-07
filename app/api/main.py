@@ -5,7 +5,7 @@ from datetime import date, timedelta
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 from app.api.rate_limit import PembatasLaju, periksa_sandi
 from app.core.models import (Aktivitas, Gender, Goal, Makanan, ProfilPengguna)
 from app.db import repo
@@ -14,6 +14,8 @@ from app.db.auth import (AuthError, auth_id_dari_token, daftar, kirim_reset_sand
 from app.db.supabase_client import SupabaseError, terkonfigurasi
 from app.food_matcher.matcher import FoodMatcher
 from app.orchestrator.session import Sesi
+from app.rule_engine.eligibility import (UMUR_DEWASA_MIN, UMUR_LANSIA,
+                                         hitung_umur, periksa_kelayakan)
 from app.rule_engine.exercise import OlahragaMatcher
 
 _matcher: FoodMatcher | None = None
@@ -75,17 +77,48 @@ class AkunMasuk(BaseModel):
     sandi: str = Field(min_length=6, max_length=72)
     captcha_token: str | None = None
 
+def _umur_sah(lahir: date) -> int:
+    umur = hitung_umur(lahir)
+    if lahir > date.today():
+        raise ValueError("Tanggal lahir tidak boleh di masa depan.")
+    if not 1 <= umur <= 120:
+        raise ValueError("Tanggal lahir tidak wajar.")
+    return umur
+
 # Register Profile
 class ProfilMasuk(BaseModel):
     nama: str | None = None
     gender: str = Field(pattern="^(pria|wanita)$")
-    umur: int = Field(ge=1, le=120)
+    tanggal_lahir: date | None = None
+    umur: int | None = Field(default=None, ge=1, le=120)
     tinggi: float = Field(ge=50, le=250)
     berat: float = Field(ge=20, le=400)
     target_berat: float | None = Field(default=None, ge=20, le=400)
-    aktivitas: str = Field(pattern="^(ringan|sedang|berat)$")
+    aktivitas: str = Field(pattern="^(sangat_ringan|ringan|sedang|berat)$")
     goal: str | None = Field(default=None, pattern="^(cutting|stay|bulking)$")
     alergi: list[str] = []
+
+    @model_validator(mode="after")
+    def _turunkan_umur(self):
+        if self.tanggal_lahir:
+            self.umur = _umur_sah(self.tanggal_lahir)
+        elif self.umur is None:
+            raise ValueError("Tanggal lahir wajib diisi.")
+        return self
+
+class KelayakanMasuk(BaseModel):
+    tanggal_lahir: date | None = None
+    umur: int | None = Field(default=None, ge=1, le=120)
+    tinggi: float | None = Field(default=None, ge=50, le=250)
+    berat: float | None = Field(default=None, ge=20, le=400)
+
+    @model_validator(mode="after")
+    def _turunkan_umur(self):
+        if self.tanggal_lahir:
+            self.umur = _umur_sah(self.tanggal_lahir)
+        elif self.umur is None:
+            raise ValueError("Tanggal lahir wajib diisi.")
+        return self
 
 class EmailSaja(BaseModel):
     email: str = Field(pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$", max_length=254)
@@ -116,11 +149,22 @@ def pengguna_saat_ini(authorization: str = Header(default="")) -> dict:
         raise HTTPException(404, "Akun tidak memiliki data pengguna.")
     return row
 
+def _umur_row(row: dict) -> int | None:
+    lahir = row.get("tanggal_lahir")
+    if not lahir:
+        return row.get("umur")
+    if isinstance(lahir, str):
+        try:
+            lahir = date.fromisoformat(lahir)
+        except ValueError:
+            return row.get("umur")
+    return hitung_umur(lahir)
+
 def _profil_dari_row(row: dict) -> ProfilPengguna:
     return ProfilPengguna(
         nama=row.get("nama"),
         gender=Gender(row["gender"]) if row.get("gender") else None,
-        umur=row.get("umur"),
+        umur=_umur_row(row),
         tinggi=float(row["tinggi"]) if row.get("tinggi") else None,
         berat=float(row["berat"]) if row.get("berat") else None,
         target_berat=float(row["target_berat"]) if row.get("target_berat") else None,
@@ -267,13 +311,28 @@ def _rujukan(s) -> dict | None:
             "bmi": round(s.rujuk.bmi, 1) if s.rujuk.bmi else None,
             "pesan": templates.rujuk_dokter(s.rujuk.alasan)}
 
+@app.get("/api/batas-usia")
+def batas_usia() -> dict:
+    return {"umur_min": UMUR_DEWASA_MIN, "umur_maks": UMUR_LANSIA - 1}
+
+@app.post("/api/kelayakan")
+def cek_kelayakan(k: KelayakanMasuk, row: dict = Depends(pengguna_saat_ini)) -> dict:
+    h = periksa_kelayakan(k.umur, k.berat, k.tinggi)
+    if h.layak:
+        return {"layak": True, "rujukan": None}
+    return {"layak": False,
+            "rujukan": {"kategori": h.kategori, "alasan": h.alasan,
+                        "bmi": h.bmi,
+                        "pesan": templates.rujuk_dokter(h.alasan)}}
+
 @app.get("/api/profil")
 def ambil_profil(row: dict = Depends(pengguna_saat_ini)) -> dict:
     if not _punya_profil(row):
         raise HTTPException(404, "Profil belum diisi.")
     return {
         "nama": row.get("nama"), "gender": row.get("gender"),
-        "umur": row.get("umur"),
+        "umur": _umur_row(row),
+        "tanggal_lahir": str(row["tanggal_lahir"]) if row.get("tanggal_lahir") else None,
         "tinggi": float(row["tinggi"]) if row.get("tinggi") else None,
         "berat": float(row["berat"]) if row.get("berat") else None,
         "target_berat": float(row["target_berat"]) if row.get("target_berat") else None,
@@ -307,6 +366,8 @@ def simpan_profil(p: ProfilMasuk, row: dict = Depends(pengguna_saat_ini)) -> dic
                  "target_kalori": round(t.target_kalori, 1),
                  "protein_g": round(t.protein_g, 1),
                  "lemak_g": round(t.lemak_g, 1), "karbo_g": round(t.karbo_g, 1)}
+    if p.tanggal_lahir:
+        data["tanggal_lahir"] = str(p.tanggal_lahir)
 
     try:
         repo.ubah_pengguna(row["id"], data)

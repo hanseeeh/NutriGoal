@@ -28,7 +28,7 @@ export type ProfilMasuk = {
   tinggi: number;
   berat: number;
   target_berat?: number | null;
-  aktivitas: "ringan" | "sedang" | "berat";
+  aktivitas: "sangat_ringan" | "ringan" | "sedang" | "berat";
   goal?: "cutting" | "stay" | "bulking" | null;
   alergi: string[];
 };

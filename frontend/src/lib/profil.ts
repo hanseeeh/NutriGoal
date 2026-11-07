@@ -13,12 +13,15 @@ export const GENDER = [
 ] as const;
 
 export const AKTIVITAS = [
-  { nilai: "ringan", label: "Ringan (jarang olahraga)" },
+  { nilai: "sangat_ringan", label: "Sangat ringan (tidak pernah olahraga)" },
+  { nilai: "ringan", label: "Ringan (1-3x seminggu)" },
   { nilai: "sedang", label: "Sedang (3-5x seminggu)" },
   { nilai: "berat", label: "Berat (hampir tiap hari)" },
 ] as const;
 
 export const CATATAN_AKTIVITAS: Record<string, string> = {
+  sangat_ringan: "Hampir sepanjang hari duduk atau berbaring, dan tidak ada "
+    + "olahraga rutin sama sekali.",
   ringan: "Sebagian besar hari duduk, misalnya kerja kantor atau kuliah, "
     + "dengan olahraga ringan 1-3 kali seminggu.",
   sedang: "Olahraga 3-5 kali seminggu, atau pekerjaan yang membuatmu "

@@ -7,6 +7,7 @@ class Gender(str, Enum):
     WANITA = "wanita"
 
 class Aktivitas(str, Enum):
+    SANGAT_RINGAN = "sangat_ringan"
     RINGAN = "ringan"
     SEDANG = "sedang"
     BERAT = "berat"
@@ -17,6 +18,7 @@ class Goal(str, Enum):
     BULKING = "bulking"
 
 FAKTOR_AKTIVITAS: dict[Aktivitas, float] = {
+    Aktivitas.SANGAT_RINGAN: 1.2,
     Aktivitas.RINGAN: 1.375,
     Aktivitas.SEDANG: 1.55,
     Aktivitas.BERAT: 1.725,
