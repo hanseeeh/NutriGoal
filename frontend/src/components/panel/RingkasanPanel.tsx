@@ -1,7 +1,28 @@
 'use client';
 
+import PetunjukInfo from "@/components/ui/PetunjukInfo";
 import type {CatatanMakan, CatatanOlahraga, Ringkasan} from "@/lib/api";
 import { angkaRingkas, durasiSingkat } from "@/lib/format";
+
+const INFO = {
+  bmr: "Basal Metabolic Rate, yaitu kalori yang tubuhmu bakar saat istirahat "
+    + "penuh untuk bernapas, memompa darah, dan menjaga suhu tubuh. Dihitung "
+    + "dari jenis kelamin, umur, tinggi, dan berat badanmu memakai rumus "
+    + "Mifflin-St Jeor.",
+  tdee: "Total Daily Energy Expenditure, yaitu perkiraan total kalori yang "
+    + "kamu bakar dalam sehari. Diperoleh dari BMR dikalikan faktor aktivitas "
+    + "harianmu. Ini kebutuhan energi untuk membuat berat badanmu tetap.",
+  target: "Jumlah kalori yang disarankan untuk kamu makan setiap hari, yaitu "
+    + "TDEE yang disesuaikan dengan tujuanmu: dikurangi untuk cutting, "
+    + "dibiarkan untuk stay, dan ditambah untuk bulking.",
+  protein: "Dihitung dari berat badanmu dalam gram per kilogram, disesuaikan "
+    + "dengan tujuan. Porsinya paling besar saat cutting, untuk menahan "
+    + "hilangnya massa otot selama kalori dikurangi.",
+  lemak: "Disetel sekitar seperempat dari target kalori harianmu. Lemak tetap "
+    + "diperlukan untuk produksi hormon dan penyerapan vitamin A, D, E, dan K.",
+  karbo: "Sisa kalori setelah jatah protein dan lemak dihitung. Karbohidrat "
+    + "adalah sumber energi utama untuk aktivitas sehari-hari.",
+};
 
 type Props = {
   ringkasan: Ringkasan | null;
@@ -68,11 +89,18 @@ function Kartu({ judul, anak }: { judul: string; anak: React.ReactNode }) {
   );
 }
 
-function Baris({ label, nilai }: { label: string; nilai: string }) {
+function Baris({ label, nilai, info }: {
+  label: string;
+  nilai: string;
+  info?: string;
+}) {
   return (
-    <div className="flex items-baseline justify-between py-2">
-      <span className="text-sm text-neutral-500">{label}</span>
-      <span className="text-sm font-semibold text-black">{nilai}</span>
+    <div className="flex items-baseline justify-between gap-3 py-2">
+      <span className="flex items-center gap-1.5 text-sm text-neutral-500">
+        {info && <PetunjukInfo judul={label} teks={info} />}
+        {label}
+      </span>
+      <span className="shrink-0 text-sm font-semibold text-black">{nilai}</span>
     </div>
   );
 }
@@ -185,12 +213,18 @@ export default function RingkasanPanel({
 
       <Kartu judul="Target gizi" anak={
         <div className="mt-2 divide-y divide-neutral-100">
-          <Baris label="BMR" nilai={`${angkaRingkas(ringkasan?.bmr)} kkal`} />
-          <Baris label="TDEE" nilai={`${angkaRingkas(ringkasan?.tdee)} kkal`} />
-          <Baris label={`Target (${ringkasan?.goal ?? "—"})`} nilai={`${angkaRingkas(target)} kkal`} />
-          <Baris label="Protein" nilai={`${angkaRingkas(ringkasan?.protein_g)} g`} />
-          <Baris label="Lemak" nilai={`${angkaRingkas(ringkasan?.lemak_g)} g`} />
-          <Baris label="Karbohidrat" nilai={`${angkaRingkas(ringkasan?.karbo_g)} g`} />
+          <Baris label="BMR" info={INFO.bmr}
+            nilai={`${angkaRingkas(ringkasan?.bmr)} kkal`} />
+          <Baris label="TDEE" info={INFO.tdee}
+            nilai={`${angkaRingkas(ringkasan?.tdee)} kkal`} />
+          <Baris label={`Target (${ringkasan?.goal ?? "—"})`} info={INFO.target}
+            nilai={`${angkaRingkas(target)} kkal`} />
+          <Baris label="Protein" info={INFO.protein}
+            nilai={`${angkaRingkas(ringkasan?.protein_g)} g`} />
+          <Baris label="Lemak" info={INFO.lemak}
+            nilai={`${angkaRingkas(ringkasan?.lemak_g)} g`} />
+          <Baris label="Karbohidrat" info={INFO.karbo}
+            nilai={`${angkaRingkas(ringkasan?.karbo_g)} g`} />
         </div>
       } />
 
