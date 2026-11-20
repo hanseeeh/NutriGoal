@@ -765,11 +765,11 @@ class Sesi:
         if info["perkiraan"]:
             return T.lapor_makanan_perkiraan(info["nama"], info["kalori"], sisa, self.target.target_kalori)
         
-        if self.goal == Goal.BULKING:
-            g = self._cek_guardrail()
-            if g and not g.aman:
-                return self._balas_guardrail(g)
-            
+        g = self._cek_guardrail()
+        if g and not g.aman and g.batas_atas and self.net_kalori_hari_ini > g.batas_atas:
+            return self._balas_guardrail(g)
+
+
         return self._balas_llm(
             lambda: responder.balas_lapor_makanan(
                 info["nama"], info["kalori"], self.net_kalori_hari_ini,

@@ -16,7 +16,7 @@ def _nama_rapi(nama: str) -> str:
 def _kkal(nilai: float) -> str:
     return f"minus {abs(nilai):.0f} kkal" if nilai < 0 else f"{nilai:.0f} kkal"
 
-def butuh_data() -> str:
+def butuh_data() -> str:    
     return "Aku masih butuh data dirimu dulu ya sebelum bisa mulai."
 
 def catatan_perkiraan() -> str:
