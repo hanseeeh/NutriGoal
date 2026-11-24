@@ -1,0 +1,1162 @@
+{"text": "gua abis makan nasgor 2 porsi", "intent": "lapor_makanan", "entities": {"makanan": "nasgor", "porsi": "2"}, "grp": 0, "aug": false}
+{"text": "guaa abez makan nasgor 2 porsi", "intent": "lapor_makanan", "entities": {"makanan": "nasgor", "porsi": "2"}, "grp": 0, "aug": true}
+{"text": "guaaaaaaa hbis makan nasgor 2 porsi", "intent": "lapor_makanan", "entities": {"makanan": "nasgor", "porsi": "2"}, "grp": 0, "aug": true}
+{"text": "gua abiiiss makan nasgor 2 porsi", "intent": "lapor_makanan", "entities": {"makanan": "nasgor", "porsi": "2"}, "grp": 0, "aug": true}
+{"text": "tadi sarapan roti sama telur", "intent": "lapor_makanan", "entities": {"makanan": "roti sama telur"}, "grp": 1, "aug": false}
+{"text": "tdi sarapan roti sama telur", "intent": "lapor_makanan", "entities": {"makanan": "roti sama telur"}, "grp": 1, "aug": true}
+{"text": "barusan makan sate ayam 10 tusuk", "intent": "lapor_makanan", "entities": {"makanan": "sate ayam", "porsi": "10"}, "grp": 2, "aug": false}
+{"text": "udah makan siang nasi padang", "intent": "lapor_makanan", "entities": {"makanan": "nasi padang"}, "grp": 3, "aug": false}
+{"text": "uda makan siang nasi padang", "intent": "lapor_makanan", "entities": {"makanan": "nasi padang"}, "grp": 3, "aug": true}
+{"text": "sudah makan siang nasi padang", "intent": "lapor_makanan", "entities": {"makanan": "nasi padang"}, "grp": 3, "aug": true}
+{"text": "sdah makan siang nasi padang", "intent": "lapor_makanan", "entities": {"makanan": "nasi padang"}, "grp": 3, "aug": true}
+{"text": "gw ngemil gorengan tadi sore", "intent": "lapor_makanan", "entities": {"makanan": "gorengan"}, "grp": 4, "aug": false}
+{"text": "gw ngemil gorengan tdi sore", "intent": "lapor_makanan", "entities": {"makanan": "gorengan"}, "grp": 4, "aug": true}
+{"text": "abis makan bakso semangkok", "intent": "lapor_makanan", "entities": {"makanan": "bakso", "porsi": "semangkok"}, "grp": 5, "aug": false}
+{"text": "abez makan bakso semangkok", "intent": "lapor_makanan", "entities": {"makanan": "bakso", "porsi": "semangkok"}, "grp": 5, "aug": true}
+{"text": "hbis makan bakso semangkok", "intent": "lapor_makanan", "entities": {"makanan": "bakso", "porsi": "semangkok"}, "grp": 5, "aug": true}
+{"text": "makan mie ayam satu porsi", "intent": "lapor_makanan", "entities": {"makanan": "mie ayam", "porsi": "satu"}, "grp": 6, "aug": false}
+{"text": "gua td makan ayam geprek", "intent": "lapor_makanan", "entities": {"makanan": "ayam geprek"}, "grp": 7, "aug": false}
+{"text": "guaa td makan ayam geprek", "intent": "lapor_makanan", "entities": {"makanan": "ayam geprek"}, "grp": 7, "aug": true}
+{"text": "guaaaaaaa td makan ayam geprek", "intent": "lapor_makanan", "entities": {"makanan": "ayam geprek"}, "grp": 7, "aug": true}
+{"text": "habis makan gado gado", "intent": "lapor_makanan", "entities": {"makanan": "gado gado"}, "grp": 8, "aug": false}
+{"text": "abes makan gado gado", "intent": "lapor_makanan", "entities": {"makanan": "gado gado"}, "grp": 8, "aug": true}
+{"text": "abiss makan gado gado", "intent": "lapor_makanan", "entities": {"makanan": "gado gado"}, "grp": 8, "aug": true}
+{"text": "abiiiss makan gado gado", "intent": "lapor_makanan", "entities": {"makanan": "gado gado"}, "grp": 8, "aug": true}
+{"text": "hbs makan gado gado", "intent": "lapor_makanan", "entities": {"makanan": "gado gado"}, "grp": 8, "aug": true}
+{"text": "nyemil keripik tadi", "intent": "lapor_makanan", "entities": {"makanan": "keripik"}, "grp": 9, "aug": false}
+{"text": "nyemil keripik tdi", "intent": "lapor_makanan", "entities": {"makanan": "keripik"}, "grp": 9, "aug": true}
+{"text": "aku barusan makan soto ayam dua mangkok", "intent": "lapor_makanan", "entities": {"makanan": "soto ayam", "porsi": "dua"}, "grp": 10, "aug": false}
+{"text": "akuuu barusan makan soto ayam dua mangkok", "intent": "lapor_makanan", "entities": {"makanan": "soto ayam", "porsi": "dua"}, "grp": 10, "aug": true}
+{"text": "eyke barusan makan soto ayam dua mangkok", "intent": "lapor_makanan", "entities": {"makanan": "soto ayam", "porsi": "dua"}, "grp": 10, "aug": true}
+{"text": "akuhh barusan makan soto ayam dua mangkok", "intent": "lapor_makanan", "entities": {"makanan": "soto ayam", "porsi": "dua"}, "grp": 10, "aug": true}
+{"text": "td malem gua makan indomie", "intent": "lapor_makanan", "entities": {"makanan": "indomie"}, "grp": 11, "aug": false}
+{"text": "td malam gua makan indomie", "intent": "lapor_makanan", "entities": {"makanan": "indomie"}, "grp": 11, "aug": true}
+{"text": "td mlm guaa makan indomie", "intent": "lapor_makanan", "entities": {"makanan": "indomie"}, "grp": 11, "aug": true}
+{"text": "td malem guaa makan indomie", "intent": "lapor_makanan", "entities": {"makanan": "indomie"}, "grp": 11, "aug": true}
+{"text": "sarapan bubur ayam tadi pagi", "intent": "lapor_makanan", "entities": {"makanan": "bubur ayam"}, "grp": 12, "aug": false}
+{"text": "sarapan bubur ayam tdi pagi", "intent": "lapor_makanan", "entities": {"makanan": "bubur ayam"}, "grp": 12, "aug": true}
+{"text": "sarapan bubur ayam tadi pgi", "intent": "lapor_makanan", "entities": {"makanan": "bubur ayam"}, "grp": 12, "aug": true}
+{"text": "gua makan rendang sama nasi", "intent": "lapor_makanan", "entities": {"makanan": "rendang sama nasi"}, "grp": 13, "aug": false}
+{"text": "guaaaaaaa makan rendang sama nasi", "intent": "lapor_makanan", "entities": {"makanan": "rendang sama nasi"}, "grp": 13, "aug": true}
+{"text": "abis nyemil pisang goreng 3 potong", "intent": "lapor_makanan", "entities": {"makanan": "pisang goreng", "porsi": "3"}, "grp": 14, "aug": false}
+{"text": "abes nyemil pisang goreng 3 potong", "intent": "lapor_makanan", "entities": {"makanan": "pisang goreng", "porsi": "3"}, "grp": 14, "aug": true}
+{"text": "abiiiss nyemil pisang goreng 3 potong", "intent": "lapor_makanan", "entities": {"makanan": "pisang goreng", "porsi": "3"}, "grp": 14, "aug": true}
+{"text": "hbs nyemil pisang goreng 3 potong", "intent": "lapor_makanan", "entities": {"makanan": "pisang goreng", "porsi": "3"}, "grp": 14, "aug": true}
+{"text": "habis nyemil pisang goreng 3 potong", "intent": "lapor_makanan", "entities": {"makanan": "pisang goreng", "porsi": "3"}, "grp": 14, "aug": true}
+{"text": "udah makan nasi uduk pagi ini", "intent": "lapor_makanan", "entities": {"makanan": "nasi uduk"}, "grp": 15, "aug": false}
+{"text": "sdh makan nasi uduk pgi nii", "intent": "lapor_makanan", "entities": {"makanan": "nasi uduk"}, "grp": 15, "aug": true}
+{"text": "udeh makan nasi uduk pgi nii", "intent": "lapor_makanan", "entities": {"makanan": "nasi uduk"}, "grp": 15, "aug": true}
+{"text": "sud makan nasi uduk pagi inihhh", "intent": "lapor_makanan", "entities": {"makanan": "nasi uduk"}, "grp": 15, "aug": true}
+{"text": "udahh makan nasi uduk pagi inihhh", "intent": "lapor_makanan", "entities": {"makanan": "nasi uduk"}, "grp": 15, "aug": true}
+{"text": "gw makan tempe goreng tadi", "intent": "lapor_makanan", "entities": {"makanan": "tempe goreng"}, "grp": 16, "aug": false}
+{"text": "gw makan tempe goreng tdi", "intent": "lapor_makanan", "entities": {"makanan": "tempe goreng"}, "grp": 16, "aug": true}
+{"text": "nasi goreng berapa kalori?", "intent": "tanya_kalori", "entities": {"makanan": "nasi goreng"}, "grp": 17, "aug": false}
+{"text": "nasi goreng brp kalori?", "intent": "tanya_kalori", "entities": {"makanan": "nasi goreng"}, "grp": 17, "aug": true}
+{"text": "berapa kalori sepiring nasi padang", "intent": "tanya_kalori", "entities": {"makanan": "nasi padang"}, "grp": 18, "aug": false}
+{"text": "brp kalori sepiring nasi padang", "intent": "tanya_kalori", "entities": {"makanan": "nasi padang"}, "grp": 18, "aug": true}
+{"text": "brpa kalori sepiring nasi padang", "intent": "tanya_kalori", "entities": {"makanan": "nasi padang"}, "grp": 18, "aug": true}
+{"text": "kalori bakso berapa ya", "intent": "tanya_kalori", "entities": {"makanan": "bakso"}, "grp": 19, "aug": false}
+{"text": "kalori bakso brpa yahhh", "intent": "tanya_kalori", "entities": {"makanan": "bakso"}, "grp": 19, "aug": true}
+{"text": "kalori bakso brpa ysh", "intent": "tanya_kalori", "entities": {"makanan": "bakso"}, "grp": 19, "aug": true}
+{"text": "kalori bakso berapa yakk", "intent": "tanya_kalori", "entities": {"makanan": "bakso"}, "grp": 19, "aug": true}
+{"text": "kalori bakso brapa yappp", "intent": "tanya_kalori", "entities": {"makanan": "bakso"}, "grp": 19, "aug": true}
+{"text": "sate ayam kalorinya berapa", "intent": "tanya_kalori", "entities": {"makanan": "sate ayam"}, "grp": 20, "aug": false}
+{"text": "sate ayam kalorinya brapa", "intent": "tanya_kalori", "entities": {"makanan": "sate ayam"}, "grp": 20, "aug": true}
+{"text": "sate ayam kalorinya brp", "intent": "tanya_kalori", "entities": {"makanan": "sate ayam"}, "grp": 20, "aug": true}
+{"text": "berapa kandungan gizi tempe goreng", "intent": "tanya_kalori", "entities": {"makanan": "tempe goreng"}, "grp": 21, "aug": false}
+{"text": "brapa kandungan gizi tempe goreng", "intent": "tanya_kalori", "entities": {"makanan": "tempe goreng"}, "grp": 21, "aug": true}
+{"text": "brpa kandungan gizi tempe goreng", "intent": "tanya_kalori", "entities": {"makanan": "tempe goreng"}, "grp": 21, "aug": true}
+{"text": "kalorinya gado gado berapa sih", "intent": "tanya_kalori", "entities": {"makanan": "gado gado"}, "grp": 22, "aug": false}
+{"text": "kalorinya gado gado brapa siih", "intent": "tanya_kalori", "entities": {"makanan": "gado gado"}, "grp": 22, "aug": true}
+{"text": "kalorinya gado gado brpa sihhh", "intent": "tanya_kalori", "entities": {"makanan": "gado gado"}, "grp": 22, "aug": true}
+{"text": "kalorinya gado gado berapa seehh", "intent": "tanya_kalori", "entities": {"makanan": "gado gado"}, "grp": 22, "aug": true}
+{"text": "kalorinya gado gado brapa sii", "intent": "tanya_kalori", "entities": {"makanan": "gado gado"}, "grp": 22, "aug": true}
+{"text": "mie ayam itu berapa kalori", "intent": "tanya_kalori", "entities": {"makanan": "mie ayam"}, "grp": 23, "aug": false}
+{"text": "mie ayam ituuu berapa kalori", "intent": "tanya_kalori", "entities": {"makanan": "mie ayam"}, "grp": 23, "aug": true}
+{"text": "mie ayam ituuu brpa kalori", "intent": "tanya_kalori", "entities": {"makanan": "mie ayam"}, "grp": 23, "aug": true}
+{"text": "mie ayam ithu brp kalori", "intent": "tanya_kalori", "entities": {"makanan": "mie ayam"}, "grp": 23, "aug": true}
+{"text": "berapa kalori nasgor", "intent": "tanya_kalori", "entities": {"makanan": "nasgor"}, "grp": 24, "aug": false}
+{"text": "brpa kalori nasgor", "intent": "tanya_kalori", "entities": {"makanan": "nasgor"}, "grp": 24, "aug": true}
+{"text": "brp kalori nasgor", "intent": "tanya_kalori", "entities": {"makanan": "nasgor"}, "grp": 24, "aug": true}
+{"text": "brapa kalori nasgor", "intent": "tanya_kalori", "entities": {"makanan": "nasgor"}, "grp": 24, "aug": true}
+{"text": "ayam geprek berapa kalori bang", "intent": "tanya_kalori", "entities": {"makanan": "ayam geprek"}, "grp": 25, "aug": false}
+{"text": "ayam geprek brapa kalori baang", "intent": "tanya_kalori", "entities": {"makanan": "ayam geprek"}, "grp": 25, "aug": true}
+{"text": "ayam geprek brpa kalori bangg", "intent": "tanya_kalori", "entities": {"makanan": "ayam geprek"}, "grp": 25, "aug": true}
+{"text": "ayam geprek berapa kalori bnk", "intent": "tanya_kalori", "entities": {"makanan": "ayam geprek"}, "grp": 25, "aug": true}
+{"text": "ayam geprek brapa kalori bangg", "intent": "tanya_kalori", "entities": {"makanan": "ayam geprek"}, "grp": 25, "aug": true}
+{"text": "kandungan protein telur berapa", "intent": "tanya_kalori", "entities": {"makanan": "telur"}, "grp": 26, "aug": false}
+{"text": "kandungan protein telur brp", "intent": "tanya_kalori", "entities": {"makanan": "telur"}, "grp": 26, "aug": true}
+{"text": "kandungan protein telur brpa", "intent": "tanya_kalori", "entities": {"makanan": "telur"}, "grp": 26, "aug": true}
+{"text": "berapa kalori satu porsi rendang", "intent": "tanya_kalori", "entities": {"makanan": "rendang", "porsi": "satu"}, "grp": 27, "aug": false}
+{"text": "brpa kalori satu porsi rendang", "intent": "tanya_kalori", "entities": {"makanan": "rendang", "porsi": "satu"}, "grp": 27, "aug": true}
+{"text": "gua cowok umur 25 tinggi 175 berat 70 kg aktivitas sedang", "intent": "set_profile", "entities": {"gender": "cowok", "umur": "25", "tinggi": "175", "berat": "70", "aktivitas": "sedang"}, "grp": 28, "aug": false}
+{"text": "gua cowok umur 25 ttinggi 175 beratttttttt 70 kg aktivitas sedang", "intent": "set_profile", "entities": {"gender": "cowok", "umur": "25", "tinggi": "175", "berat": "70", "aktivitas": "sedang"}, "grp": 28, "aug": true}
+{"text": "guaa cowok umur 25 tinggi 175 berat 70 kg aktivitas sedang", "intent": "set_profile", "entities": {"gender": "cowok", "umur": "25", "tinggi": "175", "berat": "70", "aktivitas": "sedang"}, "grp": 28, "aug": true}
+{"text": "guaaaaaaa cowok umur 25 ttinggi 175 berat 70 kg aktivitas sedang", "intent": "set_profile", "entities": {"gender": "cowok", "umur": "25", "tinggi": "175", "berat": "70", "aktivitas": "sedang"}, "grp": 28, "aug": true}
+{"text": "aku wanita 30 tahun", "intent": "set_profile", "entities": {"gender": "wanita", "umur": "30"}, "grp": 29, "aug": false}
+{"text": "eyke wanita 30 taun", "intent": "set_profile", "entities": {"gender": "wanita", "umur": "30"}, "grp": 29, "aug": true}
+{"text": "akuu wanita 30 tahun", "intent": "set_profile", "entities": {"gender": "wanita", "umur": "30"}, "grp": 29, "aug": true}
+{"text": "akuhh wanita 30 thun", "intent": "set_profile", "entities": {"gender": "wanita", "umur": "30"}, "grp": 29, "aug": true}
+{"text": "saya pria tinggi 168 cm berat 60 kg", "intent": "set_profile", "entities": {"gender": "pria", "tinggi": "168", "berat": "60"}, "grp": 30, "aug": false}
+{"text": "sayaa pria ttinggi 168 cm beratttttttt 60 kg", "intent": "set_profile", "entities": {"gender": "pria", "tinggi": "168", "berat": "60"}, "grp": 30, "aug": true}
+{"text": "sayaa pria ttinggi 168 cm berat 60 kg", "intent": "set_profile", "entities": {"gender": "pria", "tinggi": "168", "berat": "60"}, "grp": 30, "aug": true}
+{"text": "sya pria tinggi 168 cm berat 60 kg", "intent": "set_profile", "entities": {"gender": "pria", "tinggi": "168", "berat": "60"}, "grp": 30, "aug": true}
+{"text": "sya pria ttinggi 168 cm beratttttttt 60 kg", "intent": "set_profile", "entities": {"gender": "pria", "tinggi": "168", "berat": "60"}, "grp": 30, "aug": true}
+{"text": "gua cewek umur 22 tinggi 160", "intent": "set_profile", "entities": {"gender": "cewek", "umur": "22", "tinggi": "160"}, "grp": 31, "aug": false}
+{"text": "guaaaaaaa cewek umur 22 tinggi 160", "intent": "set_profile", "entities": {"gender": "cewek", "umur": "22", "tinggi": "160"}, "grp": 31, "aug": true}
+{"text": "guaa cewek umur 22 tinggi 160", "intent": "set_profile", "entities": {"gender": "cewek", "umur": "22", "tinggi": "160"}, "grp": 31, "aug": true}
+{"text": "guaaaaaaa cewek umur 22 ttinggi 160", "intent": "set_profile", "entities": {"gender": "cewek", "umur": "22", "tinggi": "160"}, "grp": 31, "aug": true}
+{"text": "gua cewek umur 22 ttinggi 160", "intent": "set_profile", "entities": {"gender": "cewek", "umur": "22", "tinggi": "160"}, "grp": 31, "aug": true}
+{"text": "berat badan gua 80 kg tinggi 178", "intent": "set_profile", "entities": {"berat": "80", "tinggi": "178"}, "grp": 32, "aug": false}
+{"text": "beratttttttt bdn guaaaaaaa 80 kg tinggi 178", "intent": "set_profile", "entities": {"berat": "80", "tinggi": "178"}, "grp": 32, "aug": true}
+{"text": "berat bdn gua 80 kg tinggi 178", "intent": "set_profile", "entities": {"berat": "80", "tinggi": "178"}, "grp": 32, "aug": true}
+{"text": "berat badan guaa 80 kg tinggi 178", "intent": "set_profile", "entities": {"berat": "80", "tinggi": "178"}, "grp": 32, "aug": true}
+{"text": "berat bdn guaa 80 kg tinggi 178", "intent": "set_profile", "entities": {"berat": "80", "tinggi": "178"}, "grp": 32, "aug": true}
+{"text": "aku laki laki 28 tahun aktivitas berat", "intent": "set_profile", "entities": {"gender": "laki laki", "umur": "28", "aktivitas": "berat"}, "grp": 33, "aug": false}
+{"text": "akau laki laki 28 tahun aktivitas berat", "intent": "set_profile", "entities": {"gender": "laki laki", "umur": "28", "aktivitas": "berat"}, "grp": 33, "aug": true}
+{"text": "akuu laki laki 28 tahun aktivitas berat", "intent": "set_profile", "entities": {"gender": "laki laki", "umur": "28", "aktivitas": "berat"}, "grp": 33, "aug": true}
+{"text": "alu laki laki 28 taun aktivitas berat", "intent": "set_profile", "entities": {"gender": "laki laki", "umur": "28", "aktivitas": "berat"}, "grp": 33, "aug": true}
+{"text": "aku laki laki 28 taun aktivitas berat", "intent": "set_profile", "entities": {"gender": "laki laki", "umur": "28", "aktivitas": "berat"}, "grp": 33, "aug": true}
+{"text": "umur saya 35 berat 75 kg", "intent": "set_profile", "entities": {"umur": "35", "berat": "75"}, "grp": 34, "aug": false}
+{"text": "umur sya 35 berat 75 kg", "intent": "set_profile", "entities": {"umur": "35", "berat": "75"}, "grp": 34, "aug": true}
+{"text": "umur saya 35 beratttttttt 75 kg", "intent": "set_profile", "entities": {"umur": "35", "berat": "75"}, "grp": 34, "aug": true}
+{"text": "umur sya 35 beratttttttt 75 kg", "intent": "set_profile", "entities": {"umur": "35", "berat": "75"}, "grp": 34, "aug": true}
+{"text": "gw cowo 27 taun tinggi 172 berat 68", "intent": "set_profile", "entities": {"gender": "cowo", "umur": "27", "tinggi": "172", "berat": "68"}, "grp": 35, "aug": false}
+{"text": "gw cowo 27 thun tinggi 172 beratttttttt 68", "intent": "set_profile", "entities": {"gender": "cowo", "umur": "27", "tinggi": "172", "berat": "68"}, "grp": 35, "aug": true}
+{"text": "gw cowo 27 taun tinggi 172 beratttttttt 68", "intent": "set_profile", "entities": {"gender": "cowo", "umur": "27", "tinggi": "172", "berat": "68"}, "grp": 35, "aug": true}
+{"text": "gw cowo 27 tahun tinggi 172 beratttttttt 68", "intent": "set_profile", "entities": {"gender": "cowo", "umur": "27", "tinggi": "172", "berat": "68"}, "grp": 35, "aug": true}
+{"text": "aku perempuan aktivitas ringan", "intent": "set_profile", "entities": {"gender": "perempuan", "aktivitas": "ringan"}, "grp": 36, "aug": false}
+{"text": "aqu perempuan aktivitas ringan", "intent": "set_profile", "entities": {"gender": "perempuan", "aktivitas": "ringan"}, "grp": 36, "aug": true}
+{"text": "alu perempuan aktivitas ringan", "intent": "set_profile", "entities": {"gender": "perempuan", "aktivitas": "ringan"}, "grp": 36, "aug": true}
+{"text": "akuu perempuan aktivitas ringan", "intent": "set_profile", "entities": {"gender": "perempuan", "aktivitas": "ringan"}, "grp": 36, "aug": true}
+{"text": "tinggi gua 180 cm berat 85 kg umur 24", "intent": "set_profile", "entities": {"tinggi": "180", "berat": "85", "umur": "24"}, "grp": 37, "aug": false}
+{"text": "ttinggi gua 180 cm beratttttttt 85 kg umur 24", "intent": "set_profile", "entities": {"tinggi": "180", "berat": "85", "umur": "24"}, "grp": 37, "aug": true}
+{"text": "ttinggi guaaaaaaa 180 cm berat 85 kg umur 24", "intent": "set_profile", "entities": {"tinggi": "180", "berat": "85", "umur": "24"}, "grp": 37, "aug": true}
+{"text": "tinggi guaaaaaaa 180 cm berat 85 kg umur 24", "intent": "set_profile", "entities": {"tinggi": "180", "berat": "85", "umur": "24"}, "grp": 37, "aug": true}
+{"text": "tinggi guaa 180 cm berat 85 kg umur 24", "intent": "set_profile", "entities": {"tinggi": "180", "berat": "85", "umur": "24"}, "grp": 37, "aug": true}
+{"text": "saya wanita 40 tahun jarang olahraga", "intent": "set_profile", "entities": {"gender": "wanita", "umur": "40", "aktivitas": "jarang"}, "grp": 38, "aug": false}
+{"text": "sya wanita 40 taun jarang olahraga", "intent": "set_profile", "entities": {"gender": "wanita", "umur": "40", "aktivitas": "jarang"}, "grp": 38, "aug": true}
+{"text": "sayaa wanita 40 thn jarang olahraga", "intent": "set_profile", "entities": {"gender": "wanita", "umur": "40", "aktivitas": "jarang"}, "grp": 38, "aug": true}
+{"text": "sayaa wanita 40 taun jarang olahraga", "intent": "set_profile", "entities": {"gender": "wanita", "umur": "40", "aktivitas": "jarang"}, "grp": 38, "aug": true}
+{"text": "saya wanita 40 taon jarang olahraga", "intent": "set_profile", "entities": {"gender": "wanita", "umur": "40", "aktivitas": "jarang"}, "grp": 38, "aug": true}
+{"text": "gua mau cutting", "intent": "set_goal", "entities": {"goal": "cutting"}, "grp": 39, "aug": false}
+{"text": "gua mai cutting", "intent": "set_goal", "entities": {"goal": "cutting"}, "grp": 39, "aug": true}
+{"text": "guaaaaaaa mauuuuuuu cutting", "intent": "set_goal", "entities": {"goal": "cutting"}, "grp": 39, "aug": true}
+{"text": "guaa mauuuuuuu cutting", "intent": "set_goal", "entities": {"goal": "cutting"}, "grp": 39, "aug": true}
+{"text": "target berat gua 65 kg", "intent": "set_goal", "entities": {"target_berat": "65"}, "grp": 40, "aug": false}
+{"text": "target beratttttttt guaa 65 kg", "intent": "set_goal", "entities": {"target_berat": "65"}, "grp": 40, "aug": true}
+{"text": "target beratttttttt gua 65 kg", "intent": "set_goal", "entities": {"target_berat": "65"}, "grp": 40, "aug": true}
+{"text": "target berat guaa 65 kg", "intent": "set_goal", "entities": {"target_berat": "65"}, "grp": 40, "aug": true}
+{"text": "pengen bulking dong", "intent": "set_goal", "entities": {"goal": "bulking"}, "grp": 41, "aug": false}
+{"text": "pengennnn bulking donx", "intent": "set_goal", "entities": {"goal": "bulking"}, "grp": 41, "aug": true}
+{"text": "pengennn bulking donk", "intent": "set_goal", "entities": {"goal": "bulking"}, "grp": 41, "aug": true}
+{"text": "pengn bulking dumsss", "intent": "set_goal", "entities": {"goal": "bulking"}, "grp": 41, "aug": true}
+{"text": "pengen bulking dumsss", "intent": "set_goal", "entities": {"goal": "bulking"}, "grp": 41, "aug": true}
+{"text": "mau turun ke 60 kg", "intent": "set_goal", "entities": {"target_berat": "60", "goal": "turun"}, "grp": 42, "aug": false}
+{"text": "maau turun keee 60 kg", "intent": "set_goal", "entities": {"target_berat": "60", "goal": "turun"}, "grp": 42, "aug": true}
+{"text": "mao turun keee 60 kg", "intent": "set_goal", "entities": {"target_berat": "60", "goal": "turun"}, "grp": 42, "aug": true}
+{"text": "mauuuuu turun ke 60 kg", "intent": "set_goal", "entities": {"target_berat": "60", "goal": "turun"}, "grp": 42, "aug": true}
+{"text": "aku pengen naik berat ke 70 kg", "intent": "set_goal", "entities": {"target_berat": "70", "goal": "naik"}, "grp": 43, "aug": false}
+{"text": "aqu pngenn naik beratttttttt keee 70 kg", "intent": "set_goal", "entities": {"target_berat": "70", "goal": "naik"}, "grp": 43, "aug": true}
+{"text": "akuh kepingin naik berat keee 70 kg", "intent": "set_goal", "entities": {"target_berat": "70", "goal": "naik"}, "grp": 43, "aug": true}
+{"text": "akuuu peen naik beratttttttt ke 70 kg", "intent": "set_goal", "entities": {"target_berat": "70", "goal": "naik"}, "grp": 43, "aug": true}
+{"text": "akuh pengennn naik berat keee 70 kg", "intent": "set_goal", "entities": {"target_berat": "70", "goal": "naik"}, "grp": 43, "aug": true}
+{"text": "tujuan gua diet turunin berat", "intent": "set_goal", "entities": {"goal": "diet"}, "grp": 44, "aug": false}
+{"text": "tujuan guaa diet turunin beratttttttt", "intent": "set_goal", "entities": {"goal": "diet"}, "grp": 44, "aug": true}
+{"text": "tujuan guaa diet turunin berat", "intent": "set_goal", "entities": {"goal": "diet"}, "grp": 44, "aug": true}
+{"text": "mau nambah massa otot bulking", "intent": "set_goal", "entities": {"goal": "bulking"}, "grp": 45, "aug": false}
+{"text": "mauuuuu nmbah massa otot bulking", "intent": "set_goal", "entities": {"goal": "bulking"}, "grp": 45, "aug": true}
+{"text": "maauuu nambah massa otot bulking", "intent": "set_goal", "entities": {"goal": "bulking"}, "grp": 45, "aug": true}
+{"text": "maw nambahh massa otot bulking", "intent": "set_goal", "entities": {"goal": "bulking"}, "grp": 45, "aug": true}
+{"text": "gua mau kurus targetnya 55 kg", "intent": "set_goal", "entities": {"goal": "kurus", "target_berat": "55"}, "grp": 46, "aug": false}
+{"text": "gua maauuu kurus targetnya 55 kg", "intent": "set_goal", "entities": {"goal": "kurus", "target_berat": "55"}, "grp": 46, "aug": true}
+{"text": "guaa mauu kurus targetnya 55 kg", "intent": "set_goal", "entities": {"goal": "kurus", "target_berat": "55"}, "grp": 46, "aug": true}
+{"text": "guaaaaaaa mauuuuu kurus targetnya 55 kg", "intent": "set_goal", "entities": {"goal": "kurus", "target_berat": "55"}, "grp": 46, "aug": true}
+{"text": "guaa mauuuuuuu kurus targetnya 55 kg", "intent": "set_goal", "entities": {"goal": "kurus", "target_berat": "55"}, "grp": 46, "aug": true}
+{"text": "pengen gemuk mau naik berat", "intent": "set_goal", "entities": {"goal": "gemuk"}, "grp": 47, "aug": false}
+{"text": "pgin gemuk maauuu naek beratttttttt", "intent": "set_goal", "entities": {"goal": "gemuk"}, "grp": 47, "aug": true}
+{"text": "pengan gemuk mau naek berat", "intent": "set_goal", "entities": {"goal": "gemuk"}, "grp": 47, "aug": true}
+{"text": "pengeeenn gemuk maauuu naik beratttttttt", "intent": "set_goal", "entities": {"goal": "gemuk"}, "grp": 47, "aug": true}
+{"text": "pengennnn gemuk mao naik berat", "intent": "set_goal", "entities": {"goal": "gemuk"}, "grp": 47, "aug": true}
+{"text": "target gua jadi 62 kg", "intent": "set_goal", "entities": {"target_berat": "62"}, "grp": 48, "aug": false}
+{"text": "target guaaaaaaa jadii 62 kg", "intent": "set_goal", "entities": {"target_berat": "62"}, "grp": 48, "aug": true}
+{"text": "target gua jdi 62 kg", "intent": "set_goal", "entities": {"target_berat": "62"}, "grp": 48, "aug": true}
+{"text": "target guaa jadii 62 kg", "intent": "set_goal", "entities": {"target_berat": "62"}, "grp": 48, "aug": true}
+{"text": "mau defisit kalori buat cutting", "intent": "set_goal", "entities": {"goal": "cutting"}, "grp": 49, "aug": false}
+{"text": "maw defisit kalori bwt cutting", "intent": "set_goal", "entities": {"goal": "cutting"}, "grp": 49, "aug": true}
+{"text": "mauuuuuu defisit kalori bwt cutting", "intent": "set_goal", "entities": {"goal": "cutting"}, "grp": 49, "aug": true}
+{"text": "mauuuu defisit kalori bwt cutting", "intent": "set_goal", "entities": {"goal": "cutting"}, "grp": 49, "aug": true}
+{"text": "mauuuuuu defisit kalori buat cutting", "intent": "set_goal", "entities": {"goal": "cutting"}, "grp": 49, "aug": true}
+{"text": "progres gua gimana hari ini", "intent": "cek_progress", "entities": {}, "grp": 50, "aug": false}
+{"text": "progres guaa bgmana hiri iniiiiiiiiiiiiiii", "intent": "cek_progress", "entities": {}, "grp": 50, "aug": true}
+{"text": "progres guaa himana hiri iniii", "intent": "cek_progress", "entities": {}, "grp": 50, "aug": true}
+{"text": "progres guaaaaaaa gmana hri inni", "intent": "cek_progress", "entities": {}, "grp": 50, "aug": true}
+{"text": "progres guaa gimanaa hri nie", "intent": "cek_progress", "entities": {}, "grp": 50, "aug": true}
+{"text": "sisa kalori gua berapa", "intent": "cek_progress", "entities": {}, "grp": 51, "aug": false}
+{"text": "sisa kalori guaaaaaaa brpa", "intent": "cek_progress", "entities": {}, "grp": 51, "aug": true}
+{"text": "sisa kalori gua brp", "intent": "cek_progress", "entities": {}, "grp": 51, "aug": true}
+{"text": "sisa kalori guaa brapa", "intent": "cek_progress", "entities": {}, "grp": 51, "aug": true}
+{"text": "udah berapa kalori hari ini", "intent": "cek_progress", "entities": {}, "grp": 52, "aug": false}
+{"text": "uda brpa kalori hiri iniehh", "intent": "cek_progress", "entities": {}, "grp": 52, "aug": true}
+{"text": "uda berapa kalori hiri inni", "intent": "cek_progress", "entities": {}, "grp": 52, "aug": true}
+{"text": "sud brapa kalori hari nie", "intent": "cek_progress", "entities": {}, "grp": 52, "aug": true}
+{"text": "udh brapa kalori hri inih", "intent": "cek_progress", "entities": {}, "grp": 52, "aug": true}
+{"text": "cek progres dong bang", "intent": "cek_progress", "entities": {}, "grp": 53, "aug": false}
+{"text": "cek progres dongggg banx", "intent": "cek_progress", "entities": {}, "grp": 53, "aug": true}
+{"text": "cek progres doong baang", "intent": "cek_progress", "entities": {}, "grp": 53, "aug": true}
+{"text": "cek progres dumsss bang", "intent": "cek_progress", "entities": {}, "grp": 53, "aug": true}
+{"text": "cek progres dooong baaaaaang", "intent": "cek_progress", "entities": {}, "grp": 53, "aug": true}
+{"text": "berapa lagi sisa jatah kalori gua", "intent": "cek_progress", "entities": {}, "grp": 54, "aug": false}
+{"text": "brpa lggi sisa jatah kalori guaaaaaaa", "intent": "cek_progress", "entities": {}, "grp": 54, "aug": true}
+{"text": "brp lagiiii sisa jatah kalori guaa", "intent": "cek_progress", "entities": {}, "grp": 54, "aug": true}
+{"text": "brp lagiiii sisa jatah kalori gua", "intent": "cek_progress", "entities": {}, "grp": 54, "aug": true}
+{"text": "brapa lagiiii sisa jatah kalori gua", "intent": "cek_progress", "entities": {}, "grp": 54, "aug": true}
+{"text": "rekap makan gua hari ini gimana", "intent": "cek_progress", "entities": {}, "grp": 55, "aug": false}
+{"text": "rekap makan guaa hri iniiiiiiiiiiiiiii gmana", "intent": "cek_progress", "entities": {}, "grp": 55, "aug": true}
+{"text": "rekap makan gua hri inih bgmna", "intent": "cek_progress", "entities": {}, "grp": 55, "aug": true}
+{"text": "rekap makan guaa hari nee bagaimana", "intent": "cek_progress", "entities": {}, "grp": 55, "aug": true}
+{"text": "rekap makan gua hari iniehh himana", "intent": "cek_progress", "entities": {}, "grp": 55, "aug": true}
+{"text": "sejauh ini progresku gimana", "intent": "cek_progress", "entities": {}, "grp": 56, "aug": false}
+{"text": "sejauh inni progresku gimanaa", "intent": "cek_progress", "entities": {}, "grp": 56, "aug": true}
+{"text": "sejauh nii progresku gimana", "intent": "cek_progress", "entities": {}, "grp": 56, "aug": true}
+{"text": "sejauh iniiiii progresku bgmana", "intent": "cek_progress", "entities": {}, "grp": 56, "aug": true}
+{"text": "sejauh inihhh progresku bagaimana", "intent": "cek_progress", "entities": {}, "grp": 56, "aug": true}
+{"text": "udah sampe mana nih dietku", "intent": "cek_progress", "entities": {}, "grp": 57, "aug": false}
+{"text": "udehh sampw mana nihh dietku", "intent": "cek_progress", "entities": {}, "grp": 57, "aug": true}
+{"text": "sudh smpai mana niiihh dietku", "intent": "cek_progress", "entities": {}, "grp": 57, "aug": true}
+{"text": "udh smpe mna nihhh dietku", "intent": "cek_progress", "entities": {}, "grp": 57, "aug": true}
+{"text": "udahh nyampe mna nihhh dietku", "intent": "cek_progress", "entities": {}, "grp": 57, "aug": true}
+{"text": "hari ini gua udah makan berapa kalori", "intent": "cek_progress", "entities": {}, "grp": 58, "aug": false}
+{"text": "hri nee guaaaaaaa sudah makan brapa kalori", "intent": "cek_progress", "entities": {}, "grp": 58, "aug": true}
+{"text": "hri ini gua sdah makan berapa kalori", "intent": "cek_progress", "entities": {}, "grp": 58, "aug": true}
+{"text": "hari iniiiii guaa sudah makan berapa kalori", "intent": "cek_progress", "entities": {}, "grp": 58, "aug": true}
+{"text": "hiri inihhh guaaaaaaa udeh makan brpa kalori", "intent": "cek_progress", "entities": {}, "grp": 58, "aug": true}
+{"text": "gimana perkembangan berat badan gua", "intent": "cek_progress", "entities": {}, "grp": 59, "aug": false}
+{"text": "gmana perkembangan beratttttttt bdan guaa", "intent": "cek_progress", "entities": {}, "grp": 59, "aug": true}
+{"text": "gimna perkembangan beratttttttt badan guaa", "intent": "cek_progress", "entities": {}, "grp": 59, "aug": true}
+{"text": "bagaimana perkembangan beratttttttt bdn guaa", "intent": "cek_progress", "entities": {}, "grp": 59, "aug": true}
+{"text": "gmana perkembangan berat bdn gua", "intent": "cek_progress", "entities": {}, "grp": 59, "aug": true}
+{"text": "enaknya makan apa buat diet", "intent": "minta_mealplan", "entities": {"goal": "diet"}, "grp": 60, "aug": false}
+{"text": "enaknya makan ape buat diet", "intent": "minta_mealplan", "entities": {"goal": "diet"}, "grp": 60, "aug": true}
+{"text": "enaknya makan apaa buat diet", "intent": "minta_mealplan", "entities": {"goal": "diet"}, "grp": 60, "aug": true}
+{"text": "rekomendasi menu dong", "intent": "minta_mealplan", "entities": {}, "grp": 61, "aug": false}
+{"text": "rekomndd menu dumsss", "intent": "minta_mealplan", "entities": {}, "grp": 61, "aug": true}
+{"text": "recommendasi menu dooong", "intent": "minta_mealplan", "entities": {}, "grp": 61, "aug": true}
+{"text": "recommendasi menu donk", "intent": "minta_mealplan", "entities": {}, "grp": 61, "aug": true}
+{"text": "saranin makan apa buat bulking", "intent": "minta_mealplan", "entities": {"goal": "bulking"}, "grp": 62, "aug": false}
+{"text": "saranin makan epe bwt bulking", "intent": "minta_mealplan", "entities": {"goal": "bulking"}, "grp": 62, "aug": true}
+{"text": "menyarankan makan apo bwt bulking", "intent": "minta_mealplan", "entities": {"goal": "bulking"}, "grp": 62, "aug": true}
+{"text": "nyaranin makan appa buat bulking", "intent": "minta_mealplan", "entities": {"goal": "bulking"}, "grp": 62, "aug": true}
+{"text": "nyaranin makan apah buat bulking", "intent": "minta_mealplan", "entities": {"goal": "bulking"}, "grp": 62, "aug": true}
+{"text": "menu sehat apa ya buat cutting", "intent": "minta_mealplan", "entities": {"goal": "cutting"}, "grp": 63, "aug": false}
+{"text": "menu dehat appa yya buat cutting", "intent": "minta_mealplan", "entities": {"goal": "cutting"}, "grp": 63, "aug": true}
+{"text": "menu shat appa yha buat cutting", "intent": "minta_mealplan", "entities": {"goal": "cutting"}, "grp": 63, "aug": true}
+{"text": "menu sihat apa yachhh buat cutting", "intent": "minta_mealplan", "entities": {"goal": "cutting"}, "grp": 63, "aug": true}
+{"text": "menu sehat apaa yahhh bwt cutting", "intent": "minta_mealplan", "entities": {"goal": "cutting"}, "grp": 63, "aug": true}
+{"text": "sebaiknya gua makan apa", "intent": "minta_mealplan", "entities": {}, "grp": 64, "aug": false}
+{"text": "sbaiknya gua makan apa", "intent": "minta_mealplan", "entities": {}, "grp": 64, "aug": true}
+{"text": "sebaiknya guaa makan apo", "intent": "minta_mealplan", "entities": {}, "grp": 64, "aug": true}
+{"text": "sbaiknya gua makan epe", "intent": "minta_mealplan", "entities": {}, "grp": 64, "aug": true}
+{"text": "sebaiknya gua makan appa", "intent": "minta_mealplan", "entities": {}, "grp": 64, "aug": true}
+{"text": "usul menu makan siang dong", "intent": "minta_mealplan", "entities": {}, "grp": 65, "aug": false}
+{"text": "usul menu makan siang dunk", "intent": "minta_mealplan", "entities": {}, "grp": 65, "aug": true}
+{"text": "usul menu makan siang dung", "intent": "minta_mealplan", "entities": {}, "grp": 65, "aug": true}
+{"text": "bagusnya makan apa biar cepet turun", "intent": "minta_mealplan", "entities": {}, "grp": 66, "aug": false}
+{"text": "bagusnyeee makan epe biar cepet trun", "intent": "minta_mealplan", "entities": {}, "grp": 66, "aug": true}
+{"text": "bagusnya makan apaaa biar cepet turun", "intent": "minta_mealplan", "entities": {}, "grp": 66, "aug": true}
+{"text": "bagusnya makan epe biar cepet turun", "intent": "minta_mealplan", "entities": {}, "grp": 66, "aug": true}
+{"text": "bagusnyeee makan epe biar cpet trun", "intent": "minta_mealplan", "entities": {}, "grp": 66, "aug": true}
+{"text": "mau makan apa yg tinggi protein", "intent": "minta_mealplan", "entities": {}, "grp": 67, "aug": false}
+{"text": "mai makan apaaa yg tinggi protein", "intent": "minta_mealplan", "entities": {}, "grp": 67, "aug": true}
+{"text": "mauu makan ape yg tinggi protein", "intent": "minta_mealplan", "entities": {}, "grp": 67, "aug": true}
+{"text": "mao makan epe yg tinggi protein", "intent": "minta_mealplan", "entities": {}, "grp": 67, "aug": true}
+{"text": "mau makan ape yg tinggi protein", "intent": "minta_mealplan", "entities": {}, "grp": 67, "aug": true}
+{"text": "kasih rekomendasi makanan diet dong", "intent": "minta_mealplan", "entities": {"goal": "diet"}, "grp": 68, "aug": false}
+{"text": "ksh rekomndd makanan diet dongggg", "intent": "minta_mealplan", "entities": {"goal": "diet"}, "grp": 68, "aug": true}
+{"text": "ksih recommendasi makanan diet dong", "intent": "minta_mealplan", "entities": {"goal": "diet"}, "grp": 68, "aug": true}
+{"text": "ksh recommendasi makanan diet donggg", "intent": "minta_mealplan", "entities": {"goal": "diet"}, "grp": 68, "aug": true}
+{"text": "kasih rekomendasi makanan diet doonk", "intent": "minta_mealplan", "entities": {"goal": "diet"}, "grp": 68, "aug": true}
+{"text": "menu apa yg cocok buat gua", "intent": "minta_mealplan", "entities": {}, "grp": 69, "aug": false}
+{"text": "menu ape yg cocokk bwt gua", "intent": "minta_mealplan", "entities": {}, "grp": 69, "aug": true}
+{"text": "menu apa yg cocokkk buat guaaaaaaa", "intent": "minta_mealplan", "entities": {}, "grp": 69, "aug": true}
+{"text": "menu apa yg cocokk bwt guaa", "intent": "minta_mealplan", "entities": {}, "grp": 69, "aug": true}
+{"text": "menu ape yg cocokkk buat guaa", "intent": "minta_mealplan", "entities": {}, "grp": 69, "aug": true}
+{"text": "bang gua lagi males banget", "intent": "butuh_motivasi", "entities": {}, "grp": 70, "aug": false}
+{"text": "baang guaaaaaaa lagiiii malas baanget", "intent": "butuh_motivasi", "entities": {}, "grp": 70, "aug": true}
+{"text": "bangg gua lagii males bngtt", "intent": "butuh_motivasi", "entities": {}, "grp": 70, "aug": true}
+{"text": "bng gua lggi mlz aned", "intent": "butuh_motivasi", "entities": {}, "grp": 70, "aug": true}
+{"text": "banx guaa lgi mlz aneut", "intent": "butuh_motivasi", "entities": {}, "grp": 70, "aug": true}
+{"text": "gua capek pengen nyerah", "intent": "butuh_motivasi", "entities": {}, "grp": 71, "aug": false}
+{"text": "guaaaaaaa cape kepingin nyerah", "intent": "butuh_motivasi", "entities": {}, "grp": 71, "aug": true}
+{"text": "guaaaaaaa capek pengan nyerah", "intent": "butuh_motivasi", "entities": {}, "grp": 71, "aug": true}
+{"text": "guaaaaaaa capek pengennnn nyerah", "intent": "butuh_motivasi", "entities": {}, "grp": 71, "aug": true}
+{"text": "guaaaaaaa capek pengenn nyerah", "intent": "butuh_motivasi", "entities": {}, "grp": 71, "aug": true}
+{"text": "susah banget diet ini", "intent": "butuh_motivasi", "entities": {}, "grp": 72, "aug": false}
+{"text": "susah ngets diet nii", "intent": "butuh_motivasi", "entities": {}, "grp": 72, "aug": true}
+{"text": "susah bngatt diet nee", "intent": "butuh_motivasi", "entities": {}, "grp": 72, "aug": true}
+{"text": "susah banget diet nie", "intent": "butuh_motivasi", "entities": {}, "grp": 72, "aug": true}
+{"text": "susah bngtt diet inii", "intent": "butuh_motivasi", "entities": {}, "grp": 72, "aug": true}
+{"text": "gua ngerasa gagal terus", "intent": "butuh_motivasi", "entities": {}, "grp": 73, "aug": false}
+{"text": "guaaaaaaa ngerasa gagal teruss", "intent": "butuh_motivasi", "entities": {}, "grp": 73, "aug": true}
+{"text": "guaaaaaaa ngerasa gagal teruzzz", "intent": "butuh_motivasi", "entities": {}, "grp": 73, "aug": true}
+{"text": "gua merasa gagal terusss", "intent": "butuh_motivasi", "entities": {}, "grp": 73, "aug": true}
+{"text": "guaaaaaaa merasa gagal trussss", "intent": "butuh_motivasi", "entities": {}, "grp": 73, "aug": true}
+{"text": "males olahraga hari ini", "intent": "butuh_motivasi", "entities": {}, "grp": 74, "aug": false}
+{"text": "malas olahraga hari nii", "intent": "butuh_motivasi", "entities": {}, "grp": 74, "aug": true}
+{"text": "males olahraga hari nie", "intent": "butuh_motivasi", "entities": {}, "grp": 74, "aug": true}
+{"text": "mlz olahraga hari iniw", "intent": "butuh_motivasi", "entities": {}, "grp": 74, "aug": true}
+{"text": "males olahraga hri iniii", "intent": "butuh_motivasi", "entities": {}, "grp": 74, "aug": true}
+{"text": "udah gak semangat lagi nih", "intent": "butuh_motivasi", "entities": {}, "grp": 75, "aug": false}
+{"text": "sud gakkk smangat lagii niyyyyhhhh", "intent": "butuh_motivasi", "entities": {}, "grp": 75, "aug": true}
+{"text": "sudh engk semangatt lagiii niyyyyhhhh", "intent": "butuh_motivasi", "entities": {}, "grp": 75, "aug": true}
+{"text": "uda ngk senangat lagii nih", "intent": "butuh_motivasi", "entities": {}, "grp": 75, "aug": true}
+{"text": "uda engga semangatt lagi niiiihh", "intent": "butuh_motivasi", "entities": {}, "grp": 75, "aug": true}
+{"text": "gua stress diet gak turun turun", "intent": "butuh_motivasi", "entities": {}, "grp": 76, "aug": false}
+{"text": "guaa steess diet gak turun turun", "intent": "butuh_motivasi", "entities": {}, "grp": 76, "aug": true}
+{"text": "guaa steess diet gag trun turun", "intent": "butuh_motivasi", "entities": {}, "grp": 76, "aug": true}
+{"text": "guaa steess diet gkk turun trun", "intent": "butuh_motivasi", "entities": {}, "grp": 76, "aug": true}
+{"text": "guaa stres diet ngg turun turun", "intent": "butuh_motivasi", "entities": {}, "grp": 76, "aug": true}
+{"text": "pengen give up aja rasanya", "intent": "butuh_motivasi", "entities": {}, "grp": 77, "aug": false}
+{"text": "pengeeenn give up ajaaa rasanya", "intent": "butuh_motivasi", "entities": {}, "grp": 77, "aug": true}
+{"text": "pgen give up aja rasanya", "intent": "butuh_motivasi", "entities": {}, "grp": 77, "aug": true}
+{"text": "pengn give up ajaaa rasanya", "intent": "butuh_motivasi", "entities": {}, "grp": 77, "aug": true}
+{"text": "pengn give up sja rasanya", "intent": "butuh_motivasi", "entities": {}, "grp": 77, "aug": true}
+{"text": "cape banget bang mau berhenti", "intent": "butuh_motivasi", "entities": {}, "grp": 78, "aug": false}
+{"text": "cape bangeeeet bnk mauu berhenti", "intent": "butuh_motivasi", "entities": {}, "grp": 78, "aug": true}
+{"text": "capek nget baaaaaang maw berhenti", "intent": "butuh_motivasi", "entities": {}, "grp": 78, "aug": true}
+{"text": "capek bet bng mai berhenti", "intent": "butuh_motivasi", "entities": {}, "grp": 78, "aug": true}
+{"text": "capek bangeer bang mau berhenti", "intent": "butuh_motivasi", "entities": {}, "grp": 78, "aug": true}
+{"text": "butuh motivasi nih lagi down", "intent": "butuh_motivasi", "entities": {}, "grp": 79, "aug": false}
+{"text": "butuh motivasi niiih lagiiii down", "intent": "butuh_motivasi", "entities": {}, "grp": 79, "aug": true}
+{"text": "butuh motivasi nich lagii down", "intent": "butuh_motivasi", "entities": {}, "grp": 79, "aug": true}
+{"text": "butuh motivasi niih lagi down", "intent": "butuh_motivasi", "entities": {}, "grp": 79, "aug": true}
+{"text": "butuh motivasi niih lagiii down", "intent": "butuh_motivasi", "entities": {}, "grp": 79, "aug": true}
+{"text": "bosen makan sehat terus", "intent": "butuh_motivasi", "entities": {}, "grp": 80, "aug": false}
+{"text": "bosan makan dehat trusss", "intent": "butuh_motivasi", "entities": {}, "grp": 80, "aug": true}
+{"text": "bosen makan sehat terusss", "intent": "butuh_motivasi", "entities": {}, "grp": 80, "aug": true}
+{"text": "bosaan makan dehat teyuss", "intent": "butuh_motivasi", "entities": {}, "grp": 80, "aug": true}
+{"text": "bosan makan sehat terus", "intent": "butuh_motivasi", "entities": {}, "grp": 80, "aug": true}
+{"text": "halo bang", "intent": "fallback", "entities": {}, "grp": 81, "aug": false}
+{"text": "halow baang", "intent": "fallback", "entities": {}, "grp": 81, "aug": true}
+{"text": "helooooo banx", "intent": "fallback", "entities": {}, "grp": 81, "aug": true}
+{"text": "halooo bng", "intent": "fallback", "entities": {}, "grp": 81, "aug": true}
+{"text": "halllo bng", "intent": "fallback", "entities": {}, "grp": 81, "aug": true}
+{"text": "kamu siapa sih", "intent": "fallback", "entities": {}, "grp": 82, "aug": false}
+{"text": "kamu syp sih", "intent": "fallback", "entities": {}, "grp": 82, "aug": true}
+{"text": "kamuuuu siapaa sihhhh", "intent": "fallback", "entities": {}, "grp": 82, "aug": true}
+{"text": "kam cpa sie", "intent": "fallback", "entities": {}, "grp": 82, "aug": true}
+{"text": "amu ciapa sehh", "intent": "fallback", "entities": {}, "grp": 82, "aug": true}
+{"text": "makasih ya bang", "intent": "fallback", "entities": {}, "grp": 83, "aug": false}
+{"text": "trims yyaaa baang", "intent": "fallback", "entities": {}, "grp": 83, "aug": true}
+{"text": "mksh yaakk banx", "intent": "fallback", "entities": {}, "grp": 83, "aug": true}
+{"text": "maksih yya baang", "intent": "fallback", "entities": {}, "grp": 83, "aug": true}
+{"text": "trims iaa bnk", "intent": "fallback", "entities": {}, "grp": 83, "aug": true}
+{"text": "apa kabar", "intent": "fallback", "entities": {}, "grp": 84, "aug": false}
+{"text": "epe kabar", "intent": "fallback", "entities": {}, "grp": 84, "aug": true}
+{"text": "apaaa kabar", "intent": "fallback", "entities": {}, "grp": 84, "aug": true}
+{"text": "apo kabar", "intent": "fallback", "entities": {}, "grp": 84, "aug": true}
+{"text": "kamu bisa apa aja", "intent": "fallback", "entities": {}, "grp": 85, "aug": false}
+{"text": "kemuh biza epe ajahhh", "intent": "fallback", "entities": {}, "grp": 85, "aug": true}
+{"text": "amohhh biza apah ajh", "intent": "fallback", "entities": {}, "grp": 85, "aug": true}
+{"text": "kamuu bisa appa ajj", "intent": "fallback", "entities": {}, "grp": 85, "aug": true}
+{"text": "kmu bsa ape aja", "intent": "fallback", "entities": {}, "grp": 85, "aug": true}
+{"text": "oke sip", "intent": "fallback", "entities": {}, "grp": 86, "aug": false}
+{"text": "oke siip", "intent": "fallback", "entities": {}, "grp": 86, "aug": true}
+{"text": "oke siiiiiiippppppppp", "intent": "fallback", "entities": {}, "grp": 86, "aug": true}
+{"text": "oke sipp", "intent": "fallback", "entities": {}, "grp": 86, "aug": true}
+{"text": "lucu juga kamu", "intent": "fallback", "entities": {}, "grp": 87, "aug": false}
+{"text": "lucuuuuuuuuuu jugaa kamuuuu", "intent": "fallback", "entities": {}, "grp": 87, "aug": true}
+{"text": "lucuk jugaa qmu", "intent": "fallback", "entities": {}, "grp": 87, "aug": true}
+{"text": "lucuuuuuuuuuu jgk amohhh", "intent": "fallback", "entities": {}, "grp": 87, "aug": true}
+{"text": "lucuuu ugha kam", "intent": "fallback", "entities": {}, "grp": 87, "aug": true}
+{"text": "hari ini cuaca panas ya", "intent": "fallback", "entities": {}, "grp": 88, "aug": false}
+{"text": "hiri ini cuaca panas yaahh", "intent": "fallback", "entities": {}, "grp": 88, "aug": true}
+{"text": "hiri nie cuaca panas yach", "intent": "fallback", "entities": {}, "grp": 88, "aug": true}
+{"text": "hari nee cuaca panas yeuh", "intent": "fallback", "entities": {}, "grp": 88, "aug": true}
+{"text": "gua mau cerita dong", "intent": "fallback", "entities": {}, "grp": 89, "aug": false}
+{"text": "gua mauuuuuuu cerita dooong", "intent": "fallback", "entities": {}, "grp": 89, "aug": true}
+{"text": "guaaaaaaa mauu cerita dongg", "intent": "fallback", "entities": {}, "grp": 89, "aug": true}
+{"text": "guaaaaaaa maauuu cerita dumsss", "intent": "fallback", "entities": {}, "grp": 89, "aug": true}
+{"text": "gua mauu cerita dunk", "intent": "fallback", "entities": {}, "grp": 89, "aug": true}
+{"text": "selamat pagi", "intent": "fallback", "entities": {}, "grp": 90, "aug": false}
+{"text": "slmat pgi", "intent": "fallback", "entities": {}, "grp": 90, "aug": true}
+{"text": "slmt pagi", "intent": "fallback", "entities": {}, "grp": 90, "aug": true}
+{"text": "slmttt pgi", "intent": "fallback", "entities": {}, "grp": 90, "aug": true}
+{"text": "slamet pgi", "intent": "fallback", "entities": {}, "grp": 90, "aug": true}
+{"text": "tadi siang aku makan nasi ayam", "intent": "lapor_makanan", "grp": 91, "aug": false}
+{"text": "tadi siang eyke makan nasi ayam", "intent": "lapor_makanan", "grp": 91, "aug": true}
+{"text": "tdi siang aqu makan nasi ayam", "intent": "lapor_makanan", "grp": 91, "aug": true}
+{"text": "tdi siang aku makan nasi ayam", "intent": "lapor_makanan", "grp": 91, "aug": true}
+{"text": "barusan sarapan nasi uduk", "intent": "lapor_makanan", "grp": 92, "aug": false}
+{"text": "gua abis makan pecel lele", "intent": "lapor_makanan", "grp": 93, "aug": false}
+{"text": "gua abisss makan pecel lele", "intent": "lapor_makanan", "grp": 93, "aug": true}
+{"text": "guaa habis makan pecel lele", "intent": "lapor_makanan", "grp": 93, "aug": true}
+{"text": "guaa abiiiss makan pecel lele", "intent": "lapor_makanan", "grp": 93, "aug": true}
+{"text": "guaa abizzz makan pecel lele", "intent": "lapor_makanan", "grp": 93, "aug": true}
+{"text": "abis nyantap mie goreng tadi", "intent": "lapor_makanan", "grp": 94, "aug": false}
+{"text": "habis nyantap mie goreng tdi", "intent": "lapor_makanan", "grp": 94, "aug": true}
+{"text": "abs nyantap mie goreng tadi", "intent": "lapor_makanan", "grp": 94, "aug": true}
+{"text": "abiiiss nyantap mie goreng tdi", "intent": "lapor_makanan", "grp": 94, "aug": true}
+{"text": "habis nyantap mie goreng tadi", "intent": "lapor_makanan", "grp": 94, "aug": true}
+{"text": "makan malam tadi ikan bakar", "intent": "lapor_makanan", "grp": 95, "aug": false}
+{"text": "makan mlm tadi ikan bakar", "intent": "lapor_makanan", "grp": 95, "aug": true}
+{"text": "makan mlm tdi ikan bakar", "intent": "lapor_makanan", "grp": 95, "aug": true}
+{"text": "makan malam tdi ikan bakar", "intent": "lapor_makanan", "grp": 95, "aug": true}
+{"text": "aku ngemil martabak manis", "intent": "lapor_makanan", "grp": 96, "aug": false}
+{"text": "alu ngemil martabak manis", "intent": "lapor_makanan", "grp": 96, "aug": true}
+{"text": "alu ngemil martabakk manis", "intent": "lapor_makanan", "grp": 96, "aug": true}
+{"text": "alu ngemil martabak mnisss", "intent": "lapor_makanan", "grp": 96, "aug": true}
+{"text": "tadi makan ketoprak seporsi", "intent": "lapor_makanan", "grp": 97, "aug": false}
+{"text": "tdi makan ketoprak seporsi", "intent": "lapor_makanan", "grp": 97, "aug": true}
+{"text": "gw barusan makan capcay", "intent": "lapor_makanan", "grp": 98, "aug": false}
+{"text": "abis makan nasi goreng spesial", "intent": "lapor_makanan", "grp": 99, "aug": false}
+{"text": "abisss makan nasi goreng spesial", "intent": "lapor_makanan", "grp": 99, "aug": true}
+{"text": "abizzz makan nasi goreng spesial", "intent": "lapor_makanan", "grp": 99, "aug": true}
+{"text": "hbis makan nasi goreng spesial", "intent": "lapor_makanan", "grp": 99, "aug": true}
+{"text": "abes makan nasi goreng spesial", "intent": "lapor_makanan", "grp": 99, "aug": true}
+{"text": "siang ini makan gado-gado", "intent": "lapor_makanan", "grp": 100, "aug": false}
+{"text": "siang nie makan gado-gado", "intent": "lapor_makanan", "grp": 100, "aug": true}
+{"text": "siang iniw makan gado-gado", "intent": "lapor_makanan", "grp": 100, "aug": true}
+{"text": "siang inni makan gado-gado", "intent": "lapor_makanan", "grp": 100, "aug": true}
+{"text": "udah sarapan roti bakar tadi", "intent": "lapor_makanan", "grp": 101, "aug": false}
+{"text": "udahh sarapan roti bakar tdi", "intent": "lapor_makanan", "grp": 101, "aug": true}
+{"text": "uda sarapan roti bakar tadi", "intent": "lapor_makanan", "grp": 101, "aug": true}
+{"text": "udah sarapan roti bakar tdi", "intent": "lapor_makanan", "grp": 101, "aug": true}
+{"text": "gua makan nasi kuning pagi ini", "intent": "lapor_makanan", "grp": 102, "aug": false}
+{"text": "gua makan nasi kuninggg pgi iniehh", "intent": "lapor_makanan", "grp": 102, "aug": true}
+{"text": "guaaaaaaa makan nasi kuningggg pagi iniehh", "intent": "lapor_makanan", "grp": 102, "aug": true}
+{"text": "guaaaaaaa makan nasi kuninggg pgi inihhh", "intent": "lapor_makanan", "grp": 102, "aug": true}
+{"text": "gua makan nasi kuning pagi iniiiiiiiiiiiiiii", "intent": "lapor_makanan", "grp": 102, "aug": true}
+{"text": "tadi minum es teh manis", "intent": "lapor_makanan", "grp": 103, "aug": false}
+{"text": "tdi minum es tah manisss", "intent": "lapor_makanan", "grp": 103, "aug": true}
+{"text": "tadi minum es teh manisss", "intent": "lapor_makanan", "grp": 103, "aug": true}
+{"text": "tadi minum es teh mnisss", "intent": "lapor_makanan", "grp": 103, "aug": true}
+{"text": "tdi minum es tehhhh mnisss", "intent": "lapor_makanan", "grp": 103, "aug": true}
+{"text": "abis makan burger sama kentang goreng", "intent": "lapor_makanan", "grp": 104, "aug": false}
+{"text": "abis makan burger sam kentang goreng", "intent": "lapor_makanan", "grp": 104, "aug": true}
+{"text": "abeees makan burger aama kentang goreng", "intent": "lapor_makanan", "grp": 104, "aug": true}
+{"text": "abiiiiisssss makan burger samaaaa kentang goreng", "intent": "lapor_makanan", "grp": 104, "aug": true}
+{"text": "abes makan burger sam kentang goreng", "intent": "lapor_makanan", "grp": 104, "aug": true}
+{"text": "makan tempe goreng tiga potong", "intent": "lapor_makanan", "grp": 105, "aug": false}
+{"text": "gua abis lari 30 menit", "intent": "lapor_olahraga", "grp": 106, "aug": false}
+{"text": "gua abiss lari 30 menit", "intent": "lapor_olahraga", "grp": 106, "aug": true}
+{"text": "guaaaaaaa abisss lari 30 menit", "intent": "lapor_olahraga", "grp": 106, "aug": true}
+{"text": "guaaaaaaa abez lari 30 menit", "intent": "lapor_olahraga", "grp": 106, "aug": true}
+{"text": "guaa hbis lari 30 menit", "intent": "lapor_olahraga", "grp": 106, "aug": true}
+{"text": "tadi olahraga gym 1 jam", "intent": "lapor_olahraga", "grp": 107, "aug": false}
+{"text": "tdi olahraga gym 1 jam", "intent": "lapor_olahraga", "grp": 107, "aug": true}
+{"text": "barusan renang setengah jam", "intent": "lapor_olahraga", "grp": 108, "aug": false}
+{"text": "abis futsal tadi sore", "intent": "lapor_olahraga", "grp": 109, "aug": false}
+{"text": "abiiiss futsal tadi sore", "intent": "lapor_olahraga", "grp": 109, "aug": true}
+{"text": "abiz futsal tdi sore", "intent": "lapor_olahraga", "grp": 109, "aug": true}
+{"text": "hbs futsal tdi sore", "intent": "lapor_olahraga", "grp": 109, "aug": true}
+{"text": "hbis futsal tdi sore", "intent": "lapor_olahraga", "grp": 109, "aug": true}
+{"text": "gw jogging tadi pagi 45 menit", "intent": "lapor_olahraga", "grp": 110, "aug": false}
+{"text": "gw jogging tadi pgi 45 menit", "intent": "lapor_olahraga", "grp": 110, "aug": true}
+{"text": "habis angkat beban di gym", "intent": "lapor_olahraga", "grp": 111, "aug": false}
+{"text": "hbs angkat beban dhi gym", "intent": "lapor_olahraga", "grp": 111, "aug": true}
+{"text": "hbs angkat beban dii gym", "intent": "lapor_olahraga", "grp": 111, "aug": true}
+{"text": "abiz angkat beban di gym", "intent": "lapor_olahraga", "grp": 111, "aug": true}
+{"text": "tadi main badminton 1 jam", "intent": "lapor_olahraga", "grp": 112, "aug": false}
+{"text": "tdi main badminton 1 jam", "intent": "lapor_olahraga", "grp": 112, "aug": true}
+{"text": "tadi maen badminton 1 jam", "intent": "lapor_olahraga", "grp": 112, "aug": true}
+{"text": "abis senam aerobik 30 menit", "intent": "lapor_olahraga", "grp": 113, "aug": false}
+{"text": "abizzzz senam aerobik 30 menit", "intent": "lapor_olahraga", "grp": 113, "aug": true}
+{"text": "hbis senam aerobik 30 menit", "intent": "lapor_olahraga", "grp": 113, "aug": true}
+{"text": "hbs senam aerobik 30 menit", "intent": "lapor_olahraga", "grp": 113, "aug": true}
+{"text": "gua yoga tadi pagi", "intent": "lapor_olahraga", "grp": 114, "aug": false}
+{"text": "guaaaaaaa yoga tdi pagi", "intent": "lapor_olahraga", "grp": 114, "aug": true}
+{"text": "guaa yoga tadi pgi", "intent": "lapor_olahraga", "grp": 114, "aug": true}
+{"text": "guaaaaaaa yoga tadi pgi", "intent": "lapor_olahraga", "grp": 114, "aug": true}
+{"text": "guaa yoga tdi pagi", "intent": "lapor_olahraga", "grp": 114, "aug": true}
+{"text": "barusan gowes 20 km", "intent": "lapor_olahraga", "grp": 115, "aug": false}
+{"text": "abis lari pagi keliling komplek", "intent": "lapor_olahraga", "grp": 116, "aug": false}
+{"text": "abiiiiisssss lari pagi keliling komplek", "intent": "lapor_olahraga", "grp": 116, "aug": true}
+{"text": "abiz lari pgi keliling komplek", "intent": "lapor_olahraga", "grp": 116, "aug": true}
+{"text": "abiz lari pagi keliling komplek", "intent": "lapor_olahraga", "grp": 116, "aug": true}
+{"text": "abiiiss lari pgi keliling komplek", "intent": "lapor_olahraga", "grp": 116, "aug": true}
+{"text": "tadi workout di rumah 40 menit", "intent": "lapor_olahraga", "grp": 117, "aug": false}
+{"text": "tadi workout dii rmh 40 menit", "intent": "lapor_olahraga", "grp": 117, "aug": true}
+{"text": "tdi workout di rumah 40 menit", "intent": "lapor_olahraga", "grp": 117, "aug": true}
+{"text": "tdi workout dhi rmh 40 menit", "intent": "lapor_olahraga", "grp": 117, "aug": true}
+{"text": "tdi workout dhi rumah 40 menit", "intent": "lapor_olahraga", "grp": 117, "aug": true}
+{"text": "gw main basket 2 jam tadi", "intent": "lapor_olahraga", "grp": 118, "aug": false}
+{"text": "gw maen basket 2 jam tadi", "intent": "lapor_olahraga", "grp": 118, "aug": true}
+{"text": "abis push up sama sit up", "intent": "lapor_olahraga", "grp": 119, "aug": false}
+{"text": "abez push up sama sit up", "intent": "lapor_olahraga", "grp": 119, "aug": true}
+{"text": "hbis push up samaaaa sit up", "intent": "lapor_olahraga", "grp": 119, "aug": true}
+{"text": "abez push up sma sit up", "intent": "lapor_olahraga", "grp": 119, "aug": true}
+{"text": "abis push up samaaaa sit up", "intent": "lapor_olahraga", "grp": 119, "aug": true}
+{"text": "habis naik sepeda ke kantor", "intent": "lapor_olahraga", "grp": 120, "aug": false}
+{"text": "abez naik sepeda keee kantor", "intent": "lapor_olahraga", "grp": 120, "aug": true}
+{"text": "abizzz naik sepeda ke kantor", "intent": "lapor_olahraga", "grp": 120, "aug": true}
+{"text": "abis naik sepeda keee kantor", "intent": "lapor_olahraga", "grp": 120, "aug": true}
+{"text": "abiz naik sepeda keee kantor", "intent": "lapor_olahraga", "grp": 120, "aug": true}
+{"text": "tadi zumba 1 jam", "intent": "lapor_olahraga", "grp": 121, "aug": false}
+{"text": "tdi zumba 1 jam", "intent": "lapor_olahraga", "grp": 121, "aug": true}
+{"text": "gua abis hiit 20 menit", "intent": "lapor_olahraga", "grp": 122, "aug": false}
+{"text": "guaaaaaaa abizzzz hiit 20 menit", "intent": "lapor_olahraga", "grp": 122, "aug": true}
+{"text": "guaaaaaaa abisss hiit 20 menit", "intent": "lapor_olahraga", "grp": 122, "aug": true}
+{"text": "guaaaaaaa abeees hiit 20 menit", "intent": "lapor_olahraga", "grp": 122, "aug": true}
+{"text": "guaa abiss hiit 20 menit", "intent": "lapor_olahraga", "grp": 122, "aug": true}
+{"text": "barusan plank sama squat", "intent": "lapor_olahraga", "grp": 123, "aug": false}
+{"text": "barusan plank aama squat", "intent": "lapor_olahraga", "grp": 123, "aug": true}
+{"text": "barusan plank sma squat", "intent": "lapor_olahraga", "grp": 123, "aug": true}
+{"text": "barusan plank samaa squat", "intent": "lapor_olahraga", "grp": 123, "aug": true}
+{"text": "abis mendaki tadi pagi", "intent": "lapor_olahraga", "grp": 124, "aug": false}
+{"text": "abs mendaki tadi pgi", "intent": "lapor_olahraga", "grp": 124, "aug": true}
+{"text": "habis mendaki tdi pagi", "intent": "lapor_olahraga", "grp": 124, "aug": true}
+{"text": "abeees mendaki tadi pagi", "intent": "lapor_olahraga", "grp": 124, "aug": true}
+{"text": "abes mendaki tdi pgi", "intent": "lapor_olahraga", "grp": 124, "aug": true}
+{"text": "tadi lari di treadmill 30 menit", "intent": "lapor_olahraga", "grp": 125, "aug": false}
+{"text": "tdi lari dhi treadmill 30 menit", "intent": "lapor_olahraga", "grp": 125, "aug": true}
+{"text": "gw abis muay thai latihan", "intent": "lapor_olahraga", "grp": 126, "aug": false}
+{"text": "gw abizzzz muay thai latihan", "intent": "lapor_olahraga", "grp": 126, "aug": true}
+{"text": "gw habis muay thai latian", "intent": "lapor_olahraga", "grp": 126, "aug": true}
+{"text": "gw abiz muay thai latian", "intent": "lapor_olahraga", "grp": 126, "aug": true}
+{"text": "habis berenang 10 lap", "intent": "lapor_olahraga", "grp": 127, "aug": false}
+{"text": "hbis berenanh 10 lap", "intent": "lapor_olahraga", "grp": 127, "aug": true}
+{"text": "abizzzz berenanh 10 lap", "intent": "lapor_olahraga", "grp": 127, "aug": true}
+{"text": "abiz berenang 10 lap", "intent": "lapor_olahraga", "grp": 127, "aug": true}
+{"text": "abiz berenanh 10 lap", "intent": "lapor_olahraga", "grp": 127, "aug": true}
+{"text": "abis main bola sama temen", "intent": "lapor_olahraga", "grp": 128, "aug": false}
+{"text": "abiss main bola sam tmen", "intent": "lapor_olahraga", "grp": 128, "aug": true}
+{"text": "hbs main bola sama tman", "intent": "lapor_olahraga", "grp": 128, "aug": true}
+{"text": "abiiiss main bola sam tmn", "intent": "lapor_olahraga", "grp": 128, "aug": true}
+{"text": "abiss main bola sama temenn", "intent": "lapor_olahraga", "grp": 128, "aug": true}
+{"text": "tadi olahraga lari 5 km", "intent": "lapor_olahraga", "grp": 129, "aug": false}
+{"text": "tdi olahraga lari 5 km", "intent": "lapor_olahraga", "grp": 129, "aug": true}
+{"text": "gua senam pagi tadi", "intent": "lapor_olahraga", "grp": 130, "aug": false}
+{"text": "guaa senam pgi tdi", "intent": "lapor_olahraga", "grp": 130, "aug": true}
+{"text": "guaaaaaaa senam pgi tadi", "intent": "lapor_olahraga", "grp": 130, "aug": true}
+{"text": "abis skipping 15 menit", "intent": "lapor_olahraga", "grp": 131, "aug": false}
+{"text": "abiiiiisssss skipping 15 menit", "intent": "lapor_olahraga", "grp": 131, "aug": true}
+{"text": "abizzzz skipping 15 menit", "intent": "lapor_olahraga", "grp": 131, "aug": true}
+{"text": "abizzz skipping 15 menit", "intent": "lapor_olahraga", "grp": 131, "aug": true}
+{"text": "barusan latihan beban 1 jam", "intent": "lapor_olahraga", "grp": 132, "aug": false}
+{"text": "barusan latian beban 1 jam", "intent": "lapor_olahraga", "grp": 132, "aug": true}
+{"text": "tadi jalan cepat 30 menit", "intent": "lapor_olahraga", "grp": 133, "aug": false}
+{"text": "tadi jalan cpt 30 menit", "intent": "lapor_olahraga", "grp": 133, "aug": true}
+{"text": "tdi jln cepet 30 menit", "intent": "lapor_olahraga", "grp": 133, "aug": true}
+{"text": "tdi jln cpt 30 menit", "intent": "lapor_olahraga", "grp": 133, "aug": true}
+{"text": "tdi jalan cepat 30 menit", "intent": "lapor_olahraga", "grp": 133, "aug": true}
+{"text": "gw abis fitness tadi malam", "intent": "lapor_olahraga", "grp": 134, "aug": false}
+{"text": "gw abiz fitness tdi malam", "intent": "lapor_olahraga", "grp": 134, "aug": true}
+{"text": "gw abeees fitness tdi malam", "intent": "lapor_olahraga", "grp": 134, "aug": true}
+{"text": "gw abizzz fitness tdi malem", "intent": "lapor_olahraga", "grp": 134, "aug": true}
+{"text": "gw abez fitness tadi malem", "intent": "lapor_olahraga", "grp": 134, "aug": true}
+{"text": "habis pencak silat latihan tadi", "intent": "lapor_olahraga", "grp": 135, "aug": false}
+{"text": "abizzzz pencak silat latihan tadi", "intent": "lapor_olahraga", "grp": 135, "aug": true}
+{"text": "abis pencak silat latian tdi", "intent": "lapor_olahraga", "grp": 135, "aug": true}
+{"text": "hbis pencak silat latihan tadi", "intent": "lapor_olahraga", "grp": 135, "aug": true}
+{"text": "abizzz pencak silat latihan tadi", "intent": "lapor_olahraga", "grp": 135, "aug": true}
+{"text": "abis nge-gym 90 menit", "intent": "lapor_olahraga", "grp": 136, "aug": false}
+{"text": "abes nge-gym 90 menit", "intent": "lapor_olahraga", "grp": 136, "aug": true}
+{"text": "abiiiss nge-gym 90 menit", "intent": "lapor_olahraga", "grp": 136, "aug": true}
+{"text": "abiz nge-gym 90 menit", "intent": "lapor_olahraga", "grp": 136, "aug": true}
+{"text": "hbs nge-gym 90 menit", "intent": "lapor_olahraga", "grp": 136, "aug": true}
+{"text": "tadi dayung 40 menit", "intent": "lapor_olahraga", "grp": 137, "aug": false}
+{"text": "tdi dayung 40 menit", "intent": "lapor_olahraga", "grp": 137, "aug": true}
+{"text": "gua abis pilates tadi", "intent": "lapor_olahraga", "grp": 138, "aug": false}
+{"text": "guaaaaaaa abis pilates tdi", "intent": "lapor_olahraga", "grp": 138, "aug": true}
+{"text": "guaa hbs pilates tdi", "intent": "lapor_olahraga", "grp": 138, "aug": true}
+{"text": "guaaaaaaa abiiiiisssss pilates tdi", "intent": "lapor_olahraga", "grp": 138, "aug": true}
+{"text": "guaa abisss pilates tdi", "intent": "lapor_olahraga", "grp": 138, "aug": true}
+{"text": "barusan tenis sama bos", "intent": "lapor_olahraga", "grp": 139, "aug": false}
+{"text": "barusan tenis samaa boss", "intent": "lapor_olahraga", "grp": 139, "aug": true}
+{"text": "barusan tenis aama bos", "intent": "lapor_olahraga", "grp": 139, "aug": true}
+{"text": "barusan tenis sam boss", "intent": "lapor_olahraga", "grp": 139, "aug": true}
+{"text": "barusan tenis samaa bos", "intent": "lapor_olahraga", "grp": 139, "aug": true}
+{"text": "abis jalan santai sore-sore", "intent": "lapor_olahraga", "grp": 140, "aug": false}
+{"text": "hbs jln santai sore-sore", "intent": "lapor_olahraga", "grp": 140, "aug": true}
+{"text": "abez jalan santai sore-sore", "intent": "lapor_olahraga", "grp": 140, "aug": true}
+{"text": "abizzzz jalan santai sore-sore", "intent": "lapor_olahraga", "grp": 140, "aug": true}
+{"text": "nasi goreng berapa kalori sih", "intent": "tanya_kalori", "grp": 141, "aug": false}
+{"text": "nasi goreng berapa kalori sich", "intent": "tanya_kalori", "grp": 141, "aug": true}
+{"text": "nasi goreng brapa kalori siih", "intent": "tanya_kalori", "grp": 141, "aug": true}
+{"text": "nasi goreng brapa kalori seeh", "intent": "tanya_kalori", "grp": 141, "aug": true}
+{"text": "nasi goreng brapa kalori siihhh", "intent": "tanya_kalori", "grp": 141, "aug": true}
+{"text": "kalori sepiring nasi padang berapa", "intent": "tanya_kalori", "grp": 142, "aug": false}
+{"text": "kalori sepiring nasi padang brapa", "intent": "tanya_kalori", "grp": 142, "aug": true}
+{"text": "kalori sepiring nasi pdng brpa", "intent": "tanya_kalori", "grp": 142, "aug": true}
+{"text": "kalori sepiring nasi padang brpa", "intent": "tanya_kalori", "grp": 142, "aug": true}
+{"text": "berapa kalori bakso semangkok", "intent": "tanya_kalori", "grp": 143, "aug": false}
+{"text": "brapa kalori bakso semangkok", "intent": "tanya_kalori", "grp": 143, "aug": true}
+{"text": "brp kalori bakso semangkok", "intent": "tanya_kalori", "grp": 143, "aug": true}
+{"text": "brpa kalori bakso semangkok", "intent": "tanya_kalori", "grp": 143, "aug": true}
+{"text": "ayam geprek kalorinya berapa ya", "intent": "tanya_kalori", "grp": 144, "aug": false}
+{"text": "ayam geprek kalorinya berapa yaa", "intent": "tanya_kalori", "grp": 144, "aug": true}
+{"text": "ayam geprek kalorinya brp yahhhh", "intent": "tanya_kalori", "grp": 144, "aug": true}
+{"text": "ayam geprek kalorinya berapa yach", "intent": "tanya_kalori", "grp": 144, "aug": true}
+{"text": "ayam geprek kalorinya brp yaaa", "intent": "tanya_kalori", "grp": 144, "aug": true}
+{"text": "kandungan gizi tempe goreng apa aja", "intent": "tanya_kalori", "grp": 145, "aug": false}
+{"text": "kandungan gizi tempe goreng appa ajja", "intent": "tanya_kalori", "grp": 145, "aug": true}
+{"text": "kandungan gizi tempe goreng epe aje", "intent": "tanya_kalori", "grp": 145, "aug": true}
+{"text": "kandungan gizi tempe goreng apah aza", "intent": "tanya_kalori", "grp": 145, "aug": true}
+{"text": "kandungan gizi tempe goreng apa ajj", "intent": "tanya_kalori", "grp": 145, "aug": true}
+{"text": "berapa kalori dalam sate ayam", "intent": "tanya_kalori", "grp": 146, "aug": false}
+{"text": "brapa kalori dalam sate ayam", "intent": "tanya_kalori", "grp": 146, "aug": true}
+{"text": "brp kalori dallam sate ayam", "intent": "tanya_kalori", "grp": 146, "aug": true}
+{"text": "brpa kalori dallam sate ayam", "intent": "tanya_kalori", "grp": 146, "aug": true}
+{"text": "mie ayam berapa kalori", "intent": "tanya_kalori", "grp": 147, "aug": false}
+{"text": "mie ayam brp kalori", "intent": "tanya_kalori", "grp": 147, "aug": true}
+{"text": "mie ayam brapa kalori", "intent": "tanya_kalori", "grp": 147, "aug": true}
+{"text": "kalori martabak manis berapa", "intent": "tanya_kalori", "grp": 148, "aug": false}
+{"text": "kalori martabakk mnisss brapa", "intent": "tanya_kalori", "grp": 148, "aug": true}
+{"text": "kalori martabakk manisss brapa", "intent": "tanya_kalori", "grp": 148, "aug": true}
+{"text": "kalori martabakk manis brpa", "intent": "tanya_kalori", "grp": 148, "aug": true}
+{"text": "berapa protein di dada ayam", "intent": "tanya_kalori", "grp": 149, "aug": false}
+{"text": "brpa protein di dada ayam", "intent": "tanya_kalori", "grp": 149, "aug": true}
+{"text": "brapa protein dii dada ayam", "intent": "tanya_kalori", "grp": 149, "aug": true}
+{"text": "brpa protein dhi dada ayam", "intent": "tanya_kalori", "grp": 149, "aug": true}
+{"text": "gizi nasi uduk gimana", "intent": "tanya_kalori", "grp": 150, "aug": false}
+{"text": "gizi nasi uduk himana", "intent": "tanya_kalori", "grp": 150, "aug": true}
+{"text": "gizi nasi uduk bgmn", "intent": "tanya_kalori", "grp": 150, "aug": true}
+{"text": "gizi nasi uduk bagaimana", "intent": "tanya_kalori", "grp": 150, "aug": true}
+{"text": "es teh manis berapa kalori", "intent": "tanya_kalori", "grp": 151, "aug": false}
+{"text": "es tehhh manis brp kalori", "intent": "tanya_kalori", "grp": 151, "aug": true}
+{"text": "es tehhh mnisss brapa kalori", "intent": "tanya_kalori", "grp": 151, "aug": true}
+{"text": "es tehh manis berapa kalori", "intent": "tanya_kalori", "grp": 151, "aug": true}
+{"text": "es tehhh manis brpa kalori", "intent": "tanya_kalori", "grp": 151, "aug": true}
+{"text": "berapa kalori gorengan satu", "intent": "tanya_kalori", "grp": 152, "aug": false}
+{"text": "brpa kalori gorengan stu", "intent": "tanya_kalori", "grp": 152, "aug": true}
+{"text": "berapa kalori gorengan atuu", "intent": "tanya_kalori", "grp": 152, "aug": true}
+{"text": "berapa kalori gorengan atu", "intent": "tanya_kalori", "grp": 152, "aug": true}
+{"text": "berapa kalori gorengan stu", "intent": "tanya_kalori", "grp": 152, "aug": true}
+{"text": "kalorinya pisang berapa", "intent": "tanya_kalori", "grp": 153, "aug": false}
+{"text": "kalorinya pisang brp", "intent": "tanya_kalori", "grp": 153, "aug": true}
+{"text": "kalorinya pisang brpa", "intent": "tanya_kalori", "grp": 153, "aug": true}
+{"text": "sepiring gado-gado berapa kalori", "intent": "tanya_kalori", "grp": 154, "aug": false}
+{"text": "sepiring gado-gado brapa kalori", "intent": "tanya_kalori", "grp": 154, "aug": true}
+{"text": "berapa kalori roti tawar", "intent": "tanya_kalori", "grp": 155, "aug": false}
+{"text": "brp kalori roti tawar", "intent": "tanya_kalori", "grp": 155, "aug": true}
+{"text": "brapa kalori roti tawar", "intent": "tanya_kalori", "grp": 155, "aug": true}
+{"text": "kalori indomie satu bungkus", "intent": "tanya_kalori", "grp": 156, "aug": false}
+{"text": "kalori indomie satuuuuu bungkuuuuuuuuusss", "intent": "tanya_kalori", "grp": 156, "aug": true}
+{"text": "kalori indomie atu bungkuuussss", "intent": "tanya_kalori", "grp": 156, "aug": true}
+{"text": "kalori indomie satuuuuu bungkuuussss", "intent": "tanya_kalori", "grp": 156, "aug": true}
+{"text": "berapa kalori susu segelas", "intent": "tanya_kalori", "grp": 157, "aug": false}
+{"text": "brapa kalori susu segelas", "intent": "tanya_kalori", "grp": 157, "aug": true}
+{"text": "brpa kalori susu segelas", "intent": "tanya_kalori", "grp": 157, "aug": true}
+{"text": "brp kalori susu segelas", "intent": "tanya_kalori", "grp": 157, "aug": true}
+{"text": "kandungan kalori pecel lele", "intent": "tanya_kalori", "grp": 158, "aug": false}
+{"text": "berapa kalori kentang goreng", "intent": "tanya_kalori", "grp": 159, "aug": false}
+{"text": "brp kalori kentang goreng", "intent": "tanya_kalori", "grp": 159, "aug": true}
+{"text": "brapa kalori kentang goreng", "intent": "tanya_kalori", "grp": 159, "aug": true}
+{"text": "telur rebus berapa kalori", "intent": "tanya_kalori", "grp": 160, "aug": false}
+{"text": "telur rebus brapa kalori", "intent": "tanya_kalori", "grp": 160, "aug": true}
+{"text": "aku cowok umur 22 tinggi 170 berat 65", "intent": "set_profile", "grp": 161, "aug": false}
+{"text": "akuu cow umur 22 ttinggi 170 beratttttttt 65", "intent": "set_profile", "grp": 161, "aug": true}
+{"text": "alu cowok umur 22 ttinggi 170 berat 65", "intent": "set_profile", "grp": 161, "aug": true}
+{"text": "akuh cow umur 22 ttinggi 170 berat 65", "intent": "set_profile", "grp": 161, "aug": true}
+{"text": "akuhh cwo umur 22 tinggi 170 berat 65", "intent": "set_profile", "grp": 161, "aug": true}
+{"text": "gua cewek 28 tahun tinggi 158", "intent": "set_profile", "grp": 162, "aug": false}
+{"text": "guaaaaaaa cwe 28 thn ttinggi 158", "intent": "set_profile", "grp": 162, "aug": true}
+{"text": "guaaaaaaa cew 28 tahun tinggi 158", "intent": "set_profile", "grp": 162, "aug": true}
+{"text": "guaaaaaaa cwek 28 thun ttinggi 158", "intent": "set_profile", "grp": 162, "aug": true}
+{"text": "guaa cewe 28 taun tinggi 158", "intent": "set_profile", "grp": 162, "aug": true}
+{"text": "berat badan aku 80 kg tinggi 175", "intent": "set_profile", "grp": 163, "aug": false}
+{"text": "berat badan aqu 80 kg tinggi 175", "intent": "set_profile", "grp": 163, "aug": true}
+{"text": "berat bdn akuu 80 kg tinggi 175", "intent": "set_profile", "grp": 163, "aug": true}
+{"text": "beratttttttt badan eyke 80 kg tinggi 175", "intent": "set_profile", "grp": 163, "aug": true}
+{"text": "beratttttttt bdan aku 80 kg tinggi 175", "intent": "set_profile", "grp": 163, "aug": true}
+{"text": "umur gue 30 tahun berat 90", "intent": "set_profile", "grp": 164, "aug": false}
+{"text": "umur guee 30 tahun beratttttttt 90", "intent": "set_profile", "grp": 164, "aug": true}
+{"text": "umur guee 30 thun beratttttttt 90", "intent": "set_profile", "grp": 164, "aug": true}
+{"text": "umur gueeeee 30 tahun berat 90", "intent": "set_profile", "grp": 164, "aug": true}
+{"text": "umur guw 30 taun beratttttttt 90", "intent": "set_profile", "grp": 164, "aug": true}
+{"text": "saya pria tinggi 168 berat 72", "intent": "set_profile", "grp": 165, "aug": false}
+{"text": "sayaa pria tinggi 168 beratttttttt 72", "intent": "set_profile", "grp": 165, "aug": true}
+{"text": "sayaa pria tinggi 168 berat 72", "intent": "set_profile", "grp": 165, "aug": true}
+{"text": "saya pria ttinggi 168 berat 72", "intent": "set_profile", "grp": 165, "aug": true}
+{"text": "aku perempuan umur 24", "intent": "set_profile", "grp": 166, "aug": false}
+{"text": "alu prempuan umur 24", "intent": "set_profile", "grp": 166, "aug": true}
+{"text": "akuuu perempuan umur 24", "intent": "set_profile", "grp": 166, "aug": true}
+{"text": "akuu perempuan umur 24", "intent": "set_profile", "grp": 166, "aug": true}
+{"text": "alu perempuan umur 24", "intent": "set_profile", "grp": 166, "aug": true}
+{"text": "tinggi gua 180 berat 78 kg", "intent": "set_profile", "grp": 167, "aug": false}
+{"text": "tinggi guaa 180 berat 78 kg", "intent": "set_profile", "grp": 167, "aug": true}
+{"text": "ttinggi gua 180 berat 78 kg", "intent": "set_profile", "grp": 167, "aug": true}
+{"text": "tinggi guaa 180 beratttttttt 78 kg", "intent": "set_profile", "grp": 167, "aug": true}
+{"text": "gw laki-laki 26 tahun", "intent": "set_profile", "grp": 168, "aug": false}
+{"text": "gw laki-laki 26 thun", "intent": "set_profile", "grp": 168, "aug": true}
+{"text": "gw laki-laki 26 taun", "intent": "set_profile", "grp": 168, "aug": true}
+{"text": "gw laki-laki 26 thn", "intent": "set_profile", "grp": 168, "aug": true}
+{"text": "berat aku 55 kg umur 21", "intent": "set_profile", "grp": 169, "aug": false}
+{"text": "beratttttttt aku 55 kg umur 21", "intent": "set_profile", "grp": 169, "aug": true}
+{"text": "berat alu 55 kg umur 21", "intent": "set_profile", "grp": 169, "aug": true}
+{"text": "beratttttttt akuu 55 kg umur 21", "intent": "set_profile", "grp": 169, "aug": true}
+{"text": "cewek nih umur 19 tinggi 160", "intent": "set_profile", "grp": 170, "aug": false}
+{"text": "cewek niyyyyhhhh umur 19 ttinggi 160", "intent": "set_profile", "grp": 170, "aug": true}
+{"text": "cwek niiih umur 19 ttinggi 160", "intent": "set_profile", "grp": 170, "aug": true}
+{"text": "cew niiih umur 19 ttinggi 160", "intent": "set_profile", "grp": 170, "aug": true}
+{"text": "cwe niiihh umur 19 tinggi 160", "intent": "set_profile", "grp": 170, "aug": true}
+{"text": "gua 25 tahun tinggi 173 cm", "intent": "set_profile", "grp": 171, "aug": false}
+{"text": "guaaaaaaa 25 thun tinggi 173 cm", "intent": "set_profile", "grp": 171, "aug": true}
+{"text": "guaaaaaaa 25 thn tinggi 173 cm", "intent": "set_profile", "grp": 171, "aug": true}
+{"text": "guaa 25 thun tinggi 173 cm", "intent": "set_profile", "grp": 171, "aug": true}
+{"text": "aktivitas gua sedang kerja kantoran", "intent": "set_profile", "grp": 172, "aug": false}
+{"text": "aktivitas guaaaaaaa sdg kerja kantoran", "intent": "set_profile", "grp": 172, "aug": true}
+{"text": "aku jarang olahraga aktivitas ringan", "intent": "set_profile", "grp": 173, "aug": false}
+{"text": "eyke jrang olahraga aktivitas ringan", "intent": "set_profile", "grp": 173, "aug": true}
+{"text": "aqu jrang olahraga aktivitas ringan", "intent": "set_profile", "grp": 173, "aug": true}
+{"text": "aqu jarang olahraga aktivitas ringan", "intent": "set_profile", "grp": 173, "aug": true}
+{"text": "alu jrnk olahraga aktivitas ringan", "intent": "set_profile", "grp": 173, "aug": true}
+{"text": "gue aktif banget tiap hari", "intent": "set_profile", "grp": 174, "aug": false}
+{"text": "guee aktif bingiiittttzzzz tiap hri", "intent": "set_profile", "grp": 174, "aug": true}
+{"text": "guee aktif bangeettt tiap hiri", "intent": "set_profile", "grp": 174, "aug": true}
+{"text": "uwee aktif bangetttttyt tiap hari", "intent": "set_profile", "grp": 174, "aug": true}
+{"text": "gueee aktif bangedt tiap hari", "intent": "set_profile", "grp": 174, "aug": true}
+{"text": "berat badanku 68 tinggi 165", "intent": "set_profile", "grp": 175, "aug": false}
+{"text": "beratttttttt badanku 68 tinggi 165", "intent": "set_profile", "grp": 175, "aug": true}
+{"text": "berat badanku 68 ttinggi 165", "intent": "set_profile", "grp": 175, "aug": true}
+{"text": "beratttttttt badanku 68 ttinggi 165", "intent": "set_profile", "grp": 175, "aug": true}
+{"text": "pria umur 35 berat 85 kg tinggi 178", "intent": "set_profile", "grp": 176, "aug": false}
+{"text": "pria umur 35 beratttttttt 85 kg ttinggi 178", "intent": "set_profile", "grp": 176, "aug": true}
+{"text": "pria umur 35 berat 85 kg ttinggi 178", "intent": "set_profile", "grp": 176, "aug": true}
+{"text": "pria umur 35 beratttttttt 85 kg tinggi 178", "intent": "set_profile", "grp": 176, "aug": true}
+{"text": "aku mager banget jarang gerak", "intent": "set_profile", "grp": 177, "aug": false}
+{"text": "aku mager bangeer jarang gerak", "intent": "set_profile", "grp": 177, "aug": true}
+{"text": "akuuu mager bingitt jrang gerak", "intent": "set_profile", "grp": 177, "aug": true}
+{"text": "akuu mager banget jarang gerak", "intent": "set_profile", "grp": 177, "aug": true}
+{"text": "akuuu mager bangat jarang gerak", "intent": "set_profile", "grp": 177, "aug": true}
+{"text": "tinggi 155 berat 50 umur 20", "intent": "set_profile", "grp": 178, "aug": false}
+{"text": "ttinggi 155 beratttttttt 50 umur 20", "intent": "set_profile", "grp": 178, "aug": true}
+{"text": "ttinggi 155 berat 50 umur 20", "intent": "set_profile", "grp": 178, "aug": true}
+{"text": "tinggi 155 beratttttttt 50 umur 20", "intent": "set_profile", "grp": 178, "aug": true}
+{"text": "gua cowok berat 70 aktivitas berat", "intent": "set_profile", "grp": 179, "aug": false}
+{"text": "guaa cowok berat 70 aktivitas beratttttttt", "intent": "set_profile", "grp": 179, "aug": true}
+{"text": "guaa cow beratttttttt 70 aktivitas berat", "intent": "set_profile", "grp": 179, "aug": true}
+{"text": "gua cowok beratttttttt 70 aktivitas berat", "intent": "set_profile", "grp": 179, "aug": true}
+{"text": "guaaaaaaa cwo berat 70 aktivitas berat", "intent": "set_profile", "grp": 179, "aug": true}
+{"text": "usia saya 40 tinggi 170 berat 75", "intent": "set_profile", "grp": 180, "aug": false}
+{"text": "usia sya 40 ttinggi 170 beratttttttt 75", "intent": "set_profile", "grp": 180, "aug": true}
+{"text": "usia saya 40 tinggi 170 beratttttttt 75", "intent": "set_profile", "grp": 180, "aug": true}
+{"text": "usia sayaa 40 tinggi 170 beratttttttt 75", "intent": "set_profile", "grp": 180, "aug": true}
+{"text": "usia sayaa 40 ttinggi 170 berat 75", "intent": "set_profile", "grp": 180, "aug": true}
+{"text": "gua mau turun 5 kg", "intent": "set_goal", "grp": 181, "aug": false}
+{"text": "guaaaaaaa mau trun 5 kg", "intent": "set_goal", "grp": 181, "aug": true}
+{"text": "guaaaaaaa mauuuu turun 5 kg", "intent": "set_goal", "grp": 181, "aug": true}
+{"text": "guaaaaaaa mauuuuuu trun 5 kg", "intent": "set_goal", "grp": 181, "aug": true}
+{"text": "gua mauuuu turun 5 kg", "intent": "set_goal", "grp": 181, "aug": true}
+{"text": "pengen bulking naikin massa otot", "intent": "set_goal", "grp": 182, "aug": false}
+{"text": "peengn bulking naikin massa otot", "intent": "set_goal", "grp": 182, "aug": true}
+{"text": "pgn bulking naikin massa otot", "intent": "set_goal", "grp": 182, "aug": true}
+{"text": "pengan bulking naikin massa otot", "intent": "set_goal", "grp": 182, "aug": true}
+{"text": "pngn bulking naikin massa otot", "intent": "set_goal", "grp": 182, "aug": true}
+{"text": "target berat aku 60 kg", "intent": "set_goal", "grp": 183, "aug": false}
+{"text": "target beratttttttt akuu 60 kg", "intent": "set_goal", "grp": 183, "aug": true}
+{"text": "target berat akau 60 kg", "intent": "set_goal", "grp": 183, "aug": true}
+{"text": "target beratttttttt akuh 60 kg", "intent": "set_goal", "grp": 183, "aug": true}
+{"text": "mau cutting nih bulan ini", "intent": "set_goal", "grp": 184, "aug": false}
+{"text": "may cutting niyyyyhhhh blln inih", "intent": "set_goal", "grp": 184, "aug": true}
+{"text": "mao cutting niiihh blln iniw", "intent": "set_goal", "grp": 184, "aug": true}
+{"text": "mauuuuuuu cutting nih bulan iniiiii", "intent": "set_goal", "grp": 184, "aug": true}
+{"text": "mai cutting neh bulan inii", "intent": "set_goal", "grp": 184, "aug": true}
+{"text": "pengen kurusan lagi", "intent": "set_goal", "grp": 185, "aug": false}
+{"text": "kepingin kurusan lagii", "intent": "set_goal", "grp": 185, "aug": true}
+{"text": "pngen kurusan lagi", "intent": "set_goal", "grp": 185, "aug": true}
+{"text": "pgn kurusan lagii", "intent": "set_goal", "grp": 185, "aug": true}
+{"text": "pgen kurusan lgi", "intent": "set_goal", "grp": 185, "aug": true}
+{"text": "aku mau naik berat ke 70", "intent": "set_goal", "grp": 186, "aug": false}
+{"text": "aqu maauuu naek berat keee 70", "intent": "set_goal", "grp": 186, "aug": true}
+{"text": "akuuu mau naek berat keee 70", "intent": "set_goal", "grp": 186, "aug": true}
+{"text": "akuuu maau naik beratttttttt ke 70", "intent": "set_goal", "grp": 186, "aug": true}
+{"text": "alu mao naik berat ke 70", "intent": "set_goal", "grp": 186, "aug": true}
+{"text": "target gua 55 kg dari 65", "intent": "set_goal", "grp": 187, "aug": false}
+{"text": "target gua 55 kg dri 65", "intent": "set_goal", "grp": 187, "aug": true}
+{"text": "target guaaaaaaa 55 kg dri 65", "intent": "set_goal", "grp": 187, "aug": true}
+{"text": "target guaa 55 kg drii 65", "intent": "set_goal", "grp": 187, "aug": true}
+{"text": "target guaaaaaaa 55 kg drii 65", "intent": "set_goal", "grp": 187, "aug": true}
+{"text": "mau diet turunin berat", "intent": "set_goal", "grp": 188, "aug": false}
+{"text": "maau diet turunin berat", "intent": "set_goal", "grp": 188, "aug": true}
+{"text": "mauuu diet turunin berat", "intent": "set_goal", "grp": 188, "aug": true}
+{"text": "mao diet turunin berat", "intent": "set_goal", "grp": 188, "aug": true}
+{"text": "pengen gemukin badan", "intent": "set_goal", "grp": 189, "aug": false}
+{"text": "pngenn gemukin bdan", "intent": "set_goal", "grp": 189, "aug": true}
+{"text": "pengin gemukin badan", "intent": "set_goal", "grp": 189, "aug": true}
+{"text": "peen gemukin bdan", "intent": "set_goal", "grp": 189, "aug": true}
+{"text": "pingin gemukin bdn", "intent": "set_goal", "grp": 189, "aug": true}
+{"text": "gw mau defisit kalori", "intent": "set_goal", "grp": 190, "aug": false}
+{"text": "gw mauuuu defisit kalori", "intent": "set_goal", "grp": 190, "aug": true}
+{"text": "gw mauuuuuuu defisit kalori", "intent": "set_goal", "grp": 190, "aug": true}
+{"text": "gw maau defisit kalori", "intent": "set_goal", "grp": 190, "aug": true}
+{"text": "tujuan aku nurunin lemak perut", "intent": "set_goal", "grp": 191, "aug": false}
+{"text": "tujuan akuuu nurunin lemak perut", "intent": "set_goal", "grp": 191, "aug": true}
+{"text": "tujuan alu nurunin lemak perut", "intent": "set_goal", "grp": 191, "aug": true}
+{"text": "tujuan eyke nurunin lemak perut", "intent": "set_goal", "grp": 191, "aug": true}
+{"text": "mau surplus buat naik massa", "intent": "set_goal", "grp": 192, "aug": false}
+{"text": "mao surplus bwt naek massa", "intent": "set_goal", "grp": 192, "aug": true}
+{"text": "mauu surplus bwt naek massa", "intent": "set_goal", "grp": 192, "aug": true}
+{"text": "maau surplus bwt naek massa", "intent": "set_goal", "grp": 192, "aug": true}
+{"text": "mauu surplus buat naik massa", "intent": "set_goal", "grp": 192, "aug": true}
+{"text": "pengen berat ideal 58 kg", "intent": "set_goal", "grp": 193, "aug": false}
+{"text": "pinginnn beratttttttt ideal 58 kg", "intent": "set_goal", "grp": 193, "aug": true}
+{"text": "pngn beratttttttt ideal 58 kg", "intent": "set_goal", "grp": 193, "aug": true}
+{"text": "peen berat ideal 58 kg", "intent": "set_goal", "grp": 193, "aug": true}
+{"text": "kepingin berat ideal 58 kg", "intent": "set_goal", "grp": 193, "aug": true}
+{"text": "target mau langsing", "intent": "set_goal", "grp": 194, "aug": false}
+{"text": "target mauu langsing", "intent": "set_goal", "grp": 194, "aug": true}
+{"text": "target mauuuuuu lngsing", "intent": "set_goal", "grp": 194, "aug": true}
+{"text": "target may lngsing", "intent": "set_goal", "grp": 194, "aug": true}
+{"text": "target mauuuuu lngsing", "intent": "set_goal", "grp": 194, "aug": true}
+{"text": "gua mau naik 3 kg", "intent": "set_goal", "grp": 195, "aug": false}
+{"text": "gua maau naik 3 kg", "intent": "set_goal", "grp": 195, "aug": true}
+{"text": "gua maau naek 3 kg", "intent": "set_goal", "grp": 195, "aug": true}
+{"text": "guaaaaaaa mauuu naek 3 kg", "intent": "set_goal", "grp": 195, "aug": true}
+{"text": "gua mauuuuuuu naik 3 kg", "intent": "set_goal", "grp": 195, "aug": true}
+{"text": "pengen berotot bulking", "intent": "set_goal", "grp": 196, "aug": false}
+{"text": "pengennnn berotot bulking", "intent": "set_goal", "grp": 196, "aug": true}
+{"text": "pengeeenn berotot bulking", "intent": "set_goal", "grp": 196, "aug": true}
+{"text": "pinginnn berotot bulking", "intent": "set_goal", "grp": 196, "aug": true}
+{"text": "mau turunin 10 kg dalam 3 bulan", "intent": "set_goal", "grp": 197, "aug": false}
+{"text": "mauu turunin 10 kg dlm 3 bulan", "intent": "set_goal", "grp": 197, "aug": true}
+{"text": "maw turunin 10 kg dallam 3 bulan", "intent": "set_goal", "grp": 197, "aug": true}
+{"text": "mao turunin 10 kg dalam 3 blln", "intent": "set_goal", "grp": 197, "aug": true}
+{"text": "mauuuuu turunin 10 kg dalam 3 bulan", "intent": "set_goal", "grp": 197, "aug": true}
+{"text": "target berat badan 62 kg", "intent": "set_goal", "grp": 198, "aug": false}
+{"text": "target berat bdn 62 kg", "intent": "set_goal", "grp": 198, "aug": true}
+{"text": "target beratttttttt bdan 62 kg", "intent": "set_goal", "grp": 198, "aug": true}
+{"text": "aku pengen cutting turun berat", "intent": "set_goal", "grp": 199, "aug": false}
+{"text": "akau pen cutting turun beratttttttt", "intent": "set_goal", "grp": 199, "aug": true}
+{"text": "akuh pgn cutting turun beratttttttt", "intent": "set_goal", "grp": 199, "aug": true}
+{"text": "eyke pengenn cutting turun beratttttttt", "intent": "set_goal", "grp": 199, "aug": true}
+{"text": "akuuu pen cutting trun berat", "intent": "set_goal", "grp": 199, "aug": true}
+{"text": "mau nambah berat badan", "intent": "set_goal", "grp": 200, "aug": false}
+{"text": "may nambah beratttttttt bdan", "intent": "set_goal", "grp": 200, "aug": true}
+{"text": "mauuuu bertambah berat bdn", "intent": "set_goal", "grp": 200, "aug": true}
+{"text": "mauuuuuu nambahh beratttttttt badan", "intent": "set_goal", "grp": 200, "aug": true}
+{"text": "mauu nmbah beratttttttt bdan", "intent": "set_goal", "grp": 200, "aug": true}
+{"text": "udah berapa kalori gua hari ini", "intent": "cek_progress", "grp": 201, "aug": false}
+{"text": "suda brapa kalori gua hri inii", "intent": "cek_progress", "grp": 201, "aug": true}
+{"text": "sud brp kalori guaa hri nie", "intent": "cek_progress", "grp": 201, "aug": true}
+{"text": "udah brp kalori gua hari ini", "intent": "cek_progress", "grp": 201, "aug": true}
+{"text": "sdh brpa kalori gua hri iniiiiiiiiiiiiiii", "intent": "cek_progress", "grp": 201, "aug": true}
+{"text": "sisa jatah kalori aku berapa", "intent": "cek_progress", "grp": 202, "aug": false}
+{"text": "sisa jatah kalori aqu brp", "intent": "cek_progress", "grp": 202, "aug": true}
+{"text": "sisa jatah kalori akuh brp", "intent": "cek_progress", "grp": 202, "aug": true}
+{"text": "sisa jatah kalori akuh brpa", "intent": "cek_progress", "grp": 202, "aug": true}
+{"text": "sisa jatah kalori akuu brp", "intent": "cek_progress", "grp": 202, "aug": true}
+{"text": "cek dong progress diet gua", "intent": "cek_progress", "grp": 203, "aug": false}
+{"text": "cek dumsss progress diet guaa", "intent": "cek_progress", "grp": 203, "aug": true}
+{"text": "cek dongggg progress diet guaa", "intent": "cek_progress", "grp": 203, "aug": true}
+{"text": "cek donk progress diet guaaaaaaa", "intent": "cek_progress", "grp": 203, "aug": true}
+{"text": "cek donk progress diet guaa", "intent": "cek_progress", "grp": 203, "aug": true}
+{"text": "berat gua udah turun belum", "intent": "cek_progress", "grp": 204, "aug": false}
+{"text": "berat gua uda turun belooomm", "intent": "cek_progress", "grp": 204, "aug": true}
+{"text": "berat gua sdah trun belooomm", "intent": "cek_progress", "grp": 204, "aug": true}
+{"text": "beratttttttt gua uda trun belum", "intent": "cek_progress", "grp": 204, "aug": true}
+{"text": "berat gua sdah trun belum", "intent": "cek_progress", "grp": 204, "aug": true}
+{"text": "sejauh ini gimana perkembangan", "intent": "cek_progress", "grp": 205, "aug": false}
+{"text": "sejauh iniw gimn perkembangan", "intent": "cek_progress", "grp": 205, "aug": true}
+{"text": "sejauh inihhh gmna perkembangan", "intent": "cek_progress", "grp": 205, "aug": true}
+{"text": "sejauh iniiiiiiiiiiiiiii himana perkembangan", "intent": "cek_progress", "grp": 205, "aug": true}
+{"text": "sejauh iniehh himana perkembangan", "intent": "cek_progress", "grp": 205, "aug": true}
+{"text": "rekap makan gua hari ini dong", "intent": "cek_progress", "grp": 206, "aug": false}
+{"text": "rekap makan guaa hri iniiiii dongggg", "intent": "cek_progress", "grp": 206, "aug": true}
+{"text": "rekap makan gua hari nie dongg", "intent": "cek_progress", "grp": 206, "aug": true}
+{"text": "rekap makan gua hiri iniii dunk", "intent": "cek_progress", "grp": 206, "aug": true}
+{"text": "rekap makan guaa hri inni dung", "intent": "cek_progress", "grp": 206, "aug": true}
+{"text": "udah sampe mana target gua", "intent": "cek_progress", "grp": 207, "aug": false}
+{"text": "udehh smpe mna target guaa", "intent": "cek_progress", "grp": 207, "aug": true}
+{"text": "sdah ampe mna target guaaaaaaa", "intent": "cek_progress", "grp": 207, "aug": true}
+{"text": "suda smpai mana target guaaaaaaa", "intent": "cek_progress", "grp": 207, "aug": true}
+{"text": "udehh ampe mna target guaa", "intent": "cek_progress", "grp": 207, "aug": true}
+{"text": "sisa kalori gua tinggal berapa", "intent": "cek_progress", "grp": 208, "aug": false}
+{"text": "sisa kalori guaaaaaaa tinggl brapa", "intent": "cek_progress", "grp": 208, "aug": true}
+{"text": "sisa kalori guaaaaaaa tinggall berapa", "intent": "cek_progress", "grp": 208, "aug": true}
+{"text": "sisa kalori guaaaaaaa tingal brpa", "intent": "cek_progress", "grp": 208, "aug": true}
+{"text": "gimana progress minggu ini", "intent": "cek_progress", "grp": 209, "aug": false}
+{"text": "gimn progress minggu inni", "intent": "cek_progress", "grp": 209, "aug": true}
+{"text": "gimanaaaa progress minggu nii", "intent": "cek_progress", "grp": 209, "aug": true}
+{"text": "bagaimana progress minggu nie", "intent": "cek_progress", "grp": 209, "aug": true}
+{"text": "bgmna progress minggu inihhh", "intent": "cek_progress", "grp": 209, "aug": true}
+{"text": "aku udah defisit berapa", "intent": "cek_progress", "grp": 210, "aug": false}
+{"text": "akuuu udah defisit brp", "intent": "cek_progress", "grp": 210, "aug": true}
+{"text": "aqu sdh defisit brapa", "intent": "cek_progress", "grp": 210, "aug": true}
+{"text": "akuu udehh defisit brp", "intent": "cek_progress", "grp": 210, "aug": true}
+{"text": "aku sudh defisit berapa", "intent": "cek_progress", "grp": 210, "aug": true}
+{"text": "cek perkembangan berat badan", "intent": "cek_progress", "grp": 211, "aug": false}
+{"text": "cek perkembangan berat bdn", "intent": "cek_progress", "grp": 211, "aug": true}
+{"text": "cek perkembangan berat bdan", "intent": "cek_progress", "grp": 211, "aug": true}
+{"text": "hari ini udah makan berapa kalori", "intent": "cek_progress", "grp": 212, "aug": false}
+{"text": "hiri ini sdah makan brp kalori", "intent": "cek_progress", "grp": 212, "aug": true}
+{"text": "hiri inih udh makan brpa kalori", "intent": "cek_progress", "grp": 212, "aug": true}
+{"text": "hri inih udh makan brp kalori", "intent": "cek_progress", "grp": 212, "aug": true}
+{"text": "hri iniiiii sud makan brpa kalori", "intent": "cek_progress", "grp": 212, "aug": true}
+{"text": "berapa lagi ke target gua", "intent": "cek_progress", "grp": 213, "aug": false}
+{"text": "berapa lagi keee target guaa", "intent": "cek_progress", "grp": 213, "aug": true}
+{"text": "brp lgi keee target gua", "intent": "cek_progress", "grp": 213, "aug": true}
+{"text": "brp lagiii keee target guaaaaaaa", "intent": "cek_progress", "grp": 213, "aug": true}
+{"text": "brapa lagi keee target guaaaaaaa", "intent": "cek_progress", "grp": 213, "aug": true}
+{"text": "progress penurunan berat gimana", "intent": "cek_progress", "grp": 214, "aug": false}
+{"text": "progress penurunan beratttttttt bgmn", "intent": "cek_progress", "grp": 214, "aug": true}
+{"text": "progress penurunan berat bagaimana", "intent": "cek_progress", "grp": 214, "aug": true}
+{"text": "progress penurunan beratttttttt gmn", "intent": "cek_progress", "grp": 214, "aug": true}
+{"text": "udah berapa persen ke target", "intent": "cek_progress", "grp": 215, "aug": false}
+{"text": "udh brp persen keee target", "intent": "cek_progress", "grp": 215, "aug": true}
+{"text": "sudah brpa persen keee target", "intent": "cek_progress", "grp": 215, "aug": true}
+{"text": "udeh brpa persen keee target", "intent": "cek_progress", "grp": 215, "aug": true}
+{"text": "sudab brp persen keee target", "intent": "cek_progress", "grp": 215, "aug": true}
+{"text": "rekap kalori hari ini gimana", "intent": "cek_progress", "grp": 216, "aug": false}
+{"text": "rekap kalori hri inihhh himana", "intent": "cek_progress", "grp": 216, "aug": true}
+{"text": "rekap kalori hari iniii bagaimana", "intent": "cek_progress", "grp": 216, "aug": true}
+{"text": "rekap kalori hiri nee bgmn", "intent": "cek_progress", "grp": 216, "aug": true}
+{"text": "rekap kalori hiri inihhh gmn", "intent": "cek_progress", "grp": 216, "aug": true}
+{"text": "gua masih on track ga", "intent": "cek_progress", "grp": 217, "aug": false}
+{"text": "gua masio on track ga", "intent": "cek_progress", "grp": 217, "aug": true}
+{"text": "guaaaaaaa msih on track ga", "intent": "cek_progress", "grp": 217, "aug": true}
+{"text": "guaaaaaaa masi on track ga", "intent": "cek_progress", "grp": 217, "aug": true}
+{"text": "estimasi berat gua sekarang berapa", "intent": "cek_progress", "grp": 218, "aug": false}
+{"text": "estimasi beratttttttt gua skrng brpa", "intent": "cek_progress", "grp": 218, "aug": true}
+{"text": "estimasi berat guaaaaaaa skrang brapa", "intent": "cek_progress", "grp": 218, "aug": true}
+{"text": "estimasi beratttttttt guaa sekarang brapa", "intent": "cek_progress", "grp": 218, "aug": true}
+{"text": "estimasi beratttttttt guaaaaaaa skrang brpa", "intent": "cek_progress", "grp": 218, "aug": true}
+{"text": "cek status diet aku", "intent": "cek_progress", "grp": 219, "aug": false}
+{"text": "cek sttus diet alu", "intent": "cek_progress", "grp": 219, "aug": true}
+{"text": "cek status diet akuhh", "intent": "cek_progress", "grp": 219, "aug": true}
+{"text": "cek status diet akuuu", "intent": "cek_progress", "grp": 219, "aug": true}
+{"text": "cek status diet aqu", "intent": "cek_progress", "grp": 219, "aug": true}
+{"text": "rekomendasi menu sarapan dong", "intent": "minta_mealplan", "grp": 220, "aug": false}
+{"text": "recommendasi menu sarapan doonk", "intent": "minta_mealplan", "grp": 220, "aug": true}
+{"text": "rekomendasi menu sarapan doonk", "intent": "minta_mealplan", "grp": 220, "aug": true}
+{"text": "recommendasi menu sarapan dongggg", "intent": "minta_mealplan", "grp": 220, "aug": true}
+{"text": "recommendasi menu sarapan dumsss", "intent": "minta_mealplan", "grp": 220, "aug": true}
+{"text": "saranin makanan rendah kalori", "intent": "minta_mealplan", "grp": 221, "aug": false}
+{"text": "menyarankan makanan rendah kalori", "intent": "minta_mealplan", "grp": 221, "aug": true}
+{"text": "nyaranin makanan rendah kalori", "intent": "minta_mealplan", "grp": 221, "aug": true}
+{"text": "menu apa yang bagus buat bulking", "intent": "minta_mealplan", "grp": 222, "aug": false}
+{"text": "menu apaaa yaaang bgus bwt bulking", "intent": "minta_mealplan", "grp": 222, "aug": true}
+{"text": "menu ape yanckh bgussss bwt bulking", "intent": "minta_mealplan", "grp": 222, "aug": true}
+{"text": "menu apa yng bgus bwt bulking", "intent": "minta_mealplan", "grp": 222, "aug": true}
+{"text": "menu apaaa yaang baguuuuus buat bulking", "intent": "minta_mealplan", "grp": 222, "aug": true}
+{"text": "mau makan apa ya biar sehat", "intent": "minta_mealplan", "grp": 223, "aug": false}
+{"text": "mauuuuuuu makan apah yee biar shat", "intent": "minta_mealplan", "grp": 223, "aug": true}
+{"text": "mauuuuu makan ape yachhh biar shat", "intent": "minta_mealplan", "grp": 223, "aug": true}
+{"text": "mau makan appa ya biar dehat", "intent": "minta_mealplan", "grp": 223, "aug": true}
+{"text": "maauuu makan apa yha biar sehat", "intent": "minta_mealplan", "grp": 223, "aug": true}
+{"text": "kasih saran makanan tinggi protein", "intent": "minta_mealplan", "grp": 224, "aug": false}
+{"text": "ksih saran makanan ttinggi protein", "intent": "minta_mealplan", "grp": 224, "aug": true}
+{"text": "ksh saran makanan ttinggi protein", "intent": "minta_mealplan", "grp": 224, "aug": true}
+{"text": "kasi saran makanan tinggi protein", "intent": "minta_mealplan", "grp": 224, "aug": true}
+{"text": "rekomendasiin cemilan sehat", "intent": "minta_mealplan", "grp": 225, "aug": false}
+{"text": "rekomendasiiin cemilan dehat", "intent": "minta_mealplan", "grp": 225, "aug": true}
+{"text": "rekomendasiiin cemilan shat", "intent": "minta_mealplan", "grp": 225, "aug": true}
+{"text": "merekomendasikan cemilan sehat", "intent": "minta_mealplan", "grp": 225, "aug": true}
+{"text": "menu diet buat malam apa", "intent": "minta_mealplan", "grp": 226, "aug": false}
+{"text": "menu diet bwt malem apah", "intent": "minta_mealplan", "grp": 226, "aug": true}
+{"text": "menu diet bwt malam appa", "intent": "minta_mealplan", "grp": 226, "aug": true}
+{"text": "menu diet bwt mlm appa", "intent": "minta_mealplan", "grp": 226, "aug": true}
+{"text": "menu diet buat mlm apaa", "intent": "minta_mealplan", "grp": 226, "aug": true}
+{"text": "makan apa yang cocok buat cutting", "intent": "minta_mealplan", "grp": 227, "aug": false}
+{"text": "makan apah yang cocok bwt cutting", "intent": "minta_mealplan", "grp": 227, "aug": true}
+{"text": "makan apah yang cocookk bwt cutting", "intent": "minta_mealplan", "grp": 227, "aug": true}
+{"text": "makan apa yang cucok buat cutting", "intent": "minta_mealplan", "grp": 227, "aug": true}
+{"text": "makan apo yng cock buat cutting", "intent": "minta_mealplan", "grp": 227, "aug": true}
+{"text": "saran menu buat naik massa", "intent": "minta_mealplan", "grp": 228, "aug": false}
+{"text": "saran menu bwt naik massa", "intent": "minta_mealplan", "grp": 228, "aug": true}
+{"text": "saran menu bwt naek massa", "intent": "minta_mealplan", "grp": 228, "aug": true}
+{"text": "saran menu buat naek massa", "intent": "minta_mealplan", "grp": 228, "aug": true}
+{"text": "bagusnya makan apa abis olahraga", "intent": "minta_mealplan", "grp": 229, "aug": false}
+{"text": "bagusnya makan epe abizzz olahraga", "intent": "minta_mealplan", "grp": 229, "aug": true}
+{"text": "bagusnyeee makan appa abis olahraga", "intent": "minta_mealplan", "grp": 229, "aug": true}
+{"text": "bagusnyeee makan apo abizzz olahraga", "intent": "minta_mealplan", "grp": 229, "aug": true}
+{"text": "bagusnyeee makan ape abiz olahraga", "intent": "minta_mealplan", "grp": 229, "aug": true}
+{"text": "kasih ide menu makan dong", "intent": "minta_mealplan", "grp": 230, "aug": false}
+{"text": "ksih ide menu makan dnk", "intent": "minta_mealplan", "grp": 230, "aug": true}
+{"text": "ksh ide menu makan dooong", "intent": "minta_mealplan", "grp": 230, "aug": true}
+{"text": "kasih ide menu makan dongggg", "intent": "minta_mealplan", "grp": 230, "aug": true}
+{"text": "kasih ide menu makan dooong", "intent": "minta_mealplan", "grp": 230, "aug": true}
+{"text": "mau menu murah tapi bergizi", "intent": "minta_mealplan", "grp": 231, "aug": false}
+{"text": "mai menu murah tpii bergizi", "intent": "minta_mealplan", "grp": 231, "aug": true}
+{"text": "mai menu murahhh tappi bergizi", "intent": "minta_mealplan", "grp": 231, "aug": true}
+{"text": "maau menu murah tapii bergizi", "intent": "minta_mealplan", "grp": 231, "aug": true}
+{"text": "mao menu murahhh tapii bergizi", "intent": "minta_mealplan", "grp": 231, "aug": true}
+{"text": "rekomendasi makanan buat sarapan", "intent": "minta_mealplan", "grp": 232, "aug": false}
+{"text": "rekomndd makanan bwt sarapan", "intent": "minta_mealplan", "grp": 232, "aug": true}
+{"text": "rekomendasi makanan bwt sarapan", "intent": "minta_mealplan", "grp": 232, "aug": true}
+{"text": "recommendasi makanan buat sarapan", "intent": "minta_mealplan", "grp": 232, "aug": true}
+{"text": "rekomndd makanan buat sarapan", "intent": "minta_mealplan", "grp": 232, "aug": true}
+{"text": "enaknya sarapan apa ya", "intent": "minta_mealplan", "grp": 233, "aug": false}
+{"text": "enaknya sarapan appa yahhhh", "intent": "minta_mealplan", "grp": 233, "aug": true}
+{"text": "enaknya sarapan apa yya", "intent": "minta_mealplan", "grp": 233, "aug": true}
+{"text": "enaknya sarapan apah yep", "intent": "minta_mealplan", "grp": 233, "aug": true}
+{"text": "saranin lauk sehat dong", "intent": "minta_mealplan", "grp": 234, "aug": false}
+{"text": "nyaranin lauk dehat donx", "intent": "minta_mealplan", "grp": 234, "aug": true}
+{"text": "menyarankan lauk sihat donk", "intent": "minta_mealplan", "grp": 234, "aug": true}
+{"text": "nyaranin lauk sihat dunk", "intent": "minta_mealplan", "grp": 234, "aug": true}
+{"text": "nyaranin lauk shat donx", "intent": "minta_mealplan", "grp": 234, "aug": true}
+{"text": "menu apa yang mengenyangkan tapi rendah kalori", "intent": "minta_mealplan", "grp": 235, "aug": false}
+{"text": "menu apa yanckh mengenyangkan tapi rendah kalori", "intent": "minta_mealplan", "grp": 235, "aug": true}
+{"text": "menu apo yng mengenyangkan tapii rendah kalori", "intent": "minta_mealplan", "grp": 235, "aug": true}
+{"text": "menu apaaa yaang mengenyangkan tapo rendah kalori", "intent": "minta_mealplan", "grp": 235, "aug": true}
+{"text": "menu apah yaang mengenyangkan tapii rendah kalori", "intent": "minta_mealplan", "grp": 235, "aug": true}
+{"text": "usulin makanan buat diet gua", "intent": "minta_mealplan", "grp": 236, "aug": false}
+{"text": "usulin makanan buat diet guaaaaaaa", "intent": "minta_mealplan", "grp": 236, "aug": true}
+{"text": "usulin makanan buat diet guaa", "intent": "minta_mealplan", "grp": 236, "aug": true}
+{"text": "usulin makanan bwt diet guaaaaaaa", "intent": "minta_mealplan", "grp": 236, "aug": true}
+{"text": "gua capek banget pengen berhenti diet", "intent": "butuh_motivasi", "grp": 237, "aug": false}
+{"text": "guaa capek bingiittt pgn berhenti diet", "intent": "butuh_motivasi", "grp": 237, "aug": true}
+{"text": "guaaaaaaa cape beud pngn berhenti diet", "intent": "butuh_motivasi", "grp": 237, "aug": true}
+{"text": "gua capek bat pengennn berhenti diet", "intent": "butuh_motivasi", "grp": 237, "aug": true}
+{"text": "gua cape bingiiittzz pengn berhenti diet", "intent": "butuh_motivasi", "grp": 237, "aug": true}
+{"text": "susah banget nurunin berat", "intent": "butuh_motivasi", "grp": 238, "aug": false}
+{"text": "susah bingiittt nurunin berat", "intent": "butuh_motivasi", "grp": 238, "aug": true}
+{"text": "susah bngtttt nurunin berat", "intent": "butuh_motivasi", "grp": 238, "aug": true}
+{"text": "susah bingittzz nurunin berat", "intent": "butuh_motivasi", "grp": 238, "aug": true}
+{"text": "susah bangetttttt nurunin berat", "intent": "butuh_motivasi", "grp": 238, "aug": true}
+{"text": "aku ngerasa gagal terus", "intent": "butuh_motivasi", "grp": 239, "aug": false}
+{"text": "akuuu ngerasa gagal trussss", "intent": "butuh_motivasi", "grp": 239, "aug": true}
+{"text": "aku ngerasa gagal teruss", "intent": "butuh_motivasi", "grp": 239, "aug": true}
+{"text": "aku ngerasa gagal teru", "intent": "butuh_motivasi", "grp": 239, "aug": true}
+{"text": "akuuu merasa gagal teruss", "intent": "butuh_motivasi", "grp": 239, "aug": true}
+{"text": "pengen nyerah aja nih", "intent": "butuh_motivasi", "grp": 240, "aug": false}
+{"text": "pngen nyerah ajj nih", "intent": "butuh_motivasi", "grp": 240, "aug": true}
+{"text": "pen nyerah aza nihh", "intent": "butuh_motivasi", "grp": 240, "aug": true}
+{"text": "pengan nyerah sja niiihh", "intent": "butuh_motivasi", "grp": 240, "aug": true}
+{"text": "pengin nyerah sja nich", "intent": "butuh_motivasi", "grp": 240, "aug": true}
+{"text": "gabisa nahan laper terus", "intent": "butuh_motivasi", "grp": 241, "aug": false}
+{"text": "gabisa nahan laper trusss", "intent": "butuh_motivasi", "grp": 241, "aug": true}
+{"text": "gbs menahan laper teruss", "intent": "butuh_motivasi", "grp": 241, "aug": true}
+{"text": "enggak bisa menahan laper trus", "intent": "butuh_motivasi", "grp": 241, "aug": true}
+{"text": "enggak bisa menahan laper trs", "intent": "butuh_motivasi", "grp": 241, "aug": true}
+{"text": "diet gua gak ada hasilnya", "intent": "butuh_motivasi", "grp": 242, "aug": false}
+{"text": "diet guaa ngggk ada hasilnya", "intent": "butuh_motivasi", "grp": 242, "aug": true}
+{"text": "diet gua engga adaa haslnya", "intent": "butuh_motivasi", "grp": 242, "aug": true}
+{"text": "diet guaaaaaaa gak adaa hslnya", "intent": "butuh_motivasi", "grp": 242, "aug": true}
+{"text": "bosen makan sehat mulu", "intent": "butuh_motivasi", "grp": 243, "aug": false}
+{"text": "bosen makan sihat mulu", "intent": "butuh_motivasi", "grp": 243, "aug": true}
+{"text": "bosan makan shat mulu", "intent": "butuh_motivasi", "grp": 243, "aug": true}
+{"text": "stress banget mikirin berat badan", "intent": "butuh_motivasi", "grp": 244, "aug": false}
+{"text": "stres bingiit memikirkan beratttttttt bdan", "intent": "butuh_motivasi", "grp": 244, "aug": true}
+{"text": "stress banhet mikirin beratttttttt bdn", "intent": "butuh_motivasi", "grp": 244, "aug": true}
+{"text": "steess baget mikirin beratttttttt badan", "intent": "butuh_motivasi", "grp": 244, "aug": true}
+{"text": "stres bangetttt mikirinnn beratttttttt badan", "intent": "butuh_motivasi", "grp": 244, "aug": true}
+{"text": "gua lemes gamau ngapa-ngapain", "intent": "butuh_motivasi", "grp": 245, "aug": false}
+{"text": "guaaaaaaa lemes enggak mau ngapa-ngapain", "intent": "butuh_motivasi", "grp": 245, "aug": true}
+{"text": "guaa lemes gmau ngapa-ngapain", "intent": "butuh_motivasi", "grp": 245, "aug": true}
+{"text": "guaaaaaaa lemes gamau ngapa-ngapain", "intent": "butuh_motivasi", "grp": 245, "aug": true}
+{"text": "guaa lemes enggak mau ngapa-ngapain", "intent": "butuh_motivasi", "grp": 245, "aug": true}
+{"text": "berat banget jalanin ini", "intent": "butuh_motivasi", "grp": 246, "aug": false}
+{"text": "berat bgect menjalani nii", "intent": "butuh_motivasi", "grp": 246, "aug": true}
+{"text": "beratttttttt bangeer menjalani iniw", "intent": "butuh_motivasi", "grp": 246, "aug": true}
+{"text": "berat bangeett menjalani inii", "intent": "butuh_motivasi", "grp": 246, "aug": true}
+{"text": "beratttttttt bangeeeeetttt menjalani inii", "intent": "butuh_motivasi", "grp": 246, "aug": true}
+{"text": "putus asa sama badan gua", "intent": "butuh_motivasi", "grp": 247, "aug": false}
+{"text": "putus asa samaa badan gua", "intent": "butuh_motivasi", "grp": 247, "aug": true}
+{"text": "putus asa sma bdn gua", "intent": "butuh_motivasi", "grp": 247, "aug": true}
+{"text": "putus asa sam badan gua", "intent": "butuh_motivasi", "grp": 247, "aug": true}
+{"text": "putus asa samaa bdn gua", "intent": "butuh_motivasi", "grp": 247, "aug": true}
+{"text": "kayaknya gua gabisa deh", "intent": "butuh_motivasi", "grp": 248, "aug": false}
+{"text": "kayaknya guaaaaaaa gbs dehhh", "intent": "butuh_motivasi", "grp": 248, "aug": true}
+{"text": "keknya guaa enggak bisa dech", "intent": "butuh_motivasi", "grp": 248, "aug": true}
+{"text": "kyaknya gua gbs dwh", "intent": "butuh_motivasi", "grp": 248, "aug": true}
+{"text": "keknya guaaaaaaa gabisa dah", "intent": "butuh_motivasi", "grp": 248, "aug": true}
+{"text": "cape mental gua", "intent": "butuh_motivasi", "grp": 249, "aug": false}
+{"text": "capek mental guaa", "intent": "butuh_motivasi", "grp": 249, "aug": true}
+{"text": "cape mental guaa", "intent": "butuh_motivasi", "grp": 249, "aug": true}
+{"text": "capek mental guaaaaaaa", "intent": "butuh_motivasi", "grp": 249, "aug": true}
+{"text": "gamau olahraga males banget", "intent": "butuh_motivasi", "grp": 250, "aug": false}
+{"text": "gamau olahraga mlz bangeeettt", "intent": "butuh_motivasi", "grp": 250, "aug": true}
+{"text": "gmau olahraga mlz bngatt", "intent": "butuh_motivasi", "grp": 250, "aug": true}
+{"text": "enggak mau olahraga malas bngeeeetttt", "intent": "butuh_motivasi", "grp": 250, "aug": true}
+{"text": "gmau olahraga males battt", "intent": "butuh_motivasi", "grp": 250, "aug": true}
+{"text": "aku butuh semangat nih", "intent": "butuh_motivasi", "grp": 251, "aug": false}
+{"text": "akuu butuh semangat niyyyyhhhh", "intent": "butuh_motivasi", "grp": 251, "aug": true}
+{"text": "akuh btuh smngat nich", "intent": "butuh_motivasi", "grp": 251, "aug": true}
+{"text": "akuuu butuh semangattt niih", "intent": "butuh_motivasi", "grp": 251, "aug": true}
+{"text": "aqu butuh semangat nihh", "intent": "butuh_motivasi", "grp": 251, "aug": true}
+{"text": "motivasi dong biar ga nyerah", "intent": "butuh_motivasi", "grp": 252, "aug": false}
+{"text": "motivasi doong biar ga nyerah", "intent": "butuh_motivasi", "grp": 252, "aug": true}
+{"text": "motivasi donk biar ga nyerah", "intent": "butuh_motivasi", "grp": 252, "aug": true}
+{"text": "motivasi dung biar ga nyerah", "intent": "butuh_motivasi", "grp": 252, "aug": true}
+{"text": "ngerasa berat badan naik terus", "intent": "butuh_motivasi", "grp": 253, "aug": false}
+{"text": "merasa berat badan naik teruzzz", "intent": "butuh_motivasi", "grp": 253, "aug": true}
+{"text": "merasa beratttttttt bdn naek teruzzz", "intent": "butuh_motivasi", "grp": 253, "aug": true}
+{"text": "merasa beratttttttt badan naek teruss", "intent": "butuh_motivasi", "grp": 253, "aug": true}
+{"text": "ngerasa berat bdn naek terossss", "intent": "butuh_motivasi", "grp": 253, "aug": true}
+{"text": "sedih liat timbangan", "intent": "butuh_motivasi", "grp": 254, "aug": false}
+{"text": "syediiihhh liyat timbangan", "intent": "butuh_motivasi", "grp": 254, "aug": true}
+{"text": "syediiihhh lihaatttt timbangan", "intent": "butuh_motivasi", "grp": 254, "aug": true}
+{"text": "syediih lyt timbangan", "intent": "butuh_motivasi", "grp": 254, "aug": true}
+{"text": "syediih lhat timbangan", "intent": "butuh_motivasi", "grp": 254, "aug": true}
+{"text": "pengen makan junk food terus", "intent": "butuh_motivasi", "grp": 255, "aug": false}
+{"text": "pengenn makan junk food trussss", "intent": "butuh_motivasi", "grp": 255, "aug": true}
+{"text": "pengennnn makan junk food teruss", "intent": "butuh_motivasi", "grp": 255, "aug": true}
+{"text": "pengenn makan junk food teruz", "intent": "butuh_motivasi", "grp": 255, "aug": true}
+{"text": "pgin makan junk food trs", "intent": "butuh_motivasi", "grp": 255, "aug": true}
+{"text": "halo bang apa kabar", "intent": "fallback", "grp": 256, "aug": false}
+{"text": "helooooo bangg apa kabar", "intent": "fallback", "grp": 256, "aug": true}
+{"text": "halo banx ape kabar", "intent": "fallback", "grp": 256, "aug": true}
+{"text": "hallooo banx apaa kabar", "intent": "fallback", "grp": 256, "aug": true}
+{"text": "halo banx appa kabar", "intent": "fallback", "grp": 256, "aug": true}
+{"text": "lagi ngapain nih", "intent": "fallback", "grp": 257, "aug": false}
+{"text": "lggi ngapain niihh", "intent": "fallback", "grp": 257, "aug": true}
+{"text": "lagihh ngapain niihh", "intent": "fallback", "grp": 257, "aug": true}
+{"text": "lagiii ngapain nih", "intent": "fallback", "grp": 257, "aug": true}
+{"text": "lggi ngapain niiih", "intent": "fallback", "grp": 257, "aug": true}
+{"text": "hari ini cuaca gimana ya", "intent": "fallback", "grp": 258, "aug": false}
+{"text": "hri nee cuaca gmna yha", "intent": "fallback", "grp": 258, "aug": true}
+{"text": "hiri iniw cuaca bgmn yuppss", "intent": "fallback", "grp": 258, "aug": true}
+{"text": "hari nee cuaca gimna yam", "intent": "fallback", "grp": 258, "aug": true}
+{"text": "hri inih cuaca bgmn yee", "intent": "fallback", "grp": 258, "aug": true}
+{"text": "makasih ya infonya", "intent": "fallback", "grp": 259, "aug": false}
+{"text": "terima kasih yapp infonya", "intent": "fallback", "grp": 259, "aug": true}
+{"text": "maksih yaah infonya", "intent": "fallback", "grp": 259, "aug": true}
+{"text": "mskasih ya infonya", "intent": "fallback", "grp": 259, "aug": true}
+{"text": "trims yee infonya", "intent": "fallback", "grp": 259, "aug": true}
+{"text": "oke sip mantap", "intent": "fallback", "grp": 260, "aug": false}
+{"text": "oke siiiiiiippppppppp manteppp", "intent": "fallback", "grp": 260, "aug": true}
+{"text": "oke sipp mantapp", "intent": "fallback", "grp": 260, "aug": true}
+{"text": "oke sipp mantaaap", "intent": "fallback", "grp": 260, "aug": true}
+{"text": "oke siip mantepp", "intent": "fallback", "grp": 260, "aug": true}
+{"text": "wkwk lucu juga", "intent": "fallback", "grp": 261, "aug": false}
+{"text": "wkwk lucuuuuuuuuuu uga", "intent": "fallback", "grp": 261, "aug": true}
+{"text": "wkwk luchu juga", "intent": "fallback", "grp": 261, "aug": true}
+{"text": "wkwk ucullllll jugaa", "intent": "fallback", "grp": 261, "aug": true}
+{"text": "wkwk luucuuu jugak", "intent": "fallback", "grp": 261, "aug": true}
+{"text": "besok libur ga ya", "intent": "fallback", "grp": 262, "aug": false}
+{"text": "besook libur ga yachhh", "intent": "fallback", "grp": 262, "aug": true}
+{"text": "bsk libur ga yak", "intent": "fallback", "grp": 262, "aug": true}
+{"text": "bsk libur ga yha", "intent": "fallback", "grp": 262, "aug": true}
+{"text": "bsk libur ga yachhh", "intent": "fallback", "grp": 262, "aug": true}
+{"text": "bot ini bisa apa aja", "intent": "fallback", "grp": 263, "aug": false}
+{"text": "bot nie bisaa apaa saja", "intent": "fallback", "grp": 263, "aug": true}
+{"text": "bot inihhh bisaaa apa aee", "intent": "fallback", "grp": 263, "aug": true}
+{"text": "bot inia biza epe sja", "intent": "fallback", "grp": 263, "aug": true}
+{"text": "bot inii bisaaa apo ajjh", "intent": "fallback", "grp": 263, "aug": true}
+{"text": "test test", "intent": "fallback", "grp": 264, "aug": false}
+{"text": "kamu pinter juga ya", "intent": "fallback", "grp": 265, "aug": false}
+{"text": "qmu pinter jugaa yaakk", "intent": "fallback", "grp": 265, "aug": true}
+{"text": "amu pintr jugak yaah", "intent": "fallback", "grp": 265, "aug": true}
+{"text": "kqmu pintar jga yak", "intent": "fallback", "grp": 265, "aug": true}
+{"text": "amu pintr ugha ysh", "intent": "fallback", "grp": 265, "aug": true}
+{"text": "boleh nanya-nanya ga", "intent": "fallback", "grp": 266, "aug": false}
+{"text": "leh nanya-nanya ga", "intent": "fallback", "grp": 266, "aug": true}
+{"text": "gimana caranya pake ini", "intent": "fallback", "grp": 267, "aug": false}
+{"text": "gimanaa caranga pake nie", "intent": "fallback", "grp": 267, "aug": true}
+{"text": "gmna caranga pkek inihhh", "intent": "fallback", "grp": 267, "aug": true}
+{"text": "himana caranga pakek inih", "intent": "fallback", "grp": 267, "aug": true}
+{"text": "gimn caranya pake inih", "intent": "fallback", "grp": 267, "aug": true}
+{"text": "oh gitu ya oke", "intent": "fallback", "grp": 268, "aug": false}
+{"text": "oh giitu yeuh oke", "intent": "fallback", "grp": 268, "aug": true}
+{"text": "oh gtu yep oke", "intent": "fallback", "grp": 268, "aug": true}
+{"text": "ooh gitu yahhhh oke", "intent": "fallback", "grp": 268, "aug": true}
+{"text": "ohh giti yyaaa oke", "intent": "fallback", "grp": 268, "aug": true}
+{"text": "hmm menarik", "intent": "fallback", "grp": 269, "aug": false}
+{"text": "lagi sibuk ga", "intent": "fallback", "grp": 270, "aug": false}
+{"text": "lagiii sibuk ga", "intent": "fallback", "grp": 270, "aug": true}
+{"text": "namamu siapa", "intent": "fallback", "grp": 271, "aug": false}
+{"text": "namamu siappa", "intent": "fallback", "grp": 271, "aug": true}
+{"text": "namamu cpa", "intent": "fallback", "grp": 271, "aug": true}
+{"text": "namamu siapaa", "intent": "fallback", "grp": 271, "aug": true}
+{"text": "aku bingung nih", "intent": "fallback", "grp": 272, "aug": false}
+{"text": "akuh bingung niyyyyhhhh", "intent": "fallback", "grp": 272, "aug": true}
+{"text": "akuuu bingung niyyyyhhhh", "intent": "fallback", "grp": 272, "aug": true}
+{"text": "akuh bingung nich", "intent": "fallback", "grp": 272, "aug": true}
+{"text": "aqu bingung nihhh", "intent": "fallback", "grp": 272, "aug": true}
+{"text": "terima kasih banyak", "intent": "fallback", "grp": 273, "aug": false}
+{"text": "trima kasih banyaak", "intent": "fallback", "grp": 273, "aug": true}
+{"text": "terima kasih banyaaaaaak", "intent": "fallback", "grp": 273, "aug": true}
+{"text": "trima kasi byak", "intent": "fallback", "grp": 273, "aug": true}
+{"text": "trima kasih banyak", "intent": "fallback", "grp": 273, "aug": true}

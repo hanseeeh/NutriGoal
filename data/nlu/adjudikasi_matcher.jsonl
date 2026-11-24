@@ -1,0 +1,180 @@
+{"teks": "air mineral sebanyak 2 liter", "entitas": "air mineral", "status": "tidak_ketemu", "hasil": "", "skor": 0.458, "benar": ""}
+{"teks": "aku  abis makan nasi jeruk ayam honey soy", "entitas": "nasi jeruk ayam honey soy", "status": "ketemu", "hasil": "nasi", "skor": 0.8, "benar": ""}
+{"teks": "aku hari ini makan minum jus dada ayam dicampur susu ultra milk rasa coklat terus aku makan telur rebus 3 butir udah sihh itu aja", "entitas": "jus", "status": "ketemu", "hasil": "jus alpukat", "skor": 0.9, "benar": ""}
+{"teks": "aku juga ada minum susu whey protein", "entitas": "susu whey protein", "status": "ketemu", "hasil": "susu", "skor": 0.8, "benar": ""}
+{"teks": "aku makan", "entitas": "", "status": "tanpa_entitas", "hasil": "", "skor": null, "benar": ""}
+{"teks": "aku makan 10 potong loh martabak manis isi meses, keju, kacang, susu kentel manis", "entitas": "martabak manis isi meses", "status": "ketemu", "hasil": "martabak manis", "skor": 0.8, "benar": ""}
+{"teks": "aku makan cookies", "entitas": "cookies", "status": "ambigu", "hasil": "naraya coklat cookies | pocky cookies dan cream | lovy cookies chocobutter | lovy cookies coffeeccino | cookies oat krunch coklat gelap", "skor": null, "benar": ""}
+{"teks": "aku makan kebab", "entitas": "kebab", "status": "tidak_ketemu", "hasil": "", "skor": 0.696, "benar": ""}
+{"teks": "aku makan nasi 2 porsi", "entitas": "nasi", "status": "ketemu", "hasil": "nasi", "skor": 1.0, "benar": ""}
+{"teks": "aku makan nasi putih 226 gram, ayam dan sawi", "entitas": "nasi putih", "status": "ketemu", "hasil": "nasi putih", "skor": 1.0, "benar": ""}
+{"teks": "aku makan permen gummy", "entitas": "permen gummy", "status": "tidak_ketemu", "hasil": "", "skor": 0.606, "benar": ""}
+{"teks": "aku makan permen yupi tadii", "entitas": "permen", "status": "ketemu", "hasil": "permen relaxa", "skor": 0.9, "benar": ""}
+{"teks": "aku makan seblak", "entitas": "seblak", "status": "ketemu", "hasil": "indomie hype abis seblak hot jeletot", "skor": 0.9, "benar": ""}
+{"teks": "aku makan tahu tadi", "entitas": "tahu", "status": "ketemu", "hasil": "tahu", "skor": 1.0, "benar": ""}
+{"teks": "aku minum kopi", "entitas": "kopi", "status": "ketemu", "hasil": "kopi susu", "skor": 0.9, "benar": ""}
+{"teks": "aku ngemil makan cookies", "entitas": "cookies", "status": "ambigu", "hasil": "naraya coklat cookies | pocky cookies dan cream | lovy cookies chocobutter | lovy cookies coffeeccino | cookies oat krunch coklat gelap", "skor": null, "benar": ""}
+{"teks": "aku tadi makan 2 nasi, 2 ayam kentucky dengan 3 kuah curry", "entitas": "2", "status": "tidak_ketemu", "hasil": "", "skor": 0.754, "benar": ""}
+{"teks": "akuu abis makan nasi padang 1 pakai rendang 2 sama ayam pop 1 sama kuah gulai", "entitas": "nasi padang 1 pakai", "status": "ketemu", "hasil": "nasi padang", "skor": 0.8, "benar": ""}
+{"teks": "ayam goreng", "entitas": "ayam goreng", "status": "ketemu", "hasil": "ayam goreng", "skor": 1.0, "benar": ""}
+{"teks": "ayam goreng bawang", "entitas": "ayam", "status": "ambigu", "hasil": "mie ayam | ayam pop | sop ayam | sate ayam | soto ayam", "skor": null, "benar": ""}
+{"teks": "ayam goreng bawang putih", "entitas": "ayam goreng", "status": "ketemu", "hasil": "ayam goreng", "skor": 1.0, "benar": ""}
+{"teks": "ayam goreng dengan royco", "entitas": "ayam goreng", "status": "ketemu", "hasil": "ayam goreng", "skor": 1.0, "benar": ""}
+{"teks": "ayam goreng kentucky, dada", "entitas": "ayam goreng", "status": "ketemu", "hasil": "ayam goreng", "skor": 1.0, "benar": ""}
+{"teks": "ayam goreng kentucky, paha", "entitas": "ayam goreng", "status": "ketemu", "hasil": "ayam goreng", "skor": 1.0, "benar": ""}
+{"teks": "ayam kecap", "entitas": "ayam", "status": "ambigu", "hasil": "mie ayam | ayam pop | sop ayam | sate ayam | soto ayam", "skor": null, "benar": ""}
+{"teks": "ayam pop", "entitas": "", "status": "tanpa_entitas", "hasil": "", "skor": null, "benar": ""}
+{"teks": "bakmi ayam iya", "entitas": "bakmi ayam", "status": "ketemu", "hasil": "sedaap tasty bakmi ayam", "skor": 0.9, "benar": ""}
+{"teks": "bakmi semur ayam", "entitas": "bakmi", "status": "ketemu", "hasil": "sedaap tasty bakmi ayam", "skor": 0.9, "benar": ""}
+{"teks": "bawang putih potong dadu", "entitas": "bawang putih", "status": "ketemu", "hasil": "bawang putih, segar", "skor": 0.9, "benar": ""}
+{"teks": "bayam", "entitas": "", "status": "tanpa_entitas", "hasil": "", "skor": null, "benar": ""}
+{"teks": "bayam bawang putih", "entitas": "bayam bawang putih", "status": "ambigu", "hasil": "bawang putih, segar | sambal kecap bawang merah", "skor": null, "benar": ""}
+{"teks": "beli kebab sama indomioe", "entitas": "kebab sama", "status": "tidak_ketemu", "hasil": "", "skor": 0.673, "benar": ""}
+{"teks": "berapa kalori apel?", "entitas": "apel", "status": "ketemu", "hasil": "apel", "skor": 1.0, "benar": ""}
+{"teks": "berapa kalori sate ayam", "entitas": "sate ayam", "status": "ketemu", "hasil": "sate ayam", "skor": 1.0, "benar": ""}
+{"teks": "buah apel 2", "entitas": "buah", "status": "tidak_ketemu", "hasil": "", "skor": null, "benar": ""}
+{"teks": "buah durian 1", "entitas": "buah durian", "status": "ambigu", "hasil": "durian, segar | lempog durian | es krim diamond durian", "skor": null, "benar": ""}
+{"teks": "CAKE", "entitas": "", "status": "tanpa_entitas", "hasil": "", "skor": null, "benar": ""}
+{"teks": "cookies coklat", "entitas": "cookies", "status": "ambigu", "hasil": "naraya coklat cookies | pocky cookies dan cream | lovy cookies chocobutter | lovy cookies coffeeccino | cookies oat krunch coklat gelap", "skor": null, "benar": ""}
+{"teks": "dada ayam 200 gram rebus", "entitas": "dada ayam", "status": "ambigu", "hasil": "ayam goreng pioneer, dada | ayam goreng pasundan, dada | ayam goreng sukabumi, dada | ayam goreng kentucky, dada | telur ayam, dadar, masakan", "skor": null, "benar": ""}
+{"teks": "dada ayam goreng kentucky", "entitas": "dada", "status": "ambigu", "hasil": "telur dadar | ayam goreng pioneer, dada | ayam goreng pasundan, dada | ayam goreng sukabumi, dada | ayam goreng kentucky, dada", "skor": null, "benar": ""}
+{"teks": "dada ayam rebus", "entitas": "dada ayam rebus", "status": "ketemu", "hasil": "dada ayam masak saus sambal", "skor": 0.9, "benar": ""}
+{"teks": "daging sapi dan telur ayam", "entitas": "daging sapi dan telur ayam", "status": "ambigu", "hasil": "semur ayam dan telur | semur telur ayam", "skor": null, "benar": ""}
+{"teks": "dan nasi", "entitas": "nasi", "status": "ketemu", "hasil": "nasi", "skor": 1.0, "benar": ""}
+{"teks": "ditambah aku makan tempe dan tahu", "entitas": "tempe dan tahu", "status": "ketemu", "hasil": "tempe", "skor": 0.8, "benar": ""}
+{"teks": "ditambah ayam honey soy", "entitas": "ayam", "status": "ambigu", "hasil": "mie ayam | ayam pop | sop ayam | sate ayam | soto ayam", "skor": null, "benar": ""}
+{"teks": "eh bukan semur tahu, ganti jadi tahu aja", "entitas": "", "status": "tanpa_entitas", "hasil": "", "skor": null, "benar": ""}
+{"teks": "gua abis makan\n1. nasi 148 gram\n2. telur rebus 2 biji\n3. bayam 100 gram", "entitas": ".", "status": "ambigu", "hasil": "geplak | kue jahe | bekasam", "skor": null, "benar": ""}
+{"teks": "gua abis makan nasgor 1 porsi", "entitas": "nasgor", "status": "ketemu", "hasil": "nasi goreng", "skor": 1.0, "benar": ""}
+{"teks": "gua abis makan nasi padang 1 porsi", "entitas": "nasi padang", "status": "ketemu", "hasil": "nasi padang", "skor": 1.0, "benar": ""}
+{"teks": "gua abis makan roti putih 2 lembar", "entitas": "roti putih", "status": "ketemu", "hasil": "roti putih", "skor": 1.0, "benar": ""}
+{"teks": "gua abis sepeda", "entitas": "", "status": "tanpa_entitas", "hasil": "", "skor": null, "benar": ""}
+{"teks": "gua makan ayam goreng 2 pcs, kemudian nasi putih, ditambah dengan telur dadar, bakmie ayam serta makan wortel 100 gram", "entitas": "ayam goreng", "status": "ketemu", "hasil": "ayam goreng", "skor": 1.0, "benar": ""}
+{"teks": "gua makan ayam kentucky 2 tadi", "entitas": "ayam kentucky", "status": "ambigu", "hasil": "ayam goreng kentucky, dada | ayam goreng kentucky, paha | ayam goreng kentucky,sayap", "skor": null, "benar": ""}
+{"teks": "gua mau makan telur", "entitas": "telur", "status": "ambigu", "hasil": "telur dadar | telur rebus | telur balado | telur goreng | martabak telur", "skor": null, "benar": ""}
+{"teks": "gw abis makan nasi goreng 1 porsi, nasi goreng telur biasa dengan telur ceplok tambahan", "entitas": "nasi goreng", "status": "ketemu", "hasil": "nasi goreng", "skor": 1.0, "benar": ""}
+{"teks": "gw makan nasi 2 centong, dada ayam goreng, rendang, dan dendeng balado batokok, untuk makan siang dan makan malam, apakah cukup untuk kebutuhan kalori hari ini?", "entitas": "nasi", "status": "ketemu", "hasil": "nasi", "skor": 1.0, "benar": ""}
+{"teks": "hai aku abis makan tahu sama daging dan telor", "entitas": "tahu sama daging dan telor", "status": "ketemu", "hasil": "tahu", "skor": 0.8, "benar": ""}
+{"teks": "halo nutrigoal, aku tadi pagi abis makan gorengan sama ayam goreng + nasi, lalu siang makan malatang", "entitas": "nutrigoal", "status": "tidak_ketemu", "hasil": "", "skor": 0.829, "benar": ""}
+{"teks": "hari ini makan nasi putih, tahu potong, kentang balado, ayam kecap", "entitas": "nasi putih ,", "status": "ketemu", "hasil": "nasi putih", "skor": 0.9, "benar": ""}
+{"teks": "hari ini makan nasi, ayam kecap 1, tempe orek, tahu potong pedas", "entitas": "nasi , ayam kecap 1", "status": "ketemu", "hasil": "nasi ayam", "skor": 0.8, "benar": ""}
+{"teks": "indomie?", "entitas": "indomie", "status": "ambigu", "hasil": "indomie goreng | indomie tengkleng | indomie mi kuah | indomie kari ayam | indomie mi rendang", "skor": null, "benar": ""}
+{"teks": "itu telur rebusnya kamu catat 1 atau 2?", "entitas": "telur rebusnya", "status": "ambigu", "hasil": "telur rebus | balado terong telur | telur balado saus tiram", "skor": null, "benar": ""}
+{"teks": "iya bakpia kue dan kebab", "entitas": "kue dan", "status": "ketemu", "hasil": "kue thipan", "skor": 0.9, "benar": ""}
+{"teks": "iya catat itu", "entitas": "", "status": "tanpa_entitas", "hasil": "", "skor": null, "benar": ""}
+{"teks": "iya semur ayam kecap", "entitas": "ayam kecap", "status": "ketemu", "hasil": "semur ayam kecap", "skor": 0.9, "benar": ""}
+{"teks": "jus dada ayam 200gram mateng", "entitas": "jus", "status": "ketemu", "hasil": "jus alpukat", "skor": 0.9, "benar": ""}
+{"teks": "kalau komposisi apel apa", "entitas": "kalau komposisi apel apa", "status": "tidak_ketemu", "hasil": "", "skor": 0.671, "benar": ""}
+{"teks": "kalau sate taichan berapa", "entitas": "sate taichan", "status": "ketemu", "hasil": "sate taichan", "skor": 1.0, "benar": ""}
+{"teks": "kalau saya makan nasi putih dengan ayam goreng yang saya goreng menggunakan air fryer, berapa kalori?", "entitas": "nasi putih dengan", "status": "ketemu", "hasil": "nasi putih", "skor": 0.8, "benar": ""}
+{"teks": "Kalau saya melakukan One Meal a Day, apa saran anda? Saya ingin segera mencapai berat badan ideal", "entitas": "", "status": "tanpa_entitas", "hasil": "", "skor": null, "benar": ""}
+{"teks": "kalau seblak", "entitas": "", "status": "tanpa_entitas", "hasil": "", "skor": null, "benar": ""}
+{"teks": "kalo aku olahraga badminton", "entitas": "", "status": "tanpa_entitas", "hasil": "", "skor": null, "benar": ""}
+{"teks": "kalo ayam kentucky berapa?", "entitas": "kalo ayam kentucky", "status": "ambigu", "hasil": "semur ayam kecap | balado hati ampela ayam | soto ayam lamongan", "skor": null, "benar": ""}
+{"teks": "kalo gua makan martabak gmn?", "entitas": "martabak", "status": "ambigu", "hasil": "martabak telur | martabak manis | martabak mesir | martabak india", "skor": null, "benar": ""}
+{"teks": "kemudian gua makan wortel segar gitu", "entitas": "wortel segar", "status": "ketemu", "hasil": "wortel, segar", "skor": 0.9, "benar": ""}
+{"teks": "kopi kenangan", "entitas": "", "status": "tanpa_entitas", "hasil": "", "skor": null, "benar": ""}
+{"teks": "kopi rasa taro", "entitas": "kopi rasa", "status": "ambigu", "hasil": "kopi seduh | kopi rempah nusantara | origo coffe es kopi susu", "skor": null, "benar": ""}
+{"teks": "kopi susu", "entitas": "kopi susu", "status": "ketemu", "hasil": "kopi susu", "skor": 1.0, "benar": ""}
+{"teks": "kopi susu malaysia kopi-c", "entitas": "kopi susu malaysia", "status": "ketemu", "hasil": "kopi susu", "skor": 0.8, "benar": ""}
+{"teks": "kopi susu sapi, cookies marshmallow, permen gummy", "entitas": "kopi", "status": "ketemu", "hasil": "kopi susu", "skor": 0.9, "benar": ""}
+{"teks": "Kue basah bolu", "entitas": "kue basah bolu", "status": "tidak_ketemu", "hasil": "", "skor": 0.724, "benar": ""}
+{"teks": "lalu makan ayam nasi dan dengan sambal", "entitas": "ayam nasi dan dengan sambal", "status": "ketemu", "hasil": "nasi ayam", "skor": 0.8, "benar": ""}
+{"teks": "makan ayam goreng", "entitas": "ayam goreng", "status": "ketemu", "hasil": "ayam goreng", "skor": 1.0, "benar": ""}
+{"teks": "makan ayam goreng 2 dan nasi 1", "entitas": "ayam goreng 2 dan", "status": "ketemu", "hasil": "ayam goreng", "skor": 0.8, "benar": ""}
+{"teks": "makan ayam kecap paha", "entitas": "ayam", "status": "ambigu", "hasil": "mie ayam | ayam pop | sop ayam | sate ayam | soto ayam", "skor": null, "benar": ""}
+{"teks": "makan cookie", "entitas": "cookie", "status": "ambigu", "hasil": "naraya coklat cookies | pocky cookies dan cream | lovy cookies chocobutter | lovy cookies coffeeccino | cookies oat krunch coklat gelap", "skor": null, "benar": ""}
+{"teks": "makan indomie rebus 2 bungkus dicampur 2 telus", "entitas": "indomie rebus", "status": "ketemu", "hasil": "mie goreng", "skor": 0.8, "benar": ""}
+{"teks": "makan malam saya: jagung muda, telur ayam ras 100g , kangkung, anggur fermentasi 200 ml", "entitas": ":", "status": "tidak_ketemu", "hasil": "", "skor": 0.865, "benar": ""}
+{"teks": "makan malam tadi aku sama pecel lele nasinya 2 sama sambal goreng", "entitas": "pecel lele", "status": "ketemu", "hasil": "pecel", "skor": 0.8, "benar": ""}
+{"teks": "makan martabak manis", "entitas": "martabak manis", "status": "ketemu", "hasil": "martabak manis", "skor": 1.0, "benar": ""}
+{"teks": "makan martabak telur", "entitas": "martabak telur", "status": "ketemu", "hasil": "martabak telur", "skor": 1.0, "benar": ""}
+{"teks": "makan mie rebus 2 bungkus", "entitas": "mie rebus", "status": "ketemu", "hasil": "mie rebus", "skor": 1.0, "benar": ""}
+{"teks": "makan mie rebus 2 bungkus dengan 2 telus", "entitas": "mie rebus", "status": "ketemu", "hasil": "mie rebus", "skor": 1.0, "benar": ""}
+{"teks": "makan nasi 2", "entitas": "nasi 2", "status": "ketemu", "hasil": "nasi", "skor": 0.8, "benar": ""}
+{"teks": "makan nasi, tahu, tempe, dan semur ayam kecap", "entitas": "nasi ,", "status": "ambigu", "hasil": "nasi uduk | nasi ayam | nasi putih | nasi goreng | nasi kuning", "skor": null, "benar": ""}
+{"teks": "makan pepaya", "entitas": "pepaya", "status": "ketemu", "hasil": "pepaya", "skor": 1.0, "benar": ""}
+{"teks": "makan sawi", "entitas": "sawi", "status": "ketemu", "hasil": "sawi, segar", "skor": 0.9, "benar": ""}
+{"teks": "martabak manis 1 porsi sendiri", "entitas": "martabak manis", "status": "ketemu", "hasil": "martabak manis", "skor": 1.0, "benar": ""}
+{"teks": "menu makan malam sama dengan menu makan sebelumnya", "entitas": "", "status": "tanpa_entitas", "hasil": "", "skor": null, "benar": ""}
+{"teks": "mie goreng indomie", "entitas": "mie goreng", "status": "ketemu", "hasil": "mie goreng", "skor": 1.0, "benar": ""}
+{"teks": "minum air 2 liter", "entitas": "air liter", "status": "tidak_ketemu", "hasil": "", "skor": 0.417, "benar": ""}
+{"teks": "minum kopi taro hari ini 1", "entitas": "kopi taro", "status": "tidak_ketemu", "hasil": "", "skor": 0.724, "benar": ""}
+{"teks": "minum thai tea", "entitas": "thai tea", "status": "tidak_ketemu", "hasil": "", "skor": 0.825, "benar": ""}
+{"teks": "minuman soda, kopi, teh sudah aku makan, sisa berapa kalori ya?", "entitas": "minuman", "status": "ketemu", "hasil": "coolant minuman", "skor": 0.9, "benar": ""}
+{"teks": "misalkan aku mau makan nasi goreng dengan lauk ayam goreng. Berapa kalorinya", "entitas": "nasi goreng dengan", "status": "ketemu", "hasil": "nasi goreng", "skor": 0.8, "benar": ""}
+{"teks": "mkan nasi padang juga", "entitas": "nasi padang", "status": "ketemu", "hasil": "nasi padang", "skor": 1.0, "benar": ""}
+{"teks": "naraya coklat cookies", "entitas": "coklat", "status": "ketemu", "hasil": "coklat bubuk", "skor": 0.9, "benar": ""}
+{"teks": "nasi ayam geprek", "entitas": "nasi ayam", "status": "ketemu", "hasil": "nasi ayam", "skor": 1.0, "benar": ""}
+{"teks": "nasi ayam goreng dan sambal", "entitas": "nasi ayam goreng dan sambal", "status": "ketemu", "hasil": "nasi ayam", "skor": 0.8, "benar": ""}
+{"teks": "nasi goreng", "entitas": "nasi goreng", "status": "ketemu", "hasil": "nasi goreng", "skor": 1.0, "benar": ""}
+{"teks": "nasi goreng dengan sunny side up", "entitas": "nasi goreng dengan", "status": "ketemu", "hasil": "nasi goreng", "skor": 0.8, "benar": ""}
+{"teks": "nasi goreng dengan telur mata sapi", "entitas": "nasi goreng dengan", "status": "ketemu", "hasil": "nasi goreng", "skor": 0.8, "benar": ""}
+{"teks": "nasi padang dengan rendang", "entitas": "nasi padang dengan", "status": "ketemu", "hasil": "nasi padang", "skor": 0.8, "benar": ""}
+{"teks": "nasi padangnya pake rendang loh", "entitas": "nasi padangnya", "status": "ketemu", "hasil": "nasi", "skor": 0.8, "benar": ""}
+{"teks": "nasi putih", "entitas": "nasi putih", "status": "ketemu", "hasil": "nasi putih", "skor": 1.0, "benar": ""}
+{"teks": "nasi putih 2 porsi bre", "entitas": "nasi putih", "status": "ketemu", "hasil": "nasi putih", "skor": 1.0, "benar": ""}
+{"teks": "nasi sama nasi putih beda ga kalorinya", "entitas": "nasi sama", "status": "ketemu", "hasil": "nasi", "skor": 0.8, "benar": ""}
+{"teks": "naso goreng dengan telur mata sapi", "entitas": "naso goreng", "status": "ambigu", "hasil": "renggi goreng | cumi goreng | lele goreng", "skor": null, "benar": ""}
+{"teks": "oke aku makan malam sesuai dengan menu yang kamu berikan,", "entitas": "oke sesuai menu yang kamu berikan", "status": "tidak_ketemu", "hasil": "", "skor": 0.679, "benar": ""}
+{"teks": "oke gw makan malam sesuai dengan menu yang kamu berikan, ditambah minum wine 1 liter", "entitas": "wine", "status": "tidak_ketemu", "hasil": "", "skor": 0.461, "benar": ""}
+{"teks": "oke makan itu", "entitas": "oke", "status": "tidak_ketemu", "hasil": "", "skor": 0.831, "benar": ""}
+{"teks": "pagi ini saya sudah makan telur rebus 2, kopi, yupi, cookies, susu", "entitas": "telur rebus", "status": "ketemu", "hasil": "telur rebus", "skor": 1.0, "benar": ""}
+{"teks": "peregangan", "entitas": "", "status": "tanpa_entitas", "hasil": "", "skor": null, "benar": ""}
+{"teks": "permen yupi", "entitas": "", "status": "tanpa_entitas", "hasil": "", "skor": null, "benar": ""}
+{"teks": "pisang goreng dan durian", "entitas": "pisang goreng dan durian", "status": "ketemu", "hasil": "pisang goreng", "skor": 0.8, "benar": ""}
+{"teks": "proteinnya apel", "entitas": "proteinnya apel", "status": "tidak_ketemu", "hasil": "", "skor": 0.737, "benar": ""}
+{"teks": "rawon", "entitas": "", "status": "tanpa_entitas", "hasil": "", "skor": null, "benar": ""}
+{"teks": "rencana makan siang ayam goreng bawan putih, sayur pokcoi, nasi putih 500gr, sambal cabai", "entitas": "ayam goreng bawan putih", "status": "ketemu", "hasil": "ayam goreng", "skor": 0.8, "benar": ""}
+{"teks": "rendang 2 dan gulai kuah santan", "entitas": "rendang 2", "status": "ketemu", "hasil": "rendang", "skor": 0.8, "benar": ""}
+{"teks": "roti daging ham", "entitas": "roti daging ham", "status": "tidak_ketemu", "hasil": "", "skor": 0.872, "benar": ""}
+{"teks": "roti putih", "entitas": "roti putih", "status": "ketemu", "hasil": "roti putih", "skor": 1.0, "benar": ""}
+{"teks": "salad buah", "entitas": "salad buah", "status": "ketemu", "hasil": "salad buah", "skor": 1.0, "benar": ""}
+{"teks": "sambal goreng manis pedas", "entitas": "sambal goreng manis pedas", "status": "ketemu", "hasil": "sambal goreng manis pedas", "skor": 1.0, "benar": ""}
+{"teks": "sambal goreng pedas tomat", "entitas": "sambal goreng pedas tomat", "status": "tidak_ketemu", "hasil": "", "skor": 0.877, "benar": ""}
+{"teks": "sate taichan", "entitas": "sate taichan", "status": "ketemu", "hasil": "sate taichan", "skor": 1.0, "benar": ""}
+{"teks": "satu porsi sate taichan (10pcs)", "entitas": "sate taichan", "status": "ketemu", "hasil": "sate taichan", "skor": 1.0, "benar": ""}
+{"teks": "saya akan makan bayam untuk lunch nanti", "entitas": "bayam", "status": "ambigu", "hasil": "bayam,rebus | bayam, segar | bayam, kukus | keripik bayam | bayam merah, segar", "skor": null, "benar": ""}
+{"teks": "saya habis makan, nasi, ayam kecap, tahu potong, tempe orek", "entitas": "nasi , ayam kecap", "status": "ketemu", "hasil": "nasi ayam", "skor": 0.8, "benar": ""}
+{"teks": "saya habis minum kopi susu dan makan kebab", "entitas": "kopi susu", "status": "ketemu", "hasil": "kopi susu", "skor": 1.0, "benar": ""}
+{"teks": "saya makan indomie", "entitas": "indomie", "status": "ambigu", "hasil": "indomie goreng | indomie tengkleng | indomie mi kuah | indomie kari ayam | indomie mi rendang", "skor": null, "benar": ""}
+{"teks": "saya makan sup tahu", "entitas": "sup tahu", "status": "ambigu", "hasil": "tahu | semur tahu | tahu tek tek", "skor": null, "benar": ""}
+{"teks": "saya makan tahu", "entitas": "tahu", "status": "ketemu", "hasil": "tahu", "skor": 1.0, "benar": ""}
+{"teks": "Saya mau makan cake", "entitas": "mau cake", "status": "tidak_ketemu", "hasil": "", "skor": 0.853, "benar": ""}
+{"teks": "saya mau makan malam sama kayak yang kamu berikan listnya", "entitas": "", "status": "tanpa_entitas", "hasil": "", "skor": null, "benar": ""}
+{"teks": "Saya sudah makan kebab", "entitas": "kebab", "status": "tidak_ketemu", "hasil": "", "skor": 0.696, "benar": ""}
+{"teks": "saya tadi makan telur", "entitas": "telur", "status": "ambigu", "hasil": "telur dadar | telur rebus | telur balado | telur goreng | martabak telur", "skor": null, "benar": ""}
+{"teks": "sayur hijau", "entitas": "sayur hijau", "status": "tidak_ketemu", "hasil": "", "skor": 0.853, "benar": ""}
+{"teks": "sayur pakcoy", "entitas": "sayur pakcoy", "status": "ambigu", "hasil": "kaparende, sayur | karedok, sayur | sayur ndusuk", "skor": null, "benar": ""}
+{"teks": "sayur pokcoi", "entitas": "sayur pokcoi", "status": "ambigu", "hasil": "kaparende, sayur | sayur garu | sayur ndusuk", "skor": null, "benar": ""}
+{"teks": "sayurnya isinya sawi hijau", "entitas": "sawi hijau", "status": "ketemu", "hasil": "sawi hijau, segar", "skor": 0.9, "benar": ""}
+{"teks": "semur ayam", "entitas": "semur ayam", "status": "ketemu", "hasil": "semur ayam", "skor": 1.0, "benar": ""}
+{"teks": "semur ayam kecap", "entitas": "semur", "status": "ketemu", "hasil": "semur ayam", "skor": 0.9, "benar": ""}
+{"teks": "semur tahu", "entitas": "", "status": "tanpa_entitas", "hasil": "", "skor": null, "benar": ""}
+{"teks": "setelah itu makan ciki 1 bungkus", "entitas": "setelah ciki", "status": "ambigu", "hasil": "bekasang | geplak | terik semarang", "skor": null, "benar": ""}
+{"teks": "Snack", "entitas": "snack", "status": "tidak_ketemu", "hasil": "", "skor": 0.686, "benar": ""}
+{"teks": "Sudah makan roti, kebab, pia tradisional, dan telur rebus", "entitas": "roti , kebab", "status": "tidak_ketemu", "hasil": "", "skor": 0.791, "benar": ""}
+{"teks": "tadi aku makan dada ayam goreng kentucky dan telur dadar 2 biji", "entitas": "dada ayam goreng", "status": "ambigu", "hasil": "ayam goreng pioneer, dada | ayam goreng pasundan, dada | ayam goreng sukabumi, dada | ayam goreng kentucky, dada | ayam goreng mbok berek dada", "skor": null, "benar": ""}
+{"teks": "tadi aku makan telur", "entitas": "telur", "status": "ambigu", "hasil": "telur dadar | telur rebus | telur balado | telur goreng | martabak telur", "skor": null, "benar": ""}
+{"teks": "tadi habbis makan telur", "entitas": "telur", "status": "ambigu", "hasil": "telur dadar | telur rebus | telur balado | telur goreng | martabak telur", "skor": null, "benar": ""}
+{"teks": "tadi makan nasi ayam geprek dengan sayur bayam, total 2 porsi gitu", "entitas": "nasi ayam geprek dengan", "status": "ketemu", "hasil": "nasi ayam", "skor": 0.8, "benar": ""}
+{"teks": "tadi makan roti putih 2 lembar", "entitas": "roti putih", "status": "ketemu", "hasil": "roti putih", "skor": 1.0, "benar": ""}
+{"teks": "tadi mam seblak cina", "entitas": "mam seblak cina", "status": "tidak_ketemu", "hasil": "", "skor": 0.858, "benar": ""}
+{"teks": "tadi pagi aku makan kebab kecil, tahu goreng, dan bakpia", "entitas": "kebab kecil ,", "status": "tidak_ketemu", "hasil": "", "skor": 0.77, "benar": ""}
+{"teks": "tadi tuh aku makan nasi 2 porsi, udang saos padang, cumi goreng, tumis kangkung, ikan cue bakar", "entitas": "nasi", "status": "ketemu", "hasil": "nasi", "skor": 1.0, "benar": ""}
+{"teks": "tahu", "entitas": "", "status": "tanpa_entitas", "hasil": "", "skor": null, "benar": ""}
+{"teks": "teh thailand", "entitas": "", "status": "tanpa_entitas", "hasil": "", "skor": null, "benar": ""}
+{"teks": "telur", "entitas": "", "status": "tanpa_entitas", "hasil": "", "skor": null, "benar": ""}
+{"teks": "telur dadar", "entitas": "telur dadar", "status": "ketemu", "hasil": "telur dadar", "skor": 1.0, "benar": ""}
+{"teks": "telur dadar deh", "entitas": "telur dadar", "status": "ketemu", "hasil": "telur dadar", "skor": 1.0, "benar": ""}
+{"teks": "telur goreng", "entitas": "telur goreng", "status": "ketemu", "hasil": "telur goreng", "skor": 1.0, "benar": ""}
+{"teks": "Telur rebus", "entitas": "telur rebus", "status": "ketemu", "hasil": "telur rebus", "skor": 1.0, "benar": ""}
+{"teks": "telur rebus 2", "entitas": "telur rebus", "status": "ketemu", "hasil": "telur rebus", "skor": 1.0, "benar": ""}
+{"teks": "telus rebus 2", "entitas": "telus rebus", "status": "ambigu", "hasil": "buncis, rebus | selada rebus | mie rebus", "skor": null, "benar": ""}
+{"teks": "trus aku makan ayam goreng pake nasi", "entitas": "ayam goreng pake nasi", "status": "ketemu", "hasil": "ayam goreng", "skor": 0.8, "benar": ""}
+{"teks": "trus aku minum jus alpukat tanpa gula", "entitas": "jus alpukat tanpa gula", "status": "ketemu", "hasil": "jus alpukat", "skor": 0.8, "benar": ""}
+{"teks": "trus berenang 10 kilo", "entitas": "", "status": "tanpa_entitas", "hasil": "", "skor": null, "benar": ""}
+{"teks": "trus kalpo gua makan maetabak lagi gmn?", "entitas": "", "status": "tanpa_entitas", "hasil": "", "skor": null, "benar": ""}
+{"teks": "trus nanti malem rencana aku makan ayam goreng dan nasi lagi", "entitas": "ayam goreng dan nasi lagi", "status": "ketemu", "hasil": "ayam goreng", "skor": 0.8, "benar": ""}
+{"teks": "trus siang tadi gw makan nasi goreng", "entitas": "nasi goreng", "status": "ketemu", "hasil": "nasi goreng", "skor": 1.0, "benar": ""}
+{"teks": "whey protein 1 scoop 25 gram protein", "entitas": "whey", "status": "ambigu", "hasil": "hangop/butter milk/whey | susu on gold standard whey | susu my protein impact whey protein", "skor": null, "benar": ""}
