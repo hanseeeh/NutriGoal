@@ -1,0 +1,44 @@
+{"teks": "\\yaaaaa 30 menit lah", "entitas": "\\yaaaaa", "status": "tidak_ketemu", "hasil": "", "skor": null, "benar": "ya"}
+{"teks": "abis lari nih", "entitas": "lari", "status": "ambigu", "hasil": "lari pelan | lari santai | lari biasa | lari sedang | lari cepat", "skor": null, "benar": "ya"}
+{"teks": "abis voli nih", "entitas": "voli", "status": "ambigu", "hasil": "voli santai | voli kompetitif | voli pantai", "skor": null, "benar": "ya"}
+{"teks": "aku abis olahraga badminton 1jam", "entitas": "badminton", "status": "ketemu", "hasil": "badminton, social singles and doubles, general - MET 5.5", "skor": null, "benar": "ya"}
+{"teks": "aku ada lari dan boxing", "entitas": "lari dan boxing", "status": "ambigu", "hasil": "lari pelan | lari santai | lari biasa | lari sedang | lari cepat", "skor": null, "benar": "ya"}
+{"teks": "aku olahraga badminton 4 set 1 jam", "entitas": "badminton", "status": "ketemu", "hasil": "badminton, social singles and doubles, general - MET 5.5", "skor": null, "benar": "ya"}
+{"teks": "aku selain itu ada gym juga", "entitas": "selain itu gym", "status": "ketemu", "hasil": "resistance training (weight lifting, free weight, nautilus or universal), power lifting or body building, vigorous effort (taylor code 210) - MET 6.0", "skor": null, "benar": "ya"}
+{"teks": "eh maaf, 2 jam lagi main voli", "entitas": ",", "status": "tanpa_entitas", "hasil": "", "skor": null, "benar": "ya"}
+{"teks": "gua abis lari nih", "entitas": "lari", "status": "ambigu", "hasil": "lari pelan | lari santai | lari biasa | lari sedang | lari cepat", "skor": null, "benar": "ya"}
+{"teks": "gua olahraga arung jeram 30 menit", "entitas": "arung jeram", "status": "ketemu", "hasil": "whitewater rafting, kayaking, or canoeing - MET 5.0", "skor": null, "benar": "ya"}
+{"teks": "gua olahraga tenis 30menit", "entitas": "tenis", "status": "ketemu", "hasil": "tennis, general - MET 7.3", "skor": null, "benar": "ya"}
+{"teks": "gua olahraga tennis 30menit", "entitas": "tennis", "status": "ketemu", "hasil": "tennis, general - MET 7.3", "skor": null, "benar": "ya"}
+{"teks": "gym 1 jam", "entitas": "gym", "status": "ketemu", "hasil": "resistance training (weight lifting, free weight, nautilus or universal), power lifting or body building, vigorous effort (taylor code 210) - MET 6.0", "skor": null, "benar": "ya"}
+{"teks": "habis main voli jam 6 sampai jam 7, setelah itu jalan 700 meter", "entitas": "main voli", "status": "ketemu", "hasil": "volleyball, non-competitive, 6 - 9 member team, general - MET 3.0", "skor": null, "benar": "ya"}
+{"teks": "hari ini aku voli 4 jam setengah", "entitas": "voli", "status": "ambigu", "hasil": "voli santai | voli kompetitif | voli pantai", "skor": null, "benar": "ya"}
+{"teks": "jalan cepat", "entitas": "", "status": "tanpa_entitas", "hasil": "", "skor": null, "benar": "tidak"}
+{"teks": "jogging 15 menit", "entitas": "jogging", "status": "ketemu", "hasil": "jogging, general - MET 7.0", "skor": null, "benar": "ya"}
+{"teks": "kalau boxing gimana?", "entitas": "boxing gimana", "status": "ketemu", "hasil": "boxing, punching bag - MET 5.5", "skor": null, "benar": "ya"}
+{"teks": "kalau jogging gimana?", "entitas": "jogging gimana", "status": "ketemu", "hasil": "jogging, general - MET 7.0", "skor": null, "benar": "ya"}
+{"teks": "kemudian aku main voli 2jam", "entitas": "main voli", "status": "ketemu", "hasil": "volleyball, non-competitive, 6 - 9 member team, general - MET 3.0", "skor": null, "benar": "ya"}
+{"teks": "lari", "entitas": "lari", "status": "ambigu", "hasil": "lari pelan | lari santai | lari biasa | lari sedang | lari cepat", "skor": null, "benar": "ya"}
+{"teks": "lari 40 menit", "entitas": "lari", "status": "ambigu", "hasil": "lari pelan | lari santai | lari biasa | lari sedang | lari cepat", "skor": null, "benar": "ya"}
+{"teks": "lari santai", "entitas": "lari santai", "status": "ketemu", "hasil": "jogging, general - MET 7.0", "skor": null, "benar": "ya"}
+{"teks": "mau lari 10km 1 jam 25 menit", "entitas": "lari km", "status": "ambigu", "hasil": "lari pelan | lari santai | lari biasa | lari sedang | lari cepat", "skor": null, "benar": "ya"}
+{"teks": "nanti olahraga sekitar 4 setengah jam", "entitas": "", "status": "tanpa_entitas", "hasil": "", "skor": null, "benar": "ya"}
+{"teks": "nanti olahraga voli sekitar 4 setengah jam", "entitas": "olahraga voli", "status": "ketemu", "hasil": "volleyball, non-competitive, 6 - 9 member team, general - MET 3.0", "skor": null, "benar": "ya"}
+{"teks": "olahraga lari 30 menit", "entitas": "lari", "status": "ambigu", "hasil": "lari pelan | lari santai | lari biasa | lari sedang | lari cepat", "skor": null, "benar": "ya"}
+{"teks": "olahraga malam", "entitas": "", "status": "tanpa_entitas", "hasil": "", "skor": null, "benar": "ya"}
+{"teks": "saya rencana hari ini akan main voli selama 3 setengah jam, baiknya posisi saya bermain sebagai apa untuk membuat saya bisa cutting?", "entitas": "main voli", "status": "ketemu", "hasil": "volleyball, non-competitive, 6 - 9 member team, general - MET 3.0", "skor": null, "benar": "ya"}
+{"teks": "selama 1 jam", "entitas": "", "status": "tanpa_entitas", "hasil": "", "skor": null, "benar": "ya"}
+{"teks": "sepeda santai 45 menit", "entitas": "sepeda santai", "status": "ketemu", "hasil": "bicycling, <10 mph, leisure, to work or for pleasure (taylor code 115) - MET 4.0", "skor": null, "benar": "ya"}
+{"teks": "tadi ada olahraga ringan", "entitas": "ringan", "status": "ketemu", "hasil": "rodeo sports, general, light effort - MET 4.0", "skor": null, "benar": "tidak"}
+{"teks": "tadi gua habis baca buku", "entitas": "baca buku", "status": "ketemu", "hasil": "sitting, reading, book, newspaper, etc. - MET 1.3  [bukan olahraga]", "skor": null, "benar": "ya"}
+{"teks": "tadi jogging 20 menit", "entitas": "jogging", "status": "ketemu", "hasil": "jogging, general - MET 7.0", "skor": null, "benar": "ya"}
+{"teks": "tadi jogging 30 menit", "entitas": "jogging", "status": "ketemu", "hasil": "jogging, general - MET 7.0", "skor": null, "benar": "ya"}
+{"teks": "tadi lari pace 8, 5km sekitar 40menit", "entitas": "lari pace km", "status": "ambigu", "hasil": "lari pelan | lari santai | lari biasa | lari sedang | lari cepat", "skor": null, "benar": "ya"}
+{"teks": "tadi volly 2jam", "entitas": "volly", "status": "tidak_ketemu", "hasil": "", "skor": null, "benar": "tidak"}
+{"teks": "terus aku main voli tapi mleset terus", "entitas": "main voli", "status": "ketemu", "hasil": "volleyball, non-competitive, 6 - 9 member team, general - MET 3.0", "skor": null, "benar": "ya"}
+{"teks": "voli", "entitas": "voli", "status": "ambigu", "hasil": "voli santai | voli kompetitif | voli pantai", "skor": null, "benar": "ya"}
+{"teks": "voli 30 menit", "entitas": "voli", "status": "ambigu", "hasil": "voli santai | voli kompetitif | voli pantai", "skor": null, "benar": "ya"}
+{"teks": "voli kompetitif", "entitas": "voli kompetitif", "status": "ketemu", "hasil": "volleyball, competitive, in gymnasium - MET 6.0", "skor": null, "benar": "ya"}
+{"teks": "voli kompetitif 4 jam setengah loh", "entitas": "voli kompetitif", "status": "ketemu", "hasil": "volleyball, competitive, in gymnasium - MET 6.0", "skor": null, "benar": "ya"}
+{"teks": "voli santai", "entitas": "voli santai", "status": "ketemu", "hasil": "volleyball, non-competitive, 6 - 9 member team, general - MET 3.0", "skor": null, "benar": "ya"}
+{"teks": "voli?\\", "entitas": "voli \\", "status": "ambigu", "hasil": "voli santai | voli kompetitif | voli pantai", "skor": null, "benar": "ya"}
