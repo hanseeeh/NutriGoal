@@ -346,13 +346,19 @@ def ambil_profil(row: dict = Depends(pengguna_saat_ini)) -> dict:
 @app.post("/api/profil")
 def simpan_profil(p: ProfilMasuk, row: dict = Depends(pengguna_saat_ini)) -> dict:
     perbarui = _punya_profil(row)
-    s = _sesi(row) if perbarui else Sesi(_matcher, matcher_olahraga=_matcher_olahraga)
-    s.set_profil(ProfilPengguna(
+    profil = ProfilPengguna(
         nama=p.nama, gender=Gender(p.gender), umur=p.umur,
         tinggi=p.tinggi, berat=p.berat, target_berat=p.target_berat,
         aktivitas=Aktivitas(p.aktivitas),
         goal=Goal(p.goal) if p.goal else None, alergi=p.alergi,
-    ))
+    )
+    arah = profil.goal_bertentangan()
+    if arah and periksa_kelayakan(p.umur, p.berat, p.tinggi).layak:
+        raise HTTPException(400, templates.goal_bertentangan(
+            profil.goal, arah, p.berat, p.target_berat))
+
+    s = _sesi(row) if perbarui else Sesi(_matcher, matcher_olahraga=_matcher_olahraga)
+    s.set_profil(profil)
 
     t = s.target
     data = {

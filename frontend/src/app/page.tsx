@@ -391,7 +391,8 @@ export default function Halaman() {
               ) : halaman === "riwayat" ? (
                 <RiwayatPanel riwayat={riwayat} />
               ) : (
-                <ProfilPanel onSimpan={(r) => {
+                <ProfilPanel onSimpan={(r, rujuk) => {
+                  if (rujuk) { setRujukan(rujuk); setTahap("terkunci"); return; }
                   setRingkasan(r);
                   setNotifikasi("Profil tersimpan!");
                   muatData().catch(() => {});

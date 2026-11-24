@@ -3,13 +3,13 @@
 import { useEffect, useState } from "react";
 import { IsianAktivitas, IsianAlergi, IsianBerat, IsianGender, IsianNama, IsianTanggalLahir, IsianTargetBerat, IsianTinggi, IsianTujuan,} 
 from "@/components/onboarding/IsianProfil";
-import { api, type Ringkasan } from "@/lib/api";
+import { api, type Ringkasan, type Rujukan } from "@/lib/api";
 import {
   BIDANG_LANGKAH, ISIAN_KOSONG, keProfilMasuk, periksaIsian,
   type Galat, type Isian,
 } from "@/lib/profil";
 
-type Props = { onSimpan: (r: Ringkasan) => void };
+type Props = { onSimpan: (r: Ringkasan, rujukan: Rujukan | null) => void };
 
 export default function ProfilPanel({ onSimpan }: Props) {
   const [form, setForm] = useState<Isian>(ISIAN_KOSONG);
@@ -74,8 +74,8 @@ export default function ProfilPanel({ onSimpan }: Props) {
     setMemuat(true);
     try {
       const hasil = await api.simpanProfil(keProfilMasuk(form));
-      onSimpan(hasil.ringkasan);
-      setSukses(true);
+      onSimpan(hasil.ringkasan, hasil.layak ? null : hasil.rujukan);
+      if (hasil.layak) setSukses(true);
     } catch (err) {
       setGalat(err instanceof Error ? err.message : "Gagal menyimpan profil");
     } finally {

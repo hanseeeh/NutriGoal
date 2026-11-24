@@ -484,6 +484,18 @@ def luar_cakupan() -> str:
             "ya, itu wilayah dokter atau ahli gizi. Aku bisa bantu catat makanan, "
             "hitung kalori, dan susun menu seimbang.")
 
+ARAH_TARGET = {
+    Goal.CUTTING: "lebih rendah dari", Goal.STAY: "sama dengan",
+    Goal.BULKING: "lebih tinggi dari",
+}
+
+def goal_bertentangan(goal: Goal, arah: Goal, berat: float,
+                      target_berat: float) -> str:
+    return (f"Tujuan \"{goal.value}\" berarti {LABEL_GOAL[goal]}, jadi target beratnya "
+            f"harus {ARAH_TARGET[goal]} berat sekarang. Target beratmu {target_berat:.0f} kg, "
+            f"sedangkan beratmu sekarang {berat:.0f} kg. "
+            f"Ganti tujuan jadi \"{arah.value}\", atau perbaiki target beratnya.")
+
 def laju_tak_aman(kg: float, laju: float, batas: float) -> str:
     return (f"Turun {kg:.0f} kg secepat itu berarti sekitar {laju:.1f} kg per minggu, "
             f"di atas batas aman {batas:.1f} kg per minggu. Aku tidak menyusun rencana "

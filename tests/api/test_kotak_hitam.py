@@ -405,3 +405,47 @@ def test_28_keluar_dari_akun(klien):
     finally:
         M.app.dependency_overrides[M.pengguna_saat_ini] = lambda: klien.palsu.pengguna
 
+
+
+# -------------------------------------------------- 29-31 Keselarasan tujuan
+
+def test_29_tujuan_bulking_target_berat_turun(klien):
+    r = _pasang_profil(klien, goal="bulking", berat=70, target_berat=65)
+    assert r.status_code == 400
+    pesan = r.json()["detail"]
+    assert "bulking" in pesan and "cutting" in pesan
+    assert "65" in pesan and "70" in pesan
+
+
+def test_30_tujuan_cutting_target_berat_naik(klien):
+    r = _pasang_profil(klien, goal="cutting", berat=70, target_berat=75)
+    assert r.status_code == 400
+    assert "bulking" in r.json()["detail"]
+
+
+def test_31_tujuan_selaras_tetap_diterima(klien):
+    for goal, berat, target in (("bulking", 70, 75), ("cutting", 70, 65),
+                                ("stay", 70, 70)):
+        r = _pasang_profil(klien, goal=goal, berat=berat, target_berat=target)
+        assert r.status_code == 200, f"{goal} ditolak padahal selaras: {r.text}"
+        assert r.json()["ringkasan"]["goal"] == goal
+
+
+# -------------------------------------------------- 32-33 Perubahan profil
+
+def test_32_ubah_profil_jadi_tak_layak_mengunci(klien):
+    assert _pasang_profil(klien).json()["layak"] is True
+    r = _pasang_profil(klien, tinggi=175, berat=50, target_berat=48)
+    assert r.status_code == 200
+    h = r.json()
+    assert h["layak"] is False
+    assert h["rujukan"]["kategori"] == "underweight"
+    assert klien.get("/api/saya").json()["layak"] is False
+
+
+def test_33_ubah_profil_kembali_layak_membuka_kunci(klien):
+    _pasang_profil(klien, tinggi=175, berat=50, target_berat=48)
+    assert klien.get("/api/saya").json()["layak"] is False
+    r = _pasang_profil(klien, tinggi=175, berat=70, target_berat=65)
+    assert r.json()["layak"] is True
+    assert klien.get("/api/saya").json()["layak"] is True

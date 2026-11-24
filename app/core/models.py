@@ -140,6 +140,12 @@ class ProfilPengguna:
             return Goal.BULKING
         return Goal.STAY
 
+    def goal_bertentangan(self) -> Goal | None:
+        if self.goal is None or self.berat is None or self.target_berat is None:
+            return None
+        arah = self.arah_goal_dari_target()
+        return arah if arah is not self.goal else None
+
 @dataclass
 class EstimasiWaktu:
     selisih_kg: float
