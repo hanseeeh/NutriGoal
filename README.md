@@ -230,3 +230,15 @@ pernah sampai ke pengguna.
 - Salsabila, N. dkk. (2018) — kamus slang Bahasa Indonesia
 - Kirkpatrick dkk. (2025) — LLM menyimpang >20% dari target kalori
 - Rahmanti dkk. (2022, SlimMe) — acuan arsitektur
+
+## Lisensi
+
+Hak Cipta (c) 2026 hanseehhh. Seluruh hak dilindungi.
+
+Repositori ini dipublikasikan secara terbuka agar dapat diakses dan ditinjau,
+bukan untuk digunakan kembali. Menyalin, mengubah, mendistribusikan ulang, atau
+memakainya untuk keperluan apa pun memerlukan izin tertulis dari pemegang hak
+cipta. Selengkapnya di [LICENSE](LICENSE).
+
+NutriGoal adalah perangkat lunak hasil penelitian akademik, bukan alat
+diagnosis maupun pengganti nasihat tenaga kesehatan.
