@@ -161,8 +161,8 @@ def balas_lapor_makanan(nama_makanan, kalori_makanan, total_kalori, target_kalor
     return _jalankan(P.prompt_lapor_makanan(nama_makanan, kalori_makanan, total_kalori, target_kalori, sisa_kalori, nama),
                      wajib=(kalori_makanan, sisa_kalori), nama=nama)
 
-def balas_lapor_olahraga(nama_olahraga, kalori_terbakar, net_kalori, target_kalori, sisa_kalori, nama=None) -> BalasanLLM:
-    return _jalankan(P.prompt_lapor_olahraga(nama_olahraga, kalori_terbakar, net_kalori, target_kalori, sisa_kalori, nama),
+def balas_lapor_olahraga(nama_olahraga, kalori_terbakar, total_olahraga, target_kalori, sisa_kalori, nama=None) -> BalasanLLM:
+    return _jalankan(P.prompt_lapor_olahraga(nama_olahraga, kalori_terbakar, total_olahraga, target_kalori, sisa_kalori, nama),
                      wajib=(kalori_terbakar, sisa_kalori), nama=nama)
 
 def balas_peringatan_olahraga(nama_olahraga, kalori_terbakar, net_kalori, bmr, target_kalori) -> BalasanLLM:

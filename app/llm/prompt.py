@@ -82,7 +82,7 @@ def prompt_lapor_makanan(
 def prompt_lapor_olahraga(
     nama_olahraga: str,
     kalori_terbakar: float,
-    net_kalori: float,
+    total_olahraga: float,
     target_kalori: float,
     sisa_kalori: float,
     nama: str | None = None,
@@ -90,12 +90,14 @@ def prompt_lapor_olahraga(
     data = f"""\
 - Olahraga: {nama_olahraga}
 - Kalori terbakar: {kalori_terbakar:.0f} kkal
-- Kalori bersih hari ini (makan - olahraga): {net_kalori:.0f} kkal
-- Target harian: {target_kalori:.0f} kkal
-- Sisa jatah kalori: {sisa_kalori:.0f} kkal"""
+- Total kalori keluar hari ini: {total_olahraga:.0f} kkal
+- Target harian (dipenuhi dari makanan): {target_kalori:.0f} kkal
+- Sisa jatah makan: {sisa_kalori:.0f} kkal"""
     situasi = (
-        "Dia lapor habis olahraga. Apresiasi usahanya, sebut kalori terbakar "
-        "dan sisa jatah harian, lalu beri komentar coach singkat."
+        "Dia lapor habis olahraga. Apresiasi usahanya dan sebut kalori "
+        "terbakar. Kalori keluar dicatat TERPISAH dan TIDAK menambah jatah "
+        "makan, jadi JANGAN bilang jatah makannya bertambah. Sisa jatah "
+        "makan tetap seperti di DATA."
     )
     return _susun(data, situasi)
 

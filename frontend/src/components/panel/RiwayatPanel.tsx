@@ -190,9 +190,8 @@ export default function RiwayatPanel({ riwayat }: Props) {
               <>
                 <div className="mt-4 grid grid-cols-2 gap-3 @2xl:grid-cols-4">
                   {[
-                    ["Masuk", `${angkaRingkas(rincian.total_makan)} kkal`],
-                    ["Keluar", `${angkaRingkas(rincian.total_olahraga)} kkal`],
-                    ["Bersih", `${angkaRingkas(rincian.net_kalori)} kkal`],
+                    ["Kalori masuk", `${angkaRingkas(rincian.total_makan)} kkal`],
+                    ["Kalori keluar", `${angkaRingkas(rincian.total_olahraga)} kkal`],
                     ["Target", `${angkaRingkas(rincian.target_kalori)} kkal`],
                   ].map(([label, nilai]) => (
                     <div key={label}

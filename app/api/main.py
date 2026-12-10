@@ -238,7 +238,7 @@ def _ringkasan(s: Sesi) -> dict:
         "total_olahraga": round(s.total_olahraga_hari_ini, 1),
         "net_kalori": round(s.net_kalori_hari_ini, 1),
         "target_kalori": round(t.target_kalori, 1) if t else None,
-        "sisa_kalori": round(t.target_kalori - s.net_kalori_hari_ini, 1) if t else None,
+        "sisa_kalori": round(t.target_kalori - s.total_kalori_hari_ini, 1) if t else None,
         "bmr": round(t.bmr, 1) if t else None,
         "tdee": round(t.tdee, 1) if t else None,
         "protein_g": round(t.protein_g, 1) if t else None,

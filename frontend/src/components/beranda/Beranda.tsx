@@ -283,7 +283,7 @@ export default function Beranda({ onMasuk, onDaftar }: Props) {
                   <ul className="mt-6 space-y-2.5">
                     <Poin teks="Ratusan jenis aktivitas" />
                     <Poin teks="Rumus MET * berat * jam" />
-                    <Poin teks="Langsung mengurangi kalori bersih harian" />
+                    <Poin teks="Dicatat terpisah sebagai kalori keluar" />
                   </ul>
                 </div>
               </div>

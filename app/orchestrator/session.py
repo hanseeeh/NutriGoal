@@ -351,7 +351,7 @@ class Sesi:
         return self.total_kalori_hari_ini - self.total_olahraga_hari_ini
 
     def _sisa_jatah(self) -> float | None:
-        return (self.target.target_kalori - self.net_kalori_hari_ini) if self.target else None
+        return (self.target.target_kalori - self.total_kalori_hari_ini) if self.target else None
 
     def set_profil(self, profil: ProfilPengguna) -> None:
         self.profil = profil
@@ -381,7 +381,7 @@ class Sesi:
     def _cek_guardrail(self) -> HasilGuardrail | None:
         if not (self._profile and self.goal and self.target):
             return None
-        return periksa_asupan(self._profile, self.goal, self.net_kalori_hari_ini)
+        return periksa_asupan(self._profile, self.goal, self.total_kalori_hari_ini)
 
     def _balas_guardrail(self, g: HasilGuardrail) -> str:
         return self._balas_llm(lambda: responder.balas_penolakan(g.alasan, g.batas_bawah, g.batas_atas),
@@ -653,7 +653,7 @@ class Sesi:
         peringatan = None if (g is None or g.aman) else g.alasan
 
         if self.target:
-            self.akumulasi_selisih_kkal += (self.target.tdee - self.net_kalori_hari_ini)
+            self.akumulasi_selisih_kkal += (self.target.tdee - self.total_kalori_hari_ini)
         pesan = self.progress_hari_ini()
 
         if peringatan:
@@ -675,8 +675,7 @@ class Sesi:
         if not self.target:
             return None
         return T.status_kalori(self.total_kalori_hari_ini, self.total_olahraga_hari_ini,
-                               self.net_kalori_hari_ini, self._sisa_jatah(),
-                               self.target.target_kalori)
+                               self._sisa_jatah(), self.target.target_kalori)
 
     def progress_hari_ini(self) -> str:
         status = self._status_kalori()
@@ -766,13 +765,12 @@ class Sesi:
             return T.lapor_makanan_perkiraan(info["nama"], info["kalori"], sisa, self.target.target_kalori)
         
         g = self._cek_guardrail()
-        if g and not g.aman and g.batas_atas and self.net_kalori_hari_ini > g.batas_atas:
+        if g and not g.aman and g.batas_atas and self.total_kalori_hari_ini > g.batas_atas:
             return self._balas_guardrail(g)
-
 
         return self._balas_llm(
             lambda: responder.balas_lapor_makanan(
-                info["nama"], info["kalori"], self.net_kalori_hari_ini,
+                info["nama"], info["kalori"], self.total_kalori_hari_ini,
                 self.target.target_kalori, sisa),
             T.lapor_makanan(info["nama"], info["kalori"], sisa, self.target.target_kalori))
 
@@ -891,9 +889,10 @@ class Sesi:
             return T.olahraga_tanpa_sisa(nama, kalori)
         return self._balas_llm(
             lambda: responder.balas_lapor_olahraga(
-                nama, kalori, net, self.target.target_kalori, info["sisa"],
-                self.profil.nama),
-            T.olahraga_lapor(nama, kalori, net, info["sisa"], self.target.target_kalori))
+                nama, kalori, self.total_olahraga_hari_ini,
+                self.target.target_kalori, info["sisa"], self.profil.nama),
+            T.olahraga_lapor(nama, kalori, self.total_olahraga_hari_ini,
+                             info["sisa"], self.target.target_kalori))
 
     def tambah_makanan_pribadi(self, nama: str, kalori: float, porsi_gram: float = 100.0) -> None:
         bersih = " ".join(str(nama).lower().split())

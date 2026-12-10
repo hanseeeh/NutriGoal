@@ -155,9 +155,9 @@ export default function RingkasanPanel({
   onHapusOlahraga,
 }: Props) {
   const target = ringkasan?.target_kalori ?? 0;
-  const net = ringkasan?.net_kalori ?? 0;
+  const masuk = ringkasan?.total_makan ?? 0;
   const sisa = ringkasan?.sisa_kalori ?? 0;
-  const persen = target > 0 ? Math.min(100, Math.max(0, (net / target) * 100)) : 0;
+  const persen = target > 0 ? Math.min(100, Math.max(0, (masuk / target) * 100)) : 0;
   const lewat = sisa < 0;
   const terbakar = ringkasan?.total_olahraga ?? 0;
   const label = tanggal
@@ -177,7 +177,7 @@ export default function RingkasanPanel({
           <div className="relative shrink-0">
             <Cincin persen={persen} lewat={lewat} />
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-2xl font-bold">{angkaRingkas(net)}</span>
+              <span className="text-2xl font-bold">{angkaRingkas(masuk)}</span>
               <span className="text-[11px] text-white/60">kkal</span>
             </div>
           </div>
@@ -192,12 +192,12 @@ export default function RingkasanPanel({
 
         <div className="mt-5 grid grid-cols-2 gap-3 border-t border-white/15 pt-4">
           <div>
-            <p className="text-[11px] text-white/50">Masuk</p>
-            <p className="text-sm font-semibold">{angkaRingkas(ringkasan?.total_makan)}</p>
+            <p className="text-[11px] text-white/50">Kalori masuk</p>
+            <p className="text-sm font-semibold">{angkaRingkas(masuk)}</p>
           </div>
           <div>
-            <p className="text-[11px] text-white/50">Bersih</p>
-            <p className="text-sm font-semibold">{angkaRingkas(net)}</p>
+            <p className="text-[11px] text-white/50">Kalori keluar</p>
+            <p className="text-sm font-semibold">{angkaRingkas(terbakar)}</p>
           </div>
         </div>
       </section>

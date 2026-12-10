@@ -119,7 +119,7 @@ export default function Halaman() {
   const ringkasanTampil = useMemo<Ringkasan | null>(() => {
     if (!rincianLampau) return ringkasan;
     const sisa = rincianLampau.target_kalori == null
-      ? null : rincianLampau.target_kalori - rincianLampau.net_kalori;
+      ? null : rincianLampau.target_kalori - rincianLampau.total_makan;
     return {
       bmr: ringkasan?.bmr ?? null,
       tdee: ringkasan?.tdee ?? null,

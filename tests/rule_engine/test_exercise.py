@@ -95,13 +95,22 @@ def test_catat_olahraga_tanpa_berat(sesi):
     assert sesi.catat_olahraga("lari", 1.0)["status"] == "tanpa_berat"
 
 
-def test_tutup_hari_pakai_net(sesi):
+def test_tutup_hari_pakai_kalori_masuk(sesi):
     sesi.set_profil(_profil())
     sesi.total_kalori_hari_ini = 2000.0
     sesi.total_olahraga_hari_ini = 500.0
     sesi.tutup_hari()
-    assert sesi.akumulasi_selisih_kkal == pytest.approx(2594.3 - 1500.0, abs=0.5)
+    assert sesi.akumulasi_selisih_kkal == pytest.approx(2594.3 - 2000.0, abs=0.5)
     assert sesi.total_olahraga_hari_ini == 0.0
+
+
+def test_olahraga_tidak_menambah_jatah_makan(sesi):
+    sesi.set_profil(_profil())
+    sesi.total_kalori_hari_ini = 1800.0
+    sebelum = sesi._sisa_jatah()
+    sesi.total_olahraga_hari_ini = 500.0
+    assert sesi._sisa_jatah() == pytest.approx(sebelum)
+    assert sesi._sisa_jatah() == pytest.approx(sesi.target.target_kalori - 1800.0)
 
 
 def test_peringatan_net_di_bawah_bmr(sesi):

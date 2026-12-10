@@ -7,9 +7,9 @@ type Props = { ringkasan: Ringkasan | null; onBuka: () => void };
 
 export default function RingkasanRingkas({ ringkasan, onBuka }: Props) {
   const target = ringkasan?.target_kalori ?? 0;
-  const net = ringkasan?.net_kalori ?? 0;
+  const masuk = ringkasan?.total_makan ?? 0;
   const sisa = ringkasan?.sisa_kalori ?? 0;
-  const persen = target > 0 ? Math.min(100, Math.max(0, (net / target) * 100)) : 0;
+  const persen = target > 0 ? Math.min(100, Math.max(0, (masuk / target) * 100)) : 0;
   const lewat = sisa < 0;
 
   return (

@@ -205,7 +205,7 @@ def olahraga_peringatan(nama: str, kalori: float, net: float, bmr: float) -> str
 
 def kegiatan_bukan_olahraga(nama: str) -> str:
     return (f"{nama.capitalize()} itu kegiatan harian, bukan olahraga, jadi "
-            "tidak aku potong dari jatah kalorimu — kegiatan sehari-hari sudah "
+            "tidak aku catat sebagai kalori keluar — kegiatan sehari-hari sudah "
             "ikut terhitung di kebutuhan harianmu. Kalau tadi kamu olahraga, "
             "sebutin ya biar aku hitung.")
 
@@ -213,13 +213,15 @@ def olahraga_tanpa_sisa(nama: str, kalori: float) -> str:
     return (f"Mantap, {nama} bakar {kalori:.0f} kkal! "
             "Lengkapi profilmu ya biar bisa hitung sisa jatah.")
 
-def olahraga_lapor(nama: str, kalori: float, net: float, sisa: float, target: float) -> str:
-    return (f"Mantap, {nama} bakar {kalori:.0f} kkal! Asupan bersihmu jadi {_kkal(net)}, "
-            f"sisa jatah {_kkal(sisa)} dari target {target:.0f}.")
+def olahraga_lapor(nama: str, kalori: float, total_olahraga: float, sisa: float,
+                   target: float) -> str:
+    return (f"Mantap, {nama} bakar {kalori:.0f} kkal! Total kalori keluar hari ini "
+            f"{total_olahraga:.0f} kkal. Jatah makanmu tetap {_kkal(sisa)} dari target "
+            f"{target:.0f} kkal — olahraga dicatat terpisah, bukan penambah jatah makan.")
 
-def status_kalori(makan: float, olahraga: float, net: float, sisa: float, target: float) -> str:
-    return (f"Hari ini: makan {makan:.0f} kkal, olahraga −{olahraga:.0f} kkal → "
-            f"bersih {_kkal(net)}. Sisa jatah {_kkal(sisa)} dari target {target:.0f} kkal.")
+def status_kalori(makan: float, olahraga: float, sisa: float, target: float) -> str:
+    return (f"Hari ini: kalori masuk {makan:.0f} kkal, kalori keluar {olahraga:.0f} kkal. "
+            f"Sisa jatah makan {_kkal(sisa)} dari target {target:.0f} kkal.")
 
 def progress_belum_lengkap() -> str:
     return "Aku belum bisa hitung; lengkapi profil & target beratmu ya."
